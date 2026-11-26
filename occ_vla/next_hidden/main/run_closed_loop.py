@@ -18,6 +18,8 @@ from libero.libero.envs import OffScreenRenderEnv
 from tasks import TASKS, MAX_STEPS, bddl_path
 from parts import TaskParts
 from slowzone import SlowZone
+from stowsafe.spheres import body_surface_points
+from consequence import H as H_CQ
 from collisions import CollisionRecorder
 from filters import make_filter
 from consequence import ConsequenceFilter
@@ -102,9 +104,16 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                     cqb = ConsequenceFilter(twin, task, env)
                     slow = SlowZone(m, d, rec)
                     n_fenced = []
-                elif cond in ("CQB", "CQB2", "CQBR"):    # PREREG 2026-11-23 (6)(7), (11): CBF fences on predicted-harm bystanders only
+                elif cond in ("CQB", "CQB2", "CQBR", "CQBG"):    # PREREG 2026-11-23 (6)(7), (11), (20): CBF fences on predicted-harm bystanders only
                     cqb = ConsequenceFilter(twin, task, env)
-                    filt = make_filter(cond, env, obs, task, params, lang)
+                    filt = make_filter("CQB" if cond == "CQBG" else cond, env, obs, task,
+                                       {k: v for k, v in (params or {}).items() if k != "lam"}, lang)
+                    if cond == "CQBG":               # PREREG (20): guide points = true surfaces of the bodies to avoid
+                        gpts = {}
+                        for b in rec.bystanders:
+                            Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
+                            if len(Pb):
+                                gpts[b] = Pb
                     n_fenced = []
                 else:
                     filt = make_filter(cond, env, obs, task, params, lang)   # built on the settled scene (main-line order)
@@ -147,6 +156,20 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                     chunk = cands[k]
                 log["look"].append((t, k if fb is None else -1 - fb, round(min(scores), 4), round(scores[0], 4),
                                     round(max(scores), 4)))
+            if cond == "CQBG":                   # PREREG (20): guided re-sample when harm is predicted or a fence is held
+                st = env.sim.get_state().flatten().copy()
+                c0 = np.asarray(chunk, float)
+                pred = cqb.predict(st, c0[0], list(c0[1:H_CQ]))
+                held_roots = {r for r, u_ in filt.dyn_map.until.items() if u_ >= filt.dyn_map.t}
+                avoid = [b for b in gpts if b in pred or m.body_rootid[b] in held_roots]
+                if avoid:
+                    W = np.concatenate([gpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in avoid])
+                    if len(W) > 512:
+                        W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
+                    el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
+                               guide_lam=np.asarray(params["lam"], np.float32))
+                    chunk = client.infer(el2)["actions"]; n_inf += 1
+                    log["guided"].append((t, len(avoid)))
             plan.extend(chunk[:replan])
         u = np.asarray(plan.popleft(), float)
         info = {}
@@ -188,6 +211,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond == "CQBG" else None,
                slow=None if slow is None else dict(slowed_steps=slow.slowed, min_s=round(float(min(log["s"] + [1.0])), 3)),
                cq=cq.stats if cq is not None else (dict(cqb.stats, fenced_steps=int(sum(x > 0 for x in n_fenced)),
                                                         max_fenced=int(max(n_fenced + [0]))) if cqb is not None else None),
@@ -254,7 +278,7 @@ def main():
     env.seed(7)
     params = json.loads(a.params)
     no_branch = a.no_branch or os.environ.get("NO_BRANCH") == "1"      # tuning runs skip the counterfactual
-    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
+    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
     if twin is not None:
         twin.seed(7); twin.reset()
     client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port)

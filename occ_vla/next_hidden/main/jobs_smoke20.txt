@@ -1,0 +1,1 @@
+CQBG T1@k2 diag 0-0 smoke20 {"margin_m": 0.005, "gamma": 0.5, "lam": 0.3}

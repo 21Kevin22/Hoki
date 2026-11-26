@@ -6,8 +6,12 @@ cd "$(dirname "$0")/.."
 JOBS=$1; NAME=$2; N=${3:-4}; LOG=results/logs; mkdir -p "$LOG" main/runs
 bash scripts/monitor.sh results/monitor_main.log & MON=$!
 bash scripts/gpu_peak_sampler.sh "main/runs/${NAME}_gpu_1s.csv" & SAMP=$!
-( cd /home/ubuntu/slocal1/third_party/openpi && CUDA_VISIBLE_DEVICES=${GPU:-0} XLA_PYTHON_CLIENT_PREALLOCATE=false \
-    exec .venv/bin/python scripts/serve_policy.py --env LIBERO --port ${PORT:-8000} ) > "$LOG/${NAME}_server.log" 2>&1 & SRV=$!
+( cd /home/ubuntu/slocal1/third_party/openpi && export CUDA_VISIBLE_DEVICES=${GPU:-0} XLA_PYTHON_CLIENT_PREALLOCATE=false
+  if [ "${SERVER:-stock}" = guided ]; then    # PREREG (20): guidance-capable server (lam = 0 reproduces the stock sampler)
+    exec .venv/bin/python /home/ubuntu/slocal1/Hoki/occ_vla/next_hidden/main/guided_server.py --port ${PORT:-8000}
+  else
+    exec .venv/bin/python scripts/serve_policy.py --env LIBERO --port ${PORT:-8000}
+  fi ) > "$LOG/${NAME}_server.log" 2>&1 & SRV=$!
 cleanup() { kill $SRV $MON $SAMP 2>/dev/null; wait 2>/dev/null; }
 trap cleanup EXIT
 until grep -q "server listening" "$LOG/${NAME}_server.log"; do kill -0 $SRV 2>/dev/null || { echo "server died"; exit 1; }; sleep 5; done

@@ -1,0 +1,116 @@
+"""PREREG (20): pi0.5 (pi05_libero, frozen) policy server with optional guidance inside flow-matching sampling.
+Run with the openpi venv:  python main/guided_server.py --port 8000
+Requests are the normal LIBERO observation dict. If it also carries
+  guide_points (N<=512, 3) world points of the bodies to keep away from, guide_p0 (3,) current eef position,
+  guide_lam (scalar)
+the actions are sampled with guidance: at every denoising step v_t <- v_t + lam * grad_x0 cost(x0_hat), x0_hat = x_t - t v_t,
+cost = sum_k relu(m - dmin_k)^2 [cm], p_k = p0 + cumsum(c * a_k[:3]) (a = un-normalised actions, quantile norm),
+dmin_k = smooth min (tau) distance from p_k to the guide points. lam = 0 reproduces the stock sampler exactly.
+openpi's own files are not modified (sample_actions is copied here and bound to the loaded model)."""
+import dataclasses, logging, socket, time, types, json, glob, os
+import numpy as np
+import jax, jax.numpy as jnp
+import einops
+import tyro
+from openpi.models import model as _model
+from openpi.models.pi0 import make_attn_mask
+from openpi.policies import policy_config as _policy_config
+from openpi.serving import websocket_policy_server
+from openpi.shared import nnx_utils
+from openpi.training import config as _config
+
+NPTS, MARGIN_CM, TAU_CM = 512, 6.0, 1.0
+C_M = np.array([0.0099, 0.0045, 0.0081], np.float32)        # m per action unit (PREREG (20), from (11) C0 runs)
+_ns = glob.glob(os.path.expanduser("~/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/*/*/norm_stats.json"))[0]
+_a = json.load(open(_ns))["norm_stats"]["actions"]
+Q01, Q99 = np.array(_a["q01"][:3], np.float32), np.array(_a["q99"][:3], np.float32)
+
+
+def _cost(x0, pts, mask, p0):
+    a = (x0[0, :, :3] + 1.0) / 2.0 * (Q99 - Q01) + Q01             # un-normalised position actions (H, 3)
+    p = p0[None, :] + jnp.cumsum(a * C_M[None, :], axis=0)            # (H, 3) metres
+    d = jnp.linalg.norm(p[:, None, :] - pts[None, :, :], axis=-1) * 100.0   # cm
+    d = jnp.where(mask[None, :] > 0, d, 1e4)
+    dmin = -TAU_CM * jax.nn.logsumexp(-d / TAU_CM, axis=-1)
+    return jnp.sum(jnp.maximum(MARGIN_CM - dmin, 0.0) ** 2)
+
+
+def guided_sample(self, rng, observation, pts, mask, p0, lam, *, num_steps=10):
+    observation = _model.preprocess_observation(None, observation, train=False)
+    dt = -1.0 / num_steps
+    batch_size = observation.state.shape[0]
+    noise = jax.random.normal(rng, (batch_size, self.action_horizon, self.action_dim))
+    prefix_tokens, prefix_mask, prefix_ar_mask = self.embed_prefix(observation)
+    prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
+    positions = jnp.cumsum(prefix_mask, axis=1) - 1
+    _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
+    gcost = jax.grad(_cost)
+
+    def step(carry):
+        x_t, time = carry
+        suffix_tokens, suffix_mask, suffix_ar_mask, adarms_cond = self.embed_suffix(
+            observation, x_t, jnp.broadcast_to(time, batch_size))
+        suffix_attn_mask = make_attn_mask(suffix_mask, suffix_ar_mask)
+        prefix_attn = einops.repeat(prefix_mask, "b p -> b s p", s=suffix_tokens.shape[1])
+        full_attn_mask = jnp.concatenate([prefix_attn, suffix_attn_mask], axis=-1)
+        pos = jnp.sum(prefix_mask, axis=-1)[:, None] + jnp.cumsum(suffix_mask, axis=-1) - 1
+        (prefix_out, suffix_out), _ = self.PaliGemma.llm(
+            [None, suffix_tokens], mask=full_attn_mask, positions=pos, kv_cache=kv_cache, adarms_cond=[None, adarms_cond])
+        v_t = self.action_out_proj(suffix_out[:, -self.action_horizon:])
+        x0_hat = x_t - time * v_t
+        v_t = v_t + lam * gcost(x0_hat, pts, mask, p0)
+        return x_t + dt * v_t, time + dt
+
+    def cond(carry):
+        return carry[1] >= -dt / 2
+
+    x_0, _ = jax.lax.while_loop(cond, step, (noise, 1.0))
+    return x_0
+
+
+class GuidedPolicy:
+    def __init__(self, policy):
+        self.p = policy
+        model = policy._model
+        self._guided = nnx_utils.module_jit(types.MethodType(guided_sample, model))
+        self.metadata = policy.metadata
+
+    def infer(self, obs):
+        pts = obs.pop("guide_points", None); p0 = obs.pop("guide_p0", None); lam = obs.pop("guide_lam", None)
+        P = np.zeros((NPTS, 3), np.float32); M = np.zeros((NPTS,), np.float32)
+        if pts is not None and len(pts):
+            pts = np.asarray(pts, np.float32)[:NPTS]; P[:len(pts)] = pts; M[:len(pts)] = 1.0
+        p0 = np.zeros(3, np.float32) if p0 is None else np.asarray(p0, np.float32)
+        lam = np.float32(0.0 if lam is None else lam)
+        p = self.p
+        inputs = jax.tree.map(lambda x: x, obs)
+        inputs = p._input_transform(inputs)
+        inputs = jax.tree.map(lambda x: jnp.asarray(x)[np.newaxis, ...], inputs)
+        p._rng, srng = jax.random.split(p._rng)
+        observation = _model.Observation.from_dict(inputs)
+        t0 = time.monotonic()
+        acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam))
+        outputs = {"state": inputs["state"], "actions": acts}
+        outputs = jax.tree.map(lambda x: np.asarray(x[0, ...]), outputs)
+        outputs = p._output_transform(outputs)
+        outputs["policy_timing"] = {"infer_ms": (time.monotonic() - t0) * 1000, "guided": bool(M.sum() > 0 and lam > 0)}
+        return outputs
+
+
+@dataclasses.dataclass
+class Args:
+    port: int = 8000
+
+
+def main(args: Args):
+    policy = _policy_config.create_trained_policy(_config.get_config("pi05_libero"),
+                                                  "gs://openpi-assets/checkpoints/pi05_libero")
+    gp = GuidedPolicy(policy)
+    logging.info("guided server on %s:%d", socket.gethostname(), args.port)
+    websocket_policy_server.WebsocketPolicyServer(policy=gp, host="0.0.0.0", port=args.port,
+                                                  metadata=policy.metadata).serve_forever()
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, force=True)
+    main(tyro.cli(Args))

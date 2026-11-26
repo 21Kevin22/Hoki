@@ -1,0 +1,9 @@
+CQBG T1@k2 diag 0-0 dev20a {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBG T2@k2 diag 0-0 dev20a {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBG T5@k2 diag 0-0 dev20a {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBG T1@k2 diag 0-0 dev20b {"margin_m":0.005,"gamma":0.5,"lam":0.3}
+CQBG T2@k2 diag 0-0 dev20b {"margin_m":0.005,"gamma":0.5,"lam":0.3}
+CQBG T5@k2 diag 0-0 dev20b {"margin_m":0.005,"gamma":0.5,"lam":0.3}
+CQBG T1@k2 diag 0-0 dev20c {"margin_m":0.005,"gamma":0.5,"lam":1.0}
+CQBG T2@k2 diag 0-0 dev20c {"margin_m":0.005,"gamma":0.5,"lam":1.0}
+CQBG T5@k2 diag 0-0 dev20c {"margin_m":0.005,"gamma":0.5,"lam":1.0}

@@ -71,4 +71,4 @@ for task in ("T1", "T2", "T5"):
 md = Xt[:, 0]; t2 = (md <= 0.02 + 1e-9)
 print(f"  (17)-style min_ex <= 2 cm on the same decisions: recall {(t2 & yt).sum()/yt.sum():.3f} precision {(t2 & yt).sum()/max(t2.sum(),1):.3f}")
 json.dump(dict(kind=kind, threshold=th, cv=best, test=dict(tp=tp, fp=fp, fn=fn, recall=rc, precision=pc,
-                                                         auroc=auroc(st, yt.astype(float)))), open("main/data19/../result19.json", "w"))
+                                                         auroc=auroc(st, yt.astype(float)))), open("main/result19.json", "w"))
