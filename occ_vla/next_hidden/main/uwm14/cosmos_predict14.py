@@ -44,7 +44,7 @@ cfg = PolicyEvalConfig(
 stats = load_dataset_stats(cfg.dataset_stats_path)
 init_t5_text_embeddings_cache(cfg.t5_text_embeddings_path)
 model, cosmos_config = get_model(cfg)
-emb = get_t5_embedding_from_cache(TASK)
+emb = TASK   # get_action looks the T5 embedding up from the cache by its label
 amin, amax = np.asarray(stats["actions_min"]), np.asarray(stats["actions_max"])
 
 
@@ -80,6 +80,8 @@ def run_one(img, wrist, prop, actions=None):
 
 files = sorted(glob.glob(os.path.join(DATA, "*.npz")))
 files = files[: a.limit] if a.limit else files
+_k, _n = map(int, os.environ.get("SHARD", "0/1").split("/"))   # split the runs over GPUs / servers
+files = files[_k::_n]
 for fpath in files:
     out_path = os.path.join(OUT, os.path.basename(fpath))
     if os.path.exists(out_path):

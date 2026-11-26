@@ -22,7 +22,7 @@ model = instantiate(cfg.model)
 ck = torch.load(os.path.join(UWM, "checkpoints", "libero_90.pt"), map_location="cpu", weights_only=False)
 model.load_state_dict(ck["model"]); model = model.cuda().eval()
 enc = model.obs_encoder; V = sorted(enc.rgb_keys).index("agentview_rgb")
-BS = 16
+BS = 4      # GPU memory: 16 reached 96% of a 24 GB card (stopped (13) via the 95% rule)
 
 
 def img(lat):
