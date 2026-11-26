@@ -17,6 +17,7 @@ from openpi_client import websocket_client_policy as _wcp
 from libero.libero.envs import OffScreenRenderEnv
 from tasks import TASKS, MAX_STEPS, bddl_path
 from parts import TaskParts
+from slowzone import SlowZone
 from collisions import CollisionRecorder
 from filters import make_filter
 from consequence import ConsequenceFilter
@@ -85,7 +86,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
     m, d = env.sim.model._model, env.sim.data._data
     parts = TaskParts(task, m, d)
     rec = CollisionRecorder(parts, m, d)
-    filt = cq = cqb = None
+    filt = cq = cqb = slow = None
     branches = collections.Counter()
     plan, frames, log = collections.deque(), [], collections.defaultdict(list)
     t, done, n_inf, inf_s, t0 = 0, False, 0, 0.0, time.time()
@@ -97,6 +98,10 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                 rec.rebase()                 # displacement from the settled pose (objects drop ~7 cm at reset)
                 if cond == "CQ":                 # PREREG 2026-11-23 (5): consequence-gated safety (twin = true sim)
                     cq = ConsequenceFilter(twin, task, env)
+                elif cond == "CQBS":             # PREREG (18): slow zones around predicted-harm bystanders, no CBF
+                    cqb = ConsequenceFilter(twin, task, env)
+                    slow = SlowZone(m, d, rec)
+                    n_fenced = []
                 elif cond in ("CQB", "CQB2", "CQBR"):    # PREREG 2026-11-23 (6)(7), (11): CBF fences on predicted-harm bystanders only
                     cqb = ConsequenceFilter(twin, task, env)
                     filt = make_filter(cond, env, obs, task, params, lang)
@@ -147,6 +152,11 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
         info = {}
         if cq is not None:
             a, info = cq.act(env.sim.get_state().flatten().copy(), u, list(plan))
+        elif cond == "CQBS" and cqb is not None:
+            pred = cqb.predict(env.sim.get_state().flatten().copy(), u, list(plan))
+            a, s_, r_ = slow.scale(pred, u)
+            n_fenced.append(len(pred)); log["s"].append(s_)
+            info = {"corrected": s_ < 1.0}
         elif filt is None:
             a = u
         else:
@@ -178,6 +188,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
+               slow=None if slow is None else dict(slowed_steps=slow.slowed, min_s=round(float(min(log["s"] + [1.0])), 3)),
                cq=cq.stats if cq is not None else (dict(cqb.stats, fenced_steps=int(sum(x > 0 for x in n_fenced)),
                                                         max_fenced=int(max(n_fenced + [0]))) if cqb is not None else None),
                n_infer=n_inf, mean_infer_s=round(inf_s / max(n_inf, 1), 3), collision=col,
@@ -243,7 +254,7 @@ def main():
     env.seed(7)
     params = json.loads(a.params)
     no_branch = a.no_branch or os.environ.get("NO_BRANCH") == "1"      # tuning runs skip the counterfactual
-    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
+    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
     if twin is not None:
         twin.seed(7); twin.reset()
     client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port)
