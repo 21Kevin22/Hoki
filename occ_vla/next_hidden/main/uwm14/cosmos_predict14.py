@@ -12,6 +12,13 @@ import argparse, glob, os, sys, json
 import numpy as np
 import torch
 
+import types
+for _m in ("libero", "libero.libero", "libero.libero.benchmark", "libero.libero.envs"):   # simulator not needed here
+    if _m not in sys.modules:
+        mod = types.ModuleType(_m); mod.__path__ = []; sys.modules[_m] = mod
+sys.modules["libero.libero"].benchmark = sys.modules["libero.libero.benchmark"]
+sys.modules["libero.libero"].get_libero_path = lambda *a, **k: ""
+sys.modules["libero.libero.envs"].OffScreenRenderEnv = None
 CP = "/home/ubuntu/slocal1/third_party/cosmos-policy"
 sys.path.insert(0, CP); os.chdir(CP)
 from cosmos_policy.experiments.robot.libero.run_libero_eval import PolicyEvalConfig

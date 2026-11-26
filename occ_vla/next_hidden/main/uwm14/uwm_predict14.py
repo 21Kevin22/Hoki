@@ -27,7 +27,7 @@ with initialize_config_dir(config_dir=os.path.join(UWM, "configs"), version_base
 model = instantiate(cfg.model)
 ck = torch.load(os.path.join(UWM, "checkpoints", "libero_90.pt"), map_location="cpu", weights_only=False)
 print(model.load_state_dict(ck["model"]))
-norm = ck["action_normalizer"]
+norm = ck["action_normalizer"] or (lambda x: x)   # libero_90: None = raw LIBERO actions (already in [-1, 1])
 model = model.to(a.device).eval()
 enc = model.obs_encoder
 keys = sorted(enc.rgb_keys)                      # ['agentview_rgb', 'eye_in_hand_rgb']
