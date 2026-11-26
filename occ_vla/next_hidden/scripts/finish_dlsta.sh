@@ -3,8 +3,10 @@
 # everything this session copied to dlsta (so its disk and GPUs are free again). Log: results/logs/finish_dlsta.log
 cd "$(dirname "$0")/.."
 R=/home/ubuntu/slocal1/Hoki/occ_vla/next_hidden; LOG=results/logs/finish_dlsta.log
-until ssh -o BatchMode=yes dlsta "test -f $R/results/logs/dlsta_all.done"; do sleep 300; done
-rsync -a dlsta:$R/main/runs/ main/runs/ && rsync -a dlsta:$R/main/data14/uwm15 dlsta:$R/main/data14/cosmos main/data14/ \
+# 2026-11-26: wait until dlsta's plan is done AND the (13) re-run (run13e) is done AND nothing is still running there
+busy() { ssh -o BatchMode=yes dlsta 'ps -eo args | grep -cE "[c]osmos_predict14|[r]un_vislog|[s]erve_policy|[u]wm_modes15|[s]core15|[s]core_cosmos15"'; }
+until ssh -o BatchMode=yes dlsta "test -f $R/results/logs/dlsta_all.done && grep -q run13e_DONE $R/results/logs/run13e_client.log" && [ "$(busy)" = "0" ]; do sleep 300; done
+rsync -a --ignore-existing dlsta:$R/main/runs/ main/runs/ && rsync -a dlsta:$R/main/data14/uwm15 dlsta:$R/main/data14/cosmos main/data14/ \
   && rsync -a --include='score*.json' --exclude='*' dlsta:$R/main/data14/ main/data14/ \
   && rsync -a dlsta:$R/results/logs/ results/logs/dlsta/ || { echo "$(date -Is) pull failed; NOT deleting" >> $LOG; exit 1; }
 nc=$(ls main/data14/cosmos/*.npz | wc -l); nu=$(ls main/data14/uwm15/*.npz | wc -l)
