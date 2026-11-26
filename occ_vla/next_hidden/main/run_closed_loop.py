@@ -216,7 +216,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cond", default="C0"); ap.add_argument("--task", required=True)
     ap.add_argument("--split", default="dev"); ap.add_argument("--idx", default="0-9")
-    ap.add_argument("--port", type=int, default=8000); ap.add_argument("--tag", default="")
+    ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000))); ap.add_argument("--tag", default="")
     ap.add_argument("--params", default="{}", help='tuned values as JSON, e.g. {"delta_m": 0.02}')
     ap.add_argument("--no-branch", action="store_true", help="skip the branch counterfactual (faster)")
     a = ap.parse_args()
@@ -254,8 +254,16 @@ def main():
         stem = out / f"{a.task.replace('@', '_')}_{a.split}{i:02d}"
         if pathlib.Path(f"{stem}.json").exists():
             continue                                     # resume: never re-run a finished episode
+        lock = pathlib.Path(f"{stem}.lock")               # 2026-11-26: two runners (GPUs) may share one job list;
+        try:                                             # the first to claim an episode runs it, the other skips it
+            os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        except FileExistsError:
+            continue
         p_i = dict(params, state_stem=f"{base}_{a.split}{i:02d}") if a.cond in ("C7", "C9", "C10", "C7v9") else params
-        r = run_episode(env, client, base, states[i], a.cond, str(stem), params=p_i, twin=twin)
+        try:
+            r = run_episode(env, client, base, states[i], a.cond, str(stem), params=p_i, twin=twin)
+        finally:
+            lock.unlink(missing_ok=True)
         (HERE / "results" / "last_episode_done").touch()
         print(json.dumps({k: r[k] for k in ("task", "cond", "success", "cf_success", "steps", "wall_s")} |
                          {"l1": r["collision"]["l1"], "moved_1mm": r["collision"]["moved_1mm"]}), flush=True)
