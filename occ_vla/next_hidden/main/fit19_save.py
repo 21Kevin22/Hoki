@@ -4,7 +4,8 @@ import os, sys, json
 import numpy as np, torch
 torch.set_num_threads(8)
 sys.argv = ["train19"]
-src = open("main/train19.py").read().replace('json.dump(', '_unused = (')
+src = open("main/train19.py").read()
+src = src[:src.index("json.dump(dict(kind=kind")]          # stop before train19 writes main/result19.json (bug fixed 2026-11-27)
 g = {}
 exec(compile(src, "train19", "exec"), g)
 assert g["kind"] == "mlp" and abs(g["th"] - 0.0298) < 5e-4, (g["kind"], g["th"])

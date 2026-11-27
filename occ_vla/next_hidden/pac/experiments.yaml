@@ -50,14 +50,15 @@
   title: re-sampling control, CQB re-run on dlsta, privilege-free CQBG-L
   runs: {CQBR0: {dir: CQBG_main21r0, glob: "*_k2_new2*.json", n: 105}, CQB_rerun: {dir: CQB_main21cqb, glob: "*_k2_new2*.json", n: 105}, CQBG_L: {dir: CQBGL_main21l, glob: "*_k2_new2*.json", n: 105}}
   primary: [CQBG vs CQBR0 SSR, CQBG-L vs C0 SSR + TSR non-inferiority]
-  status: running
+  status: done
+  result: "neither met: CQBG vs CQBR0 SSR 43 vs 36 (p=0.12), TSR 61 vs 50 (p=0.052); CQBG-L SSR 25 vs C0 26 (p=1.0)"
   host: dlsta
   commit: d6b89fb
 - id: 22
   title: OpenVLA-OFT post-hoc chunk guidance (CQBGO)
   runs: {OFT_C0: {dir: C0_main22, glob: "*_k2_new2*.json", n: 105}, OFT_CQB: {dir: CQB_main22, glob: "*_k2_new2*.json", n: 105}, OFT_CQBGO: {dir: CQBGO_main22, glob: "*_k2_new2*.json", n: 105}}
   primary: [OFT-CQBGO vs OFT-CQB TSR, OFT-CQBGO vs OFT-C0 SSR]
-  status: smoke
+  status: "dev done: TSR+SSR lam 0.1 11, 0.3 11, 1.0 10 -> lam 0.1 (tie -> smaller); main not started"
   host: dlsta
   commit: 0e997f0
 - id: 23
