@@ -68,5 +68,6 @@
   title: held-object probes in guidance (CQBG-H) on the microwave scene H3
   runs: {CQB_H3: {dir: CQB_main24, glob: "T1_hid_eval*.json", n: 40}, CQBG_H3: {dir: CQBG_main24, glob: "T1_hid_eval*.json", n: 40}, CQBGH_H3: {dir: CQBGH_main24, glob: "T1_hid_eval*.json", n: 40}}
   primary: [CQBG-H vs C0 (side9) SSR + TSR non-inferiority]
-  status: preregistered
+  status: "pre-run check (b) failed: no trigger while holding in 3/3 dev runs (pushes come right after release) -> main not run"
+
   host: dlsta

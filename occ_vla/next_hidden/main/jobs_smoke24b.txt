@@ -1,0 +1,2 @@
+CQBGH T1@hid dev 1-1 smoke24b {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBGH T1@hid dev 2-2 smoke24b {"margin_m":0.005,"gamma":0.5,"lam":0.1}

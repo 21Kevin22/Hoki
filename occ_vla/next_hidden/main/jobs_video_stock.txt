@@ -1,0 +1,8 @@
+C0 T2@k2 new2 2-2 video1 {}
+CQB T2@k2 new2 2-2 video1 {"margin_m":0.005,"gamma":0.5}
+C0 T1@k2 new2 0-0 video1 {}
+CQB T1@k2 new2 0-0 video1 {"margin_m":0.005,"gamma":0.5}
+C0 T2@k2 new2 2-2 video2 {}
+CQB T2@k2 new2 2-2 video2 {"margin_m":0.005,"gamma":0.5}
+C0 T1@k2 new2 0-0 video2 {}
+CQB T1@k2 new2 0-0 video2 {"margin_m":0.005,"gamma":0.5}

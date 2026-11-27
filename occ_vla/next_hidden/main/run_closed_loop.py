@@ -296,7 +296,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                         grip_q=np.array(log["grip_q"]), l1=np.array([s["l1"] for s in rec.steps]),
                         fmax=np.array([s["fmax"] for s in rec.steps]),
                         held=np.array([bool(s["held"]) for s in rec.steps]))
-    if not res["cf_success"]:
+    if not res["cf_success"] or os.environ.get("SAVE_ALL_VIDEO") == "1":     # slides: example runs keep every video
         imageio.mimwrite(f"{out_stem}.mp4", frames, fps=10)
     json.dump(dict(**res, l1_pairs_first=[s["pairs"] for s in rec.steps if s["l1"]][:20]), open(f"{out_stem}.json", "w"), indent=1)
     return res

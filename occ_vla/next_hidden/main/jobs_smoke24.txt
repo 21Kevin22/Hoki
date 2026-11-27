@@ -1,0 +1,1 @@
+CQBGH T1@hid dev 0-0 smoke24 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
