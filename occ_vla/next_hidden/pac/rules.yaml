@@ -1,0 +1,19 @@
+# Standing rules (Kevin). Agents must read this before launching anything.
+data:
+  never_on_this_server: [sealed LIBERO-Occ tasks, standard LIBERO evaluation init states, SafeLIBERO evaluation init states]
+process:
+  preregister_first: true            # write PREREG_main.md (and experiments.yaml) before running anything counted
+  no_changes_after_results_without_approval: true
+  no_training_without_approval: true
+  commits: {author: "21Kevin22 <106457810+21Kevin22@users.noreply.github.com>", co_author_trailer: false, push: Kevin}
+compute:
+  hinton: {gpu: none, cpu: allowed}  # Hinton GPUs are freed; CPU-only offline jobs are fine
+  dlsta: {gpu: "one process per GPU", check_other_users_before_launch: true, clean_up_copied_folders_when_done: true}
+  pi05_jax: {XLA_PYTHON_CLIENT_PREALLOCATE: "false"}
+  never_same_gpu_same_time: [[qwen, pi05]]
+  memory_stop_threshold_percent: 95  # GPU or host: start nothing new above this
+  on_crash: stop all of this project's jobs on that host; find the cause before restarting
+  shared_machine: never touch other users' jobs
+runners:
+  episode_skip: run_closed_loop.py skips an episode whose json or .lock exists (two runners may share a job list)
+  single_starter: starters use flock; check no leftover runners / servers / used ports before launch

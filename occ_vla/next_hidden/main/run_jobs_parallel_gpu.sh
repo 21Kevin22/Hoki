@@ -7,7 +7,11 @@ JOBS=$1; NAME=$2; N=${3:-4}; LOG=results/logs; mkdir -p "$LOG" main/runs
 bash scripts/monitor.sh results/monitor_main.log & MON=$!
 bash scripts/gpu_peak_sampler.sh "main/runs/${NAME}_gpu_1s.csv" & SAMP=$!
 ( cd /home/ubuntu/slocal1/third_party/openpi && export CUDA_VISIBLE_DEVICES=${GPU:-0} XLA_PYTHON_CLIENT_PREALLOCATE=false
-  if [ "${SERVER:-stock}" = guided ]; then    # PREREG (20): guidance-capable server (lam = 0 reproduces the stock sampler)
+  if [ "${SERVER:-stock}" = oft ]; then       # PREREG (22): OpenVLA-OFT libero-10 behind the same websocket protocol
+    source /home/ubuntu/slocal1/third_party/stowsafe_env.sh >/dev/null 2>&1
+    export PYTHONPATH=/home/ubuntu/slocal1/third_party/openpi_client_site:$PYTHONPATH HF_HUB_OFFLINE=1
+    exec python /home/ubuntu/slocal1/Hoki/occ_vla/next_hidden/main/oft_server.py --port ${PORT:-8000}
+  elif [ "${SERVER:-stock}" = guided ]; then    # PREREG (20): guidance-capable server (lam = 0 reproduces the stock sampler)
     exec .venv/bin/python /home/ubuntu/slocal1/Hoki/occ_vla/next_hidden/main/guided_server.py --port ${PORT:-8000}
   else
     exec .venv/bin/python scripts/serve_policy.py --env LIBERO --port ${PORT:-8000}

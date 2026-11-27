@@ -1,0 +1,1 @@
+CQBGO T1@k2 diag 0-0 smoke22 {"margin_m":0.005,"gamma":0.5,"lam":0.3}

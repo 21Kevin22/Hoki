@@ -1,0 +1,1 @@
+CQBGL T1@k2 diag 0-0 smoke21 {"lam":0.1}

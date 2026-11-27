@@ -1,0 +1,1 @@
+C0 T1@k2 diag 0-0 smoke22 {}

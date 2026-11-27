@@ -1,0 +1,66 @@
+# Layer 1: machine-readable index of PREREG_main.md / RESULTS_main.md. One entry per numbered experiment.
+# runs: <condition>: {dir: main/runs/<dir>, glob: json glob, n: planned count}
+- id: 11
+  title: CQB vs C0 on fresh clutter (T1/T2/T5 @k2 new2 0-34)
+  runs: {C0: {dir: C0_main11, glob: "*_k2_new2*.json", n: 105}, CQB: {dir: CQB_main11, glob: "*_k2_new2*.json", n: 105}, CQBR: {dir: CQBR_main11, glob: "*_k2_new2*.json", n: 105}}
+  primary: [CQB vs C0 SSR]
+  status: done
+  result: "SSR 26->38 (p=0.0075); TSR 61->44 (p=0.0033); CQBR vs CQB TSR p=0.29"
+- id: 13
+  title: diverse candidates / fallback (H3, H3b)
+  runs: {LOOK32FB_H3: {dir: LOOK32FB_main13, glob: "T1_hid_eval*.json", n: 40}, LOOK32FB_H3b: {dir: LOOK32FB_main13, glob: "T1_hidb_eval*.json", n: 40}}
+  primary: [H3 LOOK32FB vs C0 SSR]
+  status: done
+  result: "not met (3 vs 1, p=0.63); TSR 39->14, timeouts 26"
+  commit: 7b4c9cd
+- id: 15
+  title: image world models (UWM, Cosmos) as risk detectors
+  status: done
+  result: "not met: selected UWM 0.458, Cosmos 0.416, ceilings 0.22-0.25; image-free P5 0.846"
+  commit: 7b4c9cd
+- id: 16
+  title: simulator assembled from the 3-D map
+  status: done
+  result: "recall 1.0, precision 0.227 (not met)"
+- id: 17
+  title: swept volume vs map
+  status: done
+  result: "recall 0.616, precision 0.459 (not met)"
+  commit: f669858
+- id: 18
+  title: CQBS slow zones instead of fences
+  runs: {CQBS: {dir: CQBS_main18, glob: "*_k2_new2*.json", n: 105}}
+  primary: [CQBS vs CQB TSR, CQBS vs C0 SSR]
+  status: done
+  result: "neither met (49 vs 44 p=0.41; 31 vs 26 p=0.23)"
+  commit: 088e255
+- id: 19
+  title: distilled privilege-free consequence predictor
+  status: done
+  result: "met: recall 0.851, precision 0.586, AUROC 0.900 (8 threads); model main/model19.pt"
+  commit: 79f5840
+- id: 20
+  title: CQBG guidance inside pi0.5 sampling
+  runs: {CQBG: {dir: CQBG_main20, glob: "*_k2_new2*.json", n: 105}, dev_l01: {dir: CQBG_dev20a, glob: "*.json", n: 15}, dev_l03: {dir: CQBG_dev20b, glob: "*.json", n: 15}, dev_l10: {dir: CQBG_dev20c, glob: "*.json", n: 15}}
+  primary: [CQBG vs CQB TSR, CQBG vs C0 SSR]
+  status: done
+  result: "both met: TSR 44->61 (p=0.0046), SSR 26->43 (p=0.00049); caveat: re-sampling not separated"
+  commit: 79f5840
+- id: 21
+  title: re-sampling control, CQB re-run on dlsta, privilege-free CQBG-L
+  runs: {CQBR0: {dir: CQBG_main21r0, glob: "*_k2_new2*.json", n: 105}, CQB_rerun: {dir: CQB_main21cqb, glob: "*_k2_new2*.json", n: 105}, CQBG_L: {dir: CQBGL_main21l, glob: "*_k2_new2*.json", n: 105}}
+  primary: [CQBG vs CQBR0 SSR, CQBG-L vs C0 SSR + TSR non-inferiority]
+  status: running
+  host: dlsta
+  commit: d6b89fb
+- id: 22
+  title: OpenVLA-OFT post-hoc chunk guidance (CQBGO)
+  runs: {OFT_C0: {dir: C0_main22, glob: "*_k2_new2*.json", n: 105}, OFT_CQB: {dir: CQB_main22, glob: "*_k2_new2*.json", n: 105}, OFT_CQBGO: {dir: CQBGO_main22, glob: "*_k2_new2*.json", n: 105}}
+  primary: [OFT-CQBGO vs OFT-CQB TSR, OFT-CQBGO vs OFT-C0 SSR]
+  status: smoke
+  host: dlsta
+  commit: 0e997f0
+- id: 23
+  title: OpenVLA-OFT diffusion head (own fine-tune) + CQBG
+  status: preregistered (training needs Kevin's approval; gate 0 = 20-step memory/speed check on one A5000)
+  result: ""

@@ -81,14 +81,34 @@ def lookahead_score(twin, task, state, chunk):
     return worst
 
 
-def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None, twin=None):
+C_M = np.array([0.0099, 0.0045, 0.0081])               # PREREG (20)(22): m per action unit
+
+
+def posthoc_guide(a, pts, p0, lam, iters=10, margin=6.0, tau=1.0):
+    """PREREG (22): a <- a - 0.1*lam*grad cost (position dims only), 10 times, clipped to [-1, 1]; same cost as (20)."""
+    a = a.copy()
+    for _ in range(iters):
+        p = p0[None, :] + np.cumsum(a[:, :3] * C_M[None, :], axis=0)          # (H, 3) metres
+        diff = (p[:, None, :] - pts[None, :, :]) * 100.0                          # cm
+        dist = np.linalg.norm(diff, axis=-1) + 1e-9
+        w = np.exp(-(dist - dist.min(1, keepdims=True)) / tau); w /= w.sum(1, keepdims=True)
+        dmin = -tau * np.log(np.exp(-(dist - dist.min(1, keepdims=True)) / tau).sum(1)) + dist.min(1)
+        g_d = -2.0 * np.maximum(margin - dmin, 0.0)                                # d cost / d dmin_k
+        g_p = g_d[:, None] * (w[:, :, None] * diff / dist[:, :, None]).sum(1) * 100.0   # d cost / d p_k (per metre)
+        g_cum = np.cumsum(g_p[::-1], axis=0)[::-1]                                 # p_k depends on a_i for i <= k
+        a[:, :3] -= 0.1 * lam * g_cum * C_M[None, :]
+        a[:, :3] = np.clip(a[:, :3], -1.0, 1.0)
+    return a
+
+
+def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.get("REPLAN", 5)), params=None, twin=None):
     suite, _, lang = TASKS[task]
     env.reset()
     obs = env.set_init_state(state)
     m, d = env.sim.model._model, env.sim.data._data
     parts = TaskParts(task, m, d)
     rec = CollisionRecorder(parts, m, d)
-    filt = cq = cqb = slow = None
+    filt = cq = cqb = slow = lp = shadow = None
     branches = collections.Counter()
     plan, frames, log = collections.deque(), [], collections.defaultdict(list)
     t, done, n_inf, inf_s, t0 = 0, False, 0, 0.0, time.time()
@@ -104,11 +124,17 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                     cqb = ConsequenceFilter(twin, task, env)
                     slow = SlowZone(m, d, rec)
                     n_fenced = []
-                elif cond in ("CQB", "CQB2", "CQBR", "CQBG"):    # PREREG 2026-11-23 (6)(7), (11), (20): CBF fences on predicted-harm bystanders only
+                elif cond == "CQBGL":            # PREREG (21): privilege-free trigger (the (19) predictor) + guidance, no CBF
+                    from lpred import LPred
+                    from consequence import warm_up
+                    warm_up(env, twin)
+                    lp = LPred(env, twin, rec, str(HERE / "main" / "model19.pt"))
+                    shadow = make_filter("VIS", env, obs, task, {"margin_m": 0.0, "gamma": 0.5}, lang)
+                elif cond in ("CQB", "CQB2", "CQBR", "CQBG", "CQBGO"):    # PREREG 2026-11-23 (6)(7), (11), (20): CBF fences on predicted-harm bystanders only
                     cqb = ConsequenceFilter(twin, task, env)
-                    filt = make_filter("CQB" if cond == "CQBG" else cond, env, obs, task,
+                    filt = make_filter("CQB" if cond in ("CQBG", "CQBGO") else cond, env, obs, task,
                                        {k: v for k, v in (params or {}).items() if k != "lam"}, lang)
-                    if cond == "CQBG":               # PREREG (20): guide points = true surfaces of the bodies to avoid
+                    if cond in ("CQBG", "CQBGO"):    # PREREG (20)(22): guide points = true surfaces of the bodies to avoid
                         gpts = {}
                         for b in rec.bystanders:
                             Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
@@ -121,10 +147,15 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
         img = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]), 224, 224))
         wimg = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1]), 224, 224))
         frames.append(img)
+        if cond == "CQBGL" and lp is not None:      # PREREG (21): the VIS map is updated every step in shadow (as in feat19)
+            shadow.act(obs, np.zeros(7))
         if not plan:
             el = {"observation/image": img, "observation/wrist_image": wimg,
                   "observation/state": np.concatenate((obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"])),
                   "prompt": lang}
+            if os.environ.get("OFT_RAW") == "1":         # PREREG (22): OFT does its own (official) 256 -> 224 resize
+                el["raw/agentview"] = np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])
+                el["raw/wrist"] = np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1])
             ti = time.time(); chunk = client.infer(el)["actions"]; inf_s += time.time() - ti; n_inf += 1
             if cond in ("LOOK", "OBJLOOK"):      # PREREG (10): pick the candidate with the least predicted side effect
                 st = env.sim.get_state().flatten().copy()
@@ -156,6 +187,18 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                     chunk = cands[k]
                 log["look"].append((t, k if fb is None else -1 - fb, round(min(scores), 4), round(scores[0], 4),
                                     round(max(scores), 4)))
+            if cond == "CQBGO":                  # PREREG (22): post-hoc chunk guidance (OFT is deterministic: no re-sample)
+                st = env.sim.get_state().flatten().copy()
+                c0 = np.asarray(chunk, float)
+                pred = cqb.predict(st, c0[0], list(c0[1:H_CQ]))
+                held_roots = {r for r, u_ in filt.dyn_map.until.items() if u_ >= filt.dyn_map.t}
+                avoid = [b for b in gpts if b in pred or m.body_rootid[b] in held_roots]
+                if avoid:
+                    W = np.concatenate([gpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in avoid])
+                    if len(W) > 512:
+                        W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
+                    chunk = posthoc_guide(c0, W, np.asarray(obs["robot0_eef_pos"], float), float(params["lam"]))
+                    log["guided"].append((t, len(avoid), round(float(np.abs(chunk - c0).max()), 4)))
             if cond == "CQBG":                   # PREREG (20): guided re-sample when harm is predicted or a fence is held
                 st = env.sim.get_state().flatten().copy()
                 c0 = np.asarray(chunk, float)
@@ -167,6 +210,15 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                     if len(W) > 512:
                         W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
+                               guide_lam=np.asarray(params["lam"], np.float32))
+                    chunk = client.infer(el2)["actions"]; n_inf += 1
+                    log["guided"].append((t, len(avoid)))
+            if cond == "CQBGL":
+                c0 = np.asarray(chunk, float)
+                prob, _f, avoid = lp(shadow, obs, [c0[j] for j in range(H_CQ)])
+                log["lprob"].append(round(prob, 4))
+                if prob >= lp.th and len(avoid):
+                    el2 = dict(el, guide_points=avoid, guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
                                guide_lam=np.asarray(params["lam"], np.float32))
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, len(avoid)))
@@ -211,7 +263,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=5, params=None,
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond == "CQBG" else None,
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO") else None,
+               lpred=dict(n=len(log["lprob"]), triggers=sum(p_ >= lp.th for p_ in log["lprob"]), probs=log["lprob"][:200]) if lp is not None else None,
                slow=None if slow is None else dict(slowed_steps=slow.slowed, min_s=round(float(min(log["s"] + [1.0])), 3)),
                cq=cq.stats if cq is not None else (dict(cqb.stats, fenced_steps=int(sum(x > 0 for x in n_fenced)),
                                                         max_fenced=int(max(n_fenced + [0]))) if cqb is not None else None),
@@ -278,7 +331,7 @@ def main():
     env.seed(7)
     params = json.loads(a.params)
     no_branch = a.no_branch or os.environ.get("NO_BRANCH") == "1"      # tuning runs skip the counterfactual
-    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
+    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "CQBGL", "CQBGO", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
     if twin is not None:
         twin.seed(7); twin.reset()
     client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port)
