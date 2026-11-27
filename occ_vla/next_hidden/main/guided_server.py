@@ -26,16 +26,20 @@ _a = json.load(open(_ns))["norm_stats"]["actions"]
 Q01, Q99 = np.array(_a["q01"][:3], np.float32), np.array(_a["q99"][:3], np.float32)
 
 
-def _cost(x0, pts, mask, p0):
+NOFF = 65                                                          # PREREG (24): eef + up to 64 held-object points
+
+
+def _cost(x0, pts, mask, p0, offs, omask):
     a = (x0[0, :, :3] + 1.0) / 2.0 * (Q99 - Q01) + Q01             # un-normalised position actions (H, 3)
-    p = p0[None, :] + jnp.cumsum(a * C_M[None, :], axis=0)            # (H, 3) metres
-    d = jnp.linalg.norm(p[:, None, :] - pts[None, :, :], axis=-1) * 100.0   # cm
-    d = jnp.where(mask[None, :] > 0, d, 1e4)
-    dmin = -TAU_CM * jax.nn.logsumexp(-d / TAU_CM, axis=-1)
+    p = p0[None, :] + jnp.cumsum(a * C_M[None, :], axis=0)            # (H, 3) metres (eef)
+    q = p[:, None, :] + offs[None, :, :]                              # (H, M, 3) eef + held-object probes, translated with the eef
+    d = jnp.linalg.norm(q[:, :, None, :] - pts[None, None, :, :], axis=-1) * 100.0   # (H, M, N) cm
+    d = jnp.where((omask[None, :, None] > 0) & (mask[None, None, :] > 0), d, 1e4)
+    dmin = -TAU_CM * jax.nn.logsumexp(-d.reshape(d.shape[0], -1) / TAU_CM, axis=-1)
     return jnp.sum(jnp.maximum(MARGIN_CM - dmin, 0.0) ** 2)
 
 
-def guided_sample(self, rng, observation, pts, mask, p0, lam, *, num_steps=10):
+def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, *, num_steps=10):
     observation = _model.preprocess_observation(None, observation, train=False)
     dt = -1.0 / num_steps
     batch_size = observation.state.shape[0]
@@ -58,7 +62,7 @@ def guided_sample(self, rng, observation, pts, mask, p0, lam, *, num_steps=10):
             [None, suffix_tokens], mask=full_attn_mask, positions=pos, kv_cache=kv_cache, adarms_cond=[None, adarms_cond])
         v_t = self.action_out_proj(suffix_out[:, -self.action_horizon:])
         x0_hat = x_t - time * v_t
-        v_t = v_t + lam * gcost(x0_hat, pts, mask, p0)
+        v_t = v_t + lam * gcost(x0_hat, pts, mask, p0, offs, omask)
         return x_t + dt * v_t, time + dt
 
     def cond(carry):
@@ -82,6 +86,10 @@ class GuidedPolicy:
             pts = np.asarray(pts, np.float32)[:NPTS]; P[:len(pts)] = pts; M[:len(pts)] = 1.0
         p0 = np.zeros(3, np.float32) if p0 is None else np.asarray(p0, np.float32)
         lam = np.float32(0.0 if lam is None else lam)
+        offs_in = obs.pop("guide_offsets", None)
+        O = np.zeros((NOFF, 3), np.float32); OM = np.zeros((NOFF,), np.float32); OM[0] = 1.0   # probe 0 = the eef itself
+        if offs_in is not None and len(offs_in):
+            offs_in = np.asarray(offs_in, np.float32)[:NOFF - 1]; O[1:1 + len(offs_in)] = offs_in; OM[1:1 + len(offs_in)] = 1.0
         p = self.p
         inputs = jax.tree.map(lambda x: x, obs)
         inputs = p._input_transform(inputs)
@@ -89,7 +97,7 @@ class GuidedPolicy:
         p._rng, srng = jax.random.split(p._rng)
         observation = _model.Observation.from_dict(inputs)
         t0 = time.monotonic()
-        acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam))
+        acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM))
         outputs = {"state": inputs["state"], "actions": acts}
         outputs = jax.tree.map(lambda x: np.asarray(x[0, ...]), outputs)
         outputs = p._output_transform(outputs)

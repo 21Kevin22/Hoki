@@ -10,6 +10,7 @@
 | (18) CQBS slow zones instead of fences | done | CQBS | CQBS: 105/105 | neither met (49 vs 44 p=0.41; 31 vs 26 p=0.23) |
 | (19) distilled privilege-free consequence predictor | done | — | — | met: recall 0.851, precision 0.586, AUROC 0.900 (8 threads); model main/model19.pt |
 | (20) CQBG guidance inside pi0.5 sampling | done | CQBG, dev_l01, dev_l03, dev_l10 | CQBG: 105/105; dev_l01: 15/15; dev_l03: 15/15; dev_l10: 15/15 | both met: TSR 44->61 (p=0.0046), SSR 26->43 (p=0.00049); caveat: re-sampling not separated |
-| (21) re-sampling control, CQB re-run on dlsta, privilege-free CQBG-L | running | CQBR0, CQB_rerun, CQBG_L | CQBR0: 105/105; CQB_rerun: 105/105; CQBG_L: 39/105 |  |
+| (21) re-sampling control, CQB re-run on dlsta, privilege-free CQBG-L | running | CQBR0, CQB_rerun, CQBG_L | CQBR0: 105/105; CQB_rerun: 105/105; CQBG_L: 68/105 |  |
 | (22) OpenVLA-OFT post-hoc chunk guidance (CQBGO) | smoke | OFT_C0, OFT_CQB, OFT_CQBGO | OFT_C0: 0/105; OFT_CQB: 0/105; OFT_CQBGO: 0/105 |  |
-| (23) OpenVLA-OFT diffusion head (own fine-tune) + CQBG | preregistered (training needs Kevin's approval; gate 0 = 20-step memory/speed check on one A5000) | — | — |  |
+| (23) OpenVLA-OFT diffusion head (own fine-tune) + CQBG | stopped at gate 1 | — | — | gate 0 passed (batch 1 fits: peak 23.4 of 24.5 GB, ~1.1 step/s); gate 1: ~20 days on all 5 GPUs for the official sample count -> stopped |
+| (24) held-object probes in guidance (CQBG-H) on the microwave scene H3 | preregistered | CQB_H3, CQBG_H3, CQBGH_H3 | CQB_H3: 0/40; CQBG_H3: 0/40; CQBGH_H3: 0/40 |  |

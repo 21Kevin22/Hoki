@@ -62,8 +62,8 @@
   commit: 0e997f0
 - id: 23
   title: OpenVLA-OFT diffusion head (own fine-tune) + CQBG
-  status: preregistered (training needs Kevin's approval; gate 0 = 20-step memory/speed check on one A5000)
-  result: ""
+  status: stopped at gate 1
+  result: "gate 0 passed (batch 1 fits: peak 23.4 of 24.5 GB, ~1.1 step/s); gate 1: ~20 days on all 5 GPUs for the official sample count -> stopped"
 - id: 24
   title: held-object probes in guidance (CQBG-H) on the microwave scene H3
   runs: {CQB_H3: {dir: CQB_main24, glob: "T1_hid_eval*.json", n: 40}, CQBG_H3: {dir: CQBG_main24, glob: "T1_hid_eval*.json", n: 40}, CQBGH_H3: {dir: CQBGH_main24, glob: "T1_hid_eval*.json", n: 40}}
