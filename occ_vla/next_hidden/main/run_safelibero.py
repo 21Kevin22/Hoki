@@ -101,7 +101,13 @@ def main():
     if a.cond != "C0":
         twin = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10 ** 7)
         twin.seed(7); twin.reset()
-    client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port)
+    for k in range(60):                    # the server cannot answer a handshake while it compiles / serves a call: retry
+        try:
+            client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port); break
+        except TimeoutError:
+            import time; time.sleep(10)
+    else:
+        raise TimeoutError("policy server did not accept a connection in 10 min")
     out = pathlib.Path(rcl.HERE) / "main" / "runs" / (a.cond + (f"_{a.tag}" if a.tag else "")); out.mkdir(parents=True, exist_ok=True)
     params = json.loads(a.params)
     for i in range(lo, hi + 1):
