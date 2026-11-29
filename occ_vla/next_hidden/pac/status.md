@@ -14,3 +14,4 @@
 | (22) OpenVLA-OFT post-hoc chunk guidance (CQBGO) | dev done: TSR+SSR lam 0.1 11, 0.3 11, 1.0 10 -> lam 0.1 (tie -> smaller); main not started | OFT_C0, OFT_CQB, OFT_CQBGO | OFT_C0: 0/105; OFT_CQB: 0/105; OFT_CQBGO: 0/105 |  |
 | (23) OpenVLA-OFT diffusion head (own fine-tune) + CQBG | stopped at gate 1 | — | — | gate 0 passed (batch 1 fits: peak 23.4 of 24.5 GB, ~1.1 step/s); gate 1: ~20 days on all 5 GPUs for the official sample count -> stopped |
 | (24) held-object probes in guidance (CQBG-H) on the microwave scene H3 | pre-run check (b) failed: no trigger while holding in 3/3 dev runs (pushes come right after release) -> main not run | CQB_H3, CQBG_H3, CQBGH_H3 | CQB_H3: 0/40; CQBG_H3: 0/40; CQBGH_H3: 0/40 |  |
+| (25) SafeLIBERO (dlsta, once) - pi0.5 none / CQB / CQBG | running | C0, CQB, CQBG | C0: 7/1600; CQB: 0/1600; CQBG: 0/1600 |  |

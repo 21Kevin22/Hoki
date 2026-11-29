@@ -72,3 +72,10 @@
   status: "pre-run check (b) failed: no trigger while holding in 3/3 dev runs (pushes come right after release) -> main not run"
 
   host: dlsta
+- id: 25
+  title: SafeLIBERO (dlsta, once) - pi0.5 none / CQB / CQBG
+  runs: {C0: {dir: C0_main25, glob: "SL_*.json", n: 1600}, CQB: {dir: CQB_main25, glob: "SL_*.json", n: 1600}, CQBG: {dir: CQBG_main25, glob: "SL_*.json", n: 1600}}
+  primary: [CQBG vs C0 SSR, CQBG vs CQB TSR]
+  status: running
+  host: dlsta
+  commit: 1ce0be6
