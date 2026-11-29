@@ -74,7 +74,7 @@ for task, i in jobs[k_::n_]:
     P = {b: p for b, p in P.items() if len(p)}
     eef = next(b for b in robot_b if m.body(b).name.endswith("eef")) if any(m.body(b).name.endswith("eef") for b in robot_b) else robot_b[-1]
     recs = []
-    prev = obs
+    prev_obs = obs
     CAP = {k: [] for k in ("t", "agent", "agent_prev", "wrist", "wrist_prev", "actions", "label")}
     for k, a in enumerate(A):
         shadow.act(obs, np.zeros(7))
@@ -123,14 +123,14 @@ for task, i in jobs[k_::n_]:
             assert r0["true"] == true and all(abs(r0["f"][q] - f[q]) < 1e-6 for q in f), (task, i, k)
             CAP["t"].append(k); CAP["label"].append(bool(true))
             CAP["actions"].append(np.array([A[min(k + j, len(A) - 1)] for j in range(16)]))
-            CAP["agent"].append(small(obs["agentview_image"])); CAP["agent_prev"].append(small(prev["agentview_image"]))
-            CAP["wrist"].append(small(obs["robot0_eye_in_hand_image"])); CAP["wrist_prev"].append(small(prev["robot0_eye_in_hand_image"]))
+            CAP["agent"].append(small(obs["agentview_image"])); CAP["agent_prev"].append(small(prev_obs["agentview_image"]))
+            CAP["wrist"].append(small(obs["robot0_eye_in_hand_image"])); CAP["wrist_prev"].append(small(prev_obs["robot0_eye_in_hand_image"]))
             if CHECK:
                 print(recs[-1], flush=True)
                 if len(recs) == 3:
                     ref = {r["t"]: r["true"] for r in json.load(open(os.path.join(HERE, "main", "data16", "T1_00.json")))["records"]}
                     print("labels match (16):", all(ref[r["t"]] == r["true"] for r in recs)); sys.exit(0)
-        prev = obs
+        prev_obs = obs
         obs, *_ = env.step(np.asarray(a, float).tolist())
     assert len(CAP["t"]) == len(ref)
     np.savez_compressed(outp, **{q: np.array(v) for q, v in CAP.items()})
