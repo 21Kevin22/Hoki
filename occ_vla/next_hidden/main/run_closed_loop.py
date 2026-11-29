@@ -81,6 +81,7 @@ def lookahead_score(twin, task, state, chunk):
     return worst
 
 
+NUM_WAIT = int(os.environ.get("NUM_STEPS_WAIT", 10))      # PREREG (25): SafeLIBERO waits 20 steps; default unchanged
 C_M = np.array([0.0099, 0.0045, 0.0081])               # PREREG (20)(22): m per action unit
 
 
@@ -112,11 +113,11 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     branches = collections.Counter()
     plan, frames, log = collections.deque(), [], collections.defaultdict(list)
     t, done, n_inf, inf_s, t0 = 0, False, 0, 0.0, time.time()
-    max_t = MAX_STEPS[suite] + 10
+    max_t = MAX_STEPS[suite] + NUM_WAIT
     while t < max_t:
-        if t < 10:
+        if t < NUM_WAIT:
             obs, _, done, _ = env.step(DUMMY); rec.step(t); t += 1
-            if t == 10:
+            if t == NUM_WAIT:
                 rec.rebase()                 # displacement from the settled pose (objects drop ~7 cm at reset)
                 if cond == "CQ":                 # PREREG 2026-11-23 (5): consequence-gated safety (twin = true sim)
                     cq = ConsequenceFilter(twin, task, env)
@@ -270,7 +271,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     wall = time.time() - t0
     col = rec.summary()
     corr = np.array(log["corrected"], bool)
-    l1 = np.array([s["l1"] for s in rec.steps[10:]], bool)[:len(corr)]
+    l1 = np.array([s["l1"] for s in rec.steps[NUM_WAIT:]], bool)[:len(corr)]
     miss = int(sum(l1[k] and not corr[max(0, k - BRANCH_STEPS):k + 1].any() for k in range(len(l1)))) if filt else None
     res = dict(task=task, cond=cond, params=params or {}, success=bool(done), steps=t, max_steps=max_t, wall_s=round(wall, 1),
                corrected_steps=int(corr.sum()), branch=dict(branches), miss_steps=miss,

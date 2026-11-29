@@ -1,0 +1,2 @@
+C0 safelibero_spatial:0 I 0-0 smoke25 {}
+CQB safelibero_spatial:0 I 0-0 smoke25 {"margin_m":0.005,"gamma":0.5}
