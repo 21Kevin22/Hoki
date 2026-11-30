@@ -69,7 +69,7 @@ def run(env, client, state, cond, stem):
                                                  or rr.root_name[b].startswith(rr.p.container_root))
         kpts = {b: P for b in range(m.nbody) if kn(b) for P in [surface_points(m, b, 0.01)] if len(P)}
         tkeys = [b for b in kpts if rr.obj_root(b) in (rr.p.target_roots | rr.p.dest_roots)]
-        rec["dtrig"], rec["guided"] = [], []
+        dlog = dict(dtrig=[], guided=[])
     plan, frames, t, done = [], [], 0, False
     rec = dict(switch_t=None, first_seen_t=None, opened_t=None, moved=set())
     while t < MAXS:
@@ -97,7 +97,7 @@ def run(env, client, state, cond, stem):
                 if len(Wd):
                     dk, _ = cKDTree(Kw).query(Wd, distance_upper_bound=0.015); Wd = Wd[~np.isfinite(dk)]
                 dmin = np.linalg.norm(Wd[:, None] - path[None], axis=-1).min(1) if len(Wd) else np.zeros(0)
-                rec["dtrig"].append((t, len(cl), int(len(Wd)), round(float(dmin.min()), 3) if len(dmin) else None))
+                dlog["dtrig"].append((t, len(cl), int(len(Wd)), round(float(dmin.min()), 3) if len(dmin) else None))
                 if len(dmin) and dmin.min() < 0.06:
                     W = Wd[np.argsort(dmin)[:512]]
                     Tw = np.concatenate([kpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tkeys])
@@ -105,7 +105,7 @@ def run(env, client, state, cond, stem):
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=e0.astype(np.float32),
                                guide_lam=np.asarray(0.1, np.float32), guide_margin=np.clip(dj * 100.0, 1.0, 6.0).astype(np.float32))
                     chunk = client.infer(el2)["actions"]
-                    rec["guided"].append((t, int(len(W))))
+                    dlog["guided"].append((t, int(len(W))))
             plan = list(chunk[:REPLAN])
         obs, _, done, _ = env.step(np.asarray(plan.pop(0), float).tolist())
         for n, a in byst:
@@ -117,7 +117,7 @@ def run(env, client, state, cond, stem):
     res = dict(cond=cond, success=bool(done), steps=t, opened_t=rec["opened_t"], switch_t=rec["switch_t"],
                first_seen_t=rec["first_seen_t"], moved=sorted(rec["moved"]))
     if cond == "D2":
-        res.update(dtrig=dict(n=len(rec["dtrig"]), first=rec["dtrig"][:60]), guided=dict(n=len(rec["guided"]), first=rec["guided"][:40]))
+        res.update(dtrig=dict(n=len(dlog["dtrig"]), first=dlog["dtrig"][:60]), guided=dict(n=len(dlog["guided"]), first=dlog["guided"][:40]))
     import imageio
     imageio.mimwrite(f"{stem}.mp4", frames, fps=10)
     json.dump(res, open(f"{stem}.json", "w"), indent=1)
