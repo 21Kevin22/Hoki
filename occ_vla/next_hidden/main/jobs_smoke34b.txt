@@ -1,0 +1,2 @@
+CQBGD4 T5@k2 new2 21-21 smoke34b {"lam":0.1}
+CQBGD4 T1@k2 new2 13-13 smoke34b {"lam":0.1}
