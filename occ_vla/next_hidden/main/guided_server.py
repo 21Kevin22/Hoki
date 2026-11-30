@@ -28,6 +28,36 @@ _a = json.load(open(_ns))["norm_stats"]["actions"]
 Q01, Q99 = np.array(_a["q01"][:3], np.float32), np.array(_a["q99"][:3], np.float32)
 
 
+# PREREG (30): optional attention capture (env OCC_ATTN=1 at server start). gemma's own file is not edited: the softmax it
+# calls is wrapped so that, for the action-expert pass (query length = action horizon), the attention from the action tokens
+# to the first 256 prefix tokens (base_0_rgb image patches, 16 x 16) is sent to the host, averaged over the action tokens.
+# The scan over layers runs in order, so call k of a denoising step is layer k. Numbers are not changed.
+ATTN_ON = os.environ.get("OCC_ATTN") == "1"
+_ATTN = []
+if ATTN_ON:
+    import openpi.models.gemma as _gemma
+    _real_softmax = jax.nn.softmax
+
+    class _NN:
+        def __getattr__(self, k):
+            return getattr(jax.nn, k)
+
+        @staticmethod
+        def softmax(x, axis=-1):
+            p = _real_softmax(x, axis=axis)
+            if x.ndim == 5 and x.shape[3] == 10:            # (B, K, G, T=10 action tokens, S)
+                jax.debug.callback(lambda a: _ATTN.append(np.asarray(a, np.float32)), jnp.mean(p[0, 0, :, :, :256], axis=1))
+            return p
+
+    class _JAX:
+        nn = _NN()
+
+        def __getattr__(self, k):
+            return getattr(jax, k)
+
+    _gemma.jax = _JAX()
+
+
 NOFF = 65                                                          # PREREG (24): eef + up to 64 held-object points
 
 
@@ -102,11 +132,18 @@ class GuidedPolicy:
         inputs = jax.tree.map(lambda x: jnp.asarray(x)[np.newaxis, ...], inputs)
         p._rng, srng = jax.random.split(p._rng)
         observation = _model.Observation.from_dict(inputs)
+        _ATTN.clear()
         t0 = time.monotonic()
         acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG))
         outputs = {"state": inputs["state"], "actions": acts}
         outputs = jax.tree.map(lambda x: np.asarray(x[0, ...]), outputs)
         outputs = p._output_transform(outputs)
+        if ATTN_ON:                                                       # PREREG (30): last denoising step, (18 layers, 8 heads, 256)
+            jax.effects_barrier()
+            A = np.stack(_ATTN[-18:]) if len(_ATTN) >= 18 else None
+            _ATTN.clear()
+            if A is not None:
+                outputs["attn"] = A.astype(np.float16)
         outputs["policy_timing"] = {"infer_ms": (time.monotonic() - t0) * 1000, "guided": bool(M.sum() > 0 and lam > 0)}
         return outputs
 
