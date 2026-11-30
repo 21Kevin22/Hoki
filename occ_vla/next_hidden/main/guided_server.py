@@ -6,6 +6,8 @@ Requests are the normal LIBERO observation dict. If it also carries
 the actions are sampled with guidance: at every denoising step v_t <- v_t + lam * grad_x0 cost(x0_hat), x0_hat = x_t - t v_t,
 cost = sum_k relu(m - dmin_k)^2 [cm], p_k = p0 + cumsum(c * a_k[:3]) (a = un-normalised actions, quantile norm),
 dmin_k = smooth min (tau) distance from p_k to the guide points. lam = 0 reproduces the stock sampler exactly.
+PREREG (29): optional guide_margin (N,) [cm] per guide point; cost = relu(-smoothmin_j(d_kj - m_j))^2, which equals the
+(20) cost when every m_j = 6 cm (the default when guide_margin is absent).
 openpi's own files are not modified (sample_actions is copied here and bound to the loaded model)."""
 import dataclasses, logging, socket, time, types, json, glob, os
 import numpy as np
@@ -29,17 +31,17 @@ Q01, Q99 = np.array(_a["q01"][:3], np.float32), np.array(_a["q99"][:3], np.float
 NOFF = 65                                                          # PREREG (24): eef + up to 64 held-object points
 
 
-def _cost(x0, pts, mask, p0, offs, omask):
+def _cost(x0, pts, mask, p0, offs, omask, mg):
     a = (x0[0, :, :3] + 1.0) / 2.0 * (Q99 - Q01) + Q01             # un-normalised position actions (H, 3)
     p = p0[None, :] + jnp.cumsum(a * C_M[None, :], axis=0)            # (H, 3) metres (eef)
     q = p[:, None, :] + offs[None, :, :]                              # (H, M, 3) eef + held-object probes, translated with the eef
     d = jnp.linalg.norm(q[:, :, None, :] - pts[None, None, :, :], axis=-1) * 100.0   # (H, M, N) cm
-    d = jnp.where((omask[None, :, None] > 0) & (mask[None, None, :] > 0), d, 1e4)
-    dmin = -TAU_CM * jax.nn.logsumexp(-d.reshape(d.shape[0], -1) / TAU_CM, axis=-1)
-    return jnp.sum(jnp.maximum(MARGIN_CM - dmin, 0.0) ** 2)
+    d = jnp.where((omask[None, :, None] > 0) & (mask[None, None, :] > 0), d - mg[None, None, :], 1e4)   # slack to each point's margin
+    smin = -TAU_CM * jax.nn.logsumexp(-d.reshape(d.shape[0], -1) / TAU_CM, axis=-1)
+    return jnp.sum(jnp.maximum(-smin, 0.0) ** 2)
 
 
-def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, *, num_steps=10):
+def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, *, num_steps=10):
     observation = _model.preprocess_observation(None, observation, train=False)
     dt = -1.0 / num_steps
     batch_size = observation.state.shape[0]
@@ -62,7 +64,7 @@ def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, *, nu
             [None, suffix_tokens], mask=full_attn_mask, positions=pos, kv_cache=kv_cache, adarms_cond=[None, adarms_cond])
         v_t = self.action_out_proj(suffix_out[:, -self.action_horizon:])
         x0_hat = x_t - time * v_t
-        v_t = v_t + lam * gcost(x0_hat, pts, mask, p0, offs, omask)
+        v_t = v_t + lam * gcost(x0_hat, pts, mask, p0, offs, omask, mg)
         return x_t + dt * v_t, time + dt
 
     def cond(carry):
@@ -84,6 +86,10 @@ class GuidedPolicy:
         P = np.zeros((NPTS, 3), np.float32); M = np.zeros((NPTS,), np.float32)
         if pts is not None and len(pts):
             pts = np.asarray(pts, np.float32)[:NPTS]; P[:len(pts)] = pts; M[:len(pts)] = 1.0
+        MG = np.full((NPTS,), MARGIN_CM, np.float32)                  # PREREG (29): per-point margin, default 6 cm
+        mg_in = obs.pop("guide_margin", None)
+        if mg_in is not None and pts is not None and len(pts):
+            mg_in = np.asarray(mg_in, np.float32)[:NPTS]; assert len(mg_in) == len(pts); MG[:len(mg_in)] = mg_in
         p0 = np.zeros(3, np.float32) if p0 is None else np.asarray(p0, np.float32)
         lam = np.float32(0.0 if lam is None else lam)
         offs_in = obs.pop("guide_offsets", None)
@@ -97,7 +103,7 @@ class GuidedPolicy:
         p._rng, srng = jax.random.split(p._rng)
         observation = _model.Observation.from_dict(inputs)
         t0 = time.monotonic()
-        acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM))
+        acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG))
         outputs = {"state": inputs["state"], "actions": acts}
         outputs = jax.tree.map(lambda x: np.asarray(x[0, ...]), outputs)
         outputs = p._output_transform(outputs)

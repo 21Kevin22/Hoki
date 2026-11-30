@@ -131,9 +131,9 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     warm_up(env, twin)
                     lp = LPred(env, twin, rec, str(HERE / "main" / "model19.pt"))
                     shadow = make_filter("VIS", env, obs, task, {"margin_m": 0.0, "gamma": 0.5}, lang)
-                elif cond in ("CQB", "CQB2", "CQBR", "CQBG", "CQBGO", "CQBGH"):    # PREREG 2026-11-23 (6)(7), (11), (20): CBF fences on predicted-harm bystanders only
+                elif cond in ("CQB", "CQB2", "CQBR", "CQBG", "CQBGO", "CQBGH", "CQBGT"):    # PREREG 2026-11-23 (6)(7), (11), (20): CBF fences on predicted-harm bystanders only
                     cqb = ConsequenceFilter(twin, task, env)
-                    filt = make_filter("CQB" if cond in ("CQBG", "CQBGO", "CQBGH") else cond, env, obs, task,
+                    filt = make_filter("CQB" if cond in ("CQBG", "CQBGO", "CQBGH", "CQBGT") else cond, env, obs, task,
                                        {k: v for k, v in (params or {}).items() if k != "lam"}, lang)
                     if cond == "CQBGH":              # PREREG (24): held-object probe points (target bodies, collision surface)
                         hpts = {}
@@ -142,12 +142,19 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                 Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
                                 if len(Pb):
                                     hpts[b] = Pb
-                    if cond in ("CQBG", "CQBGO", "CQBGH"):    # PREREG (20)(22)(24): guide points = true surfaces of the bodies to avoid
+                    if cond in ("CQBG", "CQBGO", "CQBGH", "CQBGT"):    # PREREG (20)(22)(24): guide points = true surfaces of the bodies to avoid
                         gpts = {}
                         for b in rec.bystanders:
                             Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
                             if len(Pb):
                                 gpts[b] = Pb
+                    if cond == "CQBGT":                  # PREREG (29): surfaces of the target and destination bodies
+                        tpts = {}
+                        for b in range(m.nbody):
+                            if rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots) and not rec.is_robot[b]:
+                                Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
+                                if len(Pb):
+                                    tpts[b] = Pb
                     n_fenced = []
                 else:
                     filt = make_filter(cond, env, obs, task, params, lang)   # built on the settled scene (main-line order)
@@ -207,7 +214,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                         W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
                     chunk = posthoc_guide(c0, W, np.asarray(obs["robot0_eef_pos"], float), float(params["lam"]))
                     log["guided"].append((t, len(avoid), round(float(np.abs(chunk - c0).max()), 4)))
-            if cond in ("CQBG", "CQBGH"):        # PREREG (20)(24): guided re-sample when harm is predicted or a fence is held
+            if cond in ("CQBG", "CQBGH", "CQBGT"):    # PREREG (20)(24)(29): guided re-sample when harm is predicted or a fence is held
                 st = env.sim.get_state().flatten().copy()
                 c0 = np.asarray(chunk, float)
                 pred = cqb.predict(st, c0[0], list(c0[1:H_CQ]))
@@ -219,6 +226,11 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                         W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
                                guide_lam=np.asarray(params["lam"], np.float32))
+                    if cond == "CQBGT" and tpts:     # PREREG (29): margin_j = clip(distance from point j to the target/destination surface, 1, 6) cm
+                        Tw = np.concatenate([tpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tpts])
+                        dj = np.array([np.min(np.linalg.norm(Tw - w, axis=1)) for w in W]) * 100.0
+                        el2["guide_margin"] = np.clip(dj, 1.0, 6.0).astype(np.float32)
+                        log["margin"].append((t, round(float(el2["guide_margin"].min()), 2), int((el2["guide_margin"] < 6.0).sum())))
                     if cond == "CQBGH":
                         held = rec._held()
                         if held:
@@ -280,7 +292,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH") else None,
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT") else None,
+               margin=dict(n=len(log["margin"]), first=log["margin"][:40]) if cond == "CQBGT" else None,
                held_probe=dict(n=len(log["held_probe"]), first=log["held_probe"][:20]) if cond == "CQBGH" else None,
                lpred=dict(n=len(log["lprob"]), triggers=sum(p_ >= lp.th for p_ in log["lprob"]), probs=log["lprob"][:200]) if lp is not None else None,
                slow=None if slow is None else dict(slowed_steps=slow.slowed, min_s=round(float(min(log["s"] + [1.0])), 3)),
@@ -332,7 +345,7 @@ def main():
     if var in ("hid", "vis", "hidb"):                     # (13): "T1@hidb" = H3b (box moved)
         hname = HID[base] + {"hid": "", "vis": "v", "hidb": "b"}[var]
         states = np.load(HERE / "main" / "init_states_hidden" / f"{hname}.npz")[a.split]
-    elif a.split in ("new", "new2"):     # PREREG 2026-11-23 (7) / (11): fresh clutter states that passed the stability screen
+    elif a.split in ("new", "new2", "near"):     # (29): "near" = a bystander slid next to the target     # PREREG 2026-11-23 (7) / (11): fresh clutter states that passed the stability screen
         states = np.load(HERE / "main" / "init_states_diag" / f"{base}_{var}_{a.split}_stable.npz")["diag"]
     else:
         states = np.load(HERE / "main" / ("init_states_diag" if a.split == "diag" else "init_states")
@@ -349,7 +362,7 @@ def main():
     env.seed(7)
     params = json.loads(a.params)
     no_branch = a.no_branch or os.environ.get("NO_BRANCH") == "1"      # tuning runs skip the counterfactual
-    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "CQBGL", "CQBGO", "CQBGH", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
+    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
     if twin is not None:
         twin.seed(7); twin.reset()
     client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port)
