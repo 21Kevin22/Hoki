@@ -125,14 +125,18 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     cqb = ConsequenceFilter(twin, task, env)
                     slow = SlowZone(m, d, rec)
                     n_fenced = []
-                elif cond == "CQBGD":            # PREREG (30b): obstacles from depth clusters only; target/destination/container shapes known
+                elif cond in ("CQBGD", "CQBGD2"):  # PREREG (30b); (30c) CQBGD2 = true surface points for known objects: obstacles from depth clusters only; target/destination/container shapes known
                     from percept30 import Percept
                     per = Percept(env, rec)
                     kpts = {}
                     for b in range(m.nbody):
                         if not rec.is_robot[b] and (rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)
                                                     or rec.root_name[b].startswith(rec.p.container_root)):
-                            Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
+                            if cond == "CQBGD2":
+                                from surface_pts import surface_points
+                                Pb = surface_points(m, b, spacing=0.01)
+                            else:
+                                Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
                             if len(Pb):
                                 kpts[b] = Pb
                     tkeys = [b for b in kpts if rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)]
@@ -253,7 +257,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             log["held_probe"].append((t, len(Hp)))
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, len(avoid)))
-            if cond == "CQBGD":                  # PREREG (30b): trigger = eef path (8 steps) within 6 cm of an obstacle point
+            if cond in ("CQBGD", "CQBGD2"):      # PREREG (30b)(30c): trigger = eef path (8 steps) within 6 cm of an obstacle point
                 c0 = np.asarray(chunk, float)
                 e0 = np.asarray(obs["robot0_eef_pos"], float)
                 path = e0 + np.cumsum(c0[:H_CQ, :3] * np.array([0.0099, 0.0045, 0.0081]), axis=0)
@@ -327,8 +331,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD") else None,
-               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond == "CQBGD" else None,
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2") else None,
+               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond in ("CQBGD", "CQBGD2") else None,
                margin=dict(n=len(log["margin"]), first=log["margin"][:40]) if cond == "CQBGT" else None,
                held_probe=dict(n=len(log["held_probe"]), first=log["held_probe"][:20]) if cond == "CQBGH" else None,
                lpred=dict(n=len(log["lprob"]), triggers=sum(p_ >= lp.th for p_ in log["lprob"]), probs=log["lprob"][:200]) if lp is not None else None,

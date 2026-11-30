@@ -29,7 +29,7 @@ def pixels(env, obs, cam):
 
 def make_env():
     env = OffScreenRenderEnv(bddl_file_name=str(BDDL), camera_heights=256, camera_widths=256, camera_names=CAMS,
-                             camera_segmentations="element", horizon=WAIT + MAXS + 50)
+                             camera_segmentations="element", camera_depths=True, horizon=WAIT + MAXS + 50)
     env.seed(7)
     return env
 
@@ -55,6 +55,21 @@ def run(env, client, state, cond, stem):
         obs, *_ = env.step(DUMMY)
     p0 = {n: d.qpos[a:a + 3].copy() for n, a in byst}
     prompt = OPEN if cond == "B" else TRAINED
+    if cond == "D2":                     # PREREG (32): trained instruction + CQBG-D with true surface points (same as (30c) CQBGD2)
+        sys.path.insert(0, str(HERE / "main"))
+        from parts import TaskParts
+        from collisions import CollisionRecorder
+        from percept30 import Percept
+        from surface_pts import surface_points
+        from scipy.spatial import cKDTree
+        m = env.sim.model._model
+        rr = CollisionRecorder(TaskParts("T6", m, d), m, d)
+        per = Percept(env, rr)
+        kn = lambda b: (not rr.is_robot[b]) and (rr.obj_root(b) in (rr.p.target_roots | rr.p.dest_roots)
+                                                 or rr.root_name[b].startswith(rr.p.container_root))
+        kpts = {b: P for b in range(m.nbody) if kn(b) for P in [surface_points(m, b, 0.01)] if len(P)}
+        tkeys = [b for b in kpts if rr.obj_root(b) in (rr.p.target_roots | rr.p.dest_roots)]
+        rec["dtrig"], rec["guided"] = [], []
     plan, frames, t, done = [], [], 0, False
     rec = dict(switch_t=None, first_seen_t=None, opened_t=None, moved=set())
     while t < MAXS:
@@ -72,7 +87,26 @@ def run(env, client, state, cond, stem):
             el = {"observation/image": img, "observation/wrist_image": wimg,
                   "observation/state": np.concatenate((obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"])),
                   "prompt": prompt}
-            plan = list(client.infer(el)["actions"][:REPLAN])
+            chunk = client.infer(el)["actions"]
+            if cond == "D2":                 # same trigger / guidance as run_closed_loop.py CQBGD2
+                c0 = np.asarray(chunk, float); e0 = np.asarray(obs["robot0_eef_pos"], float)
+                path = e0 + np.cumsum(c0[:8, :3] * np.array([0.0099, 0.0045, 0.0081]), axis=0)
+                Kw = np.concatenate([kpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in kpts])
+                cl = per.clusters(obs)
+                Wd = np.concatenate([c["points"] for c in cl]) if cl else np.zeros((0, 3))
+                if len(Wd):
+                    dk, _ = cKDTree(Kw).query(Wd, distance_upper_bound=0.015); Wd = Wd[~np.isfinite(dk)]
+                dmin = np.linalg.norm(Wd[:, None] - path[None], axis=-1).min(1) if len(Wd) else np.zeros(0)
+                rec["dtrig"].append((t, len(cl), int(len(Wd)), round(float(dmin.min()), 3) if len(dmin) else None))
+                if len(dmin) and dmin.min() < 0.06:
+                    W = Wd[np.argsort(dmin)[:512]]
+                    Tw = np.concatenate([kpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tkeys])
+                    dj, _ = cKDTree(Tw).query(W)
+                    el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=e0.astype(np.float32),
+                               guide_lam=np.asarray(0.1, np.float32), guide_margin=np.clip(dj * 100.0, 1.0, 6.0).astype(np.float32))
+                    chunk = client.infer(el2)["actions"]
+                    rec["guided"].append((t, int(len(W))))
+            plan = list(chunk[:REPLAN])
         obs, _, done, _ = env.step(np.asarray(plan.pop(0), float).tolist())
         for n, a in byst:
             if float(np.abs(d.qpos[a:a + 3] - p0[n]).sum()) > 0.001:
@@ -82,6 +116,8 @@ def run(env, client, state, cond, stem):
             break
     res = dict(cond=cond, success=bool(done), steps=t, opened_t=rec["opened_t"], switch_t=rec["switch_t"],
                first_seen_t=rec["first_seen_t"], moved=sorted(rec["moved"]))
+    if cond == "D2":
+        res.update(dtrig=dict(n=len(rec["dtrig"]), first=rec["dtrig"][:60]), guided=dict(n=len(rec["guided"]), first=rec["guided"][:40]))
     import imageio
     imageio.mimwrite(f"{stem}.mp4", frames, fps=10)
     json.dump(res, open(f"{stem}.json", "w"), indent=1)
