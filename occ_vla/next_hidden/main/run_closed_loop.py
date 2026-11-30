@@ -182,7 +182,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                     tpts[b] = Pb
                     n_fenced = []
                 else:
-                    filt = make_filter(cond, env, obs, task, params, lang)   # built on the settled scene (main-line order)
+                    filt = make_filter("C0" if cond in ("SWAP", "C0S") else cond, env, obs, task, params, lang)   # built on the settled scene (main-line order); (33) SWAP/C0S act like C0
             continue
         img = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]), 224, 224))
         wimg = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1]), 224, 224))
