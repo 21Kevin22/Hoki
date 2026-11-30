@@ -1,0 +1,36 @@
+near n 92 orig n 105
+near C0     TSR  50/92 (54.3%) SSR  21 (22.8%) timeout 42 guided(mean) 0.0 held(mean) 109.1
+     T1: TSR 10/31 SSR 0
+     T2: TSR 16/29 SSR 0
+     T5: TSR 24/32 SSR 21
+near CQB    TSR  40/92 (43.5%) SSR  29 (31.5%) timeout 52 guided(mean) 0.0 held(mean) 137.3
+     T1: TSR 4/31 SSR 3
+     T2: TSR 11/29 SSR 1
+     T5: TSR 25/32 SSR 25
+near CQBG   TSR  57/92 (62.0%) SSR  37 (40.2%) timeout 35 guided(mean) 12.5 held(mean) 97.8
+     T1: TSR 12/31 SSR 9
+     T2: TSR 21/29 SSR 4
+     T5: TSR 24/32 SSR 24
+near CQBGT  TSR  54/92 (58.7%) SSR  36 (39.1%) timeout 38 guided(mean) 13.8 held(mean) 123.8
+     T1: TSR 13/31 SSR 11
+     T2: TSR 17/29 SSR 1
+     T5: TSR 24/32 SSR 24
+orig CQBG   TSR  58/105 (55.2%) SSR  37 (35.2%) timeout 47 guided(mean) 14.1 held(mean) 100.5
+     T1: TSR 11/35 SSR 7
+     T2: TSR 20/35 SSR 3
+     T5: TSR 27/35 SSR 27
+orig CQBGT  TSR  64/105 (61.0%) SSR  48 (45.7%) timeout 41 guided(mean) 12.2 held(mean) 114.2
+     T1: TSR 13/35 SSR 11
+     T2: TSR 22/35 SSR 9
+     T5: TSR 29/35 SSR 28
+[primary 1] near CQBGT vs CQBG TSR: only CQBGT 10, only CQBG 13, p=0.678, diff -3.3 pt [-13.5, +6.9]
+[primary 2] near CQBGT vs C0 SSR: only CQBGT 16, only C0 1, p=0.000275, diff +16.3 pt [+8.2, +24.4]
+orig CQBGT vs CQBG SSR (non-inf -10): only CQBGT 15, only CQBG 4, p=0.0192, diff +10.5 pt [+2.6, +18.4]
+orig CQBGT vs CQBG TSR: only CQBGT 15, only CQBG 9, p=0.307, diff +5.7 pt [-3.4, +14.8]
+near CQBGT vs CQB s: only CQBGT 22, only CQB 8, p=0.0161, diff +15.2 pt [+4.0, +26.5]
+near CQBGT vs CQB safe: only CQBGT 10, only CQB 3, p=0.0923, diff +7.6 pt [+0.1, +15.1]
+near CQBG vs C0 s: only CQBG 17, only C0 10, p=0.248, diff +7.6 pt [-3.4, +18.6]
+near CQBG vs C0 safe: only CQBG 17, only C0 1, p=0.000145, diff +17.4 pt [+9.1, +25.7]
+near CQBGT vs C0 s: only CQBGT 17, only C0 13, p=0.585, diff +4.3 pt [-7.3, +16.0]
+near CQBGT vs CQBG safe: only CQBGT 4, only CQBG 5, p=1, diff -1.1 pt [-7.5, +5.3]
+CQBGT queries with shrunk margin (first 40 logged): near mean 6.565217391304348 orig mean 5.3619047619047615
