@@ -1,0 +1,59 @@
+CQBGD CQBGD_main30b n 197 conds ['CQBGD']
+C0_11 C0_main11 n 105 conds ['C0']
+C0_29 C0_main29 n 92 conds ['C0']
+CQBGT CQBGT_main29 n 197 conds ['CQBGT']
+CQBGL CQBGL_main21l n 105 conds ['CQBGL']
+paired: orig 105 near 92
+unpaired CQBGD orig: [] near: []
+orig C0_11  TSR  61/105 (58.1%) SSR  26 (24.8%) CAR  31 timeout 44 guided(total) 0 guided(mean) 0.0
+     T1: TSR 12/35 SSR 3 CAR 4 timeout 23
+     T2: TSR 20/35 SSR 0 CAR 0 timeout 15
+     T5: TSR 29/35 SSR 23 CAR 27 timeout 6
+orig CQBGT  TSR  64/105 (61.0%) SSR  48 (45.7%) CAR  68 timeout 41 guided(total) 1280 guided(mean) 12.2
+     T1: TSR 13/35 SSR 11 CAR 23 timeout 22
+     T2: TSR 22/35 SSR 9 CAR 12 timeout 13
+     T5: TSR 29/35 SSR 28 CAR 33 timeout 6
+orig CQBGL  TSR  64/105 (61.0%) SSR  25 (23.8%) CAR  33 timeout 41 guided(total) 2447 guided(mean) 23.3
+     T1: TSR 17/35 SSR 3 CAR 6 timeout 18
+     T2: TSR 20/35 SSR 0 CAR 0 timeout 15
+     T5: TSR 27/35 SSR 22 CAR 27 timeout 8
+orig CQBGD  TSR  37/105 (35.2%) SSR   6 (5.7%) CAR  37 timeout 68 guided(total) 2486 guided(mean) 23.7
+     T1: TSR 6/35 SSR 1 CAR 5 timeout 29
+     T2: TSR 24/35 SSR 0 CAR 0 timeout 11
+     T5: TSR 7/35 SSR 5 CAR 32 timeout 28
+near C0_29  TSR  50/92 (54.3%) SSR  21 (22.8%) CAR  21 timeout 42 guided(total) 0 guided(mean) 0.0
+     T1: TSR 10/31 SSR 0 CAR 0 timeout 21
+     T2: TSR 16/29 SSR 0 CAR 0 timeout 13
+     T5: TSR 24/32 SSR 21 CAR 21 timeout 8
+near CQBGT  TSR  54/92 (58.7%) SSR  36 (39.1%) CAR  51 timeout 38 guided(total) 1272 guided(mean) 13.8
+     T1: TSR 13/31 SSR 11 CAR 20 timeout 18
+     T2: TSR 17/29 SSR 1 CAR 3 timeout 12
+     T5: TSR 24/32 SSR 24 CAR 28 timeout 8
+near CQBGD  TSR  29/92 (31.5%) SSR   4 (4.3%) CAR  33 timeout 63 guided(total) 2171 guided(mean) 23.6
+     T1: TSR 6/31 SSR 1 CAR 3 timeout 25
+     T2: TSR 20/29 SSR 0 CAR 0 timeout 9
+     T5: TSR 3/32 SSR 3 CAR 30 timeout 29
+[primary 1a] orig CQBGD vs C0(11) SSR: n 105, only CQBGD 2, only C0_11 22, p=3.59e-05, diff -19.0 pt [-27.4, -10.7]
+[primary 1b] orig CQBGD vs C0(11) TSR (non-inferiority: CI lower > -10): n 105, only CQBGD 9, only C0_11 33, p=0.000272, diff -22.9 pt [-34.1, -11.6]
+[primary 2] near CQBGD vs C0(29) SSR: n 92, only CQBGD 1, only C0_29 18, p=7.63e-05, diff -18.5 pt [-27.0, -10.0]
+-- secondary --
+orig CQBGD vs CQBGT safe: n 105, only CQBGD 0, only CQBGT 42, p=4.55e-13, diff -40.0 pt [-49.4, -30.6]
+orig CQBGD vs CQBGT s: n 105, only CQBGD 8, only CQBGT 35, p=4.19e-05, diff -25.7 pt [-36.9, -14.5]
+near CQBGD vs CQBGT safe: n 92, only CQBGD 0, only CQBGT 32, p=4.66e-10, diff -34.8 pt [-44.5, -25.1]
+near CQBGD vs CQBGT s: n 92, only CQBGD 11, only CQBGT 36, p=0.000346, diff -27.2 pt [-40.7, -13.7]
+orig CQBGD vs CQBGL safe: n 105, only CQBGD 1, only CQBGL 20, p=2.1e-05, diff -18.1 pt [-25.9, -10.3]
+orig CQBGD vs CQBGL s: n 105, only CQBGD 11, only CQBGL 38, p=0.000142, diff -25.7 pt [-37.8, -13.6]
+near CQBGD vs C0(29) TSR: n 92, only CQBGD 12, only C0_29 33, p=0.00246, diff -22.8 pt [-36.3, -9.3]
+-- triggers (CQBGD): dtrig.n = depth checks (queries), guided.n = checks that fired (dmin < 6 cm) and re-sampled --
+orig: checks 9198, fired 2486 (27.0%), episodes never fired 2/105 ['T1_k2_new214', 'T1_k2_new215']
+   first<=60 checks/episode logged (6079): clusters mean 5.5, obstacle points mean 3019 (min 961), checks with no obstacle point 0, min path distance median 0.082 m
+   T1: checks 3368, fired 470, never fired 2/35
+   T2: checks 2596, fired 311, never fired 0/35
+   T5: checks 3234, fired 1705, never fired 0/35
+   never-fired episodes: TSR 0/2 SSR 0
+near: checks 8407, fired 2171 (25.8%), episodes never fired 2/92 ['T1_k2_near13', 'T1_k2_near21']
+   first<=60 checks/episode logged (5405): clusters mean 5.3, obstacle points mean 2999 (min 141), checks with no obstacle point 0, min path distance median 0.078 m
+   T1: checks 3047, fired 383, never fired 2/31
+   T2: checks 2116, fired 302, never fired 0/29
+   T5: checks 3244, fired 1486, never fired 0/32
+   never-fired episodes: TSR 0/2 SSR 0
