@@ -76,6 +76,14 @@
   title: SafeLIBERO (dlsta, once) - pi0.5 none / CQB / CQBG
   runs: {C0: {dir: C0_main25, glob: "SL_*.json", n: 1600}, CQB: {dir: CQB_main25, glob: "SL_*.json", n: 1600}, CQBG: {dir: CQBG_main25, glob: "SL_*.json", n: 1600}}
   primary: [CQBG vs C0 SSR, CQBG vs CQB TSR]
-  status: running
+  status: done
   host: dlsta
   commit: 1ce0be6
+  result: "both primaries met: SSR 14.2 -> 62.1 (p=5e-183), TSR CQB 62.8 -> CQBG 67.2 (p=0.00028)"
+- id: 26
+  title: hidden bowl in closed drawer, stage 1 (skill chaining with true switch)
+  runs: {A: {dir: CHAINA_main26, glob: "bowl_ep*.json", n: 20}, B: {dir: CHAINB_main26, glob: "bowl_ep*.json", n: 20}}
+  primary: [B success >= 6/20 and > A]
+  status: done
+  host: dlsta
+  result: "B 0/20 (never reached Open, never switched); A 3/20 (opened 10) -> line stopped, (28) not run"

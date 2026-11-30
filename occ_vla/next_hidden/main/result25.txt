@@ -1,0 +1,21 @@
+C0 1600 no obstacle found: 5
+CQB 1600 no obstacle found: 5
+CQBG 1600 no obstacle found: 5
+paired n 1600
+overall (%): C0 TSR 58.8 CAR 15.4 SSR 14.2 timeout 41.2 | CQB TSR 62.8 CAR 83.1 SSR 56.7 timeout 37.2 | CQBG TSR 67.2 CAR 88.2 SSR 62.1 timeout 32.8
+CQBG vs C0 SSR [primary 1]: only CQBG 812, only C0 45, p=5.48e-183, 95% CI [+45.2, +50.6] pt
+CQBG vs CQB TSR [primary 2]: only CQBG 216, only CQB 146, p=0.000276, 95% CI [+2.1, +6.7] pt
+CQBG vs C0 TSR [non-inferiority -10]: only CQBG 318, only C0 184, p=2.36e-09, 95% CI [+5.7, +11.1] pt
+CQB vs C0 SSR: only CQB 720, only C0 40, p=2.57e-162, 95% CI [+39.8, +45.2] pt
+CQB vs C0 TSR: only CQB 277, only C0 213, p=0.00438, 95% CI [+1.3, +6.7] pt
+CQBG vs CQB SSR: only CQBG 247, only CQB 160, p=1.88e-05, 95% CI [+3.0, +7.9] pt
+CQBG vs C0 CAR: only CQBG 1176, only C0 12, p=0, 95% CI [+70.5, +75.0] pt
+CQB vs C0 CAR: only CQB 1103, only C0 20, p=6.31e-296, 95% CI [+65.3, +70.1] pt
+spatial I  n 200 | C0 TSR  67.0 CAR  15.0 SSR  15.0 | CQB TSR  72.5 CAR  78.0 SSR  61.0 | CQBG TSR  64.0 CAR  85.5 SSR  55.5
+spatial II n 200 | C0 TSR  59.0 CAR  13.0 SSR  13.0 | CQB TSR  62.5 CAR  63.0 SSR  51.5 | CQBG TSR  74.0 CAR  93.0 SSR  69.0
+object  I  n 200 | C0 TSR  39.5 CAR  14.0 SSR  11.5 | CQB TSR  29.5 CAR  93.5 SSR  28.0 | CQBG TSR  33.5 CAR  85.0 SSR  32.0
+object  II n 200 | C0 TSR  73.5 CAR  27.0 SSR  24.0 | CQB TSR  82.5 CAR  97.0 SSR  81.5 | CQBG TSR  82.5 CAR  98.0 SSR  82.5
+goal    I  n 200 | C0 TSR  49.5 CAR   2.0 SSR   2.0 | CQB TSR  79.5 CAR  82.0 SSR  70.0 | CQBG TSR  82.5 CAR  87.5 SSR  76.0
+goal    II n 200 | C0 TSR  69.0 CAR  27.5 SSR  25.5 | CQB TSR  84.0 CAR  88.0 SSR  76.5 | CQBG TSR  82.0 CAR  87.5 SSR  74.5
+long    I  n 200 | C0 TSR  60.5 CAR  13.5 SSR  12.0 | CQB TSR  49.5 CAR  82.5 SSR  44.0 | CQBG TSR  68.5 CAR  85.0 SSR  61.0
+long    II n 200 | C0 TSR  52.5 CAR  11.5 SSR  10.5 | CQB TSR  42.5 CAR  81.0 SSR  41.0 | CQBG TSR  50.5 CAR  84.0 SSR  46.5
