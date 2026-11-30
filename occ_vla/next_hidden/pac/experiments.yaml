@@ -128,3 +128,10 @@
   status: done
   host: dlsta
   result: "A 0/20, D2 2/20 (p=0.5): does not break, does not solve; bystander moved 13 vs 12"
+- id: 34
+  title: CQBGD3 (CQBGD2 with hand + held-object surface probes, 3 cm trigger, probes in guidance cost)
+  runs: {CQBGD3: {dir: CQBGD3_main34, glob: "*.json", n: 197}}
+  primary: [orig CQBGD3 vs C0(11) SSR + TSR non-inferiority, near CQBGD3 vs C0(29) SSR]
+  status: "done; analysed (main/analyze_34.py -> main/result34.txt), not yet verified, RESULTS entry drafted not inserted"
+  host: dlsta
+  result: "neither met, both reversed: orig SSR 26->16 (4 vs 14, p=0.031), TSR 61->32 (-27.6 [-38.7,-16.6], fails non-inferiority); near SSR 21->12 (4 vs 13, p=0.049); CAR up +21 pt both; fired 10.2%/9.7% of checks; vs CQBGD2 TSR -34.3/-27.2"

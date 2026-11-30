@@ -1,0 +1,99 @@
+CQBGD3 CQBGD3_main34 n 197 conds ['CQBGD3']
+CQBGD2 CQBGD2_main30c n 197 conds ['CQBGD2']
+C0_11 C0_main11 n 105 conds ['C0']
+C0_29 C0_main29 n 92 conds ['C0']
+CQBGT CQBGT_main29 n 197 conds ['CQBGT']
+CQBGL CQBGL_main21l n 105 conds ['CQBGL']
+CQBGD3 params: ['{"lam": 0.1}']
+paired: orig 105 near 92
+unpaired CQBGD3 orig: [] near: []
+CQBGD3 other keys: []
+orig C0_11  TSR  61/105 (58.1%) SSR  26 (24.8%) CAR  31 timeout 44 guided(total) 0 guided(mean) 0.0
+     T1: never grasped (held_steps==0) 8 held None 0 T1: TSR 12/35 SSR 3 CAR 4 timeout 23
+     T2: never grasped (held_steps==0) 7 held None 0 T2: TSR 20/35 SSR 0 CAR 0 timeout 15
+     T5: never grasped (held_steps==0) 4 held None 0 T5: TSR 29/35 SSR 23 CAR 27 timeout 6
+orig CQBGT  TSR  64/105 (61.0%) SSR  48 (45.7%) CAR  68 timeout 41 guided(total) 1280 guided(mean) 12.2
+     T1: never grasped (held_steps==0) 2 held None 0 T1: TSR 13/35 SSR 11 CAR 23 timeout 22
+     T2: never grasped (held_steps==0) 5 held None 0 T2: TSR 22/35 SSR 9 CAR 12 timeout 13
+     T5: never grasped (held_steps==0) 5 held None 0 T5: TSR 29/35 SSR 28 CAR 33 timeout 6
+orig CQBGL  TSR  64/105 (61.0%) SSR  25 (23.8%) CAR  33 timeout 41 guided(total) 2447 guided(mean) 23.3
+     T1: never grasped (held_steps==0) 1 held None 0 T1: TSR 17/35 SSR 3 CAR 6 timeout 18
+     T2: never grasped (held_steps==0) 5 held None 0 T2: TSR 20/35 SSR 0 CAR 0 timeout 15
+     T5: never grasped (held_steps==0) 4 held None 0 T5: TSR 27/35 SSR 22 CAR 27 timeout 8
+orig CQBGD2 TSR  68/105 (64.8%) SSR  25 (23.8%) CAR  35 timeout 37 guided(total) 301 guided(mean) 2.9
+     T1: never grasped (held_steps==0) 1 held None 0 T1: TSR 12/35 SSR 2 CAR 5 timeout 23
+     T2: never grasped (held_steps==0) 5 held None 0 T2: TSR 29/35 SSR 0 CAR 1 timeout 6
+     T5: never grasped (held_steps==0) 6 held None 0 T5: TSR 27/35 SSR 23 CAR 29 timeout 8
+orig CQBGD3 TSR  32/105 (30.5%) SSR  16 (15.2%) CAR  53 timeout 73 guided(total) 960 guided(mean) 9.1
+     T1: never grasped (held_steps==0) 9 held None 0 T1: TSR 8/35 SSR 3 CAR 7 timeout 27
+     T2: never grasped (held_steps==0) 5 held None 0 T2: TSR 13/35 SSR 2 CAR 15 timeout 22
+     T5: never grasped (held_steps==0) 9 held None 0 T5: TSR 11/35 SSR 11 CAR 31 timeout 24
+near C0_29  TSR  50/92 (54.3%) SSR  21 (22.8%) CAR  21 timeout 42 guided(total) 0 guided(mean) 0.0
+     T1: never grasped (held_steps==0) 7 held None 0 T1: TSR 10/31 SSR 0 CAR 0 timeout 21
+     T2: never grasped (held_steps==0) 0 held None 0 T2: TSR 16/29 SSR 0 CAR 0 timeout 13
+     T5: never grasped (held_steps==0) 5 held None 0 T5: TSR 24/32 SSR 21 CAR 21 timeout 8
+near CQBGT  TSR  54/92 (58.7%) SSR  36 (39.1%) CAR  51 timeout 38 guided(total) 1272 guided(mean) 13.8
+     T1: never grasped (held_steps==0) 2 held None 0 T1: TSR 13/31 SSR 11 CAR 20 timeout 18
+     T2: never grasped (held_steps==0) 0 held None 0 T2: TSR 17/29 SSR 1 CAR 3 timeout 12
+     T5: never grasped (held_steps==0) 6 held None 0 T5: TSR 24/32 SSR 24 CAR 28 timeout 8
+near CQBGD2 TSR  51/92 (55.4%) SSR  15 (16.3%) CAR  23 timeout 41 guided(total) 374 guided(mean) 4.1
+     T1: never grasped (held_steps==0) 2 held None 0 T1: TSR 11/31 SSR 1 CAR 2 timeout 20
+     T2: never grasped (held_steps==0) 0 held None 0 T2: TSR 21/29 SSR 0 CAR 0 timeout 8
+     T5: never grasped (held_steps==0) 10 held None 0 T5: TSR 19/32 SSR 14 CAR 21 timeout 13
+near CQBGD3 TSR  26/92 (28.3%) SSR  12 (13.0%) CAR  41 timeout 66 guided(total) 818 guided(mean) 8.9
+     T1: never grasped (held_steps==0) 8 held None 0 T1: TSR 5/31 SSR 1 CAR 6 timeout 26
+     T2: never grasped (held_steps==0) 0 held None 0 T2: TSR 10/29 SSR 0 CAR 8 timeout 19
+     T5: never grasped (held_steps==0) 7 held None 0 T5: TSR 11/32 SSR 11 CAR 27 timeout 21
+[primary 1a] orig CQBGD3 vs C0(11) SSR: n 105, only CQBGD3 4, only C0_11 14, p=0.0309, diff -9.5 pt [-17.2, -1.8]
+[primary 1b] orig CQBGD3 vs C0(11) TSR (non-inferiority: CI lower > -10): n 105, only CQBGD3 7, only C0_11 36, p=8.96e-06, diff -27.6 pt [-38.7, -16.6]
+[primary 2] near CQBGD3 vs C0(29) SSR: n 92, only CQBGD3 4, only C0_29 13, p=0.049, diff -9.8 pt [-18.3, -1.2]
+-- secondary --
+orig CQBGD3 vs CQBGD2 safe: n 105, only CQBGD3 5, only CQBGD2 14, p=0.0636, diff -8.6 pt [-16.5, -0.6]
+orig CQBGD3 vs CQBGD2 s: n 105, only CQBGD3 3, only CQBGD2 39, p=5.63e-09, diff -34.3 pt [-44.5, -24.1]
+orig CQBGD3 vs CQBGD2 car: n 105, only CQBGD3 21, only CQBGD2 3, p=0.000277, diff +17.1 pt [+8.6, +25.7]
+orig CQBGD3 vs CQBGT safe: n 105, only CQBGD3 2, only CQBGT 34, p=1.94e-08, diff -30.5 pt [-40.0, -20.9]
+orig CQBGD3 vs CQBGT s: n 105, only CQBGD3 4, only CQBGT 36, p=1.86e-07, diff -30.5 pt [-40.7, -20.2]
+orig CQBGD3 vs CQBGT car: n 105, only CQBGD3 12, only CQBGT 27, p=0.0237, diff -14.3 pt [-25.6, -3.0]
+near CQBGD3 vs CQBGD2 safe: n 92, only CQBGD3 6, only CQBGD2 9, p=0.607, diff -3.3 pt [-11.5, +5.0]
+near CQBGD3 vs CQBGD2 s: n 92, only CQBGD3 9, only CQBGD2 34, p=0.00017, diff -27.2 pt [-40.0, -14.4]
+near CQBGD3 vs CQBGD2 car: n 92, only CQBGD3 22, only CQBGD2 4, p=0.000534, diff +19.6 pt [+9.5, +29.7]
+near CQBGD3 vs CQBGT safe: n 92, only CQBGD3 0, only CQBGT 24, p=1.19e-07, diff -26.1 pt [-35.1, -17.1]
+near CQBGD3 vs CQBGT s: n 92, only CQBGD3 5, only CQBGT 33, p=4.26e-06, diff -30.4 pt [-42.0, -18.9]
+near CQBGD3 vs CQBGT car: n 92, only CQBGD3 11, only CQBGT 21, p=0.11, diff -10.9 pt [-22.7, +1.0]
+orig CQBGD3 vs CQBGL safe: n 105, only CQBGD3 6, only CQBGL 15, p=0.0784, diff -8.6 pt [-17.0, -0.2]
+orig CQBGD3 vs CQBGL s: n 105, only CQBGD3 9, only CQBGL 41, p=5.61e-06, diff -30.5 pt [-42.3, -18.6]
+near CQBGD3 vs C0(29) TSR: n 92, only CQBGD3 7, only C0_29 31, p=0.000116, diff -26.1 pt [-38.1, -14.1]
+orig CQBGD3 vs C0_11 CAR: n 105, only CQBGD3 25, only C0_11 3, p=2.74e-05, diff +21.0 pt [+11.9, +30.0]
+near CQBGD3 vs C0_29 CAR: n 92, only CQBGD3 25, only C0_29 5, p=0.000325, diff +21.7 pt [+10.9, +32.5]
+-- triggers: dtrig.n = depth checks, probes.n = checks with probes, probes.held = checks while holding, guided.n = checks that fired and re-sampled --
+== triggers CQBGD3
+orig: checks 9439, fired 960 (10.2%), episodes never fired 8/105 ['T1_k2_new208', 'T1_k2_new226', 'T1_k2_new227', 'T5_k2_new202', 'T5_k2_new204', 'T5_k2_new210', 'T5_k2_new213', 'T5_k2_new219']
+   probes: checks 9439 (== dtrig checks: True), checks while holding 2834 (30.0%), episodes with probes None 0
+   first<=60 checks/episode logged (6023): clusters mean 5.4, obstacle points mean 2477 (min 575), checks with no obstacle point 0, min path distance median 0.072 m
+   T1: checks 3371, fired 139 (4.1%), never fired 3/35, held checks 916
+   T2: checks 3067, fired 630 (20.5%), never fired 0/35, held checks 776
+   T5: checks 3001, fired 191 (6.4%), never fired 5/35, held checks 1142
+   never-fired episodes: TSR 3/8 SSR 3
+near: checks 8461, fired 818 (9.7%), episodes never fired 0/92 []
+   probes: checks 8461 (== dtrig checks: True), checks while holding 3193 (37.7%), episodes with probes None 0
+   first<=60 checks/episode logged (5333): clusters mean 5.4, obstacle points mean 2534 (min 593), checks with no obstacle point 0, min path distance median 0.070 m
+   T1: checks 3078, fired 112 (3.6%), never fired 0/31, held checks 1133
+   T2: checks 2669, fired 449 (16.8%), never fired 0/29, held checks 869
+   T5: checks 2714, fired 257 (9.5%), never fired 0/32, held checks 1191
+== triggers CQBGD2
+orig: checks 7323, fired 301 (4.1%), episodes never fired 29/105 ['T1_k2_new200', 'T1_k2_new204', 'T1_k2_new208', 'T1_k2_new211', 'T1_k2_new214', 'T1_k2_new216', 'T1_k2_new226', 'T1_k2_new227', 'T1_k2_new231', 'T1_k2_new233', 'T2_k2_new206', 'T2_k2_new207', 'T2_k2_new208', 'T2_k2_new210', 'T2_k2_new220', 'T2_k2_new226', 'T2_k2_new230', 'T2_k2_new231', 'T5_k2_new202', 'T5_k2_new204', 'T5_k2_new208', 'T5_k2_new210', 'T5_k2_new211', 'T5_k2_new212', 'T5_k2_new213', 'T5_k2_new217', 'T5_k2_new219', 'T5_k2_new225', 'T5_k2_new226']
+   first<=60 checks/episode logged (5475): clusters mean 5.5, obstacle points mean 2636 (min 655), checks with no obstacle point 0, min path distance median 0.124 m
+   T1: checks 3188, fired 57 (1.8%), never fired 10/35
+   T2: checks 2265, fired 65 (2.9%), never fired 8/35
+   T5: checks 1870, fired 179 (9.6%), never fired 11/35
+   never-fired episodes: TSR 19/29 SSR 9
+near: checks 6887, fired 374 (5.4%), episodes never fired 20/92 ['T1_k2_near02', 'T1_k2_near09', 'T1_k2_near10', 'T1_k2_near12', 'T1_k2_near13', 'T1_k2_near14', 'T1_k2_near20', 'T1_k2_near23', 'T1_k2_near28', 'T1_k2_near30', 'T2_k2_near00', 'T2_k2_near02', 'T2_k2_near03', 'T2_k2_near04', 'T2_k2_near08', 'T2_k2_near09', 'T2_k2_near13', 'T2_k2_near14', 'T2_k2_near22', 'T2_k2_near25']
+   first<=60 checks/episode logged (4905): clusters mean 5.4, obstacle points mean 2671 (min 670), checks with no obstacle point 0, min path distance median 0.111 m
+   T1: checks 2818, fired 67 (2.4%), never fired 10/31
+   T2: checks 1982, fired 61 (3.1%), never fired 10/29
+   T5: checks 2087, fired 246 (11.8%), never fired 0/32
+   never-fired episodes: TSR 15/20 SSR 0
+-- T5 never grasped (held_steps==0) --
+orig {'C0_11': 4, 'CQBGT': 5, 'CQBGL': 4, 'CQBGD2': 6, 'CQBGD3': 9} of 35
+near {'C0_29': 5, 'CQBGT': 6, 'CQBGD2': 10, 'CQBGD3': 7} of 32
+orig+near T5 ( 67 ): {'CQBGT': 11, 'CQBGD2': 16, 'CQBGD3': 16}
