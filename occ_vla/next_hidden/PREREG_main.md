@@ -1354,3 +1354,16 @@ SafeLIBERO の評価用の初期状態は (25) の 1 回だけと決めたので
 **回す前の確認**（集計外、tag smoke34b）：(34) で失敗した T5 new2 21 と T1 new2 13 を 1 本ずつ。エラーなく回り、プローブ・合図・誘導の記録が出ること（成否では止めない）。
 **回し方**：dlsta の GPU 0〜4、誘導つきサーバー、`NO_BRANCH=1`、タグ main34b。起動前に全 GPU のロックが空いていることを確かめる。
 **限界**：(34) と同じ。2.5 cm の除外で、対象物から 2.5 cm 以内の関係ない物の点は見えない（near の場面では一番近い障害物の一部が見えない）。8 cm と 2.5 cm は (34) を見た後に決めた値。
+
+## 2026-11-30 (35) 閉じた電子レンジの中のマグを取り出す：π0.5 を LoRA で学習（計画と段階。各段の数字は回す前に追記する）
+（Kevin の指示：「先行研究と比較できるやり方で学習まで進めてよい。LIBERO の学習用データを混ぜてよい」「方法を固定したら dlsta で 1 回だけ評価用を回す」）
+**課題**：2026-11-19 に作った `bddl/KITCHEN_SCENE6_take_the_yellow_and_white_mug_out_of_the_microwave_and_put_it_on_the_plate.bddl`（libero_10 の電子レンジの場面、マグは閉じた電子レンジの中、両カメラの RGB・マスクで 0 画素、成功は LIBERO の `On(mug, plate)`）。指示文：「take the yellow and white mug out of the microwave and put it on the plate」。
+**先行研究と比べられるようにするための決まり**：
+- 学習は openpi の公開の手順のまま：初期値は公開の `pi05_libero`、LoRA（`gemma_2b_lora`・`gemma_300m_lora`、openpi の `get_freeze_filter`、EMA なし）、データは LeRobot の LIBERO 形式（256×256 の正面・手首、8 次元の状態、7 次元の行動、10 Hz）、正規化は pi05_libero のものをそのまま使う。
+- 手本は LIBERO の慣例と同じ **1 課題 50 本**（成功したものだけ）。LIBERO の学習用データ（`physical-intelligence/libero`、40 課題・約 1,700 本、評価用ではない）を混ぜる。
+- 評価は LIBERO の公式の手順（openpi `examples/libero/main.py` と同じ前処理、1 課題 50 本）。新しい課題は手本に使っていない初期状態 50 個。忘れていないかは、方法を固定した後に標準 LIBERO の 4 スイートを dlsta で 1 回だけ（公開の pi0.5 の値：spatial 98.8・object 98.2・goal 98.0・10 92.4、平均 96.85 と比べる）。
+**段階**（各段の前に条件と判定を追記して Kevin に見せる）：
+- 段階 1（CPU、Hinton）：手本の「置く」段を直し、初期状態を 100 個以上作る（50 本は手本、50 個は評価に分け、評価用は手本作りに使わない）。関門：手本が成功する初期状態が 50 個以上集まること。
+- 段階 2：手本 50 本を LeRobot 形式に変換し、LIBERO の学習用データと混ぜる（割合は段階 2 の前に決める）。
+- 段階 3（dlsta、GPU 1 枚）：LoRA 学習。歩数・バッチは openpi の low_mem の例（30,000 歩）を基準に、メモリと時間を smoke で測ってから決める。
+- 段階 4：評価（新しい課題 50 本：学習前の pi05_libero 対 学習後。主：成功の本数、McNemar）。その後、方法を固定して標準 LIBERO 4 スイートを 1 回。
