@@ -72,11 +72,28 @@ def _cost(x0, pts, mask, p0, offs, omask, mg):
 
 
 def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, *, num_steps=10):
+    return _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, None, None, num_steps)
+
+
+NBASE = 256                                                       # PREREG (33): base_0_rgb = the first 256 prefix tokens (16 x 16 patches)
+
+
+def guided_sample_swap(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, swap_tok, swap_m, *, num_steps=10):
+    """PREREG (33): like guided_sample, but base-image tokens where swap_m > 0 are replaced by swap_tok (tokens pi0.5 itself made
+    for an earlier frame). Returns (actions, this frame's own base-image tokens before the swap)."""
+    return _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, swap_tok, swap_m, num_steps)
+
+
+def _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, swap_tok, swap_m, num_steps):
     observation = _model.preprocess_observation(None, observation, train=False)
     dt = -1.0 / num_steps
     batch_size = observation.state.shape[0]
     noise = jax.random.normal(rng, (batch_size, self.action_horizon, self.action_dim))
     prefix_tokens, prefix_mask, prefix_ar_mask = self.embed_prefix(observation)
+    own = prefix_tokens[0, :NBASE]
+    if swap_tok is not None:
+        base = jnp.where(swap_m[None, :, None] > 0, swap_tok[None].astype(prefix_tokens.dtype), prefix_tokens[:, :NBASE])
+        prefix_tokens = jnp.concatenate([base, prefix_tokens[:, NBASE:]], axis=1)
     prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
     positions = jnp.cumsum(prefix_mask, axis=1) - 1
     _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
@@ -101,7 +118,7 @@ def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, *
         return carry[1] >= -dt / 2
 
     x_0, _ = jax.lax.while_loop(cond, step, (noise, 1.0))
-    return x_0
+    return x_0 if swap_tok is None else (x_0, own)
 
 
 class GuidedPolicy:
@@ -109,6 +126,9 @@ class GuidedPolicy:
         self.p = policy
         model = policy._model
         self._guided = nnx_utils.module_jit(types.MethodType(guided_sample, model))
+        self.swap = os.environ.get("OCC_SWAP") == "1"                 # PREREG (33)
+        if self.swap:
+            self._swap = nnx_utils.module_jit(types.MethodType(guided_sample_swap, model))
         self.metadata = policy.metadata
 
     def infer(self, obs):
@@ -126,6 +146,7 @@ class GuidedPolicy:
         O = np.zeros((NOFF, 3), np.float32); OM = np.zeros((NOFF,), np.float32); OM[0] = 1.0   # probe 0 = the eef itself
         if offs_in is not None and len(offs_in):
             offs_in = np.asarray(offs_in, np.float32)[:NOFF - 1]; O[1:1 + len(offs_in)] = offs_in; OM[1:1 + len(offs_in)] = 1.0
+        swap_tok = obs.pop("swap_tokens", None); swap_m = obs.pop("swap_mask", None)
         p = self.p
         inputs = jax.tree.map(lambda x: x, obs)
         inputs = p._input_transform(inputs)
@@ -134,7 +155,14 @@ class GuidedPolicy:
         observation = _model.Observation.from_dict(inputs)
         _ATTN.clear()
         t0 = time.monotonic()
-        acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG))
+        own = None
+        if self.swap:
+            ST = np.zeros((NBASE, 2048), np.float32); SM = np.zeros((NBASE,), np.float32)
+            if swap_tok is not None and swap_m is not None:
+                ST[:] = np.asarray(swap_tok, np.float32); SM[:] = np.asarray(swap_m, np.float32)
+            acts, own = self._swap(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG), jnp.asarray(ST), jnp.asarray(SM))
+        else:
+            acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG))
         outputs = {"state": inputs["state"], "actions": acts}
         outputs = jax.tree.map(lambda x: np.asarray(x[0, ...]), outputs)
         outputs = p._output_transform(outputs)
@@ -144,6 +172,8 @@ class GuidedPolicy:
             _ATTN.clear()
             if A is not None:
                 outputs["attn"] = A.astype(np.float16)
+        if own is not None:
+            outputs["base_tokens"] = np.asarray(own).astype(np.float16)
         outputs["policy_timing"] = {"infer_ms": (time.monotonic() - t0) * 1000, "guided": bool(M.sum() > 0 and lam > 0)}
         return outputs
 

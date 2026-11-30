@@ -110,6 +110,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     parts = TaskParts(task, m, d)
     rec = CollisionRecorder(parts, m, d)
     filt = cq = cqb = slow = lp = shadow = None
+    bank = bank_ok = None
+    arm_geoms = np.array([g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name.startswith("robot0_link")])   # PREREG (33): arm links, not the gripper
     branches = collections.Counter()
     plan, frames, log = collections.deque(), [], collections.defaultdict(list)
     t, done, n_inf, inf_s, t0 = 0, False, 0, 0.0, time.time()
@@ -125,14 +127,14 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     cqb = ConsequenceFilter(twin, task, env)
                     slow = SlowZone(m, d, rec)
                     n_fenced = []
-                elif cond in ("CQBGD", "CQBGD2"):  # PREREG (30b); (30c) CQBGD2 = true surface points for known objects: obstacles from depth clusters only; target/destination/container shapes known
+                elif cond in ("CQBGD", "CQBGD2", "CQBGD3"):  # PREREG (30b); (30c) CQBGD2 = true surface points for known objects; (34) CQBGD3 = + hand / held-object probes: obstacles from depth clusters only; target/destination/container shapes known
                     from percept30 import Percept
                     per = Percept(env, rec)
                     kpts = {}
                     for b in range(m.nbody):
                         if not rec.is_robot[b] and (rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)
                                                     or rec.root_name[b].startswith(rec.p.container_root)):
-                            if cond == "CQBGD2":
+                            if cond in ("CQBGD2", "CQBGD3"):
                                 from surface_pts import surface_points
                                 Pb = surface_points(m, b, spacing=0.01)
                             else:
@@ -140,6 +142,14 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             if len(Pb):
                                 kpts[b] = Pb
                     tkeys = [b for b in kpts if rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)]
+                    if cond == "CQBGD3":         # PREREG (34): probes = palm + finger surfaces (32 pts) + held target surface (32 pts)
+                        from surface_pts import surface_points
+                        _r = np.random.RandomState(0)
+                        hand = {b: P for b in range(m.nbody) if m.body(b).name.startswith("gripper0")
+                                for P in [surface_points(m, b, 0.01)] if len(P)}
+                        hand_idx = [(b, i) for b in hand for i in range(len(hand[b]))]
+                        hand_idx = [hand_idx[i] for i in _r.choice(len(hand_idx), min(32, len(hand_idx)), replace=False)]
+                        tgt = {b: kpts[b] for b in kpts if rec.obj_root(b) in rec.p.target_roots}
                 elif cond == "CQBGL":            # PREREG (21): privilege-free trigger (the (19) predictor) + guidance, no CBF
                     from lpred import LPred
                     from consequence import warm_up
@@ -186,7 +196,20 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
             if os.environ.get("OFT_RAW") == "1":         # PREREG (22): OFT does its own (official) 256 -> 224 resize
                 el["raw/agentview"] = np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])
                 el["raw/wrist"] = np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1])
-            ti = time.time(); chunk = client.infer(el)["actions"]; inf_s += time.time() - ti; n_inf += 1
+            if cond in ("SWAP", "C0S"):           # PREREG (33): arm-link patches of the base image -> pi0.5's own earlier tokens
+                seg = obs["agentview_segmentation_element"][::-1, ::-1, 0]
+                ii = np.arange(224) * seg.shape[0] // 224
+                arm = np.isin(seg[ii][:, ii], arm_geoms).reshape(16, 14, 16, 14).mean((1, 3)).ravel()
+                if bank is None:
+                    bank, bank_ok = np.zeros((256, 2048), np.float16), np.zeros(256, bool)
+                sm = (arm > 0.5) & bank_ok
+                if cond == "SWAP":
+                    el = dict(el, swap_tokens=bank, swap_mask=sm.astype(np.float32))
+                log["swap"].append((t, int((arm > 0.5).sum()), int(sm.sum())))
+            ti = time.time(); resp = client.infer(el); chunk = resp["actions"]; inf_s += time.time() - ti; n_inf += 1
+            if cond in ("SWAP", "C0S"):
+                clear = arm < 0.1
+                bank[clear] = np.asarray(resp["base_tokens"], np.float16)[clear]; bank_ok |= clear
             if cond in ("LOOK", "OBJLOOK"):      # PREREG (10): pick the candidate with the least predicted side effect
                 st = env.sim.get_state().flatten().copy()
                 cands = [chunk] + [client.infer(el)["actions"] for _ in range(LOOK_N - 1)]
@@ -257,7 +280,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             log["held_probe"].append((t, len(Hp)))
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, len(avoid)))
-            if cond in ("CQBGD", "CQBGD2"):      # PREREG (30b)(30c): trigger = eef path (8 steps) within 6 cm of an obstacle point
+            if cond in ("CQBGD", "CQBGD2", "CQBGD3"):      # PREREG (30b)(30c): trigger = eef path (8 steps) within 6 cm of an obstacle point
                 c0 = np.asarray(chunk, float)
                 e0 = np.asarray(obs["robot0_eef_pos"], float)
                 path = e0 + np.cumsum(c0[:H_CQ, :3] * np.array([0.0099, 0.0045, 0.0081]), axis=0)
@@ -268,9 +291,20 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     from scipy.spatial import cKDTree as _KD
                     dk, _ = _KD(Kw).query(Wd, distance_upper_bound=0.015)
                     Wd = Wd[~np.isfinite(dk)]
-                dmin = np.linalg.norm(Wd[:, None] - path[None], axis=-1).min(1) if len(Wd) else np.zeros(0)
+                offs = np.zeros((1, 3))
+                if cond == "CQBGD3":             # PREREG (34): probes translated with the eef path (no rotation)
+                    Hw = np.array([hand[b][i] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b, i in hand_idx])
+                    held = rec._held()
+                    if held and tgt:
+                        Gw = np.concatenate([tgt[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tgt])
+                        Gw = Gw[np.random.RandomState(t).choice(len(Gw), min(32, len(Gw)), replace=False)]
+                        Hw = np.concatenate([Hw, Gw])
+                    offs = np.concatenate([np.zeros((1, 3)), Hw - e0])[:64]
+                    log["probes"].append((t, len(offs), int(bool(held))))
+                sw = (path[:, None, :] + offs[None]).reshape(-1, 3)
+                dmin = np.linalg.norm(Wd[:, None] - sw[None], axis=-1).min(1) if len(Wd) else np.zeros(0)
                 log["dtrig"].append((t, len(cl), int(len(Wd)), round(float(dmin.min()), 3) if len(dmin) else None))
-                if len(dmin) and dmin.min() < 0.06:
+                if len(dmin) and dmin.min() < (0.03 if cond == "CQBGD3" else 0.06):
                     W = Wd[np.argsort(dmin)[:512]]
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=e0.astype(np.float32),
                                guide_lam=np.asarray(params["lam"], np.float32))
@@ -278,7 +312,9 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     if len(Tw):
                         from scipy.spatial import cKDTree as _KD
                         dj, _ = _KD(Tw).query(W)
-                        el2["guide_margin"] = np.clip(dj * 100.0, 1.0, 6.0).astype(np.float32)
+                        el2["guide_margin"] = np.clip(dj * 100.0, 1.0, 3.0 if cond == "CQBGD3" else 6.0).astype(np.float32)
+                    if cond == "CQBGD3" and len(offs) > 1:
+                        el2["guide_offsets"] = offs[1:].astype(np.float32)
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, int(len(W))))
             if cond == "CQBGL":
@@ -331,8 +367,10 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2") else None,
-               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond in ("CQBGD", "CQBGD2") else None,
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3") else None,
+               swap=dict(n=len(log["swap"]), any=int(sum(x[2] > 0 for x in log["swap"])), mean=round(float(np.mean([x[2] for x in log["swap"]])), 2) if log["swap"] else 0, first=log["swap"][:60]) if cond in ("SWAP", "C0S") else None,
+               probes=dict(n=len(log["probes"]), held=int(sum(x[2] for x in log["probes"]))) if cond == "CQBGD3" else None,
+               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond in ("CQBGD", "CQBGD2", "CQBGD3") else None,
                margin=dict(n=len(log["margin"]), first=log["margin"][:40]) if cond == "CQBGT" else None,
                held_probe=dict(n=len(log["held_probe"]), first=log["held_probe"][:20]) if cond == "CQBGH" else None,
                lpred=dict(n=len(log["lprob"]), triggers=sum(p_ >= lp.th for p_ in log["lprob"]), probs=log["lprob"][:200]) if lp is not None else None,
@@ -396,7 +434,8 @@ def main():
     elif var:
         bddl = str(HERE / "main" / "bddl_clutter" / f"{base}_{var}.bddl")
     # depth on for EVERY condition (StowSafe needs it; the RGB the policy sees is unchanged) -> same env for all
-    env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=256, camera_widths=256, camera_depths=True,
+    _seg = dict(camera_segmentations="element") if a.cond in ("SWAP", "C0S") else {}   # PREREG (33): robot's own pixels
+    env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=256, camera_widths=256, camera_depths=True, **_seg,
                              camera_names=["agentview", "robot0_eye_in_hand"],
                              horizon=MAX_STEPS[TASKS[base][0]] + 50)    # never truncated before our own limit
     env.seed(7)
