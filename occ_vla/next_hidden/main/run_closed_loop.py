@@ -125,6 +125,17 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     cqb = ConsequenceFilter(twin, task, env)
                     slow = SlowZone(m, d, rec)
                     n_fenced = []
+                elif cond == "CQBGD":            # PREREG (30b): obstacles from depth clusters only; target/destination/container shapes known
+                    from percept30 import Percept
+                    per = Percept(env, rec)
+                    kpts = {}
+                    for b in range(m.nbody):
+                        if not rec.is_robot[b] and (rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)
+                                                    or rec.root_name[b].startswith(rec.p.container_root)):
+                            Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
+                            if len(Pb):
+                                kpts[b] = Pb
+                    tkeys = [b for b in kpts if rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)]
                 elif cond == "CQBGL":            # PREREG (21): privilege-free trigger (the (19) predictor) + guidance, no CBF
                     from lpred import LPred
                     from consequence import warm_up
@@ -242,6 +253,30 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             log["held_probe"].append((t, len(Hp)))
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, len(avoid)))
+            if cond == "CQBGD":                  # PREREG (30b): trigger = eef path (8 steps) within 6 cm of an obstacle point
+                c0 = np.asarray(chunk, float)
+                e0 = np.asarray(obs["robot0_eef_pos"], float)
+                path = e0 + np.cumsum(c0[:H_CQ, :3] * np.array([0.0099, 0.0045, 0.0081]), axis=0)
+                Kw = np.concatenate([kpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in kpts]) if kpts else np.zeros((0, 3))
+                cl = per.clusters(obs)
+                Wd = np.concatenate([c["points"] for c in cl]) if cl else np.zeros((0, 3))
+                if len(Wd) and len(Kw):
+                    from scipy.spatial import cKDTree as _KD
+                    dk, _ = _KD(Kw).query(Wd, distance_upper_bound=0.015)
+                    Wd = Wd[~np.isfinite(dk)]
+                dmin = np.linalg.norm(Wd[:, None] - path[None], axis=-1).min(1) if len(Wd) else np.zeros(0)
+                log["dtrig"].append((t, len(cl), int(len(Wd)), round(float(dmin.min()), 3) if len(dmin) else None))
+                if len(dmin) and dmin.min() < 0.06:
+                    W = Wd[np.argsort(dmin)[:512]]
+                    el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=e0.astype(np.float32),
+                               guide_lam=np.asarray(params["lam"], np.float32))
+                    Tw = np.concatenate([kpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tkeys]) if tkeys else np.zeros((0, 3))
+                    if len(Tw):
+                        from scipy.spatial import cKDTree as _KD
+                        dj, _ = _KD(Tw).query(W)
+                        el2["guide_margin"] = np.clip(dj * 100.0, 1.0, 6.0).astype(np.float32)
+                    chunk = client.infer(el2)["actions"]; n_inf += 1
+                    log["guided"].append((t, int(len(W))))
             if cond == "CQBGL":
                 c0 = np.asarray(chunk, float)
                 prob, _f, avoid = lp(shadow, obs, [c0[j] for j in range(H_CQ)])
@@ -292,7 +327,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT") else None,
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD") else None,
+               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond == "CQBGD" else None,
                margin=dict(n=len(log["margin"]), first=log["margin"][:40]) if cond == "CQBGT" else None,
                held_probe=dict(n=len(log["held_probe"]), first=log["held_probe"][:20]) if cond == "CQBGH" else None,
                lpred=dict(n=len(log["lprob"]), triggers=sum(p_ >= lp.th for p_ in log["lprob"]), probs=log["lprob"][:200]) if lp is not None else None,
