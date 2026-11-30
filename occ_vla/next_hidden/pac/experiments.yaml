@@ -98,5 +98,5 @@
   title: CQBG-P privilege-free perception (depth clusters + pi0.5 attention target)
   runs: {GATE30: {dir: GATE30, glob: "*.json", n: 30}}
   primary: [gate 0 target hit >= 70% pre-grasp, then main vs C0 SSR]
-  status: gate 0 running
+  status: "gate 0 failed (12/3 hit 47.6% < 70%; selected (2,0) 25.7% on held-out) -> main not run, consult"
   host: dlsta

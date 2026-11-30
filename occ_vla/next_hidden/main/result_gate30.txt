@@ -1,0 +1,8 @@
+pre-grasp queries 2010 sep rate 0.509
+layer12/head3 (0-based) hit 0.476 | 1-based (11,2) 0.284
+T1 n 777 12/3 0.389 best (6, 2) 0.499
+T2 n 642 12/3 0.673 best (12, 3) 0.673
+T5 n 591 12/3 0.377 best (11, 6) 0.425
+select on diag0-4: best (2, 0) 0.535 -> confirm diag5-9: 0.257
+top5 on 0-4: [(2, 0, 0.535), (12, 3, 0.53), (12, 0, 0.505), (2, 6, 0.499), (12, 4, 0.476)]
+episodes 30 success 12
