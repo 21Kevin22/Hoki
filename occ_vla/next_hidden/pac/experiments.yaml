@@ -114,3 +114,17 @@
   status: "done; BUG: known-object removal used volume samples for box/capsule geoms -> not a test of prereg design"
   host: dlsta
   result: "neither met, both reversed: orig SSR 26->6 (2 vs 22, p=3.6e-5), TSR 61->37 (CI [-34.1,-11.6]); near SSR 21->4 (1 vs 18, p=7.6e-5); T5 never grasped 48/67"
+- id: 30c
+  title: CQBGD2 (CQBG-D rebuilt; known objects removed by true surface points, main/surface_pts.py)
+  runs: {CQBGD2: {dir: CQBGD2_main30c, glob: "*.json", n: 197}}
+  primary: [orig CQBGD2 vs C0(11) SSR + TSR non-inferiority, near CQBGD2 vs C0(29) SSR]
+  status: "done; verified. P1/P2 not met: orig SSR 25 vs 26, near 15 vs 21; trigger 4-5% (eef-point limit)"
+  host: dlsta
+  result: "neither met: orig SSR 26->25 (3 vs 4, p=1, -1.0 [-5.9,+4.0]); TSR 61->68 (+6.7 [-2.6,+15.9], non-inferior); near SSR 21->15 (3 vs 9, p=0.146); vs CQBGD(30b) SSR +18.1/+12.0, TSR +29.5/+23.9; T5 never grasped 16/67"
+- id: 32
+  title: hidden bowl in closed drawer (both cameras blind) - pi0.5 alone vs + CQBG-D (fixed)
+  runs: {A: {dir: CHAINA_main32, glob: "*.json", n: 20}, D2: {dir: CHAIND2_main32, glob: "*.json", n: 20}}
+  primary: [D2 success >= A - 2 -> does not break]
+  status: done
+  host: dlsta
+  result: "A 0/20, D2 2/20 (p=0.5): does not break, does not solve; bystander moved 13 vs 12"
