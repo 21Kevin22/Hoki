@@ -71,8 +71,24 @@ def _cost(x0, pts, mask, p0, offs, omask, mg):
     return jnp.sum(jnp.maximum(-smin, 0.0) ** 2)
 
 
+def _cost_pp(x0, pts, mask, p0, offs, omask, mg):
+    """PREREG (34b): smooth min over the points PER PROBE, then the hard min over probes (no bias from the probe count)."""
+    a = (x0[0, :, :3] + 1.0) / 2.0 * (Q99 - Q01) + Q01
+    p = p0[None, :] + jnp.cumsum(a * C_M[None, :], axis=0)
+    q = p[:, None, :] + offs[None, :, :]
+    d = jnp.linalg.norm(q[:, :, None, :] - pts[None, None, :, :], axis=-1) * 100.0
+    d = jnp.where(mask[None, None, :] > 0, d - mg[None, None, :], 1e4)
+    smin = -TAU_CM * jax.nn.logsumexp(-d / TAU_CM, axis=-1)                # (H, M)
+    smin = jnp.where(omask[None, :] > 0, smin, 1e4).min(axis=1)             # (H,)
+    return jnp.sum(jnp.maximum(-smin, 0.0) ** 2)
+
+
 def guided_sample(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, *, num_steps=10):
     return _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, None, None, num_steps)
+
+
+def guided_sample_pp(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, *, num_steps=10):
+    return _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, None, None, num_steps, cost=_cost_pp)
 
 
 NBASE = 256                                                       # PREREG (33): base_0_rgb = the first 256 prefix tokens (16 x 16 patches)
@@ -84,7 +100,7 @@ def guided_sample_swap(self, rng, observation, pts, mask, p0, lam, offs, omask, 
     return _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, swap_tok, swap_m, num_steps)
 
 
-def _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, swap_tok, swap_m, num_steps):
+def _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, swap_tok, swap_m, num_steps, cost=None):
     observation = _model.preprocess_observation(None, observation, train=False)
     dt = -1.0 / num_steps
     batch_size = observation.state.shape[0]
@@ -97,7 +113,7 @@ def _guided_core(self, rng, observation, pts, mask, p0, lam, offs, omask, mg, sw
     prefix_attn_mask = make_attn_mask(prefix_mask, prefix_ar_mask)
     positions = jnp.cumsum(prefix_mask, axis=1) - 1
     _, kv_cache = self.PaliGemma.llm([prefix_tokens, None], mask=prefix_attn_mask, positions=positions)
-    gcost = jax.grad(_cost)
+    gcost = jax.grad(_cost if cost is None else cost)
 
     def step(carry):
         x_t, time = carry
@@ -126,6 +142,7 @@ class GuidedPolicy:
         self.p = policy
         model = policy._model
         self._guided = nnx_utils.module_jit(types.MethodType(guided_sample, model))
+        self._guided_pp = nnx_utils.module_jit(types.MethodType(guided_sample_pp, model))   # PREREG (34b)
         self.swap = os.environ.get("OCC_SWAP") == "1"                 # PREREG (33)
         if self.swap:
             self._swap = nnx_utils.module_jit(types.MethodType(guided_sample_swap, model))
@@ -147,6 +164,7 @@ class GuidedPolicy:
         if offs_in is not None and len(offs_in):
             offs_in = np.asarray(offs_in, np.float32)[:NOFF - 1]; O[1:1 + len(offs_in)] = offs_in; OM[1:1 + len(offs_in)] = 1.0
         swap_tok = obs.pop("swap_tokens", None); swap_m = obs.pop("swap_mask", None)
+        per_probe = obs.pop("guide_per_probe", None) is not None
         p = self.p
         inputs = jax.tree.map(lambda x: x, obs)
         inputs = p._input_transform(inputs)
@@ -162,7 +180,7 @@ class GuidedPolicy:
                 ST[:] = np.asarray(swap_tok, np.float32); SM[:] = np.asarray(swap_m, np.float32)
             acts, own = self._swap(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG), jnp.asarray(ST), jnp.asarray(SM))
         else:
-            acts = self._guided(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG))
+            acts = (self._guided_pp if per_probe else self._guided)(srng, observation, jnp.asarray(P), jnp.asarray(M), jnp.asarray(p0), jnp.asarray(lam), jnp.asarray(O), jnp.asarray(OM), jnp.asarray(MG))
         outputs = {"state": inputs["state"], "actions": acts}
         outputs = jax.tree.map(lambda x: np.asarray(x[0, ...]), outputs)
         outputs = p._output_transform(outputs)

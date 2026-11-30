@@ -127,14 +127,14 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     cqb = ConsequenceFilter(twin, task, env)
                     slow = SlowZone(m, d, rec)
                     n_fenced = []
-                elif cond in ("CQBGD", "CQBGD2", "CQBGD3"):  # PREREG (30b); (30c) CQBGD2 = true surface points for known objects; (34) CQBGD3 = + hand / held-object probes: obstacles from depth clusters only; target/destination/container shapes known
+                elif cond in ("CQBGD", "CQBGD2", "CQBGD3", "CQBGD4"):  # PREREG (30b); (30c) CQBGD2 = true surface points for known objects; (34) CQBGD3 = + hand / held-object probes: obstacles from depth clusters only; target/destination/container shapes known
                     from percept30 import Percept
                     per = Percept(env, rec)
                     kpts = {}
                     for b in range(m.nbody):
                         if not rec.is_robot[b] and (rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)
                                                     or rec.root_name[b].startswith(rec.p.container_root)):
-                            if cond in ("CQBGD2", "CQBGD3"):
+                            if cond in ("CQBGD2", "CQBGD3", "CQBGD4"):
                                 from surface_pts import surface_points
                                 Pb = surface_points(m, b, spacing=0.01)
                             else:
@@ -142,7 +142,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             if len(Pb):
                                 kpts[b] = Pb
                     tkeys = [b for b in kpts if rec.obj_root(b) in (rec.p.target_roots | rec.p.dest_roots)]
-                    if cond == "CQBGD3":         # PREREG (34): probes = palm + finger surfaces (32 pts) + held target surface (32 pts)
+                    if cond in ("CQBGD3", "CQBGD4"):  # PREREG (34)(34b): probes = palm + finger surfaces (32 pts) + held target surface (32 pts)
                         from surface_pts import surface_points
                         _r = np.random.RandomState(0)
                         hand = {b: P for b in range(m.nbody) if m.body(b).name.startswith("gripper0")
@@ -280,7 +280,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             log["held_probe"].append((t, len(Hp)))
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, len(avoid)))
-            if cond in ("CQBGD", "CQBGD2", "CQBGD3"):      # PREREG (30b)(30c): trigger = eef path (8 steps) within 6 cm of an obstacle point
+            if cond in ("CQBGD", "CQBGD2", "CQBGD3", "CQBGD4"):      # PREREG (30b)(30c): trigger = eef path (8 steps) within 6 cm of an obstacle point
                 c0 = np.asarray(chunk, float)
                 e0 = np.asarray(obs["robot0_eef_pos"], float)
                 path = e0 + np.cumsum(c0[:H_CQ, :3] * np.array([0.0099, 0.0045, 0.0081]), axis=0)
@@ -291,20 +291,28 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     from scipy.spatial import cKDTree as _KD
                     dk, _ = _KD(Kw).query(Wd, distance_upper_bound=0.015)
                     Wd = Wd[~np.isfinite(dk)]
+                    if cond == "CQBGD4" and tgt and len(Wd):   # PREREG (34b): 2.5 cm around the target (visual vs collision shape gap)
+                        Tg = np.concatenate([tgt[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tgt])
+                        dg, _ = _KD(Tg).query(Wd, distance_upper_bound=0.025)
+                        Wd = Wd[~np.isfinite(dg)]
                 offs = np.zeros((1, 3))
-                if cond == "CQBGD3":             # PREREG (34): probes translated with the eef path (no rotation)
+                if cond in ("CQBGD3", "CQBGD4"):  # PREREG (34)(34b): probes translated with the eef path (no rotation)
                     Hw = np.array([hand[b][i] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b, i in hand_idx])
                     held = rec._held()
+                    if cond == "CQBGD4" and not held and tgt:     # PREREG (34b): approaching the grasp -> eef probe only
+                        Tg0 = np.concatenate([tgt[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tgt])
+                        if np.linalg.norm(Tg0 - e0, axis=1).min() < 0.08:
+                            Hw = np.zeros((0, 3))
                     if held and tgt:
                         Gw = np.concatenate([tgt[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in tgt])
                         Gw = Gw[np.random.RandomState(t).choice(len(Gw), min(32, len(Gw)), replace=False)]
                         Hw = np.concatenate([Hw, Gw])
-                    offs = np.concatenate([np.zeros((1, 3)), Hw - e0])[:64]
+                    offs = np.concatenate([np.zeros((1, 3)), Hw - e0])[:65 if cond == "CQBGD4" else 64]
                     log["probes"].append((t, len(offs), int(bool(held))))
                 sw = (path[:, None, :] + offs[None]).reshape(-1, 3)
                 dmin = np.linalg.norm(Wd[:, None] - sw[None], axis=-1).min(1) if len(Wd) else np.zeros(0)
                 log["dtrig"].append((t, len(cl), int(len(Wd)), round(float(dmin.min()), 3) if len(dmin) else None))
-                if len(dmin) and dmin.min() < (0.03 if cond == "CQBGD3" else 0.06):
+                if len(dmin) and dmin.min() < (0.03 if cond in ("CQBGD3", "CQBGD4") else 0.06):
                     W = Wd[np.argsort(dmin)[:512]]
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=e0.astype(np.float32),
                                guide_lam=np.asarray(params["lam"], np.float32))
@@ -312,9 +320,11 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     if len(Tw):
                         from scipy.spatial import cKDTree as _KD
                         dj, _ = _KD(Tw).query(W)
-                        el2["guide_margin"] = np.clip(dj * 100.0, 1.0, 3.0 if cond == "CQBGD3" else 6.0).astype(np.float32)
-                    if cond == "CQBGD3" and len(offs) > 1:
+                        el2["guide_margin"] = np.clip(dj * 100.0, 1.0, 3.0 if cond in ("CQBGD3", "CQBGD4") else 6.0).astype(np.float32)
+                    if cond in ("CQBGD3", "CQBGD4") and len(offs) > 1:
                         el2["guide_offsets"] = offs[1:].astype(np.float32)
+                    if cond == "CQBGD4":
+                        el2["guide_per_probe"] = np.ones(1, np.float32)
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, int(len(W))))
             if cond == "CQBGL":
@@ -367,10 +377,10 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3") else None,
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3", "CQBGD4") else None,
                swap=dict(n=len(log["swap"]), any=int(sum(x[2] > 0 for x in log["swap"])), mean=round(float(np.mean([x[2] for x in log["swap"]])), 2) if log["swap"] else 0, first=log["swap"][:60]) if cond in ("SWAP", "C0S") else None,
-               probes=dict(n=len(log["probes"]), held=int(sum(x[2] for x in log["probes"]))) if cond == "CQBGD3" else None,
-               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond in ("CQBGD", "CQBGD2", "CQBGD3") else None,
+               probes=dict(n=len(log["probes"]), held=int(sum(x[2] for x in log["probes"]))) if cond in ("CQBGD3", "CQBGD4") else None,
+               dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond in ("CQBGD", "CQBGD2", "CQBGD3", "CQBGD4") else None,
                margin=dict(n=len(log["margin"]), first=log["margin"][:40]) if cond == "CQBGT" else None,
                held_probe=dict(n=len(log["held_probe"]), first=log["held_probe"][:20]) if cond == "CQBGH" else None,
                lpred=dict(n=len(log["lprob"]), triggers=sum(p_ >= lp.th for p_ in log["lprob"]), probs=log["lprob"][:200]) if lp is not None else None,
