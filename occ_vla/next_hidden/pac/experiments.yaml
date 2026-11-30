@@ -128,6 +128,13 @@
   status: done
   host: dlsta
   result: "A 0/20, D2 2/20 (p=0.5): does not break, does not solve; bystander moved 13 vs 12"
+- id: 33
+  title: SWAP (arm-link patches of pi0.5 base-image tokens replaced by pi0.5's own earlier tokens; no training)
+  runs: {SWAP: {dir: SWAP_main33, glob: "*.json", n: 105}, C0S: {dir: C0S_main33, glob: "*.json", n: 105}}
+  primary: [orig SWAP vs C0S TSR (SWAP > C0S, p < 0.05)]
+  status: "done; analysed (main/analyze_33.py -> main/result33.txt), not yet verified, RESULTS entry drafted not inserted; deviation: C0S ran at first launch on GPU 1, SWAP all on relaunch (GPUs 0/1) after lock race"
+  host: dlsta
+  result: "not met (reversed direction, n.s.): TSR 58->49 (10 vs 19, p=0.136, -8.6 [-18.5,+1.3]); SSR 23->17 (1 vs 7, p=0.070); CAR 31->20 (0 vs 11, p=0.00098); swapped in 96% of queries, 20.5 patches/query; C0S vs C0(11) TSR 58 vs 61 (p=0.63, descriptive)"
 - id: 34
   title: CQBGD3 (CQBGD2 with hand + held-object surface probes, 3 cm trigger, probes in guidance cost)
   runs: {CQBGD3: {dir: CQBGD3_main34, glob: "*.json", n: 197}}
