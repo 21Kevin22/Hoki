@@ -87,6 +87,13 @@
   status: done
   host: dlsta
   result: "B 0/20 (never reached Open, never switched); A 3/20 (opened 10) -> line stopped, (28) not run"
+- id: 27
+  title: UWM internal features added to (19) risk predictor (offline)
+  runs: {}
+  primary: [test AUROC (19+UWM) - (19), episode-bootstrap CI lower > 0]
+  status: done
+  host: dlsta (UWM) + hinton (train)
+  result: "not met: +0.0086 [-0.0157, 0.0357]; UWM-only 0.842; verified"
 - id: 29
   title: CQBG-T (target-aware guidance margin) on near + original scenes
   runs: {C0: {dir: C0_main29, glob: "*.json", n: 92}, CQB: {dir: CQB_main29, glob: "*.json", n: 92}, CQBG: {dir: CQBG_main29, glob: "*.json", n: 197}, CQBGT: {dir: CQBGT_main29, glob: "*.json", n: 197}}
@@ -100,3 +107,10 @@
   primary: [gate 0 target hit >= 70% pre-grasp, then main vs C0 SSR]
   status: "gate 0 failed (12/3 hit 47.6% < 70%; selected (2,0) 25.7% on held-out) -> main not run, consult"
   host: dlsta
+- id: 30b
+  title: CQBG-D (target known, obstacles = depth points only, no privilege, no CBF)
+  runs: {CQBGD: {dir: CQBGD_main30b, glob: "*.json", n: 197}}
+  primary: [orig CQBGD vs C0(11) SSR + TSR non-inferiority, near CQBGD vs C0(29) SSR]
+  status: "done (analysis draft, not yet verified)"
+  host: dlsta
+  result: "neither met, both reversed: orig SSR 26->6 (2 vs 22, p=3.6e-5), TSR 61->37 (CI [-34.1,-11.6]); near SSR 21->4 (1 vs 18, p=7.6e-5); T5 never grasped 48/67"
