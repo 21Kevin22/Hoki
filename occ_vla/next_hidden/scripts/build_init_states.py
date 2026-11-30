@@ -120,14 +120,16 @@ def main():
     ap.add_argument("--x-jitter", type=float, default=0.008)
     ap.add_argument("--y-jitter", type=float, default=0.006)
     ap.add_argument("--reloads", type=int, default=3, help="reload round-trips that must all pass (first one with a cleared solver warm-start)")
+    ap.add_argument("--seed-start", type=int, default=0, help="PREREG (35): parallel builders use disjoint seed ranges")
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "init"))
     args = ap.parse_args()
-    out = os.path.join(HERE, "results", "init")
+    out = args.out
     os.makedirs(os.path.join(out, "images"), exist_ok=True)
     env = make_env()
     from rgb_visibility import make_rgb_env, rgb_mug_pixels
     rgb_env = make_rgb_env()
     kept, checks = [], []
-    for seed in range(args.max_tries):
+    for seed in range(args.seed_start, args.seed_start + args.max_tries):
         if len(kept) >= args.n:
             break
         t0 = time.time()

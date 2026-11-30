@@ -1,0 +1,4 @@
+CQBGD4 T1@k2 near 4-4 main34b {"lam":0.1}
+CQBGD4 T1@k2 near 24-24 main34b {"lam":0.1}
+CQBGD4 T2@k2 near 13-13 main34b {"lam":0.1}
+CQBGD4 T5@k2 near 4-4 main34b {"lam":0.1}
