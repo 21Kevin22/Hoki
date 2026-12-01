@@ -5,6 +5,8 @@
 # Usage: train35_run.sh <exp> <gpus> <batch> <steps> <save_interval>
 EXP=$1; GPUS=$2; BATCH=$3; STEPS=$4; SAVE=$5
 NH=/home/ubuntu/slocal1/Hoki/occ_vla/next_hidden; cd /home/ubuntu/slocal1/third_party/openpi
+# one (35) training per host at a time: a second launch exits here (a duplicate start made two runs fight over GPUs 0,1 in smoke2g)
+exec 9> $NH/results/train35.lock; flock -n 9 || { echo "another train35 run holds the lock"; exit 1; }
 LOGD=$NH/results/logs; mkdir -p $LOGD; rm -f $NH/results/STOP_TRAIN35 $LOGD/train35_$EXP.done
 bash $NH/scripts/monitor_train.sh $LOGD/monitor_train35_$EXP.log & MON=$!
 NG=$(echo $GPUS | tr ',' '\n' | wc -l)
