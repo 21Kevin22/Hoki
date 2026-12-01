@@ -167,9 +167,12 @@ def main():
     ap.add_argument("--state", type=int, default=0)
     ap.add_argument("--door-target-deg", type=float, default=100.0)
     ap.add_argument("--save-every", type=int, default=15)
+    ap.add_argument("--init", default=os.path.join(HERE, "results", "init", "init_states.npz"))   # PREREG (35)
+    ap.add_argument("--out", default=os.path.join(HERE, "results", "expert"))
+    ap.add_argument("--place", default="v1", choices=["v1", "settle", "contact", "settle_contact"])
     args = ap.parse_args()
-    out = os.path.join(HERE, "results", "expert"); os.makedirs(out, exist_ok=True)
-    states = np.load(os.path.join(HERE, "results", "init", "init_states.npz"))["states"]
+    out = args.out; os.makedirs(out, exist_ok=True)
+    states = np.load(args.init)["states"]
     env = make_env(); env.seed(0); env.reset(); env.set_init_state(states[args.state])
     r = Runner(env, args.save_every); m, d = r.m, r.d
     r.hold(OPEN, 10, "settle")                     # openpi's num_steps_wait
@@ -230,7 +233,21 @@ def main():
     r.goto(np.array([r.eef()[0], r.eef()[1], above[2]]), CLOSE, "place:raise", R_fwd, max_steps=80, gain=0.6)
     r.goto(above, CLOSE, "place:carry", R_fwd, max_steps=200, gain=0.6)
     # (a closed-loop xy alignment on the true mug centre here was tried and made placement worse: 7/10 -> 5/10)
-    r.goto(plate + off + [0, 0, 0.012], CLOSE, "place:lower", R_fwd, max_steps=160, gain=0.4)
+    if args.place in ("settle", "settle_contact"):   # PREREG (35): let the hanging mug stop swinging, re-measure the offset
+        r.hold(CLOSE, 25, "place:settle_swing")
+        off = r.eef() - d.body(f"{OBJ}_main").xpos
+        r.goto(plate + off + [0, 0, 0.14], CLOSE, "place:align", R_fwd, max_steps=80, gain=0.5)
+        r.hold(CLOSE, 15, "place:settle_swing")
+        off = r.eef() - d.body(f"{OBJ}_main").xpos
+    if args.place in ("contact", "settle_contact"):  # lower slowly and stop when the mug touches the plate
+        st_ = env.env.object_states_dict
+        for _ in range(200):
+            if st_[PLATE].check_contact(st_[OBJ]):
+                break
+            r.goto(r.eef() + [0, 0, -0.004], CLOSE, "place:lower", R_fwd, max_steps=2, gain=0.4)
+        r.hold(CLOSE, 5, "place:lower")
+    else:
+        r.goto(plate + off + [0, 0, 0.012], CLOSE, "place:lower", R_fwd, max_steps=160, gain=0.4)
     r.hold(OPEN, 15, "place:release")
     r.goto(r.eef() + [0, -0.08, 0.04], OPEN, "place:retreat", R_fwd, max_steps=80)
     r.hold(OPEN, 20, "place:settle")

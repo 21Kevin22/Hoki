@@ -191,6 +191,7 @@ def main():
         if c["pass"]:
             kept.append(state)
             k = len(kept) - 1
+            np.savez_compressed(os.path.join(out, "init_states.npz"), states=np.array(kept), seeds=np.array([x["seed"] for x in checks if x["pass"]]))   # PREREG (35): save as we go
             for cam in CAMS:
                 Image.fromarray(obs[f"{cam}_image"][::-1, ::-1]).save(os.path.join(out, "images", f"state{k:02d}_{cam}.png"))
     np.savez_compressed(os.path.join(out, "init_states.npz"), states=np.array(kept))
