@@ -16,11 +16,11 @@ from openpi.training import weight_loaders
 CKPT = os.path.expanduser("~/.cache/openpi/openpi-assets/checkpoints/pi05_libero")
 
 
-def build(exp_name, steps, batch, save_interval, fsdp=1):
+def build(exp_name, steps, batch, save_interval, fsdp=1, repo="occvla/libero_microwave35"):
     base = _config.get_config("pi05_libero")
     lora = dict(paligemma_variant="gemma_2b_lora", action_expert_variant="gemma_300m_lora")
     model = dataclasses.replace(base.model, **lora)
-    data = dataclasses.replace(base.data, repo_id="occvla/libero_microwave35",
+    data = dataclasses.replace(base.data, repo_id=repo,
                                assets=_config.AssetsConfig(assets_dir=f"{CKPT}/assets", asset_id="physical-intelligence/libero"))
     return dataclasses.replace(
         base, name="pi05_libero_microwave35_lora", exp_name=exp_name, model=model, data=data,
@@ -35,7 +35,8 @@ if __name__ == "__main__":
     ap.add_argument("--exp-name", required=True); ap.add_argument("--steps", type=int, default=30000)
     ap.add_argument("--batch", type=int, default=32); ap.add_argument("--save-interval", type=int, default=5000)
     ap.add_argument("--overwrite", action="store_true"); ap.add_argument("--fsdp", type=int, default=1)
+    ap.add_argument("--repo", default="occvla/libero_microwave35")
     a = ap.parse_args()
-    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp), overwrite=a.overwrite)
+    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp, a.repo), overwrite=a.overwrite)
     import train as _train
     _train.main(cfg)
