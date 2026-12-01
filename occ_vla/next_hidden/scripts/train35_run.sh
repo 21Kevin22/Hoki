@@ -22,4 +22,5 @@ while kill -0 $TR 2>/dev/null; do
 done
 kill $MON 2>/dev/null
 LAST=$((STEPS-1)); CK=$NH/checkpoints35/pi05_libero_microwave35_lora/$EXP/$LAST
-if [ -d "$CK/params" ]; then echo "DONE step=$LAST" > $LOGD/train35_$EXP.done; else echo "NOT DONE (no $CK/params)" >> $LOGD/train35_$EXP.log; fi
+for i in $(seq 1 60); do [ -f "$CK/_CHECKPOINT_METADATA" ] && [ -d "$CK/params" ] && break; sleep 10; done   # orbax saves asynchronously
+if [ -f "$CK/_CHECKPOINT_METADATA" ] && [ -d "$CK/params" ]; then echo "DONE step=$LAST" > $LOGD/train35_$EXP.done; else echo "NOT DONE (no $CK/params)" >> $LOGD/train35_$EXP.log; fi
