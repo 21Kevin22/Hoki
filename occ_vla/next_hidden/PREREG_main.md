@@ -1375,3 +1375,18 @@ SafeLIBERO の評価用の初期状態は (25) の 1 回だけと決めたので
 - 初期状態：360 回試して 262 個（`results/init35/split.json`：手本用 131、評価用 131）。手本：手本用 131 個で回し、成功 83（失敗 39、うち 9 本は制限の歩数で打ち切り）。種の順に最初の 50 本（`results/demo35/selected50.txt`）を使う。
 - データ：`scripts/build_dataset35.py` で `physical-intelligence/libero`（1,693 本）に 50 本を **4 回ずつ繰り返して**足す（新しい課題がフレームで約 2 割強になるように。co-training でよく使う上乗せ）。no-op を除く。
 - 学習（段階 3）：`main/train35.py`（openpi の `pi05_libero` の設定、LoRA は openpi の low_mem の例と同じ変種と freeze filter、EMA なし、重みは公開の pi05_libero、正規化は pi05_libero のもの）。dlsta の GPU 0 の 1 枚（GPU 1〜4 は他の利用者が使用中）。バッチ・歩数は smoke（100 歩）のメモリと速さを見て決め、本番の前に追記する。基準は openpi の例の 30,000 歩・バッチ 32。
+**(35) 段階 3 の本番設定（学習を始める前に追記。Kevin の指示：「1 の短い学習で進めて」「GPU は 3 枚使ってもよい、負荷に気をつけて」）**：
+- smoke の結果（集計外）：
+  - BFC の割り当て器は、メモリ上限 0.92、cuda_malloc_async、adam での FSDP 2 枚のいずれでも、最初の学習の歩で 11 GB 前後を一度に取れずにメモリ不足になった。
+  - 動いたのは platform の割り当て器だけ。速さは dlsta の A5000 1 枚・バッチ 32 で約 11 秒/歩、adam の Quadro RTX 6000 2 枚・FSDP で約 30 秒/歩（Turing で bf16 を変換するため）。
+- **openpi の例（30,000 歩、LIBERO 全体＋新しい課題 約 2 割）からの変更（先行研究の「元のデータと混ぜて 1〜数周」に合わせた短い学習）**：
+  - データは `occvla/microwave35_mix`（`scripts/build_mix35.py`）。電子レンジの 200 本（50 本 × 4、72,944 フレーム）と、LIBERO の学習用データから種 0 で無作為に選んだ 468 本（72,981 フレーム）、合計 668 本・145,925 フレーム。新しい課題は約半分。
+  - **バッチ 32 × 4,500 歩（約 1 周）**。1,500 歩ごとに保存する。
+  - ほかは段階 3 の計画のまま（LoRA の変種、freeze filter、EMA なし、学習率の予定は pi05_libero の設定、重み・正規化は公開の pi05_libero）。
+  - 比べるときは「openpi の例と同じ学習」ではなく「先行研究にならった短い学習」と書く。
+- 回し方：
+  - `PREALLOCATE=false` のまま、`XLA_PYTHON_CLIENT_ALLOCATOR=platform` を使う。
+  - 起動前に `scripts/preflight35.py` を通す。
+  - 見張り（`scripts/monitor_train.sh`）は、GPU・本体メモリが 95% を超えるか、温度が 88 ℃ になったら止める。あわせて gpu-health で温度・電力・速度の落ち込みを定期的に見る。
+  - 1 つのサーバーで同時に回す学習は 1 つだけ（ロックで止める）。
+- (35) 本番: host=dlsta gpus=0 batch=32 steps=4500 repo=occvla/microwave35_mix
