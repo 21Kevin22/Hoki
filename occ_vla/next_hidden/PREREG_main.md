@@ -1397,3 +1397,8 @@ SafeLIBERO の評価用の初期状態は (25) の 1 回だけと決めたので
 4. 本番の前に、本番と同じ起動の道筋で 200 歩の smoke を回し、loss が下がることを確かめる（集計外）。
 5. 記録すること：LoRA の freeze filter は LLM だけを凍結する（画像の SigLIP、action_in/out_proj、time_mlp も学習される）。LoRA は 0 から始まらないので、比べる「学習前」は公開の pi05_libero そのものとする。
 - (35) 本番: host=dlsta gpus=0 batch=32 steps=4500 repo=occvla/microwave35_mix warmup=450
+**(35) 作り直した後のデータと歩数（本番の前に追記。Kevin の選択：「約 1 周に合わせる：7,700 歩」）**：
+- 手本（`--limit`）：手本用 131 状態で成功 91・失敗 40。種の順に最初の 50 本（`results/demo35/selected50.txt`）。行動の絶対値の最大は並進 0.938、回転 0.375（LIBERO と同じ範囲）。前の手本は `results/demo35_v1_unlimited` に残す（使わない）。
+- データ：`libero_microwave35` は 1,893 本・396,105 フレーム（電子レンジ 122,640）。`microwave35_mix` は 965 本・245,309 フレーム（電子レンジ 200 本 122,640、LIBERO 765 本 122,669）。adam と dlsta で同じ数になった。
+- 歩数：4,500 歩では約 0.6 周にしかならないので、**バッチ 32 × 7,700 歩（約 1 周、dlsta の GPU 0 で約 24 時間）**に変える。学習率は 450 歩で 5e-5 まで上げ、7,700 歩までに 5e-6 へ cosine で下げる。保存は 1,500 歩ごと（と最後）。
+- (35) 本番: host=dlsta gpus=0 batch=32 steps=7700 repo=occvla/microwave35_mix

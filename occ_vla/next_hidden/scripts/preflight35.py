@@ -13,7 +13,7 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NORM_MD5 = "03d102a77c0aa343afbf7569c97bbcba"
-EXPECT = {"occvla/libero_microwave35": (1893, 346409, "occvla_added.json", 200), "occvla/microwave35_mix": (668, 145925, "occvla_mix.json", 668)}
+EXPECT = {"occvla/libero_microwave35": (1893, 396105, "occvla_added.json", 200), "occvla/microwave35_mix": (965, 245309, "occvla_mix.json", 965)}   # rebuilt after the audit (LIBERO-range demos)
 ok = True
 
 
