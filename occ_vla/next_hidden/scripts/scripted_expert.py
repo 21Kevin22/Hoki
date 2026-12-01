@@ -23,6 +23,9 @@ from build_init_states import HERE, OBJ, MW, PLATE, DOOR_JOINT, CAMS, make_env
 from libero.libero.envs.predicates import eval_predicate_fn
 
 M_PER_UNIT, RAD_PER_UNIT = 0.0127, 0.11   # OSC_POSE scale measured in StowSafe results/scale.json
+# PREREG (35) audit fix: limit commands to LIBERO's own action range (same microwave scene: |a| <= 0.9375 translation,
+# <= 0.375 rotation) and give each move proportionally more steps. Defaults 1/1/1 reproduce the original expert.
+LIM_T, LIM_R, SLOW = 1.0, 1.0, 1.0
 OPEN, CLOSE = -1.0, 1.0
 BAR, DOOR_BOX, RIGHT_WALL, LEFT_WALL, FLOOR = "microwave_1_g14", "microwave_1_g17", "microwave_1_g4", "microwave_1_g3", "microwave_1_g7"
 
@@ -142,12 +145,12 @@ class Runner:
         return self.d.site("gripper0_grip_site").xmat.reshape(3, 3).copy()
 
     def goto(self, target, grip, phase, R, tol=0.005, max_steps=120, gain=1.0, rot_tol=0.05):
-        for _ in range(max_steps):
+        for _ in range(int(max_steps * SLOW)):
             err = target - self.eef(); r = rotvec(R @ self.grip_R().T)
             if np.linalg.norm(err) < tol and np.linalg.norm(r) < rot_tol:
                 return True
-            a = np.zeros(7); a[:3] = np.clip(gain * err / M_PER_UNIT, -1, 1)
-            a[3:6] = np.clip(0.5 * r / RAD_PER_UNIT, -1, 1); a[6] = grip
+            a = np.zeros(7); a[:3] = np.clip(gain * err / M_PER_UNIT, -LIM_T, LIM_T)
+            a[3:6] = np.clip(0.5 * r / RAD_PER_UNIT, -LIM_R, LIM_R); a[6] = grip
             self.step(a, phase)
         return False
 
@@ -179,11 +182,15 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "results", "expert"))
     ap.add_argument("--place", default="v1", choices=["v1", "settle", "contact", "settle_contact"])
     ap.add_argument("--res", type=int, default=128)
+    ap.add_argument("--limit", action="store_true", help="LIBERO-range actions: |trans| <= 0.9375, |rot| <= 0.375, 3x step budget per move")
     ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
     states = np.load(args.init)["states"]
-    env = make_env(res=args.res); env.seed(0); env.reset(); env.set_init_state(states[args.state])
+    global LIM_T, LIM_R, SLOW
+    if args.limit:
+        LIM_T, LIM_R, SLOW = 0.9375, 0.375, 3.0
+    env = make_env(res=args.res, horizon=4000) if args.limit else make_env(res=args.res); env.seed(0); env.reset(); env.set_init_state(states[args.state])
     r = Runner(env, args.save_every); m, d = r.m, r.d
     r.record = args.record; r.rec = dict(image=[], wrist_image=[], state=[], actions=[])
     r.hold(OPEN, 10, "settle")                     # openpi's num_steps_wait

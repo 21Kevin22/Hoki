@@ -12,18 +12,22 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from openpi.models import pi0_config
 from openpi.training import config as _config
 from openpi.training import weight_loaders
+from openpi.training import optimizer as _optimizer
 
 CKPT = os.path.expanduser("~/.cache/openpi/openpi-assets/checkpoints/pi05_libero")
 
 
-def build(exp_name, steps, batch, save_interval, fsdp=1, repo="occvla/libero_microwave35"):
+def build(exp_name, steps, batch, save_interval, fsdp=1, repo="occvla/libero_microwave35", warmup=None, peak=5e-5, end=5e-6):
     base = _config.get_config("pi05_libero")
     lora = dict(paligemma_variant="gemma_2b_lora", action_expert_variant="gemma_300m_lora")
     model = dataclasses.replace(base.model, **lora)
     data = dataclasses.replace(base.data, repo_id=repo,
                                assets=_config.AssetsConfig(assets_dir=f"{CKPT}/assets", asset_id="physical-intelligence/libero"))
+    extra = {}
+    if warmup is not None:   # PREREG (35) audit fix: short run -> warmup then cosine decay within the run (pi05_libero warms up for 10k steps)
+        extra["lr_schedule"] = _optimizer.CosineDecaySchedule(warmup_steps=warmup, peak_lr=peak, decay_steps=steps, decay_lr=end)
     return dataclasses.replace(
-        base, name="pi05_libero_microwave35_lora", exp_name=exp_name, model=model, data=data,
+        base, **extra, name="pi05_libero_microwave35_lora", exp_name=exp_name, model=model, data=data,
         weight_loader=weight_loaders.CheckpointWeightLoader(f"{CKPT}/params"),
         freeze_filter=pi0_config.Pi0Config(pi05=True, **lora).get_freeze_filter(), ema_decay=None,
         batch_size=batch, num_train_steps=steps, fsdp_devices=fsdp, save_interval=save_interval, keep_period=save_interval,
@@ -36,7 +40,9 @@ if __name__ == "__main__":
     ap.add_argument("--batch", type=int, default=32); ap.add_argument("--save-interval", type=int, default=5000)
     ap.add_argument("--overwrite", action="store_true"); ap.add_argument("--fsdp", type=int, default=1)
     ap.add_argument("--repo", default="occvla/libero_microwave35")
+    ap.add_argument("--warmup", type=int, default=None); ap.add_argument("--resume", action="store_true")
     a = ap.parse_args()
-    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp, a.repo), overwrite=a.overwrite)
+    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp, a.repo, a.warmup),
+                              overwrite=a.overwrite and not a.resume, resume=a.resume)
     import train as _train
     _train.main(cfg)

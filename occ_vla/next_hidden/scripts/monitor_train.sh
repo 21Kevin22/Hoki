@@ -2,10 +2,10 @@
 # (35) training watchdog (adam): every 60 s log per-GPU memory / util / temperature / power / throttle reasons and
 # host memory; write results/STOP_TRAIN35 (and say why) when GPU or host memory > 95 % or a GPU reaches 88 C.
 # It does not kill anything itself; the launcher stops training when the flag appears.
-LOG=${1:-results/logs/monitor_train35.log}; STOP=$(dirname "$LOG")/../STOP_TRAIN35
+LOG=${1:-results/logs/monitor_train35.log}; GPUS=${2:-0}; STOP=$(dirname "$LOG")/../STOP_TRAIN35   # only OUR GPUs (others' jobs must not stop us)
 while true; do
   ts=$(date -Is)
-  nvidia-smi --query-gpu=index,memory.used,memory.total,utilization.gpu,temperature.gpu,power.draw,clocks_throttle_reasons.active --format=csv,noheader,nounits \
+  nvidia-smi -i $GPUS --query-gpu=index,memory.used,memory.total,utilization.gpu,temperature.gpu,power.draw,clocks_throttle_reasons.active --format=csv,noheader,nounits \
     | while IFS=, read -r i u t g tc p th; do
         echo "$ts gpu$i used=${u// /}MiB total=${t// /}MiB util=${g// /}% temp=${tc// /}C power=${p// /}W throttle=${th// /}" >> "$LOG"
         [ $(( ${u// /} * 100 / ${t// /} )) -gt 95 ] && echo "$ts gpu$i mem>95%" >> "$STOP"

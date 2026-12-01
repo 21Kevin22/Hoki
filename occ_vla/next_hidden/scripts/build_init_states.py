@@ -76,9 +76,9 @@ class OpaqueGlassEnv(OffScreenRenderEnv):
         return self.env._get_observations(force_update=True)
 
 
-def make_env(res=128, depth=False):
+def make_env(res=128, depth=False, **kw):
     return OpaqueGlassEnv(bddl_file_name=BDDL, camera_heights=res, camera_widths=res,
-                          camera_segmentations="element", camera_names=CAMS, camera_depths=depth)
+                          camera_segmentations="element", camera_names=CAMS, camera_depths=depth, **kw)
 
 
 def check_state(env, obs, p0, p1):
