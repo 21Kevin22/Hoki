@@ -109,6 +109,14 @@ class Runner:
 
     def step(self, a, phase):
         self._cur = phase
+        if getattr(self, "record", False) and hasattr(self, "obs"):    # observation BEFORE the action, as in LIBERO demos
+            o = self.obs
+            q = o["robot0_eef_quat"].copy(); q[3] = np.clip(q[3], -1, 1); den = np.sqrt(1 - q[3] ** 2)
+            aa = np.zeros(3) if den < 1e-8 else q[:3] * 2 * np.arccos(q[3]) / den
+            self.rec["image"].append(o["agentview_image"][::-1, ::-1].copy())
+            self.rec["wrist_image"].append(o["robot0_eye_in_hand_image"][::-1, ::-1].copy())
+            self.rec["state"].append(np.concatenate([o["robot0_eef_pos"], aa, o["robot0_gripper_qpos"]]).astype(np.float32))
+            self.rec["actions"].append(np.asarray(a, np.float32).copy())
         obs, rew, done, info = self.env.step(a)
         self.traj_states.append(self.env.sim.get_state().flatten().copy())
         self.traj_actions.append(np.asarray(a, dtype=np.float32).copy())
@@ -170,11 +178,14 @@ def main():
     ap.add_argument("--init", default=os.path.join(HERE, "results", "init", "init_states.npz"))   # PREREG (35)
     ap.add_argument("--out", default=os.path.join(HERE, "results", "expert"))
     ap.add_argument("--place", default="v1", choices=["v1", "settle", "contact", "settle_contact"])
+    ap.add_argument("--res", type=int, default=128)
+    ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
     states = np.load(args.init)["states"]
-    env = make_env(); env.seed(0); env.reset(); env.set_init_state(states[args.state])
+    env = make_env(res=args.res); env.seed(0); env.reset(); env.set_init_state(states[args.state])
     r = Runner(env, args.save_every); m, d = r.m, r.d
+    r.record = args.record; r.rec = dict(image=[], wrist_image=[], state=[], actions=[])
     r.hold(OPEN, 10, "settle")                     # openpi's num_steps_wait
     ph = {}
     R_down = r.grip_R()
@@ -283,6 +294,9 @@ def main():
         Image.fromarray(r._seen_through).save(os.path.join(out, f"state{args.state}_visible_door_closed.png"))
     sel = r.frames[:: max(1, len(r.frames) // 8)][:8]
     Image.fromarray(np.concatenate(sel, 0)).save(os.path.join(out, f"state{args.state}_frames.png"))
+    if args.record:
+        np.savez_compressed(os.path.join(out, f"state{args.state}_demo.npz"), **{k: np.array(v) for k, v in r.rec.items()},
+                            success=success)
     print(json.dumps(summary), flush=True)
     env.close()
 
