@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # (35) launcher on Hinton: hard gate first (scripts/preflight35.py), then start train35_run.sh on the host.
 # Usage: launch35.sh <host> <exp> <gpus> <batch> <steps> <save_interval> [--smoke]
-set -e
+set -eo pipefail
 HOST=$1; EXP=$2; GPUS=$3; BATCH=$4; STEPS=$5; SAVE=$6; SMOKE=$7
 cd /home/ubuntu/slocal1/Hoki/occ_vla/next_hidden
 source /home/ubuntu/slocal1/third_party/stowsafe_env.sh >/dev/null 2>&1

@@ -56,7 +56,7 @@ def main():
     md5 = ssh(a.host, "md5sum ~/.cache/openpi/openpi-assets/checkpoints/pi05_libero/assets/physical-intelligence/libero/norm_stats.json").split()
     res("norm", bool(md5) and md5[0] == NORM_MD5, md5[0] if md5 else "missing")
 
-    smi = ssh(a.host, "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits; echo ---; pgrep -af train35.py | grep -v pgrep")
+    smi = ssh(a.host, "nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits; echo ---; pgrep -af 'train35[.]py --exp-name' | grep -v pgrep")
     used = {int(i): int(u) for i, u in (l.split(",") for l in smi.split("---")[0].strip().splitlines())}
     busy = [g for g in map(int, a.gpus.split(",")) if used.get(g, 10 ** 6) > 500]
     ours = smi.split("---")[1].strip()
