@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# (35) runs ON the training host (adam / dlsta), started by scripts/launch35.sh after preflight35 passed.
+# Starts the watchdog, then training; kills training if results/STOP_TRAIN35 appears; writes <exp>.done ONLY if the
+# final checkpoint step directory exists (no trusting exit codes or old markers).
+# Usage: train35_run.sh <exp> <gpus> <batch> <steps> <save_interval>
+EXP=$1; GPUS=$2; BATCH=$3; STEPS=$4; SAVE=$5
+NH=/home/ubuntu/slocal1/Hoki/occ_vla/next_hidden; cd /home/ubuntu/slocal1/third_party/openpi
+LOGD=$NH/results/logs; mkdir -p $LOGD; rm -f $NH/results/STOP_TRAIN35 $LOGD/train35_$EXP.done
+bash $NH/scripts/monitor_train.sh $LOGD/monitor_train35_$EXP.log & MON=$!
+NG=$(echo $GPUS | tr ',' '\n' | wc -l)
+XLA_PYTHON_CLIENT_PREALLOCATE=false XLA_PYTHON_CLIENT_ALLOCATOR=platform CUDA_VISIBLE_DEVICES=$GPUS \
+  .venv/bin/python $NH/main/train35.py --exp-name $EXP --steps $STEPS --batch $BATCH --save-interval $SAVE --fsdp $NG --overwrite \
+  > $LOGD/train35_$EXP.log 2>&1 & TR=$!
+while kill -0 $TR 2>/dev/null; do
+  if [ -s $NH/results/STOP_TRAIN35 ]; then echo "STOP flag: $(cat $NH/results/STOP_TRAIN35)" >> $LOGD/train35_$EXP.log; kill $TR; fi
+  sleep 30
+done
+kill $MON 2>/dev/null
+LAST=$((STEPS-1)); CK=$NH/checkpoints35/pi05_libero_microwave35_lora/$EXP/$LAST
+if [ -d "$CK/params" ]; then echo "DONE step=$LAST" > $LOGD/train35_$EXP.done; else echo "NOT DONE (no $CK/params)" >> $LOGD/train35_$EXP.log; fi

@@ -16,7 +16,7 @@ from openpi.training import weight_loaders
 CKPT = os.path.expanduser("~/.cache/openpi/openpi-assets/checkpoints/pi05_libero")
 
 
-def build(exp_name, steps, batch, save_interval):
+def build(exp_name, steps, batch, save_interval, fsdp=1):
     base = _config.get_config("pi05_libero")
     lora = dict(paligemma_variant="gemma_2b_lora", action_expert_variant="gemma_300m_lora")
     model = dataclasses.replace(base.model, **lora)
@@ -26,7 +26,7 @@ def build(exp_name, steps, batch, save_interval):
         base, name="pi05_libero_microwave35_lora", exp_name=exp_name, model=model, data=data,
         weight_loader=weight_loaders.CheckpointWeightLoader(f"{CKPT}/params"),
         freeze_filter=pi0_config.Pi0Config(pi05=True, **lora).get_freeze_filter(), ema_decay=None,
-        batch_size=batch, num_train_steps=steps, save_interval=save_interval, keep_period=save_interval,
+        batch_size=batch, num_train_steps=steps, fsdp_devices=fsdp, save_interval=save_interval, keep_period=save_interval,
         wandb_enabled=False, checkpoint_base_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "checkpoints35"))
 
 
@@ -34,8 +34,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp-name", required=True); ap.add_argument("--steps", type=int, default=30000)
     ap.add_argument("--batch", type=int, default=32); ap.add_argument("--save-interval", type=int, default=5000)
-    ap.add_argument("--overwrite", action="store_true")
+    ap.add_argument("--overwrite", action="store_true"); ap.add_argument("--fsdp", type=int, default=1)
     a = ap.parse_args()
-    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval), overwrite=a.overwrite)
+    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp), overwrite=a.overwrite)
     import train as _train
     _train.main(cfg)
