@@ -5,7 +5,7 @@ Conditions:
   nohist : the closed agentview image only (frame 0 of the clip == the closed image).
   hist   : 8 frames sampled evenly from the 28-frame history clip (np.linspace(0, 27, 8).round())
            + the closed agentview image (frame 27 == closed again; given as the last, "current" image).
-Decoding: greedy (do_sample=False), max_new_tokens=8; the answer is the first of
+Decoding: greedy (do_sample=False), max_new_tokens=8 (v1-v3; v4 uses 128 and parses the last 'Answer:'); the answer is the first of
   top/middle/bottom/none found in the lower-cased output (else 'invalid', counted wrong).
 Prompt variants are in PROMPTS; the final one is chosen by dev accuracy of `hist` (FINAL below).
 --split defaults to dev; eval is refused unless --split eval is given explicitly.

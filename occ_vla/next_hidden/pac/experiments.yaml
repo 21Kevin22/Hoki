@@ -156,3 +156,16 @@
   status: done
   host: hinton
   result: "not met: -0.0018 [-0.066, 0.052]; current-only 0.908; (19)+DINO 0.938 (secondary, CI [-0.002, 0.078]); no world-model training; verified"
+- id: 37
+  title: hidden drawer contents (bowl in top/middle/bottom/none) - memory via detector vs Qwen2.5-VL
+  runs: {}
+  primary: [VLM with history accuracy > 25% (one-sided binomial)]
+  status: done
+  host: hinton (detector) + dlsta GPU3 (VLM)
+  result: "met as preregistered: VLM-hist 21/48 p=0.0035, but drawer-only 9/36 (=chance), 33/48 'none'; memory detector 48/48; verified"
+- id: 38
+  title: world-model imagination of microwave contents (UWM / InstructPix2Pix LoRA / U-Net)
+  runs: {}
+  primary: [each model's accuracy (mug visible in predicted open image) > 50%]
+  status: data being built
+  host: hinton (data) + dlsta (training)
