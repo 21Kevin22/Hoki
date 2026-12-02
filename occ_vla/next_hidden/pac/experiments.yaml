@@ -149,6 +149,14 @@
   status: "done; analysed (main/analyze_34b.py -> main/result34b.txt), not yet verified, RESULTS entry drafted not inserted; deviation: T1 near04/near24, T2 near13, T5 near04 re-run on GPU 0 (GPU-1 server first 4 connections timed out at startup)"
   host: dlsta
   result: "neither met: orig SSR 26->31 (9 vs 4, p=0.27, +4.8 [-1.9,+11.4]); TSR 61->48 (7 vs 20, p=0.019, -12.4 [-21.8,-3.0], fails non-inferiority); near SSR 21->27 (10 vs 4, p=0.18, +6.5 [-1.3,+14.4]); vs CQBGD3 SSR +14.3/+16.3, TSR +15.2/+16.3 (all p<0.012); CAR +21/+25 vs C0; fired 7.4%/7.5%"
+- id: 35
+  title: closed-microwave mug retrieval - pi0.5 LoRA fine-tune (stage 4 eval, 50 held-out eval states, base vs fine-tuned)
+  runs: {BASE: {dir: BASE_eval35, glob: "ep*.json", n: 50}, FT: {dir: FT_eval35, glob: "ep*.json", n: 50}}
+  primary: [FT success > BASE success (McNemar exact two-sided, p < 0.05); if BASE = 0, describe FT count + 95% CI]
+  commit: 2a22ddb
+  status: "done; analysed (main/analyze_eval35.py), independent recompute matches; RESULTS entry appended, not committed; deviations: unregistered smoke35e on eval state 0 (seed 102) after prereg, env.seed(7) before every reset, dlsta build_init_states.py replaced by committed version"
+  host: dlsta
+  result: "not met: BASE 0/50, FT 0/50 (CP 95% upper 0.071), no discordant pairs, p=1.0; FT opened door 2/50 (base 0), mug out 0/0; bystander >1mm 33/39, >10cm 27/15; all 1000 steps"
 - id: 36
   title: DreamAvoid-style evaluator upper bound (DINOv2 on current + real future frames) vs (19), offline CPU
   runs: {}
