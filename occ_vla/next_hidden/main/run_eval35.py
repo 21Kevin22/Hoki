@@ -3,7 +3,10 @@ microwave mug-retrieval task, 50 eval init states (results/init35/eval_states.np
 Preprocessing / loop identical to third_party/openpi/examples/libero/main.py: 256 px render, [::-1, ::-1], resize_with_pad to
 224 (agentview and wrist), state = eef_pos + quat2axisangle(eef_quat) + gripper_qpos, 10 wait steps with [0]*6+[-1], replan
 every 5 (first 5 actions of each chunk), at most 1000 policy steps after the wait, seed 7 (np.random.seed(7); env.seed(7)
-before every episode's reset, so both conditions start from identical simulator states regardless of worker assignment).
+before every episode's reset, so both conditions start from identical initial states (predicates after the wait matched).
+NOTE (39): a reused env does NOT give identical dynamics: a CPU test showed reusing an env after another episode changes the
+subsequent dynamics (max state diff 0.22 vs 0.0 fresh-vs-fresh), so paired FT/BASE episodes in (35) and the unaided arms of
+(39) depended on each worker's episode history; source of the carry-over not identified. Hand-over runs use a fresh env).
 Env: the task env (scripts/build_init_states.make_env: OffScreenRenderEnv with opaque microwave glass).
 Success = env `done` (LIBERO On(white_yellow_mug_1, plate_1)). Descriptive: Open(microwave_1) ever, mug ever not
 In(microwave_1_heating_region), bystander free bodies moved > 1 mm (same rule as run_chain26.py), steps.
@@ -190,6 +193,9 @@ def main():
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
         except FileExistsError:
             continue
+        if a.handover:                                # (39) fresh env per hand-over episode: a reused env changes the replay's
+            env.close()                               # dynamics (cause not identified; solver warm-start ruled out: 17.117 always)
+            env = make_env(RES, False, horizon=WAIT + MAXS + 90 + 1500)
         try:
             r = run(env, client, states[i], seeds[i], str(stem), stages=a.stages or bool(a.handover), handover=a.handover,
                     demo_k=i)
