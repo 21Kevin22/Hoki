@@ -154,7 +154,7 @@
   runs: {BASE: {dir: BASE_eval35, glob: "ep*.json", n: 50}, FT: {dir: FT_eval35, glob: "ep*.json", n: 50}}
   primary: [FT success > BASE success (McNemar exact two-sided, p < 0.05); if BASE = 0, describe FT count + 95% CI]
   commit: 2a22ddb
-  status: "done; analysed (main/analyze_eval35.py), independent recompute matches; RESULTS entry appended, not committed; deviations: unregistered smoke35e on eval state 0 (seed 102) after prereg, env.seed(7) before every reset, dlsta build_init_states.py replaced by committed version"
+  status: "done; analysed (main/analyze_eval35.py), independent recompute matches; RESULTS committed 5d41810; deviations: unregistered smoke35e on eval state 0 (seed 102) after prereg, env.seed(7) before every reset, dlsta build_init_states.py replaced by committed version"
   host: dlsta
   result: "not met: BASE 0/50, FT 0/50 (CP 95% upper 0.071), no discordant pairs, p=1.0; FT opened door 2/50 (base 0), mug out 0/0; bystander >1mm 33/39, >10cm 27/15; all 1000 steps"
 - id: 36
