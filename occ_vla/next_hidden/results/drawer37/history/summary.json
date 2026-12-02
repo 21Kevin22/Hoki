@@ -1,0 +1,68 @@
+{
+ "n": 100,
+ "restored_all": true,
+ "top": {
+  "n": 25,
+  "closed_frames_max_pix_agent": 0,
+  "closed_frames_max_pix_wrist": 0,
+  "open_min_pix_agent": 959,
+  "open_median_pix_agent": 1135.0,
+  "open_max_pix_agent": 1197,
+  "open_min_pix_wrist": 0,
+  "open_median_pix_wrist": 0.0,
+  "n_open_agent_zero": 0,
+  "opened_counts": {
+   "top": 25,
+   "middle": 0,
+   "bottom": 0
+  }
+ },
+ "middle": {
+  "n": 25,
+  "closed_frames_max_pix_agent": 0,
+  "closed_frames_max_pix_wrist": 0,
+  "open_min_pix_agent": 833,
+  "open_median_pix_agent": 1020.0,
+  "open_max_pix_agent": 1111,
+  "open_min_pix_wrist": 0,
+  "open_median_pix_wrist": 0.0,
+  "n_open_agent_zero": 0,
+  "opened_counts": {
+   "top": 0,
+   "middle": 25,
+   "bottom": 0
+  }
+ },
+ "bottom": {
+  "n": 25,
+  "closed_frames_max_pix_agent": 0,
+  "closed_frames_max_pix_wrist": 0,
+  "open_min_pix_agent": 694,
+  "open_median_pix_agent": 893.0,
+  "open_max_pix_agent": 979,
+  "open_min_pix_wrist": 450,
+  "open_median_pix_wrist": 715.0,
+  "n_open_agent_zero": 0,
+  "opened_counts": {
+   "top": 0,
+   "middle": 0,
+   "bottom": 25
+  }
+ },
+ "none": {
+  "n": 25,
+  "closed_frames_max_pix_agent": 819,
+  "closed_frames_max_pix_wrist": 2901,
+  "open_min_pix_agent": 17,
+  "open_median_pix_agent": 698.0,
+  "open_max_pix_agent": 819,
+  "open_min_pix_wrist": 2632,
+  "open_median_pix_wrist": 2787.0,
+  "n_open_agent_zero": 0,
+  "opened_counts": {
+   "top": 8,
+   "middle": 7,
+   "bottom": 10
+  }
+ }
+}
