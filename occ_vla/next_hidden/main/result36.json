@@ -1,0 +1,69 @@
+{
+ "delta": -0.0017865633149394267,
+ "ci": [
+  -0.06628062954769745,
+  0.05154918179181094
+ ],
+ "met": false,
+ "r19": {
+  "name": "19 only (re-fit, should equal (19))",
+  "kind": "mlp",
+  "cv_auroc": {
+   "logreg": 0.8922,
+   "mlp": 0.8986
+  },
+  "threshold": 0.029826851561665535,
+  "test_auroc": 0.9004855418041408,
+  "recall": 0.8505338078291815,
+  "precision": 0.5857843137254902,
+  "tp": 239,
+  "fp": 169,
+  "fn": 42
+ },
+ "rF": {
+  "name": "DINOv2 current + real future (PCA32 + flag)  [upper bound]",
+  "kind": "logreg",
+  "cv_auroc": {
+   "logreg": 0.8364,
+   "mlp": 0.8318
+  },
+  "threshold": 0.16914457082748413,
+  "test_auroc": 0.8986989784892013,
+  "recall": 0.8540925266903915,
+  "precision": 0.48879837067209775,
+  "tp": 240,
+  "fp": 251,
+  "fn": 41
+ },
+ "rC": {
+  "name": "DINOv2 current only (PCA32)",
+  "kind": "logreg",
+  "cv_auroc": {
+   "logreg": 0.8495,
+   "mlp": 0.8161
+  },
+  "threshold": 0.1759951114654541,
+  "test_auroc": 0.9078983387842725,
+  "recall": 0.8612099644128114,
+  "precision": 0.5062761506276151,
+  "tp": 242,
+  "fp": 236,
+  "fn": 39
+ },
+ "rAll": {
+  "name": "19 + DINOv2 future",
+  "kind": "logreg",
+  "cv_auroc": {
+   "logreg": 0.9164,
+   "mlp": 0.8667
+  },
+  "threshold": 0.24595849215984344,
+  "test_auroc": 0.9378484879046782,
+  "recall": 0.8505338078291815,
+  "precision": 0.6828571428571428,
+  "tp": 239,
+  "fp": 111,
+  "fn": 42
+ },
+ "n_no_future_test": 30
+}
