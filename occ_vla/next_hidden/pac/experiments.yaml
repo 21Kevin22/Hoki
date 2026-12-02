@@ -185,3 +185,9 @@
   status: "done; independent recompute matches; deviation: hand-over run1 (env reused per worker) passed replay check 9/20 open, 4/20 grasp (< prereg 10, run1 S5 0/9, 0/4; kept as FT_ho*39_run1_envreuse_bug); code changed after results to fresh env per hand-over episode, rerun all 40 passed, adoption approved by Kevin after the fact (2026-12-02); env reuse changes dynamics so (35) and (39) unaided arms depended on worker episode history; train vs new tested with Fisher not McNemar"
   host: dlsta
   result: "descriptive: FT train S1 20/S2 0, FT new S1 20/S2 1, BASE train S1 3, BASE new S1 2, all unaided 0/20 success (CP [0,.168]) -> under-fitting / demo problem, not distribution shift; hand-over at door open S3 6 S4 6 S5 1/20 [.001,.249], at grasp S4 20 S5 5/20 [.087,.491]; bottleneck pulling the door, then reaching in, then placing; train vs new p=1 all stages"
+- id: 40
+  title: "stage 1 step 1 diagnosis (no training): FT hand-over at the pinched-bar state (after open:pinch) on train/new demo-pool states; per-phase held-out flow-matching loss (steps 0, 7699)"
+  runs: {FT_hopinch_train: {dir: FT_hopinchtrain40, glob: "d*.json", n: 20}, FT_hopinch_new: {dir: FT_hopinchnew40, glob: "d*.json", n: 20}}
+  primary: []
+  status: preregistered
+  host: dlsta

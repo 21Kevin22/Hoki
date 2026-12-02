@@ -17,7 +17,10 @@ PREREG (39) options (defaults reproduce (35) exactly):
   --stages                    log stage detectors S1-S5 (main/stages39.py)
   --handover open|grasp       replay demo k's recorded actions (results/demo35/state<k>_traj.npz, env.seed(0) as the demo)
                               until the stage S2 (door open) / S3 (grasped) first holds, check the replayed state against the
-                              recorded one, then hand control to the policy for up to --max-steps steps (no wait steps)."""
+                              recorded one, then hand control to the policy for up to --max-steps steps (no wait steps).
+PREREG (40) option:
+  --handover pinch            same, but the hand-over point is the demo step right after the 15 hold(CLOSE) steps of
+                              open:pinch (traj `phases`; gripper closed on the door bar, door ~0 deg), not a stage detector."""
 import os, sys, json, argparse, pathlib, time
 import numpy as np
 
@@ -53,15 +56,19 @@ def preds(env):
 def replay_to(env, k, which, tracker):
     """(39) replay demo k until stage `which` first holds; compare with the recorded MuJoCo state at that step."""
     tr = np.load(HERE / "results" / "demo35" / f"state{k}_traj.npz")
-    key = {"open": "S2_door_open", "grasp": "S3_grasped"}[which]
     m = env.sim.model._model; obs = None
+    if which == "pinch":                              # (40) 1-based step after the last open:pinch step
+        stop_t = int(np.nonzero(tr["phases"] == "open:pinch")[0].max()) + 1
+        key = None
+    else:
+        stop_t, key = None, {"open": "S2_door_open", "grasp": "S3_grasped"}[which]
     for t, a in enumerate(tr["actions"], 1):
         obs, _, done, _ = env.step(np.asarray(a, float).tolist())
         tracker.update(t, done)
-        if tracker.first[key] is not None:
+        if (stop_t is not None and t == stop_t) or (key is not None and tracker.first[key] is not None):
             break
     else:
-        return obs, dict(handover_t=None, replay_ok=False, reason=f"{key} never reached in replay")
+        return obs, dict(handover_t=None, replay_ok=False, reason=f"{key or which} never reached in replay")
     nq = m.nq; q = env.sim.get_state().flatten()[1:1 + nq]; qr = tr["states"][t - 1][1:1 + nq]
     arm = [m.joint(f"robot0_joint{i}").qposadr[0] for i in range(1, 8)]
     door = m.joint(DOOR_JOINT).qposadr[0]
@@ -75,7 +82,8 @@ def replay_to(env, k, which, tracker):
                finger_maxdiff_m=float(np.abs(q[fing] - qr[fing]).max()),
                door_diff_deg=float(np.degrees(abs(q[door] - qr[door]))),
                mug_diff_m=float(np.linalg.norm(q[mugq:mugq + 3] - qr[mugq:mugq + 3])),
-               arm_maxdiff_rad=float(np.abs(q[arm] - qr[arm]).max()))
+               arm_maxdiff_rad=float(np.abs(q[arm] - qr[arm]).max()),
+               door_deg_at_handover=float(np.degrees(-q[door])), finger_qpos_at_handover=[float(q[f]) for f in fing])
     chk["replay_ok"] = (chk["eef_diff_m"] <= 0.02 and chk["finger_maxdiff_m"] <= 0.005 and chk["door_diff_deg"] <= 2.0
                         and chk["mug_diff_m"] <= 0.01)
     return obs, chk
@@ -159,12 +167,12 @@ def main():
     ap.add_argument("--cond", required=True, choices=["base", "ft"]); ap.add_argument("--idx", required=True)
     ap.add_argument("--tag", default="eval35"); ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000)))
     ap.add_argument("--states", default="eval", choices=["eval", "demo"]); ap.add_argument("--list", default=None)
-    ap.add_argument("--stages", action="store_true"); ap.add_argument("--handover", default=None, choices=["open", "grasp"])
+    ap.add_argument("--stages", action="store_true"); ap.add_argument("--handover", default=None, choices=["open", "grasp", "pinch"])
     ap.add_argument("--max-steps", type=int, default=MAXS)
     a = ap.parse_args()
     MAXS = a.max_steps
     if a.states == "eval":
-        assert a.handover is None and "39" not in a.tag, "(39) must never use eval_states.npz"
+        assert a.handover is None and "39" not in a.tag and "40" not in a.tag, "(39)/(40) must never use eval_states.npz"
         z = np.load(HERE / "results" / "init35" / "eval_states.npz")
         order = np.argsort(z["seeds"], kind="stable")[:N_EVAL]          # first 50 in seed order
         states, seeds = z["states"][order], z["seeds"][order]
