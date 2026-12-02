@@ -1,0 +1,423 @@
+{
+ "split": "dev",
+ "variant": "v3",
+ "cond": "nohist",
+ "size": 448,
+ "acc": 0.07692307692307693,
+ "conf": [
+  [
+   0,
+   0,
+   0,
+   13,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   13,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   13,
+   0
+  ],
+  [
+   0,
+   0,
+   9,
+   4,
+   0
+  ]
+ ],
+ "prompt": "All drawers of the cabinet are closed, so you cannot see inside them. The scene: a robot workspace on a wooden table with a dark wooden cabinet that has three drawers (top, middle, bottom). A black bowl always sits on TOP of the cabinet; ignore that one. We want to know where the OTHER black bowl is: inside the top drawer, inside the middle drawer, inside the bottom drawer, or none (not in any drawer, e.g. it is on the table). If a second black bowl is visible on the table, the answer is none. Answer with exactly one word: top, middle, bottom, or none.",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "hist_idx": [
+  0,
+  4,
+  8,
+  12,
+  15,
+  19,
+  23,
+  27
+ ],
+ "decoding": {
+  "do_sample": false,
+  "max_new_tokens": 8
+ },
+ "interleave": true,
+ "cot": false,
+ "rows": [
+  {
+   "clip": "dev_0.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_1.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_2.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_3.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_4.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_5.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_6.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_7.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_8.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_9.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_10.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_11.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_12.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_13.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_14.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_15.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_16.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_17.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_18.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_19.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_20.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_21.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_22.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_23.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_24.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_25.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_26.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_27.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_28.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_29.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_30.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_31.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_32.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_33.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_34.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_35.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_36.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_37.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_38.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_39.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_40.npz",
+   "location": "none",
+   "opened": "middle",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_41.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_42.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_43.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_44.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_45.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_46.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_47.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_48.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_49.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_50.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "bottom",
+   "pred": "bottom"
+  },
+  {
+   "clip": "dev_51.npz",
+   "location": "none",
+   "opened": "middle",
+   "raw": "none",
+   "pred": "none"
+  }
+ ],
+ "seconds": 12.728811025619507
+}

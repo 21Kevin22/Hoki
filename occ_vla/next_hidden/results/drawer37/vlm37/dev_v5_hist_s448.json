@@ -1,0 +1,423 @@
+{
+ "split": "dev",
+ "variant": "v5",
+ "cond": "hist",
+ "size": 448,
+ "acc": 0.28846153846153844,
+ "conf": [
+  [
+   0,
+   11,
+   0,
+   2,
+   0
+  ],
+  [
+   0,
+   13,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   13,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   11,
+   0,
+   2,
+   0
+  ]
+ ],
+ "prompt": "Above are frames of a short video in time order, then the current image. The cabinet on the right has three drawers stacked vertically (top, middle, bottom), each with a metal handle. During the video exactly one drawer is pulled out toward the lower left, held open, and pushed closed again, so you can briefly see inside it. To tell which drawer it is, compare its handle with the other two handles that stay in place: if both other handles are below it, it is the top drawer; if one is above and one below, the middle; if both are above, the bottom. One bowl (grey, speckled metal look) always sits on top of the cabinet; ignore that one. We want to know where the OTHER bowl of the same kind is: inside the top, middle or bottom drawer, or none (not in any drawer, e.g. on the table). First say in one or two sentences which drawer is opened and whether a grey bowl is visible inside the pulled-out drawer while it is open. If it is, the answer is that drawer; if the opened drawer is empty, the answer is none. Then write the final line exactly as 'Answer: <word>' with <word> one of top, middle, bottom, none.",
+ "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+ "hist_idx": [
+  0,
+  4,
+  8,
+  12,
+  15,
+  19,
+  23,
+  27
+ ],
+ "decoding": {
+  "do_sample": false,
+  "max_new_tokens": 128
+ },
+ "interleave": true,
+ "cot": true,
+ "rows": [
+  {
+   "clip": "dev_0.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_1.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_2.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_3.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty space inside. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_4.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. There is no grey bowl inside.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_5.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_6.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_7.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_8.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_9.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_10.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_11.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_12.npz",
+   "location": "top",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_13.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_14.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_15.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and a grey bowl is visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_16.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_17.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_18.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_19.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, revealing an empty space inside. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_20.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_21.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_22.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_23.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_24.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_25.npz",
+   "location": "middle",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_26.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, revealing an empty space inside. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_27.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_28.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_29.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_30.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_31.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_32.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_33.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_34.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_35.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_36.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_37.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, revealing an empty interior. Answer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_38.npz",
+   "location": "bottom",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_39.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, but there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_40.npz",
+   "location": "none",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_41.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_42.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_43.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_44.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_45.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_46.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_47.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, revealing an empty interior. There is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_48.npz",
+   "location": "none",
+   "opened": "bottom",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_49.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside it.\n\nAnswer: middle",
+   "pred": "middle"
+  },
+  {
+   "clip": "dev_50.npz",
+   "location": "none",
+   "opened": "top",
+   "raw": "The middle drawer is opened, revealing an empty interior. There is no grey bowl inside.\n\nAnswer: none",
+   "pred": "none"
+  },
+  {
+   "clip": "dev_51.npz",
+   "location": "none",
+   "opened": "middle",
+   "raw": "The middle drawer is opened, and there is no grey bowl visible inside the pulled-out drawer.\n\nAnswer: middle",
+   "pred": "middle"
+  }
+ ],
+ "seconds": 141.3157274723053
+}
