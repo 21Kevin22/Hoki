@@ -45,4 +45,14 @@ if __name__ == "__main__":
     cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp, a.repo, a.warmup),
                               overwrite=a.overwrite and not a.resume, resume=a.resume)
     import train as _train
+    if a.resume:   # PREREG (35): resuming on a different GPU count -> re-place the restored arrays on the new FSDP sharding
+        import jax
+        from openpi.training import checkpoints as _ckpt
+        _orig = _ckpt.restore_state
+
+        def _restore(mgr, state, dl, step=None):
+            target = jax.tree.map(lambda x: getattr(x, "sharding", None), state)
+            out = _orig(mgr, state, dl, step)
+            return jax.tree.map(lambda v, sh: jax.device_put(v, sh) if sh is not None else v, out, target)
+        _train._checkpoints.restore_state = _restore
     _train.main(cfg)
