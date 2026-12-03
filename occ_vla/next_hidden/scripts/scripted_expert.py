@@ -19,7 +19,7 @@ import numpy as np
 import mujoco
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_init_states import HERE, OBJ, MW, PLATE, DOOR_JOINT, CAMS, make_env, TWO_MW, REGION
+from build_init_states import HERE, OBJ, MW, PLATE, DOOR_JOINT, CAMS, make_env, TWO_MW, REGION, VISIBLE
 from libero.libero.envs.predicates import eval_predicate_fn
 
 M_PER_UNIT, RAD_PER_UNIT = 0.0127, 0.11   # OSC_POSE scale measured in StowSafe results/scale.json
@@ -249,31 +249,32 @@ def main():
     ph["R_fwd_z"] = R_fwd[:, 2].round(2).tolist()
     ph["finger_axis"] = R_fwd[:, 1].round(2).tolist()
 
-    # ---- 1. open the door
-    hinge = d.xanchor[r.jid].copy()
-    bar0 = d.geom_xpos[m.geom(BAR).id].copy()
-    ph["pre_bar"] = r.goto(bar0 + V([0, -0.10, 0]), OPEN, "open:pre", R_fwd, max_steps=200)
-    ph["at_bar"] = r.goto(bar0 + V([0, args.bar_dy, 0]), OPEN, "open:insert", R_fwd, max_steps=80)
-    r.hold(CLOSE, 15, "open:pinch")
-    for th in np.radians(np.linspace(3, args.door_target_deg, args.arc_n)):
-        Rz = rot("z", -th)
-        tgt = hinge + Rz @ (bar0 + V([0, args.bar_dy, 0]) - hinge)
-        r.goto(tgt, CLOSE, "open:arc", Rz @ R_fwd, tol=0.01, max_steps=8, gain=0.8, rot_tol=0.1)
-    r.hold(CLOSE, 5, "open:arc")
-    ph["door_deg_after_pull"] = round(float(np.degrees(-r.door())), 1)
-    r.hold(OPEN, 10, "open:release")
-    Rz = rot("z", r.door())                          # current door rotation (door qpos is negative)
-    r.goto(r.eef() + Rz @ V([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
-    # the gripper is on the door's OUTER side; go around the door's free edge before heading to the mug
-    edge = d.geom_xpos[m.geom(BAR).id].copy()
-    l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
-    r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150,
-           rot_tol=args.around_rot_tol)   # rev 2: large rot_tol = finish turning the wrist during take:up/cross
-    ph["door_deg_max"] = round(max(e["door_deg"] for e in r.log), 1)
-    ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
-    ph["door_open_predicate"] = bool(eval_predicate_fn("open", env.env.object_states_dict[MW]))
-    if not TWO_MW:    # x-based width: only meaningful for the original microwave_1 pose
-        ph["entrance_width_m"], ph["opening_full_width_m"] = entrance_width(m, d)
+    # ---- 1. open the door (PREREG (42) add. 2 item 5: skipped when the mug is visible on the table, OCC_VISIBLE=1)
+    if not VISIBLE:
+      hinge = d.xanchor[r.jid].copy()
+      bar0 = d.geom_xpos[m.geom(BAR).id].copy()
+      ph["pre_bar"] = r.goto(bar0 + V([0, -0.10, 0]), OPEN, "open:pre", R_fwd, max_steps=200)
+      ph["at_bar"] = r.goto(bar0 + V([0, args.bar_dy, 0]), OPEN, "open:insert", R_fwd, max_steps=80)
+      r.hold(CLOSE, 15, "open:pinch")
+      for th in np.radians(np.linspace(3, args.door_target_deg, args.arc_n)):
+          Rz = rot("z", -th)
+          tgt = hinge + Rz @ (bar0 + V([0, args.bar_dy, 0]) - hinge)
+          r.goto(tgt, CLOSE, "open:arc", Rz @ R_fwd, tol=0.01, max_steps=8, gain=0.8, rot_tol=0.1)
+      r.hold(CLOSE, 5, "open:arc")
+      ph["door_deg_after_pull"] = round(float(np.degrees(-r.door())), 1)
+      r.hold(OPEN, 10, "open:release")
+      Rz = rot("z", r.door())                          # current door rotation (door qpos is negative)
+      r.goto(r.eef() + Rz @ V([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
+      # the gripper is on the door's OUTER side; go around the door's free edge before heading to the mug
+      edge = d.geom_xpos[m.geom(BAR).id].copy()
+      l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
+      r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150,
+             rot_tol=args.around_rot_tol)   # rev 2: large rot_tol = finish turning the wrist during take:up/cross
+      ph["door_deg_max"] = round(max(e["door_deg"] for e in r.log), 1)
+      ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
+      ph["door_open_predicate"] = bool(eval_predicate_fn("open", env.env.object_states_dict[MW]))
+      if not TWO_MW:    # x-based width: only meaningful for the original microwave_1 pose
+          ph["entrance_width_m"], ph["opening_full_width_m"] = entrance_width(m, d)
 
     # ---- 2. take the mug out by its handle
     hg = [g for g in r.mug_g if m.geom(g).name in (f"{OBJ}_g1", f"{OBJ}_g2", f"{OBJ}_g3")]
@@ -281,11 +282,12 @@ def main():
     mug_c = d.body(f"{OBJ}_main").xpos.copy()
     ph["handle_world"] = handle.round(3).tolist(); ph["mug_world"] = mug_c.round(3).tolist()
     # cross high: at handle height the arm sweeps the other (porcelain) mug on the table
-    r.goto(r.eef() + [0, 0, 0.12], OPEN, "take:up", R_fwd, max_steps=100)
-    l_ = L(r.eef()); l_[0] = L(handle)[0]
-    r.goto(W(l_), OPEN, "take:cross", R_fwd, max_steps=200)
-    l_ = L(r.eef()); l_[0] = L(handle)[0]; l_[1] = L(handle)[1] - 0.10
-    r.goto(W(l_), OPEN, "take:cross", R_fwd, max_steps=200)
+    if not VISIBLE:
+        r.goto(r.eef() + [0, 0, 0.12], OPEN, "take:up", R_fwd, max_steps=100)
+        l_ = L(r.eef()); l_[0] = L(handle)[0]
+        r.goto(W(l_), OPEN, "take:cross", R_fwd, max_steps=200)
+        l_ = L(r.eef()); l_[0] = L(handle)[0]; l_[1] = L(handle)[1] - 0.10
+        r.goto(W(l_), OPEN, "take:cross", R_fwd, max_steps=200)
     ph["pre_handle"] = r.goto(handle + V([0, -0.10, 0]), OPEN, "take:pre", R_fwd, max_steps=200)
     ph["at_handle"] = r.goto(handle + V([0, 0.005, 0]), OPEN, "take:insert", R_fwd, max_steps=80, gain=0.6)
     r.hold(CLOSE, 15, "take:pinch")

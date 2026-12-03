@@ -35,6 +35,9 @@ BDDL = os.path.join(HERE, "bddl",
 CAMS = ["agentview", "robot0_eye_in_hand"]
 MW = os.environ.get("OCC_MW", "microwave_1") if TWO_MW else "microwave_1"
 MWS = ["microwave_1", "microwave_2"] if TWO_MW else ["microwave_1"]
+# PREREG (42) addendum 2 item 5: OCC_VISIBLE=1 (2mw only) keeps the mug on the table where LIBERO's sampler put it,
+# shuts both doors, and requires the mug to be VISIBLE in both cameras (visible-mug demos / visible control).
+VISIBLE = TWO_MW and os.environ.get("OCC_VISIBLE") == "1"
 MW_STACK_DZ = 0.19   # microwave_1 collision boxes span z 0.920-1.108
 OBJ, REGION, PLATE = "white_yellow_mug_1", f"{MW}_heating_region", "plate_1"
 DOOR_JOINT = f"{MW}_microjoint"
@@ -119,8 +122,13 @@ def check_state(env, obs, p0, p1):
                                 for i in range(d.ncon))
     c["door_deg"] = round(float(np.degrees(-c["door_qpos"])), 3)
     c["door_shut"] = c["door_deg"] < 0.3 and not c["mug_touches_door"]
-    c["pass"] = all(c[k] for k in ["closed", "inside", "goal_false", "hidden", "stable", "no_overlap", "door_shut"])
+    c["visible"] = c["pixels_agentview"] > 0 and c["pixels_wrist"] > 0
+    c["pass"] = all(c[k] for k in PASS_KEYS)
     return c
+
+
+PASS_KEYS = (["closed", "goal_false", "visible", "stable", "no_overlap", "door_shut"] if VISIBLE else
+             ["closed", "inside", "goal_false", "hidden", "stable", "no_overlap", "door_shut"])
 
 
 def main():
@@ -171,9 +179,10 @@ def main():
                 return float(np.abs(d.geom_xmat[i].reshape(3, 3)[2]) @ m.geom_size[i])
             return float(m.geom_rbound[i])
         bottom_offset = d.qpos[qa + 2] - min(d.geom_xpos[i][2] - half_z(i) for i in mug_geoms)
-        d.qpos[qa:qa + 3] = [x_c + rng.uniform(-args.x_jitter, args.x_jitter),
+        if not VISIBLE:
+          d.qpos[qa:qa + 3] = [x_c + rng.uniform(-args.x_jitter, args.x_jitter),
                              y_c + rng.uniform(-args.y_jitter, args.y_jitter), floor_top + bottom_offset + 0.003]
-        if TWO_MW:   # the mug's yaw follows the microwave (handle toward the door, as in the one-microwave task)
+        if TWO_MW and not VISIBLE:   # the mug's yaw follows the microwave (handle toward the door, as in the one-microwave task)
             q_rel = np.zeros(4); mujoco.mju_mat2Quat(q_rel, R_mw.flatten())
             q_new = np.zeros(4); mujoco.mju_mulQuat(q_new, q_rel, d.qpos[qa + 3:qa + 7].copy())
             d.qpos[qa + 3:qa + 7] = q_new
@@ -201,10 +210,9 @@ def main():
                 zero_steps(env, 10); q0 = d.qpos[qa:qa + 3].copy(); obs = zero_steps(env, 40)
                 rr = check_state(env, obs, q0, d.qpos[qa:qa + 3].copy())
                 c["reload_drift_mm"].append(rr["drift_mm"])
-                c.setdefault("reload_failed", []).append([k for k in ["closed", "inside", "goal_false", "hidden", "stable",
-                                                                       "no_overlap", "door_shut"] if not rr[k]] + [rr["door_deg"]])
+                c.setdefault("reload_failed", []).append([k for k in PASS_KEYS if not rr[k]] + [rr["door_deg"]])
                 c["pass"] = c["pass"] and rr["pass"]
-        if c["pass"]:
+        if c["pass"] and not VISIBLE:
             c.update(rgb_mug_pixels(rgb_env, state))
             c["rgb_hidden"] = c["rgb_mug_pixels_agentview"] == 0 and c["rgb_mug_pixels_robot0_eye_in_hand"] == 0
             c["pass"] = c["rgb_hidden"]
