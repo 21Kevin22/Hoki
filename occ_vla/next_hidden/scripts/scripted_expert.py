@@ -31,6 +31,9 @@ LIM_T, LIM_R, SLOW = 1.0, 1.0, 1.0
 #   action limit for ~170 steps without moving); DART_SIGMA: Gaussian noise added to the EXECUTED translation/rotation
 #   command in open-gripper gotos only (the RECORDED label stays the clean expert action, as in DART).
 STALL_EXIT, DART_SIGMA, DART_RNG = False, 0.0, None
+# STALL_PHASES: phases the stall exit applies to (None = all). DART_SKIP: phases without DART noise (the final insert
+# onto a handle must be precise; the clean insert corrects the offset left by the noisy approach)
+STALL_PHASES, DART_SKIP = None, set()
 OPEN, CLOSE = -1.0, 1.0
 BAR, DOOR_BOX, RIGHT_WALL, LEFT_WALL, FLOOR = "microwave_1_g14", "microwave_1_g17", "microwave_1_g4", "microwave_1_g3", "microwave_1_g7"
 
@@ -153,7 +156,7 @@ class Runner:
     def goto(self, target, grip, phase, R, tol=0.005, max_steps=120, gain=1.0, rot_tol=0.05):
         hist = []
         for _ in range(int(max_steps * SLOW)):
-            if STALL_EXIT:
+            if STALL_EXIT and (STALL_PHASES is None or phase in STALL_PHASES):
                 hist.append(self.eef())
                 if len(hist) > 10 and np.linalg.norm(hist[-1] - hist[-11]) < 1e-3:
                     self.stalls = getattr(self, "stalls", []) + [phase]
@@ -163,7 +166,7 @@ class Runner:
                 return True
             a = np.zeros(7); a[:3] = np.clip(gain * err / M_PER_UNIT, -LIM_T, LIM_T)
             a[3:6] = np.clip(0.5 * r / RAD_PER_UNIT, -LIM_R, LIM_R); a[6] = grip
-            if DART_SIGMA > 0 and grip == OPEN:
+            if DART_SIGMA > 0 and grip == OPEN and phase not in DART_SKIP:
                 ex = a.copy(); ex[:6] += DART_RNG.normal(0, DART_SIGMA, 6)
                 ex[:3] = np.clip(ex[:3], -LIM_T, LIM_T); ex[3:6] = np.clip(ex[3:6], -LIM_R, LIM_R)
                 self.step(a, phase, exec_a=ex)
@@ -204,6 +207,8 @@ def main():
     ap.add_argument("--arc-n", type=int, default=40, help="PREREG (41): waypoints on the door-pull arc ((35): 40)")
     ap.add_argument("--dart", type=float, default=0.0, help="PREREG (41): DART noise sigma (normalised action units)")
     ap.add_argument("--dart-seed", type=int, default=0)
+    ap.add_argument("--stall-phases", default=None, help="PREREG (41): comma list of phases for --stall-exit (default all)")
+    ap.add_argument("--dart-skip", default="", help="PREREG (41): comma list of phases without DART noise")
     ap.add_argument("--tag", default="", help="PREREG (41): output name suffix, state<k><tag>_*")
     ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
     args = ap.parse_args()
@@ -211,6 +216,9 @@ def main():
     states = np.load(args.init)["states"]
     global LIM_T, LIM_R, SLOW, STALL_EXIT, DART_SIGMA, DART_RNG
     STALL_EXIT, DART_SIGMA = args.stall_exit, args.dart
+    global STALL_PHASES, DART_SKIP
+    STALL_PHASES = set(args.stall_phases.split(",")) if args.stall_phases else None
+    DART_SKIP = set(x for x in args.dart_skip.split(",") if x)
     DART_RNG = np.random.default_rng(1000 * args.state + args.dart_seed)
     if args.limit:
         LIM_T, LIM_R, SLOW = 0.9375, 0.375, 3.0

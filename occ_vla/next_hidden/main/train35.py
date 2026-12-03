@@ -17,7 +17,7 @@ from openpi.training import optimizer as _optimizer
 CKPT = os.path.expanduser("~/.cache/openpi/openpi-assets/checkpoints/pi05_libero")
 
 
-def build(exp_name, steps, batch, save_interval, fsdp=1, repo="occvla/libero_microwave35", warmup=None, peak=5e-5, end=5e-6):
+def build(exp_name, steps, batch, save_interval, fsdp=1, repo="occvla/libero_microwave35", warmup=None, peak=5e-5, end=5e-6, seed=42):
     base = _config.get_config("pi05_libero")
     lora = dict(paligemma_variant="gemma_2b_lora", action_expert_variant="gemma_300m_lora")
     model = dataclasses.replace(base.model, **lora)
@@ -30,7 +30,7 @@ def build(exp_name, steps, batch, save_interval, fsdp=1, repo="occvla/libero_mic
         base, **extra, name="pi05_libero_microwave35_lora", exp_name=exp_name, model=model, data=data,
         weight_loader=weight_loaders.CheckpointWeightLoader(f"{CKPT}/params"),
         freeze_filter=pi0_config.Pi0Config(pi05=True, **lora).get_freeze_filter(), ema_decay=None,
-        batch_size=batch, num_train_steps=steps, fsdp_devices=fsdp, save_interval=save_interval, keep_period=save_interval,
+        seed=seed, batch_size=batch, num_train_steps=steps, fsdp_devices=fsdp, save_interval=save_interval, keep_period=save_interval,
         wandb_enabled=False, checkpoint_base_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "checkpoints35"))
 
 
@@ -41,8 +41,9 @@ if __name__ == "__main__":
     ap.add_argument("--overwrite", action="store_true"); ap.add_argument("--fsdp", type=int, default=1)
     ap.add_argument("--repo", default="occvla/libero_microwave35")
     ap.add_argument("--warmup", type=int, default=None); ap.add_argument("--resume", action="store_true")
+    ap.add_argument("--seed", type=int, default=42, help="PREREG (41): training seed (openpi default 42 = (35))")
     a = ap.parse_args()
-    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp, a.repo, a.warmup),
+    cfg = dataclasses.replace(build(a.exp_name, a.steps, a.batch, a.save_interval, a.fsdp, a.repo, a.warmup, seed=a.seed),
                               overwrite=a.overwrite and not a.resume, resume=a.resume)
     import train as _train
     if a.resume:   # PREREG (35): resuming on a different GPU count -> put the restored arrays on the NEW sharding

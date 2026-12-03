@@ -17,7 +17,7 @@ NG=$(echo $GPUS | tr ',' '\n' | wc -l)
 ALLOC=${ALLOC:-bfc}; MEMFRAC=${MEMFRAC:-0.92}; echo "alloc=$ALLOC memfrac=$MEMFRAC" >> $LOGD/train35_$EXP.alloc
 if [ "$ALLOC" = platform ]; then export XLA_PYTHON_CLIENT_ALLOCATOR=platform; elif [ "$ALLOC" = async ]; then export TF_GPU_ALLOCATOR=cuda_malloc_async XLA_PYTHON_CLIENT_MEM_FRACTION=$MEMFRAC; else export XLA_PYTHON_CLIENT_MEM_FRACTION=$MEMFRAC; fi
 PYTHONUNBUFFERED=1 XLA_PYTHON_CLIENT_PREALLOCATE=false CUDA_VISIBLE_DEVICES=$GPUS \
-  .venv/bin/python $NH/main/train35.py --exp-name $EXP --steps $STEPS --batch $BATCH --save-interval $SAVE --fsdp $NG --repo ${REPO:-occvla/libero_microwave35} ${WARMUP:+--warmup $WARMUP} $RESUME_FLAG \
+  .venv/bin/python $NH/main/train35.py --exp-name $EXP --steps $STEPS --batch $BATCH --save-interval $SAVE --fsdp $NG --repo ${REPO:-occvla/libero_microwave35} ${WARMUP:+--warmup $WARMUP} ${SEED:+--seed $SEED} $RESUME_FLAG \
   > $LOGD/train35_$EXP.log 2>&1 & TR=$!
 while kill -0 $TR 2>/dev/null; do
   if [ -s $NH/results/STOP_TRAIN35 ]; then echo "STOP flag: $(cat $NH/results/STOP_TRAIN35)" >> $LOGD/train35_$EXP.log; kill $TR; fi
