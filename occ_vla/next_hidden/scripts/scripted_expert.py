@@ -34,6 +34,8 @@ STALL_EXIT, DART_SIGMA, DART_RNG = False, 0.0, None
 # STALL_PHASES: phases the stall exit applies to (None = all). DART_SKIP: phases without DART noise (the final insert
 # onto a handle must be precise; the clean insert corrects the offset left by the noisy approach)
 STALL_PHASES, DART_SKIP = None, set()
+# PREREG (41) rev 2: STALL_WIN = still steps before the stall exit (10 = (41) rev 1)
+STALL_WIN = 10
 OPEN, CLOSE = -1.0, 1.0
 BAR, DOOR_BOX, RIGHT_WALL, LEFT_WALL, FLOOR = "microwave_1_g14", "microwave_1_g17", "microwave_1_g4", "microwave_1_g3", "microwave_1_g7"
 
@@ -158,7 +160,7 @@ class Runner:
         for _ in range(int(max_steps * SLOW)):
             if STALL_EXIT and (STALL_PHASES is None or phase in STALL_PHASES):
                 hist.append(self.eef())
-                if len(hist) > 10 and np.linalg.norm(hist[-1] - hist[-11]) < 1e-3:
+                if len(hist) > STALL_WIN and np.linalg.norm(hist[-1] - hist[-1 - STALL_WIN]) < 1e-3 * STALL_WIN / 10:
                     self.stalls = getattr(self, "stalls", []) + [phase]
                     return False
             err = target - self.eef(); r = rotvec(R @ self.grip_R().T)
@@ -200,7 +202,7 @@ def main():
     ap.add_argument("--save-every", type=int, default=15)
     ap.add_argument("--init", default=os.path.join(HERE, "results", "init", "init_states.npz"))   # PREREG (35)
     ap.add_argument("--out", default=os.path.join(HERE, "results", "expert"))
-    ap.add_argument("--place", default="v1", choices=["v1", "settle", "contact", "settle_contact"])
+    ap.add_argument("--place", default="v1", choices=["v1", "settle", "contact", "settle_contact", "gentle"])
     ap.add_argument("--res", type=int, default=128)
     ap.add_argument("--limit", action="store_true", help="LIBERO-range actions: |trans| <= 0.9375, |rot| <= 0.375, 3x step budget per move")
     ap.add_argument("--stall-exit", action="store_true", help="PREREG (41)")
@@ -208,6 +210,8 @@ def main():
     ap.add_argument("--dart", type=float, default=0.0, help="PREREG (41): DART noise sigma (normalised action units)")
     ap.add_argument("--dart-seed", type=int, default=0)
     ap.add_argument("--stall-phases", default=None, help="PREREG (41): comma list of phases for --stall-exit (default all)")
+    ap.add_argument("--stall-window", type=int, default=10, help="PREREG (41) rev 2: still steps before the stall exit")
+    ap.add_argument("--around-rot-tol", type=float, default=0.05, help="PREREG (41) rev 2: rot_tol of open:around_door")
     ap.add_argument("--dart-skip", default="", help="PREREG (41): comma list of phases without DART noise")
     ap.add_argument("--tag", default="", help="PREREG (41): output name suffix, state<k><tag>_*")
     ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
@@ -216,7 +220,8 @@ def main():
     states = np.load(args.init)["states"]
     global LIM_T, LIM_R, SLOW, STALL_EXIT, DART_SIGMA, DART_RNG
     STALL_EXIT, DART_SIGMA = args.stall_exit, args.dart
-    global STALL_PHASES, DART_SKIP
+    global STALL_PHASES, DART_SKIP, STALL_WIN
+    STALL_WIN = args.stall_window
     STALL_PHASES = set(args.stall_phases.split(",")) if args.stall_phases else None
     DART_SKIP = set(x for x in args.dart_skip.split(",") if x)
     DART_RNG = np.random.default_rng(1000 * args.state + args.dart_seed)
@@ -251,7 +256,8 @@ def main():
     r.goto(r.eef() + Rz @ np.array([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
     # the gripper is on the door's OUTER side; go around the door's free edge before heading to the mug
     edge = d.geom_xpos[m.geom(BAR).id].copy()
-    r.goto(np.array([r.eef()[0], edge[1] - 0.12, r.eef()[2]]), OPEN, "open:around_door", R_fwd, max_steps=150)
+    r.goto(np.array([r.eef()[0], edge[1] - 0.12, r.eef()[2]]), OPEN, "open:around_door", R_fwd, max_steps=150,
+           rot_tol=args.around_rot_tol)   # rev 2: large rot_tol = finish turning the wrist during take:up/cross
     ph["door_deg_max"] = round(max(e["door_deg"] for e in r.log), 1)
     ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
     ph["door_open_predicate"] = bool(eval_predicate_fn("open", env.env.object_states_dict[MW]))
@@ -283,7 +289,7 @@ def main():
     r.goto(np.array([r.eef()[0], r.eef()[1], above[2]]), CLOSE, "place:raise", R_fwd, max_steps=80, gain=0.6)
     r.goto(above, CLOSE, "place:carry", R_fwd, max_steps=200, gain=0.6)
     # (a closed-loop xy alignment on the true mug centre here was tried and made placement worse: 7/10 -> 5/10)
-    if args.place in ("settle", "settle_contact"):   # PREREG (35): let the hanging mug stop swinging, re-measure the offset
+    if args.place in ("settle", "settle_contact", "gentle"):   # PREREG (35): let the hanging mug stop swinging, re-measure the offset
         r.hold(CLOSE, 25, "place:settle_swing")
         off = r.eef() - d.body(f"{OBJ}_main").xpos
         r.goto(plate + off + [0, 0, 0.14], CLOSE, "place:align", R_fwd, max_steps=80, gain=0.5)
@@ -292,9 +298,20 @@ def main():
     if args.place in ("contact", "settle_contact"):  # lower slowly and stop when the mug touches the plate
         st_ = env.env.object_states_dict
         for _ in range(200):
+            if os.environ.get("DEBUG_PLACE"):
+                print("lower", _, round(float(d.body(f"{OBJ}_main").xpos[2] - plate[2]), 4), st_[PLATE].check_contact(st_[OBJ]), flush=True)
             if st_[PLATE].check_contact(st_[OBJ]):
                 break
             r.goto(r.eef() + [0, 0, -0.004], CLOSE, "place:lower", R_fwd, max_steps=2, gain=0.4)
+        r.hold(CLOSE, 5, "place:lower")
+    elif args.place == "gentle":   # PREREG (41) rev 2: the contact loop above never moved (4 mm step < goto tol 5 mm),
+        st_ = env.env.object_states_dict   # so the mug was released ~14 cm above the plate. Lower for real, slowly,
+        xy = (plate + off)[:2]               # until the mug touches the plate, then open. Absolute xy target (a
+        for z in np.arange(r.eef()[2] - 0.01, (plate + off)[2] - 0.02, -0.01):   # relative step drifted 8 cm sideways)
+            r.goto(np.array([xy[0], xy[1], z]), CLOSE, "place:lower", R_fwd, tol=0.003, max_steps=15, gain=0.5)
+            if st_[PLATE].check_contact(st_[OBJ]) or d.body(f"{OBJ}_main").xpos[2] - plate[2] < 0.008:
+                break
+        ph["lower_contact_h_m"] = round(float(d.body(f"{OBJ}_main").xpos[2] - plate[2]), 4)
         r.hold(CLOSE, 5, "place:lower")
     else:
         r.goto(plate + off + [0, 0, 0.012], CLOSE, "place:lower", R_fwd, max_steps=160, gain=0.4)

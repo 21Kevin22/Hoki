@@ -56,7 +56,7 @@ def main():
     log = []
     for r, ddir in enumerate(a.demos):
         for k in [int(x) for x in a.ids.split(",")]:
-            z = np.load(f"{ddir}/state{k}_demo.npz")
+            z = dict(np.load(f"{ddir}/state{k}_demo.npz"))   # load each array once (lazy NpzFile re-reads per access)
             assert bool(z["success"])
             keep = drop_noops(z); n = len(keep)
             rows = dict(image=[{"bytes": png(z["image"][t]), "path": None} for t in keep],
