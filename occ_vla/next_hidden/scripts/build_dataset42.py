@@ -8,7 +8,11 @@ Training data for the stacked two-microwave task (one LoRA run):
 No-op handling, image/state/action schema and LIBERO hard links are exactly as in build_dataset41.py.
 Two steps (the demos live on Hinton, the LIBERO dataset on dlsta):
   python build_dataset42.py select  --root results/demo42 --visible results/demo42vis --out results/demo42/selection.json
-  python build_dataset42.py build   --root <copied demo root> --selection selection.json [--dst occvla/libero_microwave42]"""
+  python build_dataset42.py build   --root <copied demo root> --selection selection.json [--dst occvla/libero_microwave42]
+  python build_dataset42.py buildmix --root ... --selection ... [--dst occvla/microwave42_mix]
+buildmix (addendum 5, Kevin's choice "LIBERO を 2 回ずつ入れる"): the microwave rows (579k frames with both labels) exceed all of
+LIBERO (273k), so the half/half mix of (35)/(41) is kept by putting EVERY LIBERO training episode in twice (copied, renumbered),
+followed by the microwave episodes, written straight into the mix (no intermediate full dataset: dlsta disk stays < 95%)."""
 import argparse, json, os, pathlib, shutil
 import numpy as np
 
@@ -54,7 +58,7 @@ def select(a):
     print(json.dumps(report, indent=1))
 
 
-def build(a):
+def build(a, mix=False):
     import pyarrow as pa, pyarrow.parquet as pq
     from build_dataset41 import SRC, png, drop_noops
     S = json.load(open(a.selection))["selection"]
@@ -62,11 +66,25 @@ def build(a):
     if DST.exists():
         shutil.rmtree(DST)
     (DST / "meta").mkdir(parents=True)
-    for p in (SRC / "data").rglob("*.parquet"):
-        q = DST / p.relative_to(SRC); q.parent.mkdir(parents=True, exist_ok=True); os.link(p, q)
     info = json.load(open(SRC / "meta" / "info.json"))
     tasks = [json.loads(l) for l in open(SRC / "meta" / "tasks.jsonl")]
     eps = [json.loads(l) for l in open(SRC / "meta" / "episodes.jsonl")]
+    cs = info["chunks_size"]
+    if not mix:
+        for p in (SRC / "data").rglob("*.parquet"):
+            q = DST / p.relative_to(SRC); q.parent.mkdir(parents=True, exist_ok=True); os.link(p, q)
+    else:   # every LIBERO episode twice, renumbered contiguously
+        lib, eps, ep, idx = eps, [], 0, 0
+        for rep in range(2):
+            for e in lib:
+                t = pq.read_table(SRC / "data" / f"chunk-{e['episode_index'] // cs:03d}" / f"episode_{e['episode_index']:06d}.parquet")
+                n = t.num_rows; assert n == e["length"]
+                t = t.set_column(t.schema.get_field_index("episode_index"), "episode_index", pa.array([ep] * n, pa.int64()))
+                t = t.set_column(t.schema.get_field_index("index"), "index", pa.array(range(idx, idx + n), pa.int64()))
+                out = DST / "data" / f"chunk-{ep // cs:03d}" / f"episode_{ep:06d}.parquet"; out.parent.mkdir(parents=True, exist_ok=True)
+                pq.write_table(t, out)
+                eps.append({"episode_index": ep, "tasks": e["tasks"], "length": n}); ep += 1; idx += n
+        info = dict(info, total_episodes=ep, total_frames=idx)
     shutil.copy(SRC / "meta" / "stats.json", DST / "meta" / "stats.json")
     tid = {}
     for t in [AMBIG, LOC["microwave_2"], LOC["microwave_1"]]:
@@ -102,11 +120,11 @@ def build(a):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["select", "build"])
+    ap.add_argument("cmd", choices=["select", "build", "buildmix"])
     ap.add_argument("--root", default="results/demo42"); ap.add_argument("--visible", default="results/demo42vis")
     ap.add_argument("--visible-root", default=None, help="build: where the visible demos were copied (default --visible)")
     ap.add_argument("--out", default="results/demo42/selection.json"); ap.add_argument("--selection")
     ap.add_argument("--dst", default="occvla/libero_microwave42")
     a = ap.parse_args()
     a.visible_root = a.visible_root or a.visible
-    select(a) if a.cmd == "select" else build(a)
+    select(a) if a.cmd == "select" else build(a, mix=(a.cmd == "buildmix"))
