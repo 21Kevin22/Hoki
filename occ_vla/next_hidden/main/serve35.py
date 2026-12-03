@@ -39,15 +39,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8002)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--ckpt", default=os.environ.get("CKPT", str(CKPT35)), help="PREREG (41): checkpoint dir (default main35/7699)")
     a = ap.parse_args()
+    ckpt = pathlib.Path(a.ckpt)
     cfg = build("serve", 7700, 32, 1500, 1, "occvla/microwave35_mix", warmup=450)
     asset_id, same = check_norm_stats(cfg)
-    policy = _policy_config.create_trained_policy(cfg, str(CKPT35))
+    policy = _policy_config.create_trained_policy(cfg, str(ckpt))
     out = policy.infer(dummy_obs(np.random.default_rng(0)))
     act = np.asarray(out["actions"])
     logging.info("dummy infer: actions shape %s, finite %s, |a|max %.3f, first %s", act.shape, bool(np.isfinite(act).all()),
                  float(np.abs(act).max()), np.round(act[0], 3).tolist())
-    print(json.dumps(dict(ckpt=str(CKPT35), asset_id=asset_id, norm_stats_identical_to_pi05_libero=same,
+    print(json.dumps(dict(ckpt=str(ckpt), asset_id=asset_id, norm_stats_identical_to_pi05_libero=same,
                           actions_shape=list(act.shape), finite=bool(np.isfinite(act).all()),
                           first_action=np.round(act[0], 4).tolist())), flush=True)
     if a.check:

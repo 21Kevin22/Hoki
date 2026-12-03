@@ -169,10 +169,11 @@ def main():
     ap.add_argument("--states", default="eval", choices=["eval", "demo"]); ap.add_argument("--list", default=None)
     ap.add_argument("--stages", action="store_true"); ap.add_argument("--handover", default=None, choices=["open", "grasp", "pinch"])
     ap.add_argument("--max-steps", type=int, default=MAXS)
+    ap.add_argument("--fresh-env", action="store_true", help="PREREG (41): a fresh env for EVERY episode (unaided arms too)")
     a = ap.parse_args()
     MAXS = a.max_steps
     if a.states == "eval":
-        assert a.handover is None and "39" not in a.tag and "40" not in a.tag, "(39)/(40) must never use eval_states.npz"
+        assert a.handover is None and not a.fresh_env and not any(x in a.tag for x in ("39", "40", "41")), "(39)/(40)/(41) must never use eval_states.npz"
         z = np.load(HERE / "results" / "init35" / "eval_states.npz")
         order = np.argsort(z["seeds"], kind="stable")[:N_EVAL]          # first 50 in seed order
         states, seeds = z["states"][order], z["seeds"][order]
@@ -201,7 +202,7 @@ def main():
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
         except FileExistsError:
             continue
-        if a.handover:                                # (39) fresh env per hand-over episode: a reused env changes the replay's
+        if a.handover or a.fresh_env:                 # (39) fresh env per hand-over episode: a reused env changes the replay's
             env.close()                               # dynamics (cause not identified; solver warm-start ruled out: 17.117 always)
             env = make_env(RES, False, horizon=WAIT + MAXS + 90 + 1500)
         try:

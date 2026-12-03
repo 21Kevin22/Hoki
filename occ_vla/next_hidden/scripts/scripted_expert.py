@@ -26,6 +26,11 @@ M_PER_UNIT, RAD_PER_UNIT = 0.0127, 0.11   # OSC_POSE scale measured in StowSafe 
 # PREREG (35) audit fix: limit commands to LIBERO's own action range (same microwave scene: |a| <= 0.9375 translation,
 # <= 0.375 rotation) and give each move proportionally more steps. Defaults 1/1/1 reproduce the original expert.
 LIM_T, LIM_R, SLOW = 1.0, 1.0, 1.0
+# PREREG (41) demo fixes, all off by default (defaults reproduce the (35) expert exactly):
+# STALL_EXIT: leave a goto when the gripper moved < 1 mm over the last 10 steps (the (35) open:retreat pushed at the
+#   action limit for ~170 steps without moving); DART_SIGMA: Gaussian noise added to the EXECUTED translation/rotation
+#   command in open-gripper gotos only (the RECORDED label stays the clean expert action, as in DART).
+STALL_EXIT, DART_SIGMA, DART_RNG = False, 0.0, None
 OPEN, CLOSE = -1.0, 1.0
 BAR, DOOR_BOX, RIGHT_WALL, LEFT_WALL, FLOOR = "microwave_1_g14", "microwave_1_g17", "microwave_1_g4", "microwave_1_g3", "microwave_1_g7"
 
@@ -110,7 +115,7 @@ class Runner:
                 mug_mw += 1
         return mw, other, mug, mug_mw
 
-    def step(self, a, phase):
+    def step(self, a, phase, exec_a=None):
         self._cur = phase
         if getattr(self, "record", False) and hasattr(self, "obs"):    # observation BEFORE the action, as in LIBERO demos
             o = self.obs
@@ -120,9 +125,10 @@ class Runner:
             self.rec["wrist_image"].append(o["robot0_eye_in_hand_image"][::-1, ::-1].copy())
             self.rec["state"].append(np.concatenate([o["robot0_eef_pos"], aa, o["robot0_gripper_qpos"]]).astype(np.float32))
             self.rec["actions"].append(np.asarray(a, np.float32).copy())
-        obs, rew, done, info = self.env.step(a)
+        ex = a if exec_a is None else exec_a
+        obs, rew, done, info = self.env.step(ex)
         self.traj_states.append(self.env.sim.get_state().flatten().copy())
-        self.traj_actions.append(np.asarray(a, dtype=np.float32).copy())
+        self.traj_actions.append(np.asarray(ex, dtype=np.float32).copy())   # executed action (replays stay exact)
         px = {c: int(np.isin(obs[f"{c}_segmentation_element"][..., 0], self.mug_g).sum()) for c in CAMS}
         mw, oth, mug, mug_mw = self.contacts()
         self.log.append(dict(k=self.k, phase=phase, door_deg=round(float(np.degrees(-self.door())), 1),
@@ -145,13 +151,24 @@ class Runner:
         return self.d.site("gripper0_grip_site").xmat.reshape(3, 3).copy()
 
     def goto(self, target, grip, phase, R, tol=0.005, max_steps=120, gain=1.0, rot_tol=0.05):
+        hist = []
         for _ in range(int(max_steps * SLOW)):
+            if STALL_EXIT:
+                hist.append(self.eef())
+                if len(hist) > 10 and np.linalg.norm(hist[-1] - hist[-11]) < 1e-3:
+                    self.stalls = getattr(self, "stalls", []) + [phase]
+                    return False
             err = target - self.eef(); r = rotvec(R @ self.grip_R().T)
             if np.linalg.norm(err) < tol and np.linalg.norm(r) < rot_tol:
                 return True
             a = np.zeros(7); a[:3] = np.clip(gain * err / M_PER_UNIT, -LIM_T, LIM_T)
             a[3:6] = np.clip(0.5 * r / RAD_PER_UNIT, -LIM_R, LIM_R); a[6] = grip
-            self.step(a, phase)
+            if DART_SIGMA > 0 and grip == OPEN:
+                ex = a.copy(); ex[:6] += DART_RNG.normal(0, DART_SIGMA, 6)
+                ex[:3] = np.clip(ex[:3], -LIM_T, LIM_T); ex[3:6] = np.clip(ex[3:6], -LIM_R, LIM_R)
+                self.step(a, phase, exec_a=ex)
+            else:
+                self.step(a, phase)
         return False
 
     def hold(self, grip, n, phase):
@@ -183,11 +200,18 @@ def main():
     ap.add_argument("--place", default="v1", choices=["v1", "settle", "contact", "settle_contact"])
     ap.add_argument("--res", type=int, default=128)
     ap.add_argument("--limit", action="store_true", help="LIBERO-range actions: |trans| <= 0.9375, |rot| <= 0.375, 3x step budget per move")
+    ap.add_argument("--stall-exit", action="store_true", help="PREREG (41)")
+    ap.add_argument("--arc-n", type=int, default=40, help="PREREG (41): waypoints on the door-pull arc ((35): 40)")
+    ap.add_argument("--dart", type=float, default=0.0, help="PREREG (41): DART noise sigma (normalised action units)")
+    ap.add_argument("--dart-seed", type=int, default=0)
+    ap.add_argument("--tag", default="", help="PREREG (41): output name suffix, state<k><tag>_*")
     ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
     states = np.load(args.init)["states"]
-    global LIM_T, LIM_R, SLOW
+    global LIM_T, LIM_R, SLOW, STALL_EXIT, DART_SIGMA, DART_RNG
+    STALL_EXIT, DART_SIGMA = args.stall_exit, args.dart
+    DART_RNG = np.random.default_rng(1000 * args.state + args.dart_seed)
     if args.limit:
         LIM_T, LIM_R, SLOW = 0.9375, 0.375, 3.0
     env = make_env(res=args.res, horizon=4000) if args.limit else make_env(res=args.res); env.seed(0); env.reset(); env.set_init_state(states[args.state])
@@ -208,7 +232,7 @@ def main():
     ph["pre_bar"] = r.goto(bar0 + [0, -0.10, 0], OPEN, "open:pre", R_fwd, max_steps=200)
     ph["at_bar"] = r.goto(bar0 + [0, -0.005, 0], OPEN, "open:insert", R_fwd, max_steps=80)
     r.hold(CLOSE, 15, "open:pinch")
-    for th in np.radians(np.linspace(3, args.door_target_deg, 40)):
+    for th in np.radians(np.linspace(3, args.door_target_deg, args.arc_n)):
         Rz = rot("z", -th)
         tgt = hinge + Rz @ (bar0 + [0, -0.005, 0] - hinge)
         r.goto(tgt, CLOSE, "open:arc", Rz @ R_fwd, tol=0.01, max_steps=8, gain=0.8, rot_tol=0.1)
