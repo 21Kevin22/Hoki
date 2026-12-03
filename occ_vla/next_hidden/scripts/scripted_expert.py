@@ -19,7 +19,7 @@ import numpy as np
 import mujoco
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build_init_states import HERE, OBJ, MW, PLATE, DOOR_JOINT, CAMS, make_env
+from build_init_states import HERE, OBJ, MW, PLATE, DOOR_JOINT, CAMS, make_env, TWO_MW, REGION
 from libero.libero.envs.predicates import eval_predicate_fn
 
 M_PER_UNIT, RAD_PER_UNIT = 0.0127, 0.11   # OSC_POSE scale measured in StowSafe results/scale.json
@@ -37,7 +37,7 @@ STALL_PHASES, DART_SKIP = None, set()
 # PREREG (41) rev 2: STALL_WIN = still steps before the stall exit (10 = (41) rev 1)
 STALL_WIN = 10
 OPEN, CLOSE = -1.0, 1.0
-BAR, DOOR_BOX, RIGHT_WALL, LEFT_WALL, FLOOR = "microwave_1_g14", "microwave_1_g17", "microwave_1_g4", "microwave_1_g3", "microwave_1_g7"
+BAR, DOOR_BOX, RIGHT_WALL, LEFT_WALL, FLOOR = (f"{MW}_{g}" for g in ("g14", "g17", "g4", "g3", "g7"))   # (42) add. 3: per microwave
 
 
 def rotvec(R):
@@ -67,7 +67,7 @@ class Runner:
         self.other_b = {i for i in range(1, m.nbody) if i not in self.robot_b | self.mw_b | self.mug_b
                         and not m.body(m.body_rootid[i]).name.startswith(("robot0", "mount0", "gripper0", "world"))
                         and "table" not in m.body(m.body_rootid[i]).name}
-        self.handle_g = {m.geom(n).id for n in ["microwave_1_g14", "microwave_1_g15", "microwave_1_g16"]}
+        self.handle_g = {m.geom(f"{MW}_{n}").id for n in ["g14", "g15", "g16"]}
         self.mug_g = [g for g in range(m.ngeom) if m.geom_bodyid[g] in self.mug_b]
         self.floor_g = m.geom(FLOOR).id
         j = m.joint(DOOR_JOINT); self.jq = j.qposadr[0]; self.jid = j.id
@@ -211,6 +211,9 @@ def main():
     ap.add_argument("--dart-seed", type=int, default=0)
     ap.add_argument("--stall-phases", default=None, help="PREREG (41): comma list of phases for --stall-exit (default all)")
     ap.add_argument("--stall-window", type=int, default=10, help="PREREG (41) rev 2: still steps before the stall exit")
+    ap.add_argument("--bar-dy", type=float, default=-0.005, help="(42) add. 3: insert depth onto the door bar ((35): -0.005; the upper stacked microwave stopped 1 cm short and closed on air)")
+    ap.add_argument("--place-forward", action="store_true", help="(42) add. 3: yaw so the gripper points +x before placing")
+    ap.add_argument("--place-yaw-deg", type=float, default=0.0)   # PREREG (41) rev 2: yaw before placing (0 = old)
     ap.add_argument("--around-rot-tol", type=float, default=0.05, help="PREREG (41) rev 2: rot_tol of open:around_door")
     ap.add_argument("--dart-skip", default="", help="PREREG (41): comma list of phases without DART noise")
     ap.add_argument("--tag", default="", help="PREREG (41): output name suffix, state<k><tag>_*")
@@ -236,32 +239,41 @@ def main():
     # gripper z -> +y (toward the door); then roll 90 deg about world y so the fingers spread along x
     # (pointing +y with only the pitch, the fingers spread vertically and one pad hits the door face)
     R_fwd = rot("y", np.pi / 2) @ rot("x", np.pi / 2) @ R_down
+    # PREREG (42) addendum 3: microwave_2 is microwave_1 turned 180 deg about z. Every move below is written in the
+    # microwave's own frame: offsets V(v) = R_mw v, mixed coordinates through L()/W(); identity for microwave_1.
+    R_mw = d.body(f"{MW}_main").xmat.reshape(3, 3).copy(); c_mw = d.body(f"{MW}_main").xpos.copy()
+    V = lambda v: R_mw @ np.asarray(v, dtype=float)
+    L = lambda p: R_mw.T @ (np.asarray(p) - c_mw)
+    W = lambda l: c_mw + R_mw @ l
+    R_fwd = R_mw @ R_fwd
     ph["R_fwd_z"] = R_fwd[:, 2].round(2).tolist()
     ph["finger_axis"] = R_fwd[:, 1].round(2).tolist()
 
     # ---- 1. open the door
     hinge = d.xanchor[r.jid].copy()
     bar0 = d.geom_xpos[m.geom(BAR).id].copy()
-    ph["pre_bar"] = r.goto(bar0 + [0, -0.10, 0], OPEN, "open:pre", R_fwd, max_steps=200)
-    ph["at_bar"] = r.goto(bar0 + [0, -0.005, 0], OPEN, "open:insert", R_fwd, max_steps=80)
+    ph["pre_bar"] = r.goto(bar0 + V([0, -0.10, 0]), OPEN, "open:pre", R_fwd, max_steps=200)
+    ph["at_bar"] = r.goto(bar0 + V([0, args.bar_dy, 0]), OPEN, "open:insert", R_fwd, max_steps=80)
     r.hold(CLOSE, 15, "open:pinch")
     for th in np.radians(np.linspace(3, args.door_target_deg, args.arc_n)):
         Rz = rot("z", -th)
-        tgt = hinge + Rz @ (bar0 + [0, -0.005, 0] - hinge)
+        tgt = hinge + Rz @ (bar0 + V([0, args.bar_dy, 0]) - hinge)
         r.goto(tgt, CLOSE, "open:arc", Rz @ R_fwd, tol=0.01, max_steps=8, gain=0.8, rot_tol=0.1)
     r.hold(CLOSE, 5, "open:arc")
     ph["door_deg_after_pull"] = round(float(np.degrees(-r.door())), 1)
     r.hold(OPEN, 10, "open:release")
     Rz = rot("z", r.door())                          # current door rotation (door qpos is negative)
-    r.goto(r.eef() + Rz @ np.array([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
+    r.goto(r.eef() + Rz @ V([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
     # the gripper is on the door's OUTER side; go around the door's free edge before heading to the mug
     edge = d.geom_xpos[m.geom(BAR).id].copy()
-    r.goto(np.array([r.eef()[0], edge[1] - 0.12, r.eef()[2]]), OPEN, "open:around_door", R_fwd, max_steps=150,
+    l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
+    r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150,
            rot_tol=args.around_rot_tol)   # rev 2: large rot_tol = finish turning the wrist during take:up/cross
     ph["door_deg_max"] = round(max(e["door_deg"] for e in r.log), 1)
     ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
     ph["door_open_predicate"] = bool(eval_predicate_fn("open", env.env.object_states_dict[MW]))
-    ph["entrance_width_m"], ph["opening_full_width_m"] = entrance_width(m, d)
+    if not TWO_MW:    # x-based width: only meaningful for the original microwave_1 pose
+        ph["entrance_width_m"], ph["opening_full_width_m"] = entrance_width(m, d)
 
     # ---- 2. take the mug out by its handle
     hg = [g for g in r.mug_g if m.geom(g).name in (f"{OBJ}_g1", f"{OBJ}_g2", f"{OBJ}_g3")]
@@ -270,17 +282,19 @@ def main():
     ph["handle_world"] = handle.round(3).tolist(); ph["mug_world"] = mug_c.round(3).tolist()
     # cross high: at handle height the arm sweeps the other (porcelain) mug on the table
     r.goto(r.eef() + [0, 0, 0.12], OPEN, "take:up", R_fwd, max_steps=100)
-    r.goto(np.array([handle[0], r.eef()[1], r.eef()[2]]), OPEN, "take:cross", R_fwd, max_steps=200)
-    r.goto(np.array([handle[0], handle[1] - 0.10, r.eef()[2]]), OPEN, "take:cross", R_fwd, max_steps=200)
-    ph["pre_handle"] = r.goto(handle + [0, -0.10, 0], OPEN, "take:pre", R_fwd, max_steps=200)
-    ph["at_handle"] = r.goto(handle + [0, 0.005, 0], OPEN, "take:insert", R_fwd, max_steps=80, gain=0.6)
+    l_ = L(r.eef()); l_[0] = L(handle)[0]
+    r.goto(W(l_), OPEN, "take:cross", R_fwd, max_steps=200)
+    l_ = L(r.eef()); l_[0] = L(handle)[0]; l_[1] = L(handle)[1] - 0.10
+    r.goto(W(l_), OPEN, "take:cross", R_fwd, max_steps=200)
+    ph["pre_handle"] = r.goto(handle + V([0, -0.10, 0]), OPEN, "take:pre", R_fwd, max_steps=200)
+    ph["at_handle"] = r.goto(handle + V([0, 0.005, 0]), OPEN, "take:insert", R_fwd, max_steps=80, gain=0.6)
     r.hold(CLOSE, 15, "take:pinch")
     r.goto(r.eef() + [0, 0, 0.01], CLOSE, "take:lift", R_fwd, max_steps=30, gain=0.5)
-    r.goto(r.eef() + [0, -0.16, 0], CLOSE, "take:slide_out", R_fwd, max_steps=150, gain=0.5)
+    r.goto(r.eef() + V([0, -0.16, 0]), CLOSE, "take:slide_out", R_fwd, max_steps=150, gain=0.5)
     m_now = d.body(f"{OBJ}_main").xpos.copy()
     ph["mug_moved_m"] = round(float(np.linalg.norm(m_now - mug_c)), 3)
     ph["mug_out_of_region"] = not bool(eval_predicate_fn("in", env.env.object_states_dict[OBJ],
-                                                         env.env.object_states_dict["microwave_1_heating_region"]))
+                                                         env.env.object_states_dict[REGION]))
 
     # ---- 3. place on the plate (mug centre over plate centre)
     plate = d.body(f"{PLATE}_main").xpos.copy()
@@ -288,6 +302,12 @@ def main():
     above = plate + off + [0, 0, 0.14]           # carry high: lower carries brushed the porcelain mug
     r.goto(np.array([r.eef()[0], r.eef()[1], above[2]]), CLOSE, "place:raise", R_fwd, max_steps=80, gain=0.6)
     r.goto(above, CLOSE, "place:carry", R_fwd, max_steps=200, gain=0.6)
+    if args.place_forward:   # (42) add. 3: turn the gripper to point +x (away from the robot), whichever microwave
+        args.place_yaw_deg = -float(np.degrees(np.arctan2(R_fwd[1, 2], R_fwd[0, 2]))) or 1e-9   # -90 for microwave_1
+    if args.place_yaw_deg:   # PREREG (41) rev 2: with the gripper pointing +y, link6 sits ~20 cm behind it, right above the
+        c_, s_ = np.cos(np.radians(args.place_yaw_deg)), np.sin(np.radians(args.place_yaw_deg))   # porcelain mug, and
+        R_fwd = np.array([[c_, -s_, 0], [s_, c_, 0], [0, 0, 1]]) @ R_fwd   # the lowering stalled on it ~6 cm up.
+        r.goto(r.eef(), CLOSE, "place:yaw", R_fwd, max_steps=int(60 * SLOW), gain=0.6)   # yaw the arm away first
     # (a closed-loop xy alignment on the true mug centre here was tried and made placement worse: 7/10 -> 5/10)
     if args.place in ("settle", "settle_contact", "gentle"):   # PREREG (35): let the hanging mug stop swinging, re-measure the offset
         r.hold(CLOSE, 25, "place:settle_swing")
@@ -306,17 +326,27 @@ def main():
         r.hold(CLOSE, 5, "place:lower")
     elif args.place == "gentle":   # PREREG (41) rev 2: the contact loop above never moved (4 mm step < goto tol 5 mm),
         st_ = env.env.object_states_dict   # so the mug was released ~14 cm above the plate. Lower for real, slowly,
-        xy = (plate + off)[:2]               # until the mug touches the plate, then open. Absolute xy target (a
-        for z in np.arange(r.eef()[2] - 0.01, (plate + off)[2] - 0.02, -0.01):   # relative step drifted 8 cm sideways)
-            r.goto(np.array([xy[0], xy[1], z]), CLOSE, "place:lower", R_fwd, tol=0.003, max_steps=15, gain=0.5)
+        tgt = plate + off + [0, 0, -0.02]    # until the mug touches the plate, then open. Absolute xy target (a
+        for _ in range(int(150 * SLOW)):     # relative step drifted 8 cm sideways); constant slow descent ~4 mm/step
             if st_[PLATE].check_contact(st_[OBJ]) or d.body(f"{OBJ}_main").xpos[2] - plate[2] < 0.008:
                 break
+            a = np.zeros(7); a[:3] = np.clip((tgt - r.eef()) / M_PER_UNIT, -LIM_T, LIM_T)
+            a[2] = np.clip(a[2], -0.3, 0.3)
+            a[3:6] = np.clip(0.5 * rotvec(R_fwd @ r.grip_R().T) / RAD_PER_UNIT, -LIM_R, LIM_R); a[6] = CLOSE
+            r.step(a, "place:lower")
+            if os.environ.get("DEBUG_PLACE") and _ % 20 == 0:
+                cs = sorted({(m.geom(c.geom1).name, m.geom(c.geom2).name) for c in d.contact[:d.ncon]
+                             if "robot" in m.geom(c.geom1).name or "gripper" in m.geom(c.geom1).name
+                             or "robot" in m.geom(c.geom2).name or "gripper" in m.geom(c.geom2).name})[:4]
+                print("glower", _, np.round(r.eef() - tgt, 4), round(float(d.body(f"{OBJ}_main").xpos[2] - plate[2]), 4),
+                      st_[PLATE].check_contact(st_[OBJ]), np.round(a[:3], 3), cs, flush=True)
         ph["lower_contact_h_m"] = round(float(d.body(f"{OBJ}_main").xpos[2] - plate[2]), 4)
         r.hold(CLOSE, 5, "place:lower")
     else:
         r.goto(plate + off + [0, 0, 0.012], CLOSE, "place:lower", R_fwd, max_steps=160, gain=0.4)
     r.hold(OPEN, 15, "place:release")
-    r.goto(r.eef() + [0, -0.08, 0.04], OPEN, "place:retreat", R_fwd, max_steps=80)
+    a_h = R_fwd[:, 2] * [1, 1, 0]; a_h = a_h / np.linalg.norm(a_h)   # back off along the approach (= [0,-0.08,0] before)
+    r.goto(r.eef() - 0.08 * a_h + [0, 0, 0.04], OPEN, "place:retreat", R_fwd, max_steps=80)
     r.hold(OPEN, 20, "place:settle")
     st = env.env.object_states_dict
     success = bool(eval_predicate_fn("on", st[OBJ], st[PLATE]))
@@ -327,7 +357,7 @@ def main():
     # entrance width at the original libero_10 task's init door angles (76 / 97.5 / 118 deg) for comparison
     q_save = d.qpos[r.jq]
     ph["entrance_width_at_deg"] = {}
-    for deg in (30, 45, 60, 76.0, 97.5, 118.0):
+    for deg in ((30, 45, 60, 76.0, 97.5, 118.0) if not TWO_MW else ()):
         d.qpos[r.jq] = -np.radians(deg); mujoco.mj_kinematics(m, d)
         ph["entrance_width_at_deg"][str(deg)] = entrance_width(m, d)[0]
     d.qpos[r.jq] = q_save; mujoco.mj_kinematics(m, d)

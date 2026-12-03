@@ -26,11 +26,18 @@ from libero.libero.envs import OffScreenRenderEnv
 from libero.libero.envs.predicates import eval_predicate_fn
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# PREREG (42) addendum 3: OCC_SCENE=2mw selects the two-microwave scene; OCC_MW picks the microwave that holds the mug.
+# Unset = the original one-microwave scene (every earlier stage stays reproducible).
+TWO_MW = os.environ.get("OCC_SCENE") == "2mw"
 BDDL = os.path.join(HERE, "bddl",
+                    "KITCHEN_SCENE6_two_microwaves_put_the_yellow_and_white_mug_on_the_plate.bddl" if TWO_MW else
                     "KITCHEN_SCENE6_take_the_yellow_and_white_mug_out_of_the_microwave_and_put_it_on_the_plate.bddl")
 CAMS = ["agentview", "robot0_eye_in_hand"]
-OBJ, MW, REGION, PLATE = "white_yellow_mug_1", "microwave_1", "microwave_1_heating_region", "plate_1"
-DOOR_JOINT = "microwave_1_microjoint"
+MW = os.environ.get("OCC_MW", "microwave_1") if TWO_MW else "microwave_1"
+MWS = ["microwave_1", "microwave_2"] if TWO_MW else ["microwave_1"]
+MW_STACK_DZ = 0.19   # microwave_1 collision boxes span z 0.920-1.108
+OBJ, REGION, PLATE = "white_yellow_mug_1", f"{MW}_heating_region", "plate_1"
+DOOR_JOINT = f"{MW}_microjoint"
 DOOR_CLOSED = -0.001   # range [-2.094, 0]; LIBERO Close = qpos > -0.005
 
 
@@ -52,7 +59,7 @@ def zero_steps(env, n):
     return obs
 
 
-OPAQUE_MATERIALS = ("microwave_1_micro_window",)   # door glass: alpha 0.25 in LIBERO's microwave.xml
+OPAQUE_MATERIALS = tuple(f"{w}_micro_window" for w in MWS)   # door glass: alpha 0.25 in LIBERO's microwave.xml
 
 
 class OpaqueGlassEnv(OffScreenRenderEnv):
@@ -69,6 +76,11 @@ class OpaqueGlassEnv(OffScreenRenderEnv):
         m = self.env.sim.model._model
         for name in OPAQUE_MATERIALS:
             m.mat_rgba[m.material(name).id, 3] = 1.0
+        if TWO_MW:   # (42) add. 3: microwave_2 stacked on microwave_1 (side by side blocked the arm, see PREREG)
+            b1, b2 = m.body("microwave_1_main").id, m.body("microwave_2_main").id
+            m.body_pos[b2] = m.body_pos[b1] + np.array([0.0, 0.0, MW_STACK_DZ])
+            m.body_quat[b2] = m.body_quat[b1]
+            mujoco.mj_forward(m, self.env.sim.data._data)
 
     def reset(self):
         super().reset()
@@ -88,7 +100,7 @@ def check_state(env, obs, p0, p1):
     st = env.env.object_states_dict
     c = dict(
         door_qpos=round(float(d.qpos[m.joint(DOOR_JOINT).qposadr[0]]), 4),
-        closed=bool(eval_predicate_fn("close", st[MW])),
+        closed=all(bool(eval_predicate_fn("close", st[w])) for w in MWS),   # 2mw: both doors must be shut
         inside=bool(eval_predicate_fn("in", st[OBJ], st[REGION])),
         goal_false=not bool(eval_predicate_fn("on", st[OBJ], st[PLATE])),
         pixels_agentview=object_pixels(env, obs, "agentview", OBJ),
@@ -100,7 +112,7 @@ def check_state(env, obs, p0, p1):
     c["hidden"] = c["pixels_agentview"] == 0 and c["pixels_wrist"] == 0
     c["stable"] = c["drift_mm"] < 2.0
     c["no_overlap"] = c["deepest_penetration_mm"] < 1.0
-    door_b = m.body("microwave_1_microdoorroot").id
+    door_b = m.body(f"{MW}_microdoorroot").id
     mug_b = {i for i in range(m.nbody) if m.body(i).name.startswith(OBJ)}
     c["mug_touches_door"] = any({m.geom_bodyid[d.contact[i].geom1], m.geom_bodyid[d.contact[i].geom2]} & mug_b
                                 and door_b in {m.geom_bodyid[d.contact[i].geom1], m.geom_bodyid[d.contact[i].geom2]}
@@ -143,13 +155,16 @@ def main():
         zero_steps(env, 10)
         # Interior from the microwave's own collision boxes: floor g7 (top face), side walls g3/g4, back g5.
         g = lambda n: m.geom(n).id
-        floor_top = d.geom_xpos[g("microwave_1_g7")][2] + m.geom_size[g("microwave_1_g7")][2]
-        x_c = 0.5 * ((d.geom_xpos[g("microwave_1_g3")][0] + m.geom_size[g("microwave_1_g3")][0])
-                     + (d.geom_xpos[g("microwave_1_g4")][0] - m.geom_size[g("microwave_1_g4")][0]))
+        floor_top = d.geom_xpos[g(f"{MW}_g7")][2] + m.geom_size[g(f"{MW}_g7")][2]
+        x_c = 0.5 * ((d.geom_xpos[g(f"{MW}_g3")][0] + m.geom_size[g(f"{MW}_g3")][0])
+                     + (d.geom_xpos[g(f"{MW}_g4")][0] - m.geom_size[g(f"{MW}_g4")][0]))
         # Placement window (see README): too far forward the mug handle (facing the door) touches the door and pops
         # it ~2 deg ajar; too deep / too far right the ~20 cm Panda hand hits the side wall when reaching the handle.
-        y_c = d.geom_xpos[g("microwave_1_g6")][1] + args.y_offset
-        x_c = x_c + args.x_offset
+        # offsets are in the microwave's own frame (microwave_2 is microwave_1 turned 180 deg about z)
+        R_mw = d.body(f"{MW}_main").xmat.reshape(3, 3)
+        off_w = R_mw @ np.array([args.x_offset, args.y_offset, 0.0])
+        y_c = d.geom_xpos[g(f"{MW}_g6")][1] + off_w[1]
+        x_c = x_c + off_w[0]
         mug_geoms = [i for i in range(m.ngeom) if m.body(m.geom_bodyid[i]).name.startswith(OBJ)]
         def half_z(i):    # world-z half extent of a geom (exact for boxes; bounding sphere otherwise)
             if m.geom_type[i] == mujoco.mjtGeom.mjGEOM_BOX:
@@ -158,9 +173,15 @@ def main():
         bottom_offset = d.qpos[qa + 2] - min(d.geom_xpos[i][2] - half_z(i) for i in mug_geoms)
         d.qpos[qa:qa + 3] = [x_c + rng.uniform(-args.x_jitter, args.x_jitter),
                              y_c + rng.uniform(-args.y_jitter, args.y_jitter), floor_top + bottom_offset + 0.003]
+        if TWO_MW:   # the mug's yaw follows the microwave (handle toward the door, as in the one-microwave task)
+            q_rel = np.zeros(4); mujoco.mju_mat2Quat(q_rel, R_mw.flatten())
+            q_new = np.zeros(4); mujoco.mju_mulQuat(q_new, q_rel, d.qpos[qa + 3:qa + 7].copy())
+            d.qpos[qa + 3:qa + 7] = q_new
         d.qvel[va:va + 6] = 0.0
         mujoco.mj_forward(m, d)
         zero_steps(env, 40)
+        for w in MWS:                 # 2mw: shut both doors (the empty microwave is closed too)
+            jw = m.joint(f"{w}_microjoint"); d.qpos[jw.qposadr[0]] = DOOR_CLOSED; d.qvel[jw.dofadr[0]] = 0.0
         d.qpos[jq] = DOOR_CLOSED
         d.qvel[jv] = 0.0
         mujoco.mj_forward(m, d)
@@ -180,6 +201,8 @@ def main():
                 zero_steps(env, 10); q0 = d.qpos[qa:qa + 3].copy(); obs = zero_steps(env, 40)
                 rr = check_state(env, obs, q0, d.qpos[qa:qa + 3].copy())
                 c["reload_drift_mm"].append(rr["drift_mm"])
+                c.setdefault("reload_failed", []).append([k for k in ["closed", "inside", "goal_false", "hidden", "stable",
+                                                                       "no_overlap", "door_shut"] if not rr[k]] + [rr["door_deg"]])
                 c["pass"] = c["pass"] and rr["pass"]
         if c["pass"]:
             c.update(rgb_mug_pixels(rgb_env, state))
