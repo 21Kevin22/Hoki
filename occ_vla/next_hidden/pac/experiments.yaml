@@ -189,5 +189,6 @@
   title: "stage 1 step 1 diagnosis (no training): FT hand-over at the pinched-bar state (after open:pinch) on train/new demo-pool states; per-phase held-out flow-matching loss (steps 0, 7699)"
   runs: {FT_hopinch_train: {dir: FT_hopinchtrain40, glob: "d*.json", n: 20}, FT_hopinch_new: {dir: FT_hopinchnew40, glob: "d*.json", n: 20}}
   primary: []
-  status: preregistered
+  status: "done; independent recompute matches; train S2 20/20 new 20/20 (>= 8 -> defect A supported); S5 3/20, 2/20; val40 pull_arc lowest loss at 7699 (no sign pull not learned), grasp/reach_in highest; deviation: stored frac_norm_out is per-chunk incl. gripper (saturated), RESULTS reports per-frame recompute"
+  commit: 01423b4
   host: dlsta
