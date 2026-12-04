@@ -61,6 +61,7 @@ def main():
         items = []
         for lab in ["lower", "upper"]:
             seeds = np.load(f"{a.root}/states/h9/{lab}.npz")["seeds"]
+            assert len(seeds) == 20, (lab, len(seeds), "add. 9 item 2 needs 20 per label; report and ask before going on")
             for k, s in enumerate(seeds):
                 stem = f"{a.root}/img/h9/closed/{lab}_{k:03d}_closed"
                 hm = np.load(stem + "_handles.npz")
@@ -103,6 +104,8 @@ def main():
             if c != "gt" and p["world"][c] is None:
                 r["S_" + c] = False; continue
             f = f"{G}/S/{c}/{lab}/state{k}"
+            if os.path.exists(f + ".fail"):          # expert crashed on this point = the door did not open
+                r["S_" + c] = False; r["S_" + c + "_note"] = "crash"; continue
             if not os.path.exists(f + ".done"):
                 r["S_" + c] = None; miss.append(f); continue
             ph = json.load(open(f + ".json"))["summary"]["phases"]
@@ -111,9 +114,13 @@ def main():
             if c != "gt" and p["world"][c] is None:
                 r["H_" + c] = False; continue
             f = f"{G}/H/{c}/{lab}/state{k}_ho.json"
+            if os.path.exists(f"{G}/H/{c}/{lab}/state{k}.fail"):   # pinch run crashed = no hand-over = failure
+                r["H_" + c] = False; r["H_" + c + "_note"] = "pinch_crash"; continue
             if not os.path.exists(f):
                 r["H_" + c] = None; miss.append(f); continue
             h = json.load(open(f))
+            if not h["replay_ok"]:                      # (40) rule: replay check failed = excluded, counted in the report
+                r["H_" + c] = None; r["H_" + c + "_replay_ok"] = False; continue
             r["H_" + c] = h["opened_ever"]; r["H_" + c + "_task"] = h["success"]; r["H_" + c + "_replay_ok"] = h["replay_ok"]
         rows.append(r)
     def pair(x, y):
@@ -133,7 +140,10 @@ def main():
     order = sorted(sec, key=lambda k: sec[k]["p"]); m = len(order); run = 0
     for i, kk in enumerate(order):
         run = max(run, min(1.0, (m - i) * sec[kk]["p"])); sec[kk]["p_holm"] = run
-    res = dict(rates=rate, primary_H_molmo_vs_S_molmo=prim, secondary=sec, missing=len(miss), rows=rows)
+    if miss:
+        raise SystemExit(f"{len(miss)} runs missing (first: {miss[0]}); finish them before analysing")
+    excl = {c: sum(r.get(f"H_{c}_replay_ok") is False for r in rows) for c in H_CONDS}
+    res = dict(rates=rate, replay_excluded=excl, primary_H_molmo_vs_S_molmo=prim, secondary=sec, missing=len(miss), rows=rows)
     json.dump(res, open(f"{G}/analysis.json", "w"), indent=1)
     print(json.dumps(dict(rates={k: f"{v['k']}/{v['n']}" for k, v in rate.items()}, primary=prim, secondary=sec,
                           missing=len(miss)), indent=1))

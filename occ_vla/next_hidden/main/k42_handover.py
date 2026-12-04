@@ -76,6 +76,8 @@ def main():
             client = _wcp.WebsocketClientPolicy(a.host, a.port); break
         except (TimeoutError, ConnectionRefusedError, OSError):
             time.sleep(10)
+    else:
+        env.close(); raise SystemExit(f"no policy server at {a.host}:{a.port} (nothing written)")
     st = env.env.object_states_dict
     plan, frames, t, done, opened_t, door_max = [], [], 0, False, None, chk["door_deg_at_handover"]
     while t < a.max_steps:

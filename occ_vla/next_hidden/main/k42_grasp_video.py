@@ -8,7 +8,12 @@ CONDS = [("gt", "GT handle"), ("molmo", "Molmo point"), ("qwen3b", "Qwen-3B poin
 lab, k = sys.argv[1], int(sys.argv[2])
 P = {(r["mug_in"], r["state"]): r for r in json.load(open(f"{R}/grasp/dev/points.json"))["rows"]}[(lab, k)]
 vids, labels = [], []
+import os
 for c, name in CONDS:
+    if not os.path.exists(f"{R}/grasp_video/{c}/{lab}/state{k}_demo.npz"):   # no 3D point / failed run
+        ph_ = np.full((440, 384, 3), 255, np.uint8)
+        cv2.putText(ph_, name + ": no run", (6, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 0, 0), 1)
+        vids.append([ph_]); continue
     d = np.load(f"{R}/grasp_video/{c}/{lab}/state{k}_demo.npz")
     fr = list(d["image"]) + [d["final_image"]]
     ph = json.load(open(f"{R}/grasp_video/{c}/{lab}/state{k}.json"))["summary"]["phases"]
