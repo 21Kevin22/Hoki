@@ -217,6 +217,8 @@ def main():
     ap.add_argument("--around-rot-tol", type=float, default=0.05, help="PREREG (41) rev 2: rot_tol of open:around_door")
     ap.add_argument("--dart-skip", default="", help="PREREG (41): comma list of phases without DART noise")
     ap.add_argument("--tag", default="", help="PREREG (41): output name suffix, state<k><tag>_*")
+    ap.add_argument("--bar-override", default=None, help="(42) add. 7 item 5 (T1-grasp): world point 'x,y,z' used as bar0 (the "
+                    "door bar's position) instead of the simulator's; everything else unchanged")
     ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
@@ -253,6 +255,12 @@ def main():
     if not VISIBLE:
       hinge = d.xanchor[r.jid].copy()
       bar0 = d.geom_xpos[m.geom(BAR).id].copy()
+      ph["bar0_true"] = bar0.round(4).tolist()
+      if args.bar_override:                            # (42) add. 7 item 5: the pointed handle, lifted to 3D
+          bar0 = np.array([float(x) for x in args.bar_override.split(",")])
+          assert bar0.shape == (3,) and np.all(np.isfinite(bar0)), args.bar_override
+          ph["bar0_used"] = bar0.round(4).tolist()
+          ph["bar0_err_m"] = round(float(np.linalg.norm(bar0 - np.array(ph["bar0_true"]))), 4)
       ph["pre_bar"] = r.goto(bar0 + V([0, -0.10, 0]), OPEN, "open:pre", R_fwd, max_steps=200)
       ph["at_bar"] = r.goto(bar0 + V([0, args.bar_dy, 0]), OPEN, "open:insert", R_fwd, max_steps=80)
       r.hold(CLOSE, 15, "open:pinch")

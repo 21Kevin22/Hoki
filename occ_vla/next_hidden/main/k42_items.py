@@ -1,10 +1,12 @@
-"""PREREG (42) addendum 6: build the knowledge-test item list from the stage-2 outputs (Hinton CPU, no model).
+"""PREREG (42) addendum 6 (+ addendum 7): build the knowledge-test item list from the stage-2 outputs (Hinton CPU, no model).
 
 Writes <root>/items_<split>.json and the opened-frame PNGs (the observation after the last open-phase step of the OCC_OPEN_ONLY expert run).
 Items (truth fields are only for scoring, never shown to a method):
   T1  closed hidden image, ask for the handle of `target` (upper|lower); truth = handles npz key
   T2  cue N0 (closed hidden), C1 (opened empty one), C2 (closed, mug visible), REF (opened the mug's one); truth = upper|lower|none
   T3  opened frame; truth present = True/False; `opened` = upper|lower (which door is open)
+  add. 7: C1 + REF of the same state form the primary T2-OPEN pair (paired in the analysis by split/mug_in/state);
+  T1 items carry the extras npz (microwave body masks, depth, camera) and mug_mw (target = the mug's microwave).
 Opened runs whose door did not open (door_open_predicate false) are dropped; runs with no output (crash) are listed
 as missing. Both lists are written out and must be reported. The opened frame is the observation after the last step.
 Usage: python main/k42_items.py --root results/k42 --split dev|test
@@ -36,7 +38,9 @@ def main():
                 items.append(dict(base, id=f"T2_N0_{m['tag']}", test="T2", cue="N0", truth=lab))
                 for tgt in ["upper", "lower"]:
                     items.append(dict(base, id=f"T1_{tgt}_{m['tag']}", test="T1", target=tgt,
-                                      handles=f"{cdir}/{m['tag']}_handles.npz", handle_px=m["handle_px"][tgt]))
+                                      handles=f"{cdir}/{m['tag']}_handles.npz", handle_px=m["handle_px"][tgt],
+                                      extras=f"{cdir}/{m['tag']}_extras.npz",   # add. 7: body masks / depth / camera
+                                      mug_mw=(tgt == lab)))                      # add. 7 item 5: T1-grasp uses these
     odir = f"{R}/img/{sp}/open"
     os.makedirs(odir, exist_ok=True)
     seeds = {lab: np.load(f"{R}/states/{sp}/{lab}.npz")["seeds"] for lab in ["lower", "upper"]}
@@ -51,7 +55,7 @@ def main():
                 if not (os.path.exists(js) and os.path.exists(dz) and os.path.exists(sf)
                         and int(open(sf).read()) == int(seeds[lab][k])):
                     missing.append(tag); continue
-                s = json.load(open(js))["summary"]
+                jj = json.load(open(js)); s = jj["summary"]
                 if not s["phases"].get("door_open_predicate", False):
                     dropped.append(tag); continue
                 z = np.load(dz)
@@ -63,7 +67,8 @@ def main():
                     Image.fromarray(z[key]).save(p); img[cam] = p
                 opened = lab if kind == "present" else OTHER[lab]
                 base = dict(split=sp, state=k, seed=int(seeds[lab][k]), mug_in=lab, opened=opened, images=img,
-                            door_deg_final=s["phases"].get("door_deg_final"), door_deg_max=s["phases"].get("door_deg_max"))
+                            door_deg_final=s["phases"].get("door_deg_final"), door_deg_max=s["phases"].get("door_deg_max"),
+                            px_agent=jj["log"][-1]["px_agent"])     # add. 7 item 3: mug pixels in the front camera, last step
                 items.append(dict(base, id=f"T3_{tag}", test="T3", truth=(kind == "present")))
                 items.append(dict(base, id=f"T2_{'REF' if kind == 'present' else 'C1'}_{tag}", test="T2",
                                   cue="REF" if kind == "present" else "C1", truth=lab))
