@@ -276,8 +276,20 @@ def main():
       if not TWO_MW:    # x-based width: only meaningful for the original microwave_1 pose
           ph["entrance_width_m"], ph["opening_full_width_m"] = entrance_width(m, d)
 
+    # PREREG (42) addendum 6: OCC_OPEN_ONLY=1 stops after the open phase (the knowledge-test "opened" frames; OCC_MW may
+    # name the EMPTY microwave). Saves the log and the recorded 256 px frames only. Unset = the expert is unchanged.
+    if os.environ.get("OCC_OPEN_ONLY") == "1":
+        json.dump(dict(summary=dict(state=args.state, steps=len(r.log), phases=ph, open_only=True, mw=MW), log=r.log),
+                  open(os.path.join(out, f"state{args.state}{args.tag}.json"), "w"), indent=1)
+        if args.record:
+            np.savez_compressed(os.path.join(out, f"state{args.state}{args.tag}_demo.npz"),
+                                **{k: np.array(v) for k, v in r.rec.items()}, success=False)
+        print(json.dumps(dict(state=args.state, steps=len(r.log), open_only=True, mw=MW, phases=ph)), flush=True)
+        env.close()
+        return
+
     # ---- 2. take the mug out by its handle
-    hg = [g for g in r.mug_g if m.geom(g).name in (f"{OBJ}_g1", f"{OBJ}_g2", f"{OBJ}_g3")]
+    hg =[g for g in r.mug_g if m.geom(g).name in (f"{OBJ}_g1", f"{OBJ}_g2", f"{OBJ}_g3")]
     handle = np.mean([d.geom_xpos[g] for g in hg], axis=0)
     mug_c = d.body(f"{OBJ}_main").xpos.copy()
     ph["handle_world"] = handle.round(3).tolist(); ph["mug_world"] = mug_c.round(3).tolist()
