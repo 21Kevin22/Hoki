@@ -1,0 +1,23 @@
+{
+ "label": "upper",
+ "state": 6,
+ "cond": "gt",
+ "mw": "microwave_2",
+ "prompt": "take the yellow and white mug out of the upper microwave and put it on the plate",
+ "handover_t": 56,
+ "eef_diff_m": 1.1586615768722976e-09,
+ "finger_maxdiff_m": 7.577480309883811e-13,
+ "door_diff_deg": 9.584186793229462e-09,
+ "mug_diff_m": 6.938893903907228e-18,
+ "door_deg_at_handover": -0.06486769948828958,
+ "finger_qpos_at_handover": [
+  0.040050830209445526,
+  -0.03966716666686938
+ ],
+ "replay_ok": true,
+ "opened_ever": true,
+ "opened_t": 46,
+ "success": false,
+ "steps": 1000,
+ "door_deg_max_after": 84.17904019326996
+}

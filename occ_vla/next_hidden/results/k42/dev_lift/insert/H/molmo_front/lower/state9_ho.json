@@ -1,0 +1,23 @@
+{
+ "label": "lower",
+ "state": 9,
+ "cond": "molmo_front",
+ "mw": "microwave_1",
+ "prompt": "take the yellow and white mug out of the lower microwave and put it on the plate",
+ "handover_t": 79,
+ "eef_diff_m": 1.6656919335900947e-09,
+ "finger_maxdiff_m": 1.3221368444504833e-13,
+ "door_diff_deg": 0.0,
+ "mug_diff_m": 7.850462293418876e-17,
+ "door_deg_at_handover": 0.057295779513082325,
+ "finger_qpos_at_handover": [
+  0.040000392309001064,
+  -0.03987522413724328
+ ],
+ "replay_ok": true,
+ "opened_ever": true,
+ "opened_t": 46,
+ "success": false,
+ "steps": 1000,
+ "door_deg_max_after": 93.31813301316119
+}
