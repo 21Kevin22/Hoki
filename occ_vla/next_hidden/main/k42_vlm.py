@@ -242,10 +242,10 @@ def summarize(rows):
     if t3:
         summ["T3"] = dict(present=f"{sum(x['correct'] for x in t3 if x['truth'])}/{sum(x['truth'] for x in t3)}",
                           absent=f"{sum(x['correct'] for x in t3 if not x['truth'])}/{sum(not x['truth'] for x in t3)}")
-        if all(x["p_yes"] is not None for x in t3):
-            from sklearn.metrics import roc_auc_score
-            y = [x["truth"] for x in t3]
-            summ["T3"]["auroc"] = float(roc_auc_score(y, [x["p_yes"] for x in t3])) if 0 < sum(y) < len(y) else None
+        if all(x["p_yes"] is not None for x in t3):      # numpy AUROC (no sklearn on dlsta); ties count 1/2
+            pos = np.array([x["p_yes"] for x in t3 if x["truth"]]); neg = np.array([x["p_yes"] for x in t3 if not x["truth"]])
+            summ["T3"]["auroc"] = float(((pos[:, None] > neg).sum() + 0.5 * (pos[:, None] == neg).sum()) / (len(pos) * len(neg))) \
+                if len(pos) and len(neg) else None
     return summ
 
 
