@@ -265,7 +265,7 @@ def summarize(rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="results/k42")
-    ap.add_argument("--split", default="dev", choices=["dev", "test", "fresh"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "fresh", "h9"])
     ap.add_argument("--opt-probs", action="store_true", help="add. 8 item 3 (a): T2 only, answer = option word with the "
                     "largest first-token probability summed over the 3 orders; writes <model>_<v>_optprob.json")
     ap.add_argument("--final", action="store_true", help="required with --split test (prompts fixed in the prereg)")
@@ -281,7 +281,7 @@ def main():
     if a.opt_probs:
         a.tests = ["T2"]
         assert family(a.model) == "qwen", "option probabilities: Qwen only"
-    if a.split in ("test", "fresh"):     # fresh = add. 8 item 1, also scored once
+    if a.split in ("test", "fresh", "h9"):     # fresh = add. 8 item 1, h9 = add. 9 item 3: also scored once
         # scored ONCE: every variant's hash must be in PREREG_main.md; existing outputs are never overwritten
         if not a.final:
             raise SystemExit("test: --final (prompts fixed in the prereg)")

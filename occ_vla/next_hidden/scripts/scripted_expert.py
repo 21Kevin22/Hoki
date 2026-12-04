@@ -264,6 +264,17 @@ def main():
       ph["pre_bar"] = r.goto(bar0 + V([0, -0.10, 0]), OPEN, "open:pre", R_fwd, max_steps=200)
       ph["at_bar"] = r.goto(bar0 + V([0, args.bar_dy, 0]), OPEN, "open:insert", R_fwd, max_steps=80)
       r.hold(CLOSE, 15, "open:pinch")
+      # PREREG (42) addendum 9 item 4 (H-): OCC_STOP_AT_PINCH=1 stops right after the 15 hold(CLOSE) steps and saves the
+      # executed actions for the (40)-style hand-over replay (main/k42_handover.py). Unset = the expert is unchanged.
+      if os.environ.get("OCC_STOP_AT_PINCH") == "1":
+          L = r.log
+          json.dump(dict(summary=dict(state=args.state, steps=len(L), phases=ph, stop_at_pinch=True, mw=MW), log=L),
+                    open(os.path.join(out, f"state{args.state}{args.tag}.json"), "w"), indent=1)
+          np.savez_compressed(os.path.join(out, f"state{args.state}{args.tag}_traj.npz"), states=np.array(r.traj_states),
+                              actions=np.array(r.traj_actions), phases=np.array([e["phase"] for e in L]))
+          print(json.dumps(dict(state=args.state, steps=len(L), stop_at_pinch=True, mw=MW, phases=ph)), flush=True)
+          env.close()
+          return
       for th in np.radians(np.linspace(3, args.door_target_deg, args.arc_n)):
           Rz = rot("z", -th)
           tgt = hinge + Rz @ (bar0 + V([0, args.bar_dy, 0]) - hinge)
