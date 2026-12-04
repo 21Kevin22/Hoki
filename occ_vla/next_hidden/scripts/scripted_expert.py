@@ -261,8 +261,20 @@ def main():
           assert bar0.shape == (3,) and np.all(np.isfinite(bar0)), args.bar_override
           ph["bar0_used"] = bar0.round(4).tolist()
           ph["bar0_err_m"] = round(float(np.linalg.norm(bar0 - np.array(ph["bar0_true"]))), 4)
+      def _stop_here(where):   # (42) dev-only (2026-12-04): OCC_STOP_AT=pre|insert = hand over before the pinch (gripper open)
+          L = r.log
+          json.dump(dict(summary=dict(state=args.state, steps=len(L), phases=ph, stop_at=where, mw=MW), log=L),
+                    open(os.path.join(out, f"state{args.state}{args.tag}.json"), "w"), indent=1)
+          np.savez_compressed(os.path.join(out, f"state{args.state}{args.tag}_traj.npz"), states=np.array(r.traj_states),
+                              actions=np.array(r.traj_actions), phases=np.array([e["phase"] for e in L]))
+          print(json.dumps(dict(state=args.state, steps=len(L), stop_at=where, mw=MW, phases=ph)), flush=True)
+          env.close()
       ph["pre_bar"] = r.goto(bar0 + V([0, -0.10, 0]), OPEN, "open:pre", R_fwd, max_steps=200)
+      if os.environ.get("OCC_STOP_AT") == "pre":
+          _stop_here("pre"); return
       ph["at_bar"] = r.goto(bar0 + V([0, args.bar_dy, 0]), OPEN, "open:insert", R_fwd, max_steps=80)
+      if os.environ.get("OCC_STOP_AT") == "insert":
+          _stop_here("insert"); return
       r.hold(CLOSE, 15, "open:pinch")
       # PREREG (42) addendum 9 item 4 (H-): OCC_STOP_AT_PINCH=1 stops right after the 15 hold(CLOSE) steps and saves the
       # executed actions for the (40)-style hand-over replay (main/k42_handover.py). Unset = the expert is unchanged.
