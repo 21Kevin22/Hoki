@@ -190,6 +190,19 @@ class Qwen:
         # little; reported, not used to drop items
         return txt, (1.0 / (1.0 + math.exp(ln - ly)), math.exp(ly) + math.exp(ln))
 
+    def first_token_probs(self, imgs, text, words):
+        """add. 8 item 3 (a): P(first generated token = w) for each option word (case variants summed), raw logits."""
+        tok = self.proc.tokenizer
+        inp = self._inp(imgs, text)
+        with self.torch.no_grad():
+            lp = self.torch.log_softmax(self.model(**inp).logits[0, -1].float(), -1)
+        out = {}
+        for w in words:
+            ids = [tok.encode(v, add_special_tokens=False) for v in (w, w.capitalize())]
+            assert all(len(i) == 1 for i in ids), (w, ids)
+            out[w] = float(self.torch.logsumexp(lp[[i[0] for i in ids]], 0).exp())
+        return out
+
 
 class Molmo:
     def __init__(self, key):
@@ -252,7 +265,9 @@ def summarize(rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="results/k42")
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "fresh"])
+    ap.add_argument("--opt-probs", action="store_true", help="add. 8 item 3 (a): T2 only, answer = option word with the "
+                    "largest first-token probability summed over the 3 orders; writes <model>_<v>_optprob.json")
     ap.add_argument("--final", action="store_true", help="required with --split test (prompts fixed in the prereg)")
     ap.add_argument("--variants", nargs="+", default=list(PROMPTS))
     ap.add_argument("--tests", nargs="+", default=["T1", "T2", "T3"])
@@ -262,7 +277,11 @@ def main():
     if a.hash:
         print(json.dumps({v: prompt_hash(v) for v in a.variants})); return
     out_dir = f"{a.root}/vlm/{a.split}"
-    if a.split == "test":
+    suffix = "_optprob" if a.opt_probs else ""
+    if a.opt_probs:
+        a.tests = ["T2"]
+        assert family(a.model) == "qwen", "option probabilities: Qwen only"
+    if a.split in ("test", "fresh"):     # fresh = add. 8 item 1, also scored once
         # scored ONCE: every variant's hash must be in PREREG_main.md; existing outputs are never overwritten
         if not a.final:
             raise SystemExit("test: --final (prompts fixed in the prereg)")
@@ -270,7 +289,7 @@ def main():
         miss = [v for v in a.variants if prompt_hash(v) not in pre]
         if miss:
             raise SystemExit(f"prompt hashes of {miss} are not in PREREG_main.md: append them before test scoring")
-        done = [v for v in a.variants if os.path.exists(f"{out_dir}/{a.model}_{v}.json")]
+        done = [v for v in a.variants if os.path.exists(f"{out_dir}/{a.model}_{v}{suffix}.json")]
         if done:
             raise SystemExit(f"test already scored for {a.model} {done}; not overwriting")
     fam = family(a.model)
@@ -289,6 +308,15 @@ def main():
                 mask = np.load(it["handles"])[it["target"]]
                 r.update(raw=txt, target=it["target"], mug_mw=it.get("mug_mw"), handle_px=it["handle_px"],
                          point_256=list(pt) if pt else None, parse=kind, **point_metrics(pt, mask))
+            elif it["test"] == "T2" and a.opt_probs:
+                tot = collections.Counter()
+                per = []
+                for order in ORDERS:
+                    pr = M.first_token_probs(two, fill(P["T2"], fam, opts=opts_text(order)), ["upper", "lower", "none"])
+                    per.append(pr); tot.update(pr)
+                ans = max(["upper", "lower", "none"], key=lambda w: tot[w])
+                r.update(probs=per, prob_sum=dict(tot), cue=it["cue"], truth=it["truth"], answer=ans, answers=[ans] * 3,
+                         correct=ans == it["truth"])
             elif it["test"] == "T2":
                 raws, answers = [], []
                 for order in ORDERS:
@@ -305,7 +333,7 @@ def main():
             rows.append(r)
         summ = summarize(rows)
         json.dump(dict(summary=summ, prompt_hash=prompt_hash(v), rows=rows, secs=time.time() - t0, model_id=MODELS[a.model],
-                       rev=REVS[a.model], family=fam), open(f"{out_dir}/{a.model}_{v}.json", "w"), indent=1, default=float)
+                       rev=REVS[a.model], family=fam), open(f"{out_dir}/{a.model}_{v}{suffix}.json", "w"), indent=1, default=float)
         print(a.model, v, json.dumps(summ, default=float), flush=True)
 
 

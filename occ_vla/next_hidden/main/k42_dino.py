@@ -31,9 +31,9 @@ def main():
     ap.add_argument("--split", default="dev", choices=["dev", "test"])
     ap.add_argument("--calib", action="store_true")
     ap.add_argument("--final", action="store_true")
-    ap.add_argument("--task", default="T3", choices=["T1", "T3"])
+    ap.add_argument("--task", default="T3", choices=["T1", "T1nomask", "T3"])
     a = ap.parse_args()
-    if a.task == "T1":
+    if a.task in ("T1", "T1nomask"):
         return run_t1(a)
     cfg = json.load(open(f"{a.root}/dino_config.json"))      # {"rect": {"upper": [x1,y1,x2,y2], "lower": [...]}, "threshold": t}
     h = hashlib.sha256(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:16]
@@ -96,7 +96,8 @@ def run_t1(a):
     from transformers import AutoProcessor, AutoModelForZeroShotObjectDetection
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from k42_vlm import point_metrics
-    fn = f"{a.root}/dino/{a.split}/t1_handle.json"
+    nomask = a.task == "T1nomask"    # add. 8 item 3 (b): no body pixels; the two best boxes, higher one = upper
+    fn = f"{a.root}/dino/{a.split}/t1_handle{'_nomask' if nomask else ''}.json"
     if a.split == "test" and os.path.exists(fn):
         raise SystemExit("test T1 already scored; not overwriting")
     proc = AutoProcessor.from_pretrained(MODEL_ID, revision=MODEL_REV)
@@ -109,17 +110,30 @@ def run_t1(a):
             out = model(**inp)
         res = proc.post_process_grounded_object_detection(out, inp.input_ids, threshold=0.0, text_threshold=0.0,
                                                           target_sizes=[img.size[::-1]])[0]
-        body = np.load(it["extras"])[f"mw_{it['target']}"]
         best, pt = -1.0, None
-        for sc, b in zip(res["scores"].tolist(), res["boxes"].tolist()):
-            cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-            xi, yi = int(round(cx)), int(round(cy))
-            if 0 <= xi < SRC and 0 <= yi < SRC and body[yi, xi] and sc > best:
-                best, pt = sc, (cx, cy)
+        cand = sorted(zip(res["scores"].tolist(), res["boxes"].tolist()), key=lambda x: -x[0])
+        if nomask:
+            two = []
+            for sc, b in cand:          # best two boxes whose centres are > 10 px apart (no duplicates of one handle)
+                c = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+                if all(np.hypot(c[0] - d[0], c[1] - d[1]) > 10 for _, d in two):
+                    two.append((sc, c))
+                if len(two) == 2:
+                    break
+            if len(two) == 2:
+                two.sort(key=lambda x: x[1][1])          # smaller y = higher in the image = upper
+                best, pt = two[0 if it["target"] == "upper" else 1]
+        else:
+            body = np.load(it["extras"])[f"mw_{it['target']}"]
+            for sc, b in cand:
+                cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+                xi, yi = int(round(cx)), int(round(cy))
+                if 0 <= xi < SRC and 0 <= yi < SRC and body[yi, xi] and sc > best:
+                    best, pt = sc, (cx, cy)
         mask = np.load(it["handles"])[it["target"]]
         rows.append(dict(id=it["id"], test="T1", target=it["target"], mug_in=it["mug_in"], state=it["state"],
                          mug_mw=it.get("mug_mw"), handle_px=it["handle_px"], score=best if pt else None,
-                         point_256=list(pt) if pt else None, parse="dino_box" if pt else "no_box_in_body",
+                         point_256=list(pt) if pt else None, parse=("dino_box" if pt else ("fewer_than_2_boxes" if nomask else "no_box_in_body")),
                          **point_metrics(pt, mask)))
     os.makedirs(os.path.dirname(fn), exist_ok=True)
     json.dump(dict(rows=rows, text=TEXT_T1, model=MODEL_ID, rev=MODEL_REV), open(fn, "w"), indent=1, default=float)

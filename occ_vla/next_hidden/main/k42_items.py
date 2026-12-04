@@ -21,12 +21,14 @@ OTHER = {"upper": "lower", "lower": "upper"}
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="results/k42")
-    ap.add_argument("--split", required=True, choices=["dev", "test"])
+    ap.add_argument("--split", required=True, choices=["dev", "test", "fresh"])   # fresh = add. 8 (hidden only)
     a = ap.parse_args()
     R, sp = a.root, a.split
     items, dropped = [], []
     cdir = f"{R}/img/{sp}/closed"
     for lab in ["lower", "upper", "visible"]:
+        if sp == "fresh" and lab == "visible":          # add. 8: no visible states in the fresh split
+            continue
         for m in json.load(open(f"{cdir}/meta_{lab}.json")):
             if m["variant"] != "closed":
                 continue

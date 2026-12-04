@@ -15,7 +15,8 @@ Usage: python main/k42_grasp.py points --split test --variant v1   (then results
 import argparse, json, os
 import numpy as np
 
-CONDS = ["qwen3b", "dino", "random"]
+CONDS = ["qwen3b", "dino", "random", "molmo"]     # molmo: add. 8 item 3 (c), descriptive (prompt v3)
+MOLMO_V = "v3"
 RAND_SEED = 4207
 
 
@@ -46,13 +47,16 @@ def main():
             items = [i for i in items if i["mug_in"] == "lower"][:a.n_dev // 2] + [i for i in items if i["mug_in"] == "upper"][:a.n_dev // 2]
         qw = {r["id"]: r for r in json.load(open(f"{a.root}/vlm/{a.split}/3b_{a.variant}.json"))["rows"]}
         dn = {r["id"]: r for r in json.load(open(f"{a.root}/dino/{a.split}/t1_handle.json"))["rows"]}
+        mf = f"{a.root}/vlm/{a.split}/molmo_{MOLMO_V}.json"
+        mo = {r["id"]: r for r in json.load(open(mf))["rows"]} if os.path.exists(mf) else None
         out, jobs = [], []
         for n, it in enumerate(items):
             ex = np.load(it["extras"])
             body = ex[f"mw_{it['target']}"]
             ys, xs = np.nonzero(body)
             j = np.random.default_rng([RAND_SEED, n]).integers(len(xs))
-            pts = dict(qwen3b=qw[it["id"]]["point_256"], dino=dn[it["id"]]["point_256"], random=[float(xs[j]), float(ys[j])])
+            pts = dict(qwen3b=qw[it["id"]]["point_256"], dino=dn[it["id"]]["point_256"], random=[float(xs[j]), float(ys[j])],
+                       molmo=mo[it["id"]]["point_256"] if mo else None)
             rec = dict(id=it["id"], mug_in=it["mug_in"], state=it["state"], seed=it["seed"], points=pts, world={})
             for c in CONDS:
                 w = to_world(pts[c], ex) if pts[c] else None
