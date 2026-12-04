@@ -283,7 +283,11 @@ def main():
                   open(os.path.join(out, f"state{args.state}{args.tag}.json"), "w"), indent=1)
         if args.record:
             np.savez_compressed(os.path.join(out, f"state{args.state}{args.tag}_demo.npz"),
-                                **{k: np.array(v) for k, v in r.rec.items()}, success=False)
+                                **{k: np.array(v) for k, v in r.rec.items()}, success=False,
+                                # the observation AFTER the last open-phase step (the recorder keeps the one before
+                                # each action, so rec[-1] is one step early); these are the knowledge-test frames
+                                final_image=r.obs["agentview_image"][::-1, ::-1].copy(),
+                                final_wrist_image=r.obs["robot0_eye_in_hand_image"][::-1, ::-1].copy())
         print(json.dumps(dict(state=args.state, steps=len(r.log), open_only=True, mw=MW, phases=ph)), flush=True)
         env.close()
         return

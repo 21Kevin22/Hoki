@@ -225,7 +225,8 @@ def main():
             np.savez_compressed(os.path.join(out, "init_states.npz"), states=np.array(kept), seeds=np.array([x["seed"] for x in checks if x["pass"]]))   # PREREG (35): save as we go
             for cam in CAMS:
                 Image.fromarray(obs[f"{cam}_image"][::-1, ::-1]).save(os.path.join(out, "images", f"state{k:02d}_{cam}.png"))
-    np.savez_compressed(os.path.join(out, "init_states.npz"), states=np.array(kept))
+    np.savez_compressed(os.path.join(out, "init_states.npz"), states=np.array(kept),
+                        seeds=np.array([x["seed"] for x in checks if x["pass"]]))   # keep seeds (PREREG (42) addendum 6)
     json.dump(dict(bddl=os.path.basename(BDDL), kept=len(kept), tried=len(checks), render="egl", checks=checks),
               open(os.path.join(out, "init_checks.json"), "w"), indent=1)
     print(f"kept {len(kept)} / tried {len(checks)}", flush=True)
