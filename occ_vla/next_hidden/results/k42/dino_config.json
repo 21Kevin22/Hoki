@@ -1,0 +1,19 @@
+{
+ "rect": {
+  "upper": [
+   0,
+   25,
+   50,
+   166
+  ],
+  "lower": [
+   0,
+   85,
+   58,
+   217
+  ]
+ },
+ "threshold": 0.05460274964570999,
+ "rect_rule": "union bbox of the microwave body pixels over the 20 dev hidden closed images (extras)",
+ "threshold_rule": "max dev balanced accuracy over the exact dev scores, ties -> lower (same as k42_analyze.best_threshold)"
+}
