@@ -12,7 +12,7 @@ g1() {  # split label state cond xyz
   out=$O/grasp/$sp/$c/$lab; mkdir -p $out; [ -f $out/state$k.done ] && return 0
   OCC_MW=$mw python scripts/scripted_expert.py --init $O/states/$sp/$lab.npz --state $k --place gentle --bar-dy $bd \
     --stall-window 4 --around-rot-tol 1.0 --limit --save-every 1000 --res 256 --stall-exit --stall-phases open:retreat \
-    --bar-override $xyz --out $out > $O/logs/grasp_${sp}_${c}_${lab}_s$k.log 2>&1 && touch $out/state$k.done
+    --bar-override=$xyz --out $out > $O/logs/grasp_${sp}_${c}_${lab}_s$k.log 2>&1 && touch $out/state$k.done
   return 0
 }
 export -f g1
