@@ -112,44 +112,49 @@ def main():
 
     # ---- 3. T3 ----------------------------------------------------------------------------------
     q = {r["id"]: r for r in load("T3") if r["test"] == "T3"}
-    dfile = f"{R}/dino/{sp}/{'calib' if sp == 'dev' else 'scores'}.json"
-    dn = {r["id"]: r for r in json.load(open(dfile))["rows"]}
-    ids = sorted(set(q) & set(dn))
-    y = np.array([q[i]["truth"] for i in ids]); sq = np.array([q[i]["p_yes"] for i in ids], float); sd = np.array([dn[i]["score"] for i in ids], float)
-    st = [(q[i]["mug_in"], q[i]["state"]) for i in ids]
-    groups = collections.defaultdict(list)
-    for j, s in enumerate(st):
-        groups[s].append(j)
-    gk = list(groups)
-    diffs = []
-    for _ in range(B):
-        idx = np.concatenate([groups[gk[g]] for g in rng.integers(len(gk), size=len(gk))])
-        diffs.append(auroc(y[idx], sd[idx]) - auroc(y[idx], sq[idx]))
-    diffs = np.array(diffs); diffs = diffs[np.isfinite(diffs)]
-    lo, hi = np.percentile(diffs, [2.5, 97.5])
-    p_auc = min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean()))
-    if sp == "dev":
-        thr_q, _ = best_threshold(y, sq); thr_d, _ = best_threshold(y, sd)
+    p_auc = None
+    if any(r.get("p_yes") is None for r in q.values()):    # Molmo (descriptive): no p(yes) -> no AUROC / thresholds
+        out["T3"] = "skipped: no p_yes for this model"
     else:
-        dev = json.load(open(f"{R}/analysis_dev_{a.model}.json"))["T3"]
-        thr_q, thr_d = dev["thr_qwen"], dev["thr_dino"]
-    cq, cd = (sq >= thr_q) == y, (sd >= thr_d) == y
-    px = np.array([q[i].get("px_agent") or 0 for i in ids])
-    terc = {}
-    pres = np.nonzero(y)[0]
-    if len(pres) >= 3:
-        cuts = np.percentile(px[pres], [100 / 3, 200 / 3])
-        for name, m in [("low", px[pres] <= cuts[0]), ("mid", (px[pres] > cuts[0]) & (px[pres] <= cuts[1])), ("high", px[pres] > cuts[1])]:
-            jj = pres[m]
-            terc[name] = dict(n=len(jj), px_range=[int(px[jj].min()), int(px[jj].max())] if len(jj) else None,
-                              qwen_hit=int(cq[jj].sum()), dino_hit=int(cd[jj].sum()))
-    out["T3"] = dict(n=len(ids), present=int(y.sum()), auroc_qwen=auroc(y, sq), auroc_dino=auroc(y, sd),
-                     auroc_diff_dino_minus_qwen=auroc(y, sd) - auroc(y, sq), diff_ci95=[float(lo), float(hi)], diff_p_two_sided=p_auc,
-                     switch_to_dino=bool(lo > 0), thr_qwen=float(thr_q), thr_dino=float(thr_d),
-                     bal_acc_qwen=float((cq[y].mean() + cq[~y].mean()) / 2), bal_acc_dino=float((cd[y].mean() + cd[~y].mean()) / 2),
-                     mcnemar_at_thresholds=mcnemar(list(cq), list(cd)), present_by_px_tercile=terc,
-                     qwen_word_acc=dict(present=f"{sum(q[i]['correct'] for i in ids if q[i]['truth'])}/{int(y.sum())}",
-                                        absent=f"{sum(q[i]['correct'] for i in ids if not q[i]['truth'])}/{int((~y).sum())}"))
+        q = {r["id"]: r for r in load("T3") if r["test"] == "T3"}
+        dfile = f"{R}/dino/{sp}/{'calib' if sp == 'dev' else 'scores'}.json"
+        dn = {r["id"]: r for r in json.load(open(dfile))["rows"]}
+        ids = sorted(set(q) & set(dn))
+        y = np.array([q[i]["truth"] for i in ids]); sq = np.array([q[i]["p_yes"] for i in ids], float); sd = np.array([dn[i]["score"] for i in ids], float)
+        st = [(q[i]["mug_in"], q[i]["state"]) for i in ids]
+        groups = collections.defaultdict(list)
+        for j, s in enumerate(st):
+            groups[s].append(j)
+        gk = list(groups)
+        diffs = []
+        for _ in range(B):
+            idx = np.concatenate([groups[gk[g]] for g in rng.integers(len(gk), size=len(gk))])
+            diffs.append(auroc(y[idx], sd[idx]) - auroc(y[idx], sq[idx]))
+        diffs = np.array(diffs); diffs = diffs[np.isfinite(diffs)]
+        lo, hi = np.percentile(diffs, [2.5, 97.5])
+        p_auc = min(1.0, 2 * min((diffs <= 0).mean(), (diffs >= 0).mean()))
+        if sp == "dev":
+            thr_q, _ = best_threshold(y, sq); thr_d, _ = best_threshold(y, sd)
+        else:
+            dev = json.load(open(f"{R}/analysis_dev_{a.model}.json"))["T3"]
+            thr_q, thr_d = dev["thr_qwen"], dev["thr_dino"]
+        cq, cd = (sq >= thr_q) == y, (sd >= thr_d) == y
+        px = np.array([q[i].get("px_agent") or 0 for i in ids])
+        terc = {}
+        pres = np.nonzero(y)[0]
+        if len(pres) >= 3:
+            cuts = np.percentile(px[pres], [100 / 3, 200 / 3])
+            for name, m in [("low", px[pres] <= cuts[0]), ("mid", (px[pres] > cuts[0]) & (px[pres] <= cuts[1])), ("high", px[pres] > cuts[1])]:
+                jj = pres[m]
+                terc[name] = dict(n=len(jj), px_range=[int(px[jj].min()), int(px[jj].max())] if len(jj) else None,
+                                  qwen_hit=int(cq[jj].sum()), dino_hit=int(cd[jj].sum()))
+        out["T3"] = dict(n=len(ids), present=int(y.sum()), auroc_qwen=auroc(y, sq), auroc_dino=auroc(y, sd),
+                         auroc_diff_dino_minus_qwen=auroc(y, sd) - auroc(y, sq), diff_ci95=[float(lo), float(hi)], diff_p_two_sided=p_auc,
+                         switch_to_dino=bool(lo > 0), thr_qwen=float(thr_q), thr_dino=float(thr_d),
+                         bal_acc_qwen=float((cq[y].mean() + cq[~y].mean()) / 2), bal_acc_dino=float((cd[y].mean() + cd[~y].mean()) / 2),
+                         mcnemar_at_thresholds=mcnemar(list(cq), list(cd)), present_by_px_tercile=terc,
+                         qwen_word_acc=dict(present=f"{sum(q[i]['correct'] for i in ids if q[i]['truth'])}/{int(y.sum())}",
+                                            absent=f"{sum(q[i]['correct'] for i in ids if not q[i]['truth'])}/{int((~y).sum())}"))
 
     # ---- 4. T1 ----------------------------------------------------------------------------------
     t1 = [r for r in load("T1") if r["test"] == "T1" and r["hit"] is not None]
@@ -183,7 +188,8 @@ def main():
     ps = {}
     if "C2" in t2s:
         ps["C2"] = t2s["C2"]["binom_p_one_sided_vs_1/3"]
-    ps["T3_auroc_diff"] = p_auc
+    if p_auc is not None:
+        ps["T3_auroc_diff"] = p_auc
     gf = f"{R}/grasp/{sp}/summary.json"
     if os.path.exists(gf):
         g = json.load(open(gf))

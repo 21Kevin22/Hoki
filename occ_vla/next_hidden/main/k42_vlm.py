@@ -183,7 +183,9 @@ class Qwen:
         # raw logits of the first generated token (not `scores`: those carry the repetition penalty of the generation config)
         lp = self.torch.log_softmax(o.logits[0][0].float(), -1)
         ly = self.torch.logsumexp(lp[self.yn["yes"]], 0).item(); ln = self.torch.logsumexp(lp[self.yn["no"]], 0).item()
-        return txt, 1.0 / (1.0 + math.exp(ln - ly))
+        # yn_mass = P(yes) + P(no): if small, the first token was something else (" yes", "The", ...) and p(yes) means
+        # little; reported, not used to drop items
+        return txt, (1.0 / (1.0 + math.exp(ln - ly)), math.exp(ly) + math.exp(ln))
 
 
 class Molmo:
@@ -292,9 +294,10 @@ def main():
                 ans = majority(answers)
                 r.update(raw=raws, answers=answers, cue=it["cue"], truth=it["truth"], answer=ans, correct=ans == it["truth"])
             else:
-                txt, py = M.ask(two, fill(P["T3"], fam, opened=it["opened"]), 8, want_pyes=fam == "qwen")
+                txt, pr = M.ask(two, fill(P["T3"], fam, opened=it["opened"]), 8, want_pyes=fam == "qwen")
+                py, yn_mass = pr if pr else (None, None)
                 ans = first_word(txt, ["yes", "no"])
-                r.update(raw=txt, opened=it["opened"], truth=it["truth"], answer=ans, p_yes=py, px_agent=it.get("px_agent"),
+                r.update(raw=txt, opened=it["opened"], truth=it["truth"], answer=ans, p_yes=py, yn_mass=yn_mass, px_agent=it.get("px_agent"),
                          correct=ans != "invalid" and (ans == "yes") == it["truth"])
             rows.append(r)
         summ = summarize(rows)
