@@ -138,17 +138,20 @@ def majority(ans):
 
 
 def point_metrics(pt, mask):
-    """pt in 256 px (x, y); mask = handle pixels (256x256). Distance to the nearest handle pixel and the hits."""
-    from scipy.ndimage import binary_dilation, distance_transform_edt
-    if pt is None or not mask.any():
-        return dict(dist=None, hit=None if not mask.any() else False, **{f"hit{int(f*100)}": None if not mask.any() else False for f in HIT_FRACS})
+    """pt in 256 px (x, y); mask = handle pixels (256x256). Distance to the nearest handle pixel and the hits.
+    numpy only (dlsta's venv has no scipy). `hit` (add. 6) = the rounded point lies in the mask dilated by a disk of
+    radius r = round(2 % * 256), i.e. some handle pixel is within r of the rounded point (same as binary_dilation)."""
+    if not mask.any():
+        return dict(dist=None, hit=None, **{f"hit{int(f*100)}": None for f in HIT_FRACS})
+    if pt is None:
+        return dict(dist=None, hit=False, **{f"hit{int(f*100)}": False for f in HIT_FRACS})
     x, y = pt
     ys, xs = np.nonzero(mask)
     dist = float(np.sqrt((xs - x) ** 2 + (ys - y) ** 2).min())
     xi, yi = int(round(x)), int(round(y))
-    r = max(1, round(DIL * SRC)); yy, xx = np.mgrid[-r:r + 1, -r:r + 1]
+    r = max(1, round(DIL * SRC))
     inside = 0 <= xi < SRC and 0 <= yi < SRC
-    hit = inside and bool(binary_dilation(mask, structure=(xx ** 2 + yy ** 2) <= r * r)[yi, xi])
+    hit = inside and bool((((xs - xi) ** 2 + (ys - yi) ** 2) <= r * r).any())
     return dict(dist=dist, hit=hit, **{f"hit{int(f*100)}": dist <= f * SRC for f in HIT_FRACS})
 
 
