@@ -38,7 +38,7 @@ Kevin の承認を得たら、1 本も回していないことを確かめて PR
 - 追記 11（取り出し）・追記 12（つまむまで）の DAgger の手本を、**工程ごとの指示文**でも付け直す（台本の段の名前から機械的に決める）：
   - `open the <lower|upper> microwave` / `open the drawer`（open:* の段）
   - `take the yellow and white mug out of the <loc>`（take:* の段）
-  - `put the yellow and white mug on the plate`（place:* の段）
+  - `place the mug you are holding on the plate`（place:* の段。PREREG の追記 13 の補足で変更、AMBIG と重なるため）
   - 全体の指示文（場所入り）も今まで通り残す（両方で学習）。
 - **「移る」の手本**を足す：マグが入っていない入れ物を台本が開けた後、別の入れ物を開けて取り出す手本（開けた後の姿勢から次の入れ物へ）。
 - 本数・比率はデータを作った後、学習の前に固定する。train-auditor が見る。学習は 1 本（main44）、追記 12 の設定のまま。
