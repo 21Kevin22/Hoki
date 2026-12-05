@@ -1,0 +1,312 @@
+{
+ "n": 20,
+ "env_done": 18,
+ "not_opened": 0,
+ "by_label": {
+  "lower": 8,
+  "upper": 10
+ },
+ "gate_pass": true,
+ "rows": [
+  {
+   "label": "lower",
+   "state": 0,
+   "replay_ok": true,
+   "opened_t": 36,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 974,
+   "door_deg_at_start": 74.5
+  },
+  {
+   "label": "lower",
+   "state": 1,
+   "replay_ok": true,
+   "opened_t": 38,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 1156,
+   "door_deg_at_start": 76.3
+  },
+  {
+   "label": "lower",
+   "state": 2,
+   "replay_ok": true,
+   "opened_t": 37,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 967,
+   "door_deg_at_start": 76.0
+  },
+  {
+   "label": "lower",
+   "state": 3,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 929,
+   "door_deg_at_start": 75.3
+  },
+  {
+   "label": "lower",
+   "state": 4,
+   "replay_ok": true,
+   "opened_t": 37,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 1163,
+   "door_deg_at_start": 76.2
+  },
+  {
+   "label": "lower",
+   "state": 5,
+   "replay_ok": true,
+   "opened_t": 36,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 935,
+   "door_deg_at_start": 74.9
+  },
+  {
+   "label": "lower",
+   "state": 6,
+   "replay_ok": true,
+   "opened_t": 36,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 1155,
+   "door_deg_at_start": 74.8
+  },
+  {
+   "label": "lower",
+   "state": 7,
+   "replay_ok": true,
+   "opened_t": 37,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": false,
+   "success": false,
+   "steps": 1598,
+   "door_deg_at_start": 75.8
+  },
+  {
+   "label": "lower",
+   "state": 8,
+   "replay_ok": true,
+   "opened_t": 37,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": false,
+   "success": false,
+   "steps": 2847,
+   "door_deg_at_start": 75.1
+  },
+  {
+   "label": "lower",
+   "state": 9,
+   "replay_ok": true,
+   "opened_t": 36,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 931,
+   "door_deg_at_start": 76.5
+  },
+  {
+   "label": "upper",
+   "state": 0,
+   "replay_ok": true,
+   "opened_t": 33,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 929,
+   "door_deg_at_start": 76.6
+  },
+  {
+   "label": "upper",
+   "state": 1,
+   "replay_ok": true,
+   "opened_t": 33,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 1161,
+   "door_deg_at_start": 75.6
+  },
+  {
+   "label": "upper",
+   "state": 2,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 931,
+   "door_deg_at_start": 76.4
+  },
+  {
+   "label": "upper",
+   "state": 3,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 1359,
+   "door_deg_at_start": 74.6
+  },
+  {
+   "label": "upper",
+   "state": 4,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 933,
+   "door_deg_at_start": 74.6
+  },
+  {
+   "label": "upper",
+   "state": 5,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 1356,
+   "door_deg_at_start": 75.6
+  },
+  {
+   "label": "upper",
+   "state": 6,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 932,
+   "door_deg_at_start": 76.7
+  },
+  {
+   "label": "upper",
+   "state": 7,
+   "replay_ok": true,
+   "opened_t": 36,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 932,
+   "door_deg_at_start": 75.3
+  },
+  {
+   "label": "upper",
+   "state": 8,
+   "replay_ok": true,
+   "opened_t": 35,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 932,
+   "door_deg_at_start": 76.3
+  },
+  {
+   "label": "upper",
+   "state": 9,
+   "replay_ok": true,
+   "opened_t": 34,
+   "saved": [
+    0,
+    50,
+    150
+   ],
+   "env_done": true,
+   "success": true,
+   "steps": 932,
+   "door_deg_at_start": 75.5
+  }
+ ]
+}
