@@ -24,7 +24,7 @@ h1() {  # label state offset
     [ "$idx" -ge 0 ] || return 0
     out=$O/h11/FS/off$off/$lab; mkdir -p $out; { [ -f $out/state$k.done ] || [ -f $out/state$k.fail ]; } && return 0
     OCC_MW=$mw python scripts/scripted_expert.py --init $O/states/h11/$lab.npz --state $k --bar-dy $bd $FLAGS \
-      --from-state $ds --from-idx $idx --tag "" --record --out $out \
+      --from-state $ds --from-idx $idx --widen-deg 92 --tag "" --record --out $out \
       > $O/logs/h11_FS_off${off}_${lab}_s$k.log 2>&1 && touch $out/state$k.done || touch $out/state$k.fail
   fi
   return 0

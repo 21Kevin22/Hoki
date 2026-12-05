@@ -224,6 +224,7 @@ def main():
                     "Settle on --init[--state] (for the reference gripper pose), then load from_state[--from-idx], check the door "
                     "is open, release, retreat, go around the door (open:around_door) and run take + place. Off = unchanged")
     ap.add_argument("--from-idx", type=int, default=0)
+    ap.add_argument("--widen-deg", type=float, default=0.0, help="(42) add. 11 rev 1: with --from-state, push the door open to this angle before take (0 = off = unchanged)")
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
     states = np.load(args.init)["states"]
@@ -273,6 +274,24 @@ def main():
         edge = d.geom_xpos[m.geom(BAR).id].copy()
         l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
         r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150, rot_tol=args.around_rot_tol)
+        # (42) add. 11 rev 1 (2026-12-05): pi0.5 leaves the door at ~75 deg; its free edge then sticks ~5 cm into the
+        # opening and the hand hits the door (microwave_*_g17) during take:cross. Push the door from its INNER side
+        # (opening side) along an arc about the hinge to args.widen_deg (the scripted open reaches ~88 deg), then come
+        # back in front and continue with the unchanged take + place. Microwave frame throughout (L/W).
+        ph["door_deg_before_widen"] = round(float(np.degrees(-r.door())), 1)
+        if args.widen_deg > 0 and ph["door_deg_before_widen"] < args.widen_deg:
+            hl = L(d.xanchor[r.jid].copy()); rr, z_l = 0.20, hl[2]
+            u = lambda th: np.array([np.cos(th), -np.sin(th), 0.0]); n = lambda th: np.array([np.sin(th), np.cos(th), 0.0])
+            th0 = -r.door()
+            p = hl + rr * u(th0) + 0.05 * n(th0)
+            r.goto(W(np.array([p[0], L(r.eef())[1], z_l])), CLOSE, "open:widen_pre", R_fwd, max_steps=120)
+            r.goto(W(np.array([p[0], p[1], z_l])), CLOSE, "open:widen_pre", R_fwd, max_steps=80)
+            for th in np.radians(np.linspace(np.degrees(th0) + 2, args.widen_deg + 4, 12)):
+                q = hl + rr * u(th) + 0.03 * n(th); q[2] = z_l
+                r.goto(W(q), CLOSE, "open:widen", R_fwd, tol=0.01, max_steps=10, gain=0.8, rot_tol=0.2)
+            ph["door_deg_after_widen"] = round(float(np.degrees(-r.door())), 1)
+            l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
+            r.goto(W(l_), OPEN, "open:widen_back", R_fwd, max_steps=120)
         ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
 
     # ---- 1. open the door (PREREG (42) add. 2 item 5: skipped when the mug is visible on the table, OCC_VISIBLE=1)
