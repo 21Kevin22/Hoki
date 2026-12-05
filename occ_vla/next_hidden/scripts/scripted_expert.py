@@ -224,6 +224,9 @@ def main():
                     "Settle on --init[--state] (for the reference gripper pose), then load from_state[--from-idx], check the door "
                     "is open, release, retreat, go around the door (open:around_door) and run take + place. Off = unchanged")
     ap.add_argument("--from-idx", type=int, default=0)
+    ap.add_argument("--from-state-closed", action="store_true", help="(42) add. 12: with --from-state, the saved state is BEFORE the door "
+                    "opened (pi0.5 mid-reach). Check the door is NOT open, release, back off, go in front of the bar (recover:*), then run the "
+                    "unchanged open (pre/insert/pinch/arc from the current door angle) + take + place. Off = unchanged")
     ap.add_argument("--widen-deg", type=float, default=0.0, help="(42) add. 11 rev 1: with --from-state, push the door open to this angle before take (0 = off = unchanged)")
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
@@ -264,38 +267,48 @@ def main():
         ph["from_offset"] = int(fs["offsets"][args.from_idx]) if "offsets" in fs else None
         ph["door_deg_at_start"] = round(float(np.degrees(-r.door())), 1)
         ph["door_open_at_start"] = bool(eval_predicate_fn("open", env.env.object_states_dict[MW]))
-        if not ph["door_open_at_start"]:
+        if args.from_state_closed:     # (42) add. 12: recover from pi0.5's mid-reach pose, then the normal open block below
+            if ph["door_open_at_start"]:
+                summary = dict(state=args.state, steps=0, success=False, env_done=False, phases=ph, from_state_already_open=True)
+                json.dump(dict(summary=summary, log=[]), open(os.path.join(out, f"{stem}.json"), "w"), indent=1)
+                print(json.dumps(summary), flush=True); env.close(); return
+            r.hold(OPEN, 10, "recover:release")
+            r.goto(W(L(r.eef()) + np.array([0.0, -0.10, 0.0])), OPEN, "recover:back", r.grip_R(), max_steps=80)
+            b_ = L(d.geom_xpos[m.geom(BAR).id].copy())
+            ph["recover_front"] = r.goto(W(b_ + np.array([0.0, -0.20, 0.0])), OPEN, "recover:front", R_fwd, max_steps=200, rot_tol=0.1)
+        elif not ph["door_open_at_start"]:
             summary = dict(state=args.state, steps=0, success=False, env_done=False, phases=ph, from_state_not_open=True)
             json.dump(dict(summary=summary, log=[]), open(os.path.join(out, f"{stem}.json"), "w"), indent=1)
             print(json.dumps(summary), flush=True); env.close(); return
-        r.hold(OPEN, 10, "open:release")
-        Rz = rot("z", r.door())
-        r.goto(r.eef() + Rz @ V([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
-        edge = d.geom_xpos[m.geom(BAR).id].copy()
-        l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
-        r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150, rot_tol=args.around_rot_tol)
-        # (42) add. 11 rev 1 (2026-12-05): pi0.5 leaves the door at ~75 deg; its free edge then sticks ~5 cm into the
-        # opening and the hand hits the door (microwave_*_g17) during take:cross. Push the door from its INNER side
-        # (opening side) along an arc about the hinge to args.widen_deg (the scripted open reaches ~88 deg), then come
-        # back in front and continue with the unchanged take + place. Microwave frame throughout (L/W).
-        ph["door_deg_before_widen"] = round(float(np.degrees(-r.door())), 1)
-        if args.widen_deg > 0 and ph["door_deg_before_widen"] < args.widen_deg:
-            hl = L(d.xanchor[r.jid].copy()); rr, z_l = 0.20, hl[2]
-            u = lambda th: np.array([np.cos(th), -np.sin(th), 0.0]); n = lambda th: np.array([np.sin(th), np.cos(th), 0.0])
-            th0 = -r.door()
-            p = hl + rr * u(th0) + 0.05 * n(th0)
-            r.goto(W(np.array([p[0], L(r.eef())[1], z_l])), CLOSE, "open:widen_pre", R_fwd, max_steps=120)
-            r.goto(W(np.array([p[0], p[1], z_l])), CLOSE, "open:widen_pre", R_fwd, max_steps=80)
-            for th in np.radians(np.linspace(np.degrees(th0) + 2, args.widen_deg + 4, 12)):
-                q = hl + rr * u(th) + 0.03 * n(th); q[2] = z_l
-                r.goto(W(q), CLOSE, "open:widen", R_fwd, tol=0.01, max_steps=10, gain=0.8, rot_tol=0.2)
-            ph["door_deg_after_widen"] = round(float(np.degrees(-r.door())), 1)
+        if not args.from_state_closed:
+            r.hold(OPEN, 10, "open:release")
+            Rz = rot("z", r.door())
+            r.goto(r.eef() + Rz @ V([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
+            edge = d.geom_xpos[m.geom(BAR).id].copy()
             l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
-            r.goto(W(l_), OPEN, "open:widen_back", R_fwd, max_steps=120)
-        ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
+            r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150, rot_tol=args.around_rot_tol)
+            # (42) add. 11 rev 1 (2026-12-05): pi0.5 leaves the door at ~75 deg; its free edge then sticks ~5 cm into the
+            # opening and the hand hits the door (microwave_*_g17) during take:cross. Push the door from its INNER side
+            # (opening side) along an arc about the hinge to args.widen_deg (the scripted open reaches ~88 deg), then come
+            # back in front and continue with the unchanged take + place. Microwave frame throughout (L/W).
+            ph["door_deg_before_widen"] = round(float(np.degrees(-r.door())), 1)
+            if args.widen_deg > 0 and ph["door_deg_before_widen"] < args.widen_deg:
+                hl = L(d.xanchor[r.jid].copy()); rr, z_l = 0.20, hl[2]
+                u = lambda th: np.array([np.cos(th), -np.sin(th), 0.0]); n = lambda th: np.array([np.sin(th), np.cos(th), 0.0])
+                th0 = -r.door()
+                p = hl + rr * u(th0) + 0.05 * n(th0)
+                r.goto(W(np.array([p[0], L(r.eef())[1], z_l])), CLOSE, "open:widen_pre", R_fwd, max_steps=120)
+                r.goto(W(np.array([p[0], p[1], z_l])), CLOSE, "open:widen_pre", R_fwd, max_steps=80)
+                for th in np.radians(np.linspace(np.degrees(th0) + 2, args.widen_deg + 4, 12)):
+                    q = hl + rr * u(th) + 0.03 * n(th); q[2] = z_l
+                    r.goto(W(q), CLOSE, "open:widen", R_fwd, tol=0.01, max_steps=10, gain=0.8, rot_tol=0.2)
+                ph["door_deg_after_widen"] = round(float(np.degrees(-r.door())), 1)
+                l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
+                r.goto(W(l_), OPEN, "open:widen_back", R_fwd, max_steps=120)
+            ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
 
     # ---- 1. open the door (PREREG (42) add. 2 item 5: skipped when the mug is visible on the table, OCC_VISIBLE=1)
-    if not VISIBLE and not args.from_state:
+    if not VISIBLE and (not args.from_state or args.from_state_closed):
       hinge = d.xanchor[r.jid].copy()
       bar0 = d.geom_xpos[m.geom(BAR).id].copy()
       ph["bar0_true"] = bar0.round(4).tolist()
@@ -330,7 +343,9 @@ def main():
           print(json.dumps(dict(state=args.state, steps=len(L), stop_at_pinch=True, mw=MW, phases=ph)), flush=True)
           env.close()
           return
-      for th in np.radians(np.linspace(3, args.door_target_deg, args.arc_n)):
+      th_start = float(np.degrees(-r.door())) if args.from_state_closed else 0.0   # (42) add. 12: door may be ajar
+      ph["door_deg_before_arc"] = round(th_start, 1)
+      for th in np.radians(np.linspace(3, max(3.0, args.door_target_deg - th_start), args.arc_n)):
           Rz = rot("z", -th)
           tgt = hinge + Rz @ (bar0 + V([0, args.bar_dy, 0]) - hinge)
           r.goto(tgt, CLOSE, "open:arc", Rz @ R_fwd, tol=0.01, max_steps=8, gain=0.8, rot_tol=0.1)
