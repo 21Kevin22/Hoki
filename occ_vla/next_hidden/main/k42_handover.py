@@ -38,6 +38,9 @@ def main():
                          "prompt by SIM state (privileged; dev only): full until the door is open, then a take-out prompt "
                          "(A: 'take the yellow and white mug out of the <label> microwave', B: 'pick up the yellow and white mug') "
                          "until the mug is lifted >= 3 cm above its hand-over height, then 'put the yellow and white mug on the plate'")
+    ap.add_argument("--save-states", action="store_true",
+                    help="(42) add. 11: save the sim state at t_open, t_open+50, t_open+150 (not after the mug is lifted >= 3 cm) "
+                         "to <stem>_dstates.npz. Off = unchanged")
     a = ap.parse_args()
     assert TWO_MW and LOC[MW] == a.label, (MW, a.label)
     prompt = f"take the yellow and white mug out of the {a.label} microwave and put it on the plate"
@@ -88,6 +91,7 @@ def main():
     take = {"splitA": f"take the yellow and white mug out of the {a.label} microwave", "splitB": "pick up the yellow and white mug"}
     mug0 = d.qpos[mugq:mugq + 3].copy(); mug_disp_max, lifted_t, stage_t = 0.0, None, []
     cur = prompt
+    sv_st, sv_t, sv_off = [], [], []
     while t < a.max_steps:
         img = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]), 224, 224))
         wimg = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1]), 224, 224))
@@ -106,6 +110,12 @@ def main():
         mp = d.qpos[mugq:mugq + 3]; mug_disp_max = max(mug_disp_max, float(np.linalg.norm(mp - mug0)))
         if lifted_t is None and mp[2] - mug0[2] >= 0.03:
             lifted_t = t
+        if a.save_states and opened_t is not None and lifted_t is None and t - opened_t in (0, 50, 150):
+            sv_st.append(env.sim.get_state().flatten().copy()); sv_t.append(t); sv_off.append(t - opened_t)
+        if a.save_states and opened_t is not None and t - opened_t >= 150:
+            break      # nothing left to save; the rest of the rollout is not used in add. 11
+        if a.save_states and opened_t is None and t >= 400:
+            break      # add. 11: not open by step 400 of the policy -> this state is not used (counted)
         if a.prompt_mode != "full":
             new = (prompt if opened_t is None else take[a.prompt_mode] if lifted_t is None
                    else "put the yellow and white mug on the plate")
@@ -115,6 +125,11 @@ def main():
             break
     res.update(opened_ever=opened_t is not None, opened_t=opened_t, success=bool(done), steps=t, door_deg_max_after=door_max,
                prompt_mode=a.prompt_mode, prompt_switches=stage_t, mug_disp_max_m=mug_disp_max, mug_lifted_t=lifted_t)
+    if a.save_states:
+        res.update(saved_t=sv_t, saved_offsets=sv_off)
+        if sv_st:
+            np.savez_compressed(stem + "_dstates.npz", states=np.array(sv_st), t=np.array(sv_t), offsets=np.array(sv_off),
+                                init_state=a.state, label=a.label)
     import imageio
     imageio.mimwrite(stem + ".mp4", frames, fps=10)
     json.dump(res, open(stem + ".json", "w"), indent=1)

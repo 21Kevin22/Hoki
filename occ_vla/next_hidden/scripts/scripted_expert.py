@@ -220,6 +220,10 @@ def main():
     ap.add_argument("--bar-override", default=None, help="(42) add. 7 item 5 (T1-grasp): world point 'x,y,z' used as bar0 (the "
                     "door bar's position) instead of the simulator's; everything else unchanged")
     ap.add_argument("--record", action="store_true", help="PREREG (35): save LIBERO-format demo (256 images flipped like openpi, 8-d state, 7-d action)")
+    ap.add_argument("--from-state", default=None, help="(42) add. 11: npz of saved sim states (main/k42_handover.py --save-states). "
+                    "Settle on --init[--state] (for the reference gripper pose), then load from_state[--from-idx], check the door "
+                    "is open, release, retreat, go around the door (open:around_door) and run take + place. Off = unchanged")
+    ap.add_argument("--from-idx", type=int, default=0)
     args = ap.parse_args()
     out = args.out; os.makedirs(out, exist_ok=True)
     states = np.load(args.init)["states"]
@@ -250,9 +254,29 @@ def main():
     R_fwd = R_mw @ R_fwd
     ph["R_fwd_z"] = R_fwd[:, 2].round(2).tolist()
     ph["finger_axis"] = R_fwd[:, 1].round(2).tolist()
+    stem = f"state{args.state}" + (args.tag if args.from_state else "")
+    if args.from_state:      # (42) add. 11: start from a state after pi0.5 opened the door
+        fs = np.load(args.from_state)
+        r.obs = env.set_init_state(fs["states"][args.from_idx]); r.log = []; r.traj_states = []; r.traj_actions = []
+        r.rec = dict(image=[], wrist_image=[], state=[], actions=[]); r.frames = []; r.k = 0
+        ph["from_state"] = os.path.basename(args.from_state); ph["from_idx"] = args.from_idx
+        ph["from_offset"] = int(fs["offsets"][args.from_idx]) if "offsets" in fs else None
+        ph["door_deg_at_start"] = round(float(np.degrees(-r.door())), 1)
+        ph["door_open_at_start"] = bool(eval_predicate_fn("open", env.env.object_states_dict[MW]))
+        if not ph["door_open_at_start"]:
+            summary = dict(state=args.state, steps=0, success=False, env_done=False, phases=ph, from_state_not_open=True)
+            json.dump(dict(summary=summary, log=[]), open(os.path.join(out, f"{stem}.json"), "w"), indent=1)
+            print(json.dumps(summary), flush=True); env.close(); return
+        r.hold(OPEN, 10, "open:release")
+        Rz = rot("z", r.door())
+        r.goto(r.eef() + Rz @ V([0, -0.08, 0]), OPEN, "open:retreat", r.grip_R(), max_steps=60)
+        edge = d.geom_xpos[m.geom(BAR).id].copy()
+        l_ = L(r.eef()); l_[1] = L(edge)[1] - 0.12
+        r.goto(W(l_), OPEN, "open:around_door", R_fwd, max_steps=150, rot_tol=args.around_rot_tol)
+        ph["door_deg_final"] = round(float(np.degrees(-r.door())), 1)
 
     # ---- 1. open the door (PREREG (42) add. 2 item 5: skipped when the mug is visible on the table, OCC_VISIBLE=1)
-    if not VISIBLE:
+    if not VISIBLE and not args.from_state:
       hinge = d.xanchor[r.jid].copy()
       bar0 = d.geom_xpos[m.geom(BAR).id].copy()
       ph["bar0_true"] = bar0.round(4).tolist()
@@ -420,17 +444,17 @@ def main():
                    mug_microwave_contact_steps_while_taking=sum(e["mug_microwave_contacts"] > 0 for e in L
                                                                 if e["phase"].startswith("take:slide")),
                    robot_other_object_contact_steps=sum(e["robot_other_contacts"] > 0 for e in L), render="egl")
-    json.dump(dict(summary=summary, log=L), open(os.path.join(out, f"state{args.state}.json"), "w"), indent=1)
+    json.dump(dict(summary=summary, log=L), open(os.path.join(out, f"{stem}.json"), "w"), indent=1)
     # MuJoCo state after every step (replays are exact by set_state; re-executing actions is not, see RESULTS)
-    np.savez_compressed(os.path.join(out, f"state{args.state}_traj.npz"), states=np.array(r.traj_states),
+    np.savez_compressed(os.path.join(out, f"{stem}_traj.npz"), states=np.array(r.traj_states),
                         actions=np.array(r.traj_actions), phases=np.array([e["phase"] for e in L]),
                         door_deg=np.array([e["door_deg"] for e in L]))
     if hasattr(r, "_seen_through"):
-        Image.fromarray(r._seen_through).save(os.path.join(out, f"state{args.state}_visible_door_closed.png"))
+        Image.fromarray(r._seen_through).save(os.path.join(out, f"{stem}_visible_door_closed.png"))
     sel = r.frames[:: max(1, len(r.frames) // 8)][:8]
-    Image.fromarray(np.concatenate(sel, 0)).save(os.path.join(out, f"state{args.state}_frames.png"))
+    Image.fromarray(np.concatenate(sel, 0)).save(os.path.join(out, f"{stem}_frames.png"))
     if args.record:
-        np.savez_compressed(os.path.join(out, f"state{args.state}_demo.npz"), **{k: np.array(v) for k, v in r.rec.items()},
+        np.savez_compressed(os.path.join(out, f"{stem}_demo.npz"), **{k: np.array(v) for k, v in r.rec.items()},
                             success=success)
     print(json.dumps(summary), flush=True)
     env.close()
