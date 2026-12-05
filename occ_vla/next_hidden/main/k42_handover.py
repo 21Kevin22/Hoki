@@ -33,6 +33,11 @@ def main():
     ap.add_argument("--root", default=str(HERE / "results" / "k42" / "h9")); ap.add_argument("--split", default="h9")
     ap.add_argument("--out-tag", default="_ho")
     ap.add_argument("--replay-only", action="store_true", help="smoke: stop after the replay check (no policy)")
+    ap.add_argument("--prompt-mode", default="full", choices=["full", "splitA", "splitB"],
+                    help="(42) dev-only exploration (2026-12-05): full = the location prompt throughout (add. 9). split* switch the "
+                         "prompt by SIM state (privileged; dev only): full until the door is open, then a take-out prompt "
+                         "(A: 'take the yellow and white mug out of the <label> microwave', B: 'pick up the yellow and white mug') "
+                         "until the mug is lifted >= 3 cm above its hand-over height, then 'put the yellow and white mug on the plate'")
     a = ap.parse_args()
     assert TWO_MW and LOC[MW] == a.label, (MW, a.label)
     prompt = f"take the yellow and white mug out of the {a.label} microwave and put it on the plate"
@@ -80,6 +85,9 @@ def main():
         env.close(); raise SystemExit(f"no policy server at {a.host}:{a.port} (nothing written)")
     st = env.env.object_states_dict
     plan, frames, t, done, opened_t, door_max = [], [], 0, False, None, chk["door_deg_at_handover"]
+    take = {"splitA": f"take the yellow and white mug out of the {a.label} microwave", "splitB": "pick up the yellow and white mug"}
+    mug0 = d.qpos[mugq:mugq + 3].copy(); mug_disp_max, lifted_t, stage_t = 0.0, None, []
+    cur = prompt
     while t < a.max_steps:
         img = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]), 224, 224))
         wimg = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1]), 224, 224))
@@ -87,7 +95,7 @@ def main():
         if not plan:
             el = {"observation/image": img, "observation/wrist_image": wimg,
                   "observation/state": np.concatenate((obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"])),
-                  "prompt": prompt}
+                  "prompt": cur}
             chunk = client.infer(el)["actions"]
             plan = list(chunk[:REPLAN])
         obs, _, done, _ = env.step(np.asarray(plan.pop(0), float).tolist())
@@ -95,9 +103,18 @@ def main():
         door_max = max(door_max, float(np.degrees(-d.qpos[door])))
         if opened_t is None and eval_predicate_fn("open", st[MW]):
             opened_t = t
+        mp = d.qpos[mugq:mugq + 3]; mug_disp_max = max(mug_disp_max, float(np.linalg.norm(mp - mug0)))
+        if lifted_t is None and mp[2] - mug0[2] >= 0.03:
+            lifted_t = t
+        if a.prompt_mode != "full":
+            new = (prompt if opened_t is None else take[a.prompt_mode] if lifted_t is None
+                   else "put the yellow and white mug on the plate")
+            if new != cur:
+                cur = new; plan = []; stage_t.append((t, new))
         if done:
             break
-    res.update(opened_ever=opened_t is not None, opened_t=opened_t, success=bool(done), steps=t, door_deg_max_after=door_max)
+    res.update(opened_ever=opened_t is not None, opened_t=opened_t, success=bool(done), steps=t, door_deg_max_after=door_max,
+               prompt_mode=a.prompt_mode, prompt_switches=stage_t, mug_disp_max_m=mug_disp_max, mug_lifted_t=lifted_t)
     import imageio
     imageio.mimwrite(stem + ".mp4", frames, fps=10)
     json.dump(res, open(stem + ".json", "w"), indent=1)
