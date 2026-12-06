@@ -46,6 +46,9 @@ def main():
     ap.add_argument("--retry-tol", type=float, default=0.05)
     ap.add_argument("--reopen-deg", type=float, default=0.0, help="note 4 (R1): hinge/slide joints only, redo once if short of the reference by > this (deg; slide 0.05 m)")
     ap.add_argument("--place-align", action="store_true", help="note 6 (R2, USES TASK KNOWLEDGE: mug/plate): near the place, shift the hand target so mug-plate matches the reference")
+    ap.add_argument("--held-dist", type=float, default=0.08, help="note 7 (R2/R5 (d)): mug counts as held if within this of the hand (note 6 used 0.08)")
+    ap.add_argument("--seat", action="store_true", help="note 7 (R5, USES TASK KNOWLEDGE: mug/plate): before the last release, lower the held mug onto the plate")
+    ap.add_argument("--unstick", type=int, default=0, help="note 7 (R6): gripper-open tracking error > 5 cm for 15 steps -> open, rejoin the start of that open segment (max N times)")
     ap.add_argument("--final-retreat", action="store_true", help="note 4 (R3): after the last reference release, back off 8 cm along the approach axis, 4 cm up, settle 20")
     ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
     a = ap.parse_args()
@@ -150,7 +153,31 @@ def main():
     ph["place_align"] = a.place_align; n_align = 0; corr_max = 0.0
     corr = np.zeros(3); held_ok = None; frozen = False                  # (R2) note 6 correction 2
     errs = []; i = j + 1
+    ph["seat"] = a.seat; ph["unstick"] = a.unstick; ph["unsticks"] = []; n_far = 0; seated = False
     while i < len(RA):
+        if a.seat and not seated and i == last_rel:                       # (R5) seat the held mug before letting go
+            seated = True
+            mug_now, pl_now = d.body(f"{se.OBJ}_main").xpos.copy(), d.body(f"{se.PLATE}_main").xpos.copy()
+            dz0 = float(mug_now[2] - pl_now[2]); held = bool(np.linalg.norm(mug_now - r.eef()) < a.held_dist)
+            info = dict(at=i, held=held, dz_before=round(dz0, 4), xy_before=round(float(np.linalg.norm(mug_now[:2] - pl_now[:2])), 4))
+            if held and dz0 > 0.011:
+                st_ = env.env.object_states_dict; c_ = pl_now[:2] - mug_now[:2]; nc = np.linalg.norm(c_)
+                c_ = c_ * 0.02 / nc if nc > 0.02 else c_
+                tgt_s = r.eef() + np.r_[c_, -(dz0 - 0.007)]; Rk = r.grip_R(); n_s = 0; why = "steps"
+                set_post(d.qpos[aq].copy())
+                for _ in range(60):
+                    mz_ = d.body(f"{se.OBJ}_main").xpos[2] - d.body(f"{se.PLATE}_main").xpos[2]
+                    if st_[se.PLATE].check_contact(st_[se.OBJ]): why = "contact"; break
+                    if mz_ <= 0.009: why = "height"; break
+                    e_s = tgt_s - r.eef(); u_s = np.zeros(7)
+                    u_s[:3] = np.clip(e_s / se.M_PER_UNIT, -0.3, 0.3)
+                    u_s[3:6] = np.clip(0.5 * se.rotvec(Rk @ r.grip_R().T) / se.RAD_PER_UNIT, -se.LIM_R, se.LIM_R)
+                    u_s[6] = RA[i - 1, 6]; r.step(u_s, "rewind:seat"); n_s += 1
+                r.hold(se.OPEN, 15, "rewind:seat_release")
+                mug_now, pl_now = d.body(f"{se.OBJ}_main").xpos.copy(), d.body(f"{se.PLATE}_main").xpos.copy()
+                info.update(steps=n_s, stop=why, dz_after=round(float(mug_now[2] - pl_now[2]), 4),
+                            xy_after=round(float(np.linalg.norm(mug_now[:2] - pl_now[:2])), 4))
+            ph["seat_info"] = info
         if a.final_retreat and i == last_rel:                              # (R3) gripper frame only
             set_post(d.qpos[aq].copy()); r.hold(se.OPEN, 15, "rewind:final_release")
             Rg = r.grip_R(); a_h = Rg[:, 2] * [1, 1, 0]; a_h = a_h / np.linalg.norm(a_h)
@@ -195,7 +222,7 @@ def main():
                 and np.linalg.norm(MUG_ref[i - 1, :2] - PL_ref[i - 1, :2]) < 0.10:     # (R2) window
             mug_now, pl_now = d.body(f"{se.OBJ}_main").xpos.copy(), d.body(f"{se.PLATE}_main").xpos.copy()
             if held_ok is None:                                           # (d) only if the mug is in the hand
-                held_ok = bool(np.linalg.norm(mug_now - r.eef()) < 0.08); ph["place_align_held"] = held_ok
+                held_ok = bool(np.linalg.norm(mug_now - r.eef()) < a.held_dist); ph["place_align_held"] = held_ok
             if held_ok:
                 if not frozen:   # plate shift minus grip-offset difference (mug relative to hand): independent of where the hand is now
                     c3 = (pl_now - PL_ref[i - 1]) - ((mug_now - r.eef()) - (MUG_ref[i - 1] - P_ref[i - 1]))
@@ -207,6 +234,17 @@ def main():
         if n_align > 0:                                                   # (a) keep it to the end, (b) ramp in over 10 steps
             tgt = tgt + min(1.0, n_align / 10.0) * corr
         e_t = tgt - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
+        if a.unstick > 0 and RA[i, 6] <= 0 and (last_rel is None or i < last_rel):    # (R6) robot kinematics + reference only
+            n_far = n_far + 1 if errs[-1] > 0.05 else 0
+            if n_far >= 15 and len(ph["unsticks"]) < a.unstick:
+                s0 = max([k_ for k_ in range(1, i + 1) if RA[k_ - 1, 6] > 0 and RA[k_, 6] <= 0] or [j])   # start of this open segment
+                set_post(d.qpos[aq].copy()); r.hold(se.OPEN, 10, "rewind:unstick_release")
+                Rg = r.grip_R(); r.goto(r.eef() - 0.04 * Rg[:, 2] + [0, 0, 0.03], se.OPEN, "rewind:unstick_back", Rg, tol=0.01, max_steps=40, rot_tol=0.2)
+                keep = (ph.get("join_qdist"), ph.get("join_qdist_after"))
+                _, okj = join_joint(target=s0)
+                ph["join_qdist"], ph["join_qdist_after"] = keep
+                ph["unsticks"].append(dict(at=i, err=round(errs[-1], 3), to=s0, join_ok=bool(okj)))
+                n_far = 0; i = s0 + 1; continue
         u = RA[i].astype(float).copy()
         u[:3] = np.clip(u[:3] + KP_T * e_t / se.M_PER_UNIT, -se.LIM_T, se.LIM_T)
         u[3:6] = np.clip(u[3:6] + KP_R * e_r / se.RAD_PER_UNIT, -se.LIM_R, se.LIM_R)
