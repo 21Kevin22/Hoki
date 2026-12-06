@@ -1,0 +1,10 @@
+paired n 1600
+C0: success|collide 52.8% (n=1353), success|no-collide 91.9% (n=247)
+CQB: success|collide 36.3% (n=270), success|no-collide 68.2% (n=1330)
+CQBG: success|collide 42.9% (n=189), success|no-collide 70.4% (n=1411)
+C0 collided, CQBG not: n=1176, success only CQBG 270, only C0 116, net +154
+neither collided: n=235, success only CQBG 9, only C0 34, net -25
+both collided: n=177, success only CQBG 39, only C0 28, net +11
+only CQBG collided: n=12, success only CQBG 0, only C0 6, net -6
+tasks 32 | CQBG >= +10: 13 | <= -10: 5
+all [(-60, 'spatial_1_I'), (-24, 'spatial_1_II'), (-16, 'long_2_II'), (-14, 'object_3_I'), (-12, 'spatial_3_I'), (-6, 'object_0_I'), (-4, 'goal_1_II'), (-2, 'long_1_I'), (-2, 'object_1_I'), (-2, 'object_2_I'), (-2, 'object_2_II'), (0, 'long_1_II'), (2, 'goal_1_I'), (2, 'long_3_II'), (4, 'goal_3_II'), (4, 'object_3_II'), (6, 'long_0_II'), (6, 'spatial_2_I'), (8, 'long_3_I'), (10, 'long_0_I'), (10, 'object_0_II'), (14, 'spatial_3_II'), (16, 'goal_0_II'), (16, 'long_2_I'), (24, 'goal_2_I'), (24, 'object_1_II'), (32, 'spatial_2_II'), (36, 'goal_2_II'), (38, 'spatial_0_II'), (48, 'goal_0_I'), (54, 'spatial_0_I'), (58, 'goal_3_I')]
