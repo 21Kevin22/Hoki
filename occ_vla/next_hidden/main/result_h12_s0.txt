@@ -1,0 +1,21 @@
+lower 0 MISSING None None
+lower 1 False 100 2259
+lower 2 False 100 3457
+lower 3 False 50 2296
+lower 4 MISSING None None
+lower 5 False 50 2277
+lower 6 False 100 3479
+lower 7 MISSING None None
+lower 8 MISSING None None
+lower 9 False 50 3280
+upper 0 True 100 901
+upper 1 False 100 1792
+upper 2 False 100 912
+upper 3 True 50 646
+upper 4 True 50 637
+upper 5 True 50 667
+upper 6 False 100 1940
+upper 7 MISSING None None
+upper 8 True 50 608
+upper 9 True 50 640
+env_done 6/20  missing 5  gate(>=14) FAIL  (incomplete)
