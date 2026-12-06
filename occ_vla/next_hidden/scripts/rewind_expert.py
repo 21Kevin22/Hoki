@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--out", required=True); ap.add_argument("--res", type=int, default=256)
     ap.add_argument("--record", action="store_true"); ap.add_argument("--save-every", type=int, default=1000)
     ap.add_argument("--join", default="nearest", choices=["nearest", "joint", "jointstart", "auto"], help="nearest reference point, or the reference start")
+    ap.add_argument("--backoff", type=float, default=0.0, help="jointstart only: back off this many m along -approach axis first")
     ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); stem = f"state{a.state}"
@@ -98,6 +99,9 @@ def main():
     elif a.join == "joint":
         j, ph["join_reached"] = join_joint()
     elif a.join == "jointstart":
+        if a.backoff > 0:     # back off against the gripper's approach axis first (gripper frame only, no task info)
+            Rg = r.grip_R()
+            r.goto(r.eef() - a.backoff * Rg[:, 2], se.OPEN, "rewind:backoff", Rg, tol=0.01, max_steps=60, rot_tol=0.2)
         j, ph["join_reached"] = join_joint(to_start=True)
         r.hold(se.OPEN, 10, "rewind:join")
     else:   # "auto": nearest first; if it is not reached, the joint-space path from where the arm is
