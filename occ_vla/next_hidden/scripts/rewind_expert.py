@@ -45,6 +45,7 @@ def main():
     ap.add_argument("--retry", type=int, default=0, help="note 3 (S): state check at each reference release, up to N re-tries")
     ap.add_argument("--retry-tol", type=float, default=0.05)
     ap.add_argument("--reopen-deg", type=float, default=0.0, help="note 4 (R1): hinge/slide joints only, redo once if short of the reference by > this (deg; slide 0.05 m)")
+    ap.add_argument("--place-align", action="store_true", help="note 6 (R2, USES TASK KNOWLEDGE: mug/plate): near the place, shift the hand target so mug-plate matches the reference")
     ap.add_argument("--final-retreat", action="store_true", help="note 4 (R3): after the last reference release, back off 8 cm along the approach axis, 4 cm up, settle 20")
     ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
     a = ap.parse_args()
@@ -56,6 +57,12 @@ def main():
     env = make_env(res=a.res, horizon=4000); env.seed(0); env.reset()
     states = np.load(a.init)["states"]; env.set_init_state(states[a.state])
     P_ref, R_ref = ref_poses(env, RS)
+    if a.place_align:   # (R2) reference mug / plate positions (task knowledge: the scripted expert's OBJ / PLATE)
+        _d = env.sim.data._data; MUG_ref, PL_ref = [], []
+        for s_ in RS:
+            env.sim.set_state_from_flattened(s_); env.sim.forward()
+            MUG_ref.append(_d.body(f"{se.OBJ}_main").xpos.copy()); PL_ref.append(_d.body(f"{se.PLATE}_main").xpos.copy())
+        MUG_ref, PL_ref = np.array(MUG_ref), np.array(PL_ref)
     r = se.Runner(env, a.save_every); r.record = a.record; r.rec = dict(image=[], wrist_image=[], state=[], actions=[])
     r.hold(se.OPEN, 10, "settle")
     fs = np.load(a.from_state); r.obs = env.set_init_state(fs["states"][a.from_idx])
@@ -139,6 +146,8 @@ def main():
     art_tol = np.array([(np.radians(a.reopen_deg) if m.jnt_type[k_] == 3 else 0.05) for k_ in oj for _ in (range(3) if m.jnt_type[k_] == 0 else [0])])
     reopen = {e: 0 for e in rel}; ph["reopens"] = []; ph["reopen_deg"] = a.reopen_deg; ph["final_retreat"] = a.final_retreat
     last_rel = rel[-1] if rel else None
+    last_close = max([k_ for k_ in range(1, last_rel) if RA[k_ - 1, 6] <= 0 and RA[k_, 6] > 0]) if rel else None
+    ph["place_align"] = a.place_align; n_align = 0; corr_max = 0.0
     errs = []; i = j + 1
     while i < len(RA):
         if a.final_retreat and i == last_rel:                              # (R3) gripper frame only
@@ -180,7 +189,16 @@ def main():
                 ph["retries"].append(dict(at=i, diff=round(dv, 3), what=ov_names[int(np.flatnonzero(mv)[np.argmax(np.abs(cur - OV_ref[i - 1])[mv])])], to=sj, join_ok=bool(okj)))
                 i = sj + 1; continue
         set_post(Q_ref[i])
-        e_t = P_ref[i - 1] - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
+        tgt = P_ref[i - 1]
+        if a.place_align and last_rel is not None and last_close <= i - 1 < last_rel \
+                and np.linalg.norm(MUG_ref[i - 1, :2] - PL_ref[i - 1, :2]) < 0.10:     # (R2)
+            # plate shift minus grip-offset difference (mug relative to hand): independent of where the hand is now
+            c_ = (d.body(f"{se.PLATE}_main").xpos - PL_ref[i - 1])[:2] \
+                 - ((d.body(f"{se.OBJ}_main").xpos - r.eef()) - (MUG_ref[i - 1] - P_ref[i - 1]))[:2]
+            nc = np.linalg.norm(c_)
+            if nc > 0.05: c_ = c_ * 0.05 / nc
+            tgt = tgt + np.array([c_[0], c_[1], 0.0]); n_align += 1; corr_max = max(corr_max, float(np.linalg.norm(c_)))
+        e_t = tgt - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
         u = RA[i].astype(float).copy()
         u[:3] = np.clip(u[:3] + KP_T * e_t / se.M_PER_UNIT, -se.LIM_T, se.LIM_T)
         u[3:6] = np.clip(u[3:6] + KP_R * e_r / se.RAD_PER_UNIT, -se.LIM_R, se.LIM_R)
@@ -191,6 +209,7 @@ def main():
         else:
             r.step(u, RP[i])
         i += 1
+    ph["place_align_steps"] = n_align; ph["place_align_corr_max_m"] = round(corr_max, 4)
     ph["track_err_max_m"] = round(max(errs), 4) if errs else None; ph["track_err_mean_m"] = round(float(np.mean(errs)), 4) if errs else None
     L = r.log
     summary = dict(state=a.state, steps=len(L), success=bool(r.done), env_done=bool(r.done), phases=ph,
