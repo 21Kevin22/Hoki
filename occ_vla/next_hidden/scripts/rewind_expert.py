@@ -39,6 +39,7 @@ def main():
     ap.add_argument("--from-state", required=True); ap.add_argument("--from-idx", type=int, required=True)
     ap.add_argument("--out", required=True); ap.add_argument("--res", type=int, default=256)
     ap.add_argument("--record", action="store_true"); ap.add_argument("--save-every", type=int, default=1000)
+    ap.add_argument("--join", default="nearest", choices=["nearest", "joint", "jointstart", "auto"], help="nearest reference point, or the reference start")
     ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); stem = f"state{a.state}"
@@ -68,8 +69,43 @@ def main():
     first_close = next(i for i, x in enumerate(RA[:, 6]) if x > 0)
     p, Rm = r.eef(), r.grip_R()
     cost = [np.linalg.norm(P_ref[i] - p) + 0.05 * np.linalg.norm(se.rotvec(R_ref[i] @ Rm.T)) for i in range(first_close)]
-    j = int(np.argmin(cost)); ph["join_idx"] = j; ph["join_cost"] = round(float(cost[j]), 4); ph["first_close"] = first_close
-    ph["join_reached"] = r.goto(P_ref[j], se.OPEN, "rewind:join", R_ref[j], tol=0.005, max_steps=300, rot_tol=0.05)
+    ph["join_mode"] = a.join
+    import mujoco
+    m, d = env.sim.model._model, env.sim.data._data
+    aq = [m.jnt_qposadr[m.joint(f"robot0_joint{i}").id] for i in range(1, 8)]
+    Q_ref = np.array([sv[1:1 + m.nq][aq] for sv in RS])                # flattened state = [time, qpos, qvel, ...]
+
+    def join_nearest(max_steps):
+        j_ = int(np.argmin(cost)); ph["join_cost"] = round(float(cost[j_]), 4)
+        return j_, r.goto(P_ref[j_], se.OPEN, "rewind:join", R_ref[j_], tol=0.005, max_steps=max_steps, rot_tol=0.05)
+
+    def join_joint(to_start=False):   # joint-space path to a reference posture (nearest, or the start one); robot kinematics only
+        q0 = d.qpos[aq].copy()
+        j_ = 0 if to_start else int(np.argmin([np.linalg.norm(Q_ref[i] - q0) for i in range(first_close)]))
+        ph["join_qdist"] = round(float(np.linalg.norm(Q_ref[j_] - q0)), 3)
+        dd = mujoco.MjData(m); dd.qpos[:] = d.qpos
+        n = int(np.clip(np.ceil(np.abs(Q_ref[j_] - q0).max() / 0.05), 5, 80))
+        for s_ in np.linspace(0, 1, n + 1)[1:]:
+            dd.qpos[aq] = q0 + s_ * (Q_ref[j_] - q0); mujoco.mj_kinematics(m, dd)
+            r.goto(dd.site("gripper0_grip_site").xpos.copy(), se.OPEN, "rewind:join", dd.site("gripper0_grip_site").xmat.reshape(3, 3).copy(),
+                   tol=0.01, max_steps=8, rot_tol=0.1)
+        ok_ = r.goto(P_ref[j_], se.OPEN, "rewind:join", R_ref[j_], tol=0.005, max_steps=150, rot_tol=0.05)
+        ph["join_qdist_after"] = round(float(np.linalg.norm(d.qpos[aq] - Q_ref[j_])), 3)
+        return j_, ok_
+
+    if a.join == "nearest":
+        j, ph["join_reached"] = join_nearest(300)
+    elif a.join == "joint":
+        j, ph["join_reached"] = join_joint()
+    elif a.join == "jointstart":
+        j, ph["join_reached"] = join_joint(to_start=True)
+        r.hold(se.OPEN, 10, "rewind:join")
+    else:   # "auto": nearest first; if it is not reached, the joint-space path from where the arm is
+        j, ok = join_nearest(150); ph["join_nearest_reached"] = ok
+        if not ok:
+            j, ok = join_joint()
+        ph["join_reached"] = ok
+    ph["join_idx"] = j; ph["first_close"] = first_close
     errs = []
     for i in range(j + 1, len(RA)):
         e_t = P_ref[i - 1] - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
