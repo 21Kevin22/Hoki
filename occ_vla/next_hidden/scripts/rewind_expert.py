@@ -41,6 +41,9 @@ def main():
     ap.add_argument("--record", action="store_true"); ap.add_argument("--save-every", type=int, default=1000)
     ap.add_argument("--join", default="nearest", choices=["nearest", "joint", "jointstart", "auto"], help="nearest reference point, or the reference start")
     ap.add_argument("--backoff", type=float, default=0.0, help="jointstart only: back off this many m along -approach axis first")
+    ap.add_argument("--posture", action="store_true", help="note 3 (P): OSC null-space target = reference arm posture")
+    ap.add_argument("--retry", type=int, default=0, help="note 3 (S): state check at each reference release, up to N re-tries")
+    ap.add_argument("--retry-tol", type=float, default=0.05)
     ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); stem = f"state{a.state}"
@@ -66,23 +69,30 @@ def main():
                        skipped="door_open_at_start" if ph["door_open_at_start"] else "reference_not_done")
         json.dump(dict(summary=summary, log=[]), open(os.path.join(a.out, f"{stem}.json"), "w"), indent=1)
         print(json.dumps(summary)); env.close(); return
+    import mujoco
+    m, d = env.sim.model._model, env.sim.data._data
+    aq = [m.jnt_qposadr[m.joint(f"robot0_joint{i}").id] for i in range(1, 8)]
+    ctrl = env.robots[0].controller
+
+    def set_post(q):
+        if a.posture:
+            ctrl.update_initial_joints(np.array(q, dtype=float))
+    set_post(d.qpos[aq].copy())                                         # (P): hold the current posture while releasing
     r.hold(se.OPEN, 10, "rewind:release")
     first_close = next(i for i, x in enumerate(RA[:, 6]) if x > 0)
     p, Rm = r.eef(), r.grip_R()
     cost = [np.linalg.norm(P_ref[i] - p) + 0.05 * np.linalg.norm(se.rotvec(R_ref[i] @ Rm.T)) for i in range(first_close)]
-    ph["join_mode"] = a.join
-    import mujoco
-    m, d = env.sim.model._model, env.sim.data._data
-    aq = [m.jnt_qposadr[m.joint(f"robot0_joint{i}").id] for i in range(1, 8)]
+    ph["join_mode"] = a.join; ph["posture"] = a.posture; ph["retry"] = a.retry
     Q_ref = np.array([sv[1:1 + m.nq][aq] for sv in RS])                # flattened state = [time, qpos, qvel, ...]
 
     def join_nearest(max_steps):
         j_ = int(np.argmin(cost)); ph["join_cost"] = round(float(cost[j_]), 4)
         return j_, r.goto(P_ref[j_], se.OPEN, "rewind:join", R_ref[j_], tol=0.005, max_steps=max_steps, rot_tol=0.05)
 
-    def join_joint(to_start=False):   # joint-space path to a reference posture (nearest, or the start one); robot kinematics only
+    def join_joint(to_start=False, target=None):   # joint-space path to a reference posture (nearest, start, or given); robot kinematics only
         q0 = d.qpos[aq].copy()
-        j_ = 0 if to_start else int(np.argmin([np.linalg.norm(Q_ref[i] - q0) for i in range(first_close)]))
+        j_ = target if target is not None else (0 if to_start else int(np.argmin([np.linalg.norm(Q_ref[i] - q0) for i in range(first_close)])))
+        set_post(Q_ref[j_])
         ph["join_qdist"] = round(float(np.linalg.norm(Q_ref[j_] - q0)), 3)
         dd = mujoco.MjData(m); dd.qpos[:] = d.qpos
         n = int(np.clip(np.ceil(np.abs(Q_ref[j_] - q0).max() / 0.05), 5, 80))
@@ -110,8 +120,34 @@ def main():
             j, ok = join_joint()
         ph["join_reached"] = ok
     ph["join_idx"] = j; ph["first_close"] = first_close
-    errs = []
-    for i in range(j + 1, len(RA)):
+    # non-robot joint state (hinge/slide: value, free: position) for the state check (S); no object names used
+    oj = [k_ for k_ in range(m.njnt) if not m.joint(k_).name.startswith(("robot0_", "gripper0_"))]
+    def objvec(qp):
+        v = []
+        for k_ in oj:
+            ad = m.jnt_qposadr[k_]
+            v.extend(qp[ad:ad + 3] if m.jnt_type[k_] == 0 else [qp[ad]])
+        return np.array(v)
+    OV_ref = np.array([objvec(sv[1:1 + m.nq]) for sv in RS])
+    ov_names = [m.joint(k_).name + (f"[{c}]" if m.jnt_type[k_] == 0 else "") for k_ in oj for c in (range(3) if m.jnt_type[k_] == 0 else [0])]
+    rel = [e for e in range(1, len(RA)) if RA[e - 1, 6] > 0 and RA[e, 6] <= 0]   # reference releases (closed -> open)
+    tries = {e: 0 for e in rel}; ph["retries"] = []
+    errs = []; i = j + 1
+    while i < len(RA):
+        if a.retry > 0 and i in tries and tries[i] < a.retry:
+            s0 = max(k_ for k_ in range(1, i) if RA[k_ - 1, 6] <= 0 and RA[k_, 6] > 0)
+            mv = np.abs(OV_ref[i - 1] - OV_ref[s0 - 1]) > a.retry_tol          # dims the reference moved while grasping
+            cur = objvec(d.qpos)
+            dv = float(np.abs(cur - OV_ref[i - 1])[mv].max()) if mv.any() else 0.0
+            if dv > a.retry_tol:
+                tries[i] += 1
+                sj = int(np.argmin([np.abs(cur - OV_ref[k_])[mv].max() for k_ in range(s0, i)])) + s0
+                set_post(d.qpos[aq].copy()); r.hold(se.OPEN, 10, "rewind:retry_release")
+                _, okj = join_joint(target=sj)
+                r.hold(RA[sj, 6], 15, "rewind:retry_grasp")
+                ph["retries"].append(dict(at=i, diff=round(dv, 3), what=ov_names[int(np.flatnonzero(mv)[np.argmax(np.abs(cur - OV_ref[i - 1])[mv])])], to=sj, join_ok=bool(okj)))
+                i = sj + 1; continue
+        set_post(Q_ref[i])
         e_t = P_ref[i - 1] - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
         u = RA[i].astype(float).copy()
         u[:3] = np.clip(u[:3] + KP_T * e_t / se.M_PER_UNIT, -se.LIM_T, se.LIM_T)
@@ -122,6 +158,7 @@ def main():
             r.step(u, RP[i], exec_a=ex)
         else:
             r.step(u, RP[i])
+        i += 1
     ph["track_err_max_m"] = round(max(errs), 4) if errs else None; ph["track_err_mean_m"] = round(float(np.mean(errs)), 4) if errs else None
     L = r.log
     summary = dict(state=a.state, steps=len(L), success=bool(r.done), env_done=bool(r.done), phases=ph,
