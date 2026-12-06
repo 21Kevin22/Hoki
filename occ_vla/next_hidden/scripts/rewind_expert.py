@@ -148,6 +148,7 @@ def main():
     last_rel = rel[-1] if rel else None
     last_close = max([k_ for k_ in range(1, last_rel) if RA[k_ - 1, 6] <= 0 and RA[k_, 6] > 0]) if rel else None
     ph["place_align"] = a.place_align; n_align = 0; corr_max = 0.0
+    corr = np.zeros(3); held_ok = None; frozen = False                  # (R2) note 6 correction 2
     errs = []; i = j + 1
     while i < len(RA):
         if a.final_retreat and i == last_rel:                              # (R3) gripper frame only
@@ -191,13 +192,20 @@ def main():
         set_post(Q_ref[i])
         tgt = P_ref[i - 1]
         if a.place_align and last_rel is not None and last_close <= i - 1 < last_rel \
-                and np.linalg.norm(MUG_ref[i - 1, :2] - PL_ref[i - 1, :2]) < 0.10:     # (R2)
-            # plate shift minus grip-offset difference (mug relative to hand): independent of where the hand is now
-            c_ = (d.body(f"{se.PLATE}_main").xpos - PL_ref[i - 1])[:2] \
-                 - ((d.body(f"{se.OBJ}_main").xpos - r.eef()) - (MUG_ref[i - 1] - P_ref[i - 1]))[:2]
-            nc = np.linalg.norm(c_)
-            if nc > 0.05: c_ = c_ * 0.05 / nc
-            tgt = tgt + np.array([c_[0], c_[1], 0.0]); n_align += 1; corr_max = max(corr_max, float(np.linalg.norm(c_)))
+                and np.linalg.norm(MUG_ref[i - 1, :2] - PL_ref[i - 1, :2]) < 0.10:     # (R2) window
+            mug_now, pl_now = d.body(f"{se.OBJ}_main").xpos.copy(), d.body(f"{se.PLATE}_main").xpos.copy()
+            if held_ok is None:                                           # (d) only if the mug is in the hand
+                held_ok = bool(np.linalg.norm(mug_now - r.eef()) < 0.08); ph["place_align_held"] = held_ok
+            if held_ok:
+                if not frozen:   # plate shift minus grip-offset difference (mug relative to hand): independent of where the hand is now
+                    c3 = (pl_now - PL_ref[i - 1]) - ((mug_now - r.eef()) - (MUG_ref[i - 1] - P_ref[i - 1]))
+                    c_ = c3[:2]; nc = np.linalg.norm(c_)
+                    corr = np.r_[c_ * 0.05 / nc if nc > 0.05 else c_, np.clip(c3[2], -0.03, 0.03)]   # (e) height too, max 3 cm
+                    if mug_now[2] - pl_now[2] < 0.03:                     # (c) freeze near the plate
+                        frozen = True; ph["place_align_frozen_at"] = i
+                n_align += 1; corr_max = max(corr_max, float(np.linalg.norm(corr[:2]))); ph["place_align_corr_z_m"] = round(float(corr[2]), 4)
+        if n_align > 0:                                                   # (a) keep it to the end, (b) ramp in over 10 steps
+            tgt = tgt + min(1.0, n_align / 10.0) * corr
         e_t = tgt - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
         u = RA[i].astype(float).copy()
         u[:3] = np.clip(u[:3] + KP_T * e_t / se.M_PER_UNIT, -se.LIM_T, se.LIM_T)
