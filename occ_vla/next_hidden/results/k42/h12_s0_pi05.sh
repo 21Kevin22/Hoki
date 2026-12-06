@@ -22,5 +22,5 @@ e1() { lab=$1; k=$2; mw=$([ $lab = lower ] && echo microwave_1 || echo microwave
     > $L/h12_s0_${lab}_s$k.log 2>&1 || touch results/k42/h12_e2e/main42_${lab}_s$k.crash; return 0; }
 export -f e1; export PORT L
 mkdir -p results/k42/h12_e2e
-for lab in lower upper; do for k in $(seq 0 9); do echo "$lab $k"; done; done | xargs -P $N -L 1 bash -c 'e1 "$0" "$1"'
-echo DONE > results/k42/h12_s0_pi05.done
+for lab in lower upper; do for k in $(seq ${FROM:-0} ${TO:-9}); do echo "$lab $k"; done; done | xargs -P $N -L 1 bash -c 'e1 "$0" "$1"'
+echo DONE > results/k42/h12_s0_pi05${DONE_SUFFIX:-}.done

@@ -1,0 +1,99 @@
+"""PREREG (42) addendum 12 rev 1 (2026-12-06, Kevin: "その案で進めて"): "rewind" expert -- task-agnostic recovery for DAgger.
+From a state where the policy has drifted (door still closed), go back to the nearest point of a SUCCESSFUL reference demo that
+started from the same initial state, then follow the rest of that demo. Nothing here knows about microwaves, handles or mugs:
+the only task-specific input is the reference demo (any from-start demo works: scripted here, teleoperated on a real robot).
+
+  reference = <ref>_traj.npz from scripts/scripted_expert12.py run from the same --init/--state (states after each step +
+              executed actions); its eef pose (grip site) and gripper command are recomputed from the saved states.
+  1 rewind:release  hold the gripper open 10 steps
+  2 rewind:join     choose j* = the reference step (before the first gripper close) nearest to the current hand
+                    (position + 0.05 m/rad x orientation), go there (position + orientation feedback), max 300 steps
+  3 rewind:track    for i = j*+1 .. end: action = reference action i (feed-forward) + feedback toward reference pose i-1
+                    (k_p * error, same units as the scripted expert), reference gripper command; phase label = the
+                    reference's phase name (open:*, take:*, place:*), so subtask prompts can be derived as before
+Writes <out>/state<k>.json (summary.env_done = done flag at the last step, as scripted_expert), _traj.npz, _demo.npz (--record).
+"""
+import argparse, json, os, sys
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import scripted_expert12 as se                                           # noqa: E402  (Runner, helpers, constants)
+from build_init_states import make_env, DOOR_JOINT, MW                   # noqa: E402
+from libero.libero.envs.predicates import eval_predicate_fn               # noqa: E402
+
+KP_T, KP_R = 0.5, 0.5
+
+
+def ref_poses(env, states):
+    d = env.sim.data._data
+    P, R = [], []
+    for s in states:
+        env.sim.set_state_from_flattened(s); env.sim.forward()
+        P.append(d.site("gripper0_grip_site").xpos.copy()); R.append(d.site("gripper0_grip_site").xmat.reshape(3, 3).copy())
+    return np.array(P), np.array(R)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--init", required=True); ap.add_argument("--state", type=int, required=True)
+    ap.add_argument("--ref", required=True, help="reference <stem>_traj.npz (successful from-start demo, same init state)")
+    ap.add_argument("--from-state", required=True); ap.add_argument("--from-idx", type=int, required=True)
+    ap.add_argument("--out", required=True); ap.add_argument("--res", type=int, default=256)
+    ap.add_argument("--record", action="store_true"); ap.add_argument("--save-every", type=int, default=1000)
+    ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True); stem = f"state{a.state}"
+    if a.dart > 0:   # same noise model as scripted_expert (executed translation/rotation, recorded action stays clean)
+        se.DART_SIGMA, se.DART_RNG = a.dart, np.random.default_rng(1000 * a.state + a.dart_seed)
+    se.LIM_T, se.LIM_R, se.SLOW = 0.9375, 0.375, 3.0                      # LIBERO action range and step budget (as --limit)
+    ref = np.load(a.ref); RS, RA, RP = ref["states"], ref["actions"], [str(p) for p in ref["phases"]]
+    env = make_env(res=a.res, horizon=4000); env.seed(0); env.reset()
+    states = np.load(a.init)["states"]; env.set_init_state(states[a.state])
+    P_ref, R_ref = ref_poses(env, RS)
+    r = se.Runner(env, a.save_every); r.record = a.record; r.rec = dict(image=[], wrist_image=[], state=[], actions=[])
+    r.hold(se.OPEN, 10, "settle")
+    fs = np.load(a.from_state); r.obs = env.set_init_state(fs["states"][a.from_idx])
+    r.log, r.traj_states, r.traj_actions, r.frames, r.k = [], [], [], [], 0
+    r.rec = dict(image=[], wrist_image=[], state=[], actions=[])
+    ph = dict(ref=os.path.basename(a.ref), from_state=os.path.basename(a.from_state), from_idx=a.from_idx,
+              door_deg_at_start=round(float(np.degrees(-r.door())), 1),
+              door_open_at_start=bool(eval_predicate_fn("open", env.env.object_states_dict[MW])))
+    ref_ok = json.load(open(a.ref.replace("_traj.npz", ".json")))["summary"].get("env_done")
+    ph["ref_env_done"] = ref_ok
+    if ph["door_open_at_start"] or not ref_ok:
+        summary = dict(state=a.state, steps=0, success=False, env_done=False, phases=ph,
+                       skipped="door_open_at_start" if ph["door_open_at_start"] else "reference_not_done")
+        json.dump(dict(summary=summary, log=[]), open(os.path.join(a.out, f"{stem}.json"), "w"), indent=1)
+        print(json.dumps(summary)); env.close(); return
+    r.hold(se.OPEN, 10, "rewind:release")
+    first_close = next(i for i, x in enumerate(RA[:, 6]) if x > 0)
+    p, Rm = r.eef(), r.grip_R()
+    cost = [np.linalg.norm(P_ref[i] - p) + 0.05 * np.linalg.norm(se.rotvec(R_ref[i] @ Rm.T)) for i in range(first_close)]
+    j = int(np.argmin(cost)); ph["join_idx"] = j; ph["join_cost"] = round(float(cost[j]), 4); ph["first_close"] = first_close
+    ph["join_reached"] = r.goto(P_ref[j], se.OPEN, "rewind:join", R_ref[j], tol=0.005, max_steps=300, rot_tol=0.05)
+    errs = []
+    for i in range(j + 1, len(RA)):
+        e_t = P_ref[i - 1] - r.eef(); e_r = se.rotvec(R_ref[i - 1] @ r.grip_R().T); errs.append(float(np.linalg.norm(e_t)))
+        u = RA[i].astype(float).copy()
+        u[:3] = np.clip(u[:3] + KP_T * e_t / se.M_PER_UNIT, -se.LIM_T, se.LIM_T)
+        u[3:6] = np.clip(u[3:6] + KP_R * e_r / se.RAD_PER_UNIT, -se.LIM_R, se.LIM_R)
+        if se.DART_SIGMA > 0 and u[6] < 0 and not RP[i].endswith(":insert"):
+            ex = u.copy(); ex[:6] += se.DART_RNG.normal(0, se.DART_SIGMA, 6)
+            ex[:3] = np.clip(ex[:3], -se.LIM_T, se.LIM_T); ex[3:6] = np.clip(ex[3:6], -se.LIM_R, se.LIM_R)
+            r.step(u, RP[i], exec_a=ex)
+        else:
+            r.step(u, RP[i])
+    ph["track_err_max_m"] = round(max(errs), 4) if errs else None; ph["track_err_mean_m"] = round(float(np.mean(errs)), 4) if errs else None
+    L = r.log
+    summary = dict(state=a.state, steps=len(L), success=bool(r.done), env_done=bool(r.done), phases=ph,
+                   door_deg_max=max(e["door_deg"] for e in L), robot_other_object_contact_steps=sum(e["robot_other_contacts"] > 0 for e in L))
+    json.dump(dict(summary=summary, log=L), open(os.path.join(a.out, f"{stem}.json"), "w"), indent=1)
+    np.savez_compressed(os.path.join(a.out, f"{stem}_traj.npz"), states=np.array(r.traj_states), actions=np.array(r.traj_actions),
+                        phases=np.array([e["phase"] for e in L]), door_deg=np.array([e["door_deg"] for e in L]))
+    if a.record:
+        np.savez_compressed(os.path.join(a.out, f"{stem}_demo.npz"), **{k: np.array(v) for k, v in r.rec.items()}, success=bool(r.done))
+    print(json.dumps(summary), flush=True)
+    env.close()
+
+
+if __name__ == "__main__":
+    main()
