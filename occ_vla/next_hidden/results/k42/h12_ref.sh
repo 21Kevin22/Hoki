@@ -12,3 +12,5 @@ one() { lab=$1; k=$2; mw=$([ $lab = lower ] && echo microwave_1 || echo microwav
     > results/k42/logs/h12ref_${lab}_s$k.log 2>&1 || touch $o/state$k.crash; }
 export -f one
 for x in "$@"; do echo $x; done | xargs -P ${P:-4} -L 1 bash -c 'one "$0" "$1"'
+# done marker for waiters (wait on this file; never `pgrep -f h12_ref.sh` from a shell whose own command line contains that name)
+echo DONE > results/k42/h12/ref/done${DONE_SUFFIX:-}
