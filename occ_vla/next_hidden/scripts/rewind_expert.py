@@ -44,6 +44,8 @@ def main():
     ap.add_argument("--posture", action="store_true", help="note 3 (P): OSC null-space target = reference arm posture")
     ap.add_argument("--retry", type=int, default=0, help="note 3 (S): state check at each reference release, up to N re-tries")
     ap.add_argument("--retry-tol", type=float, default=0.05)
+    ap.add_argument("--reopen-deg", type=float, default=0.0, help="note 4 (R1): hinge/slide joints only, redo once if short of the reference by > this (deg; slide 0.05 m)")
+    ap.add_argument("--final-retreat", action="store_true", help="note 4 (R3): after the last reference release, back off 8 cm along the approach axis, 4 cm up, settle 20")
     ap.add_argument("--dart", type=float, default=0.0); ap.add_argument("--dart-seed", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True); stem = f"state{a.state}"
@@ -132,8 +134,38 @@ def main():
     ov_names = [m.joint(k_).name + (f"[{c}]" if m.jnt_type[k_] == 0 else "") for k_ in oj for c in (range(3) if m.jnt_type[k_] == 0 else [0])]
     rel = [e for e in range(1, len(RA)) if RA[e - 1, 6] > 0 and RA[e, 6] <= 0]   # reference releases (closed -> open)
     tries = {e: 0 for e in rel}; ph["retries"] = []
+    # (R1) dims of objvec that belong to hinge (3) / slide (2) joints, with their tolerance
+    art = np.array([m.jnt_type[k_] in (2, 3) for k_ in oj for _ in (range(3) if m.jnt_type[k_] == 0 else [0])])
+    art_tol = np.array([(np.radians(a.reopen_deg) if m.jnt_type[k_] == 3 else 0.05) for k_ in oj for _ in (range(3) if m.jnt_type[k_] == 0 else [0])])
+    reopen = {e: 0 for e in rel}; ph["reopens"] = []; ph["reopen_deg"] = a.reopen_deg; ph["final_retreat"] = a.final_retreat
+    last_rel = rel[-1] if rel else None
     errs = []; i = j + 1
     while i < len(RA):
+        if a.final_retreat and i == last_rel:                              # (R3) gripper frame only
+            set_post(d.qpos[aq].copy()); r.hold(se.OPEN, 15, "rewind:final_release")
+            Rg = r.grip_R(); a_h = Rg[:, 2] * [1, 1, 0]; a_h = a_h / np.linalg.norm(a_h)
+            r.goto(r.eef() - 0.08 * a_h + [0, 0, 0.04], se.OPEN, "rewind:final_retreat", Rg, max_steps=80)
+            r.hold(se.OPEN, 20, "rewind:final_settle"); ph["final_retreat_at"] = i
+            break
+        if a.reopen_deg > 0 and i in reopen and reopen[i] < 1:          # (R1) hinge/slide joints only, once
+            s0 = max(k_ for k_ in range(1, i) if RA[k_ - 1, 6] <= 0 and RA[k_, 6] > 0)
+            dref = OV_ref[i - 1] - OV_ref[s0 - 1]
+            mv = (np.abs(dref) > 0.05) & art
+            if mv.any():
+                cur = objvec(d.qpos)
+                short = (np.sign(dref) * (OV_ref[i - 1] - cur))[mv]          # > 0: not moved as far as the reference
+                if (short > art_tol[mv]).any():
+                    reopen[i] += 1
+                    sj = int(np.argmin([np.abs(cur - OV_ref[k_])[mv].max() for k_ in range(s0, i)])) + s0
+                    set_post(d.qpos[aq].copy()); r.hold(se.OPEN, 10, "rewind:reopen_release")
+                    keep = (ph["join_qdist"], ph["join_qdist_after"])         # join_joint overwrites these; keep the first join's
+                    _, okj = join_joint(target=sj)
+                    rq_ = (ph["join_qdist"], ph["join_qdist_after"]); ph["join_qdist"], ph["join_qdist_after"] = keep
+                    r.hold(RA[sj, 6], 15, "rewind:reopen_grasp")
+                    w = int(np.flatnonzero(mv)[np.argmax(short)])
+                    ph["reopens"].append(dict(at=i, short=round(float(short.max()), 3), what=ov_names[w], to=sj, join_ok=bool(okj),
+                                              qdist=rq_[0], qdist_after=rq_[1]))
+                    i = sj + 1; continue
         if a.retry > 0 and i in tries and tries[i] < a.retry:
             s0 = max(k_ for k_ in range(1, i) if RA[k_ - 1, 6] <= 0 and RA[k_, 6] > 0)
             mv = np.abs(OV_ref[i - 1] - OV_ref[s0 - 1]) > a.retry_tol          # dims the reference moved while grasping
