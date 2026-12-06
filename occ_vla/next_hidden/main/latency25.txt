@@ -1,0 +1,3 @@
+C0_main25: n=1600 ms_per_step=126 episode_wall_median_s=33.0 steps_median=293 pi05_calls_median=55 pi05_infer_median_s=0.310 twin_checks_median=0
+CQB_main25: n=1600 ms_per_step=512 episode_wall_median_s=122.2 steps_median=250 pi05_calls_median=47 pi05_infer_median_s=0.278 twin_checks_median=230
+CQBG_main25: n=1600 ms_per_step=558 episode_wall_median_s=126.4 steps_median=247 pi05_calls_median=54 pi05_infer_median_s=0.201 twin_checks_median=273
