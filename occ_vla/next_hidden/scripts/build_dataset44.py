@@ -73,8 +73,30 @@ def select(a):
     print(json.dumps(rep, indent=1))
 
 
-def build(a):
+def _length(npz):
+    z = np.load(npz); assert bool(z["success"]), npz
+    zz = dict(state=z["state"], actions=z["actions"])
+    return len(drop_noops(zz)), len(zz["actions"])
+
+
+def _write(job):
     import pyarrow as pa, pyarrow.parquet as pq
+    s, ep, idx, out, cs, fps, task_index, schema_path = job
+    z = dict(np.load(s["npz"])); keep = drop_noops(z); n = len(keep)
+    rows = dict(image=[{"bytes": png(z["image"][t]), "path": None} for t in keep],
+                wrist_image=[{"bytes": png(z["wrist_image"][t]), "path": None} for t in keep],
+                state=[z["state"][t].astype(np.float32).tolist() for t in keep],
+                actions=[np.clip(z["actions"][t], -1, 1).astype(np.float32).tolist() for t in keep],
+                timestamp=[float(i) / fps for i in range(n)], frame_index=list(range(n)),
+                episode_index=[ep] * n, index=list(range(idx, idx + n)), task_index=[task_index] * n)
+    p = pathlib.Path(out) / "data" / f"chunk-{ep // cs:03d}" / f"episode_{ep:06d}.parquet"; p.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.table(rows, schema=pq.read_schema(schema_path)), p)
+    return ep, n
+
+
+def build(a):
+    """two passes so that the work can run in parallel: (1) kept lengths -> episode / frame numbers, (2) write parquet."""
+    from multiprocessing import Pool
     S = json.load(open(a.selection))["selection"]
     base = pathlib.Path(a.base_meta); out = pathlib.Path(a.out)
     (out / "meta").mkdir(parents=True, exist_ok=True)
@@ -85,26 +107,24 @@ def build(a):
     eps = [json.loads(l) for l in open(base / "episodes.jsonl")]
     assert len(eps) == info["total_episodes"] == 4128 and info["total_frames"] == 1125995, "base is not microwave42_mix"
     log = json.load(open(base / "occvla_added.json"))
-    schema = pq.read_schema(a.schema_parquet)
-    ep, idx, new = info["total_episodes"], info["total_frames"], []
-    for src in ("h12", "h11"):
-        for s in S[src]:
-            z = dict(np.load(s["npz"])); assert bool(z["success"]), s["npz"]
-            keep = drop_noops(z); n = len(keep)
-            rows = dict(image=[{"bytes": png(z["image"][t]), "path": None} for t in keep],
-                        wrist_image=[{"bytes": png(z["wrist_image"][t]), "path": None} for t in keep],
-                        state=[z["state"][t].astype(np.float32).tolist() for t in keep],
-                        actions=[np.clip(z["actions"][t], -1, 1).astype(np.float32).tolist() for t in keep],
-                        timestamp=[float(i) / info["fps"] for i in range(n)], frame_index=list(range(n)),
-                        episode_index=[ep] * n, index=list(range(idx, idx + n)), task_index=[tid[s["task"]]] * n)
-            p = out / "data" / f"chunk-{ep // cs:03d}" / f"episode_{ep:06d}.parquet"; p.parent.mkdir(parents=True, exist_ok=True)
-            pq.write_table(pa.table(rows, schema=schema), p)
-            eps.append({"episode_index": ep, "tasks": [s["task"]], "length": n})
-            new.append(dict(episode=ep, source=src, npz=s["npz"], lab=s["lab"], state=s["state"], t=s["t"], seed=s["seed"],
-                            task=s["task"], frames=n, dropped_noops=len(z["actions"]) - n))
-            ep += 1; idx += n
-            if len(new) % 100 == 0:
-                print(len(new), ep, idx, flush=True)
+    flat = [(src, s) for src in ("h12", "h11") for s in S[src]]
+    with Pool(a.workers) as pool:
+        lens = pool.map(_length, [s["npz"] for _, s in flat], chunksize=4)
+    print("pass 1 done", len(lens), sum(n for n, _ in lens), flush=True)
+    ep, idx, new, jobs = info["total_episodes"], info["total_frames"], [], []
+    for (src, s), (n, n_all) in zip(flat, lens):
+        jobs.append((s, ep, idx, str(out), cs, info["fps"], tid[s["task"]], a.schema_parquet))
+        eps.append({"episode_index": ep, "tasks": [s["task"]], "length": n})
+        new.append(dict(episode=ep, source=src, npz=s["npz"], lab=s["lab"], state=s["state"], t=s["t"], seed=s["seed"],
+                        task=s["task"], frames=n, dropped_noops=n_all - n))
+        ep += 1; idx += n
+    done = 0
+    with Pool(a.workers) as pool:
+        for e, n in pool.imap_unordered(_write, jobs):
+            assert n == eps[e]["length"], (e, n)
+            done += 1
+            if done % 100 == 0:
+                print("written", done, flush=True)
     info.update(total_episodes=ep, total_frames=idx, total_chunks=(ep - 1) // cs + 1, splits={"train": f"0:{ep}"})
     json.dump(info, open(out / "meta" / "info.json", "w"), indent=4)
     shutil.copy(base / "tasks.jsonl", out / "meta" / "tasks.jsonl"); shutil.copy(base / "stats.json", out / "meta" / "stats.json")
@@ -117,6 +137,6 @@ def build(a):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["select", "build"])
-    ap.add_argument("--out"); ap.add_argument("--selection"); ap.add_argument("--base-meta"); ap.add_argument("--schema-parquet")
+    ap.add_argument("--out"); ap.add_argument("--selection"); ap.add_argument("--base-meta"); ap.add_argument("--schema-parquet"); ap.add_argument("--workers", type=int, default=16)
     a = ap.parse_args()
     select(a) if a.cmd == "select" else build(a)
