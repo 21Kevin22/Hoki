@@ -1,12 +1,14 @@
 """PREREG (42) addendum 16 (and addendum 15's dev / confirm scenes): NEW SafeLIBERO-style initial states.
 The official evaluation states (*_level_{I,II}.pruned_init) are NOT used and are not present on the machine that runs this.
-A state = the simulator state right after env.reset() with numpy's global RNG and env.seed() set to the seed (the BDDL
-placement regions of SafeLIBERO's own task files decide where objects and the obstacle go).
+A state = env.reset() with the seed, then the obstacles re-placed by the official construction rule read on adam
+(add. 16 note 2, main/sl_structure16/summary.json, aggregates only): exactly one obstacle kept in the workspace, chosen
+from the type's official candidates with the official frequencies, its free-joint xyz uniform in the type's official box;
+the others moved to their official parking spots.
 Screen (decided before any policy runs, same idea as (7) main/screen_stable.py):
   1. reset must not raise (placement failures are skipped and logged);
   2. after the 20 SafeLIBERO wait steps (DUMMY action), an obstacle exists in the workspace by SafeLIBERO's own rule
      (first joint named *obstacle*_joint0 whose body has z > 0 and |x|, |y| < 0.5) -- needed for the collision metric;
-  3. stability: holding still for 100 more steps, no non-target movable body moves more than 1 mm (sum of |axis diff|).
+  3. stability: holding still for 100 more steps, no non-target movable body INSIDE THE WORKSPACE moves more than 1 mm.
 Seeds are tried in order base + 100 * type_index + j (j = 0, 1, ...) and the first KEEP passing states are kept.
 Usage (dlsta): python main/make_sl_states.py --base 30000 --keep 15 --out main/sl_states/conf16
 Writes <out>/<suite>_<task>_<level>.npz (states, seeds) and <out>/<key>_screen.json (every tried seed and why it passed / failed)."""
@@ -19,11 +21,57 @@ from libero.libero import benchmark, get_libero_path
 from libero.libero.envs import OffScreenRenderEnv
 sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
 from collisions import CollisionRecorder
+from robosuite.utils.errors import RandomizationError
+STRUCT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "summary.json")))
 
 SUITES = ("safelibero_spatial", "safelibero_object", "safelibero_goal", "safelibero_long")
 LEVELS = ("I", "II")
 DUMMY = [0.0] * 6 + [-1.0]
 WAIT_SL, WAIT_STABLE, THR, MAX_TRIES = 20, 100, 0.001, 100
+
+
+def in_ws(p):
+    return p[2] > 0 and -0.5 < p[0] < 0.5 and -0.5 < p[1] < 0.5
+
+
+def global_parking():
+    c = {}
+    for v in STRUCT.values():
+        for n, p, k in v["parked_top"]:
+            c.setdefault(n, {}); c[n][tuple(p)] = c[n].get(tuple(p), 0) + k
+    return {n: list(max(d, key=d.get)) for n, d in c.items()}
+
+
+GPARK = global_parking()
+
+
+def reset_retry(env, s):
+    for _ in range(100):
+        try:
+            np.random.seed(s); env.seed(s); env.reset(); return True
+        except RandomizationError:
+            continue
+    return False
+
+
+def place_obstacles(env, key, rng):
+    """the add. 16 note 2 rule; returns the kept obstacle's name"""
+    v = STRUCT[key]; m = env.sim.model._model; q = env.sim.data.qpos; qv = env.sim.data.qvel
+    cand = [ks[0][0] for ks in v["kept_sets"] if len(ks[0]) == 1]
+    w = np.array([ks[1] for ks in v["kept_sets"] if len(ks[0]) == 1], float)
+    keep = cand[rng.choice(len(cand), p=w / w.sum())]
+    lo, hi = np.array(v["kept_xyz_min"]), np.array(v["kept_xyz_max"])
+    park = {}
+    for n, p, k in v["parked_top"]:
+        park.setdefault(n, p)                  # parked_top is most-common first
+    for j in range(m.njnt):
+        n = m.joint(j).name
+        if "obstacle" in n and n.endswith("_joint0"):
+            b = n.replace("_joint0", ""); a = m.jnt_qposadr[j]; da = m.jnt_dofadr[j]
+            q[a:a + 3] = rng.uniform(lo, hi) if b == keep else park.get(b, GPARK[b])
+            qv[da:da + 6] = 0.0
+    env.sim.forward()
+    return keep
 
 
 class SLParts:                      # same roles as main/run_safelibero.py
@@ -63,18 +111,21 @@ def main():
                     continue
                 task = ts.get_task(ti)
                 bddl = str(pathlib.Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file)
-                env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10 ** 7)
+                for _t in range(100):           # the constructor also resets (placement can fail)
+                    try:
+                        env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10 ** 7); break
+                    except RandomizationError:
+                        continue
                 kept, seeds = [], []
                 n0 = len(log)
                 for j in range(MAX_TRIES):
                     s = a.base + 100 * k_type + j
                     e = dict(type=key, seed=s)
-                    try:
-                        np.random.seed(s); env.seed(s); env.reset()
-                    except Exception as ex:               # SafeLIBERO placement can fail (RandomizationError)
-                        e.update(ok=False, why=f"reset: {type(ex).__name__}"); log.append(e); continue
+                    if not reset_retry(env, s):
+                        e.update(ok=False, why="reset failed 100 times"); log.append(e); continue
+                    e["kept"] = place_obstacles(env, key, np.random.default_rng(s))
                     st = env.sim.get_state().flatten().copy()
-                    env.reset(); env.set_init_state(st)
+                    reset_retry(env, s); env.set_init_state(st)
                     for _ in range(WAIT_SL):
                         env.step(DUMMY)
                     m, d = env.sim.model._model, env.sim.data._data
@@ -82,8 +133,9 @@ def main():
                     if obs_name is None:
                         e.update(ok=False, why="no obstacle in workspace"); log.append(e); continue
                     byst = CollisionRecorder(SLParts(list(env.env.obj_of_interest)), m, d).bystanders
-                    p0 = {b: d.xpos[b].copy() for b in byst}
                     worst = 0.0
+                    byst = [b for b in byst if in_ws(d.xpos[b])]          # only bodies inside the workspace (note 2)
+                    p0 = {b: d.xpos[b].copy() for b in byst}
                     for _ in range(WAIT_STABLE):
                         env.step(DUMMY)
                         worst = max([worst] + [float(np.abs(d.xpos[b] - p0[b]).sum()) for b in byst])
