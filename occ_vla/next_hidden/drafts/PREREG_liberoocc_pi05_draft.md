@@ -100,7 +100,9 @@
     - 第5章の接触の記録時点から、終わりの状態を除く。CQBG-C の「動いた」は動く物だけにする。
     - CBF の試験に、π0.5 の設定（256 px・7 画素おき）と、実際の点群で補正が起きることの確認を足した（どちらも一致）。
     - `main/smoke_liberoocc_main.py`：通常の場面と代わりの方策で、実行スクリプトの main ループ全体を確かめた（CQBG-C・CBF で通った）。
-  - 残り：dlsta へ LIBERO-Occ の資産を写す（承認後）、段階 0・1、π0.5 を使った実際の 1 本。
+  - LIBERO-Occ の資産を dlsta へ写した（2026-12-08、Kevin の承認後）：adam の `third_party/Libero-Occ/benchmark_assets` の 4 つの `*_occluded`（bddl・init、82 ファイル）を、adam から dlsta の `~/slocal1/third_party/LIBERO/libero/libero/{bddl_files,init_files}/` へ直接写した（Hinton を通していない）。md5 は 82 ファイルすべて一致。adam の `Hoki/LIBERO` の写しとも同じ中身。bddl の 11 個目は `tasks_info.txt`（タスクではない）。写すために adam に専用の鍵 `id_ed25519_dlsta` を作り、dlsta の authorized_keys に足した（元は `authorized_keys.bak_20261208`）。
+  - dlsta にコードを写した（2026-12-08、Hinton から、上書きなし、md5 一致）：`main/` の 7 つ（run_liberoocc・cbf_depth・make_occ_dev_states・smoke 2 つ・test 2 つ）と `occ_vla/scripts/register_libero_occ_suites.py`。使う既存の `run_closed_loop`・`filters`・`consequence`・`collisions` は Hinton と dlsta で md5 が同じ。dlsta（stowsafe_env.sh の環境）で 4 スイートとも 10 タスクで登録できた（評価は回していない）。
+  - 残り：PREREG の承認、段階 0・1、π0.5 を使った実際の 1 本。
 - 計算（SafeLIBERO main25 の記録から：1 制御歩 C0 0.126 s、CQB 0.512 s、CQBG 0.558 s、4 本並列／GPU）：
   - LIBERO-10 の平均歩数を 350 と仮定（段階 1 で測り直す）すると、1 条件 500 本で C0 約 6 時間、CQB 約 25 時間、CQBG 約 27 時間（1 本ずつ足した時間）。
     CBF は点群を毎歩作るので C0 と CQB の間と見込む（段階 0 で測る）。
