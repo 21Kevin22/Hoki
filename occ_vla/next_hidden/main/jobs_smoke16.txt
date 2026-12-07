@@ -1,0 +1,10 @@
+# (42) add. 16 pre-run checks (ii)-(v), tag smoke16 (not counted): dev state spatial_0_I #0, 8 conditions x 1 episode.
+# Run with SL_STATES=main/sl_states/dev16_rule4 and the no-init SafeLIBERO copy; guided server on dlsta GPU 0.
+C0 safelibero_spatial:0 I 0-0 smoke16 {}
+CQBGNF safelibero_spatial:0 I 0-0 smoke16_l0 {"margin_m":0.005,"gamma":0.5,"lam":0.0}
+CQBGNF safelibero_spatial:0 I 0-0 smoke16 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQB safelibero_spatial:0 I 0-0 smoke16 {"margin_m":0.005,"gamma":0.5}
+CQBG safelibero_spatial:0 I 0-0 smoke16_l0 {"margin_m":0.005,"gamma":0.5,"lam":0.0}
+CQBG safelibero_spatial:0 I 0-0 smoke16 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBGA safelibero_spatial:0 I 0-0 smoke16 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBGW safelibero_spatial:0 I 0-0 smoke16 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
