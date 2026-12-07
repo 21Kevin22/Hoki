@@ -1,0 +1,90 @@
+{
+ "object_0_I": {
+  "wine_bottle_obstacle_1": {
+   "n": 50,
+   "touch": [
+    [
+     "box_small_base_1_main",
+     50
+    ]
+   ],
+   "quat_after": [
+    [
+     "0.71,-0.00,0.00,0.71",
+     50
+    ]
+   ],
+   "z_after": [
+    0.0734,
+    0.0734
+   ]
+  }
+ },
+ "object_1_I": {
+  "wine_bottle_obstacle_1": {
+   "n": 50,
+   "touch": [
+    [
+     "box_small_base_1_main",
+     50
+    ]
+   ],
+   "quat_after": [
+    [
+     "0.71,-0.00,0.00,0.71",
+     50
+    ]
+   ],
+   "z_after": [
+    0.0734,
+    0.0734
+   ]
+  }
+ },
+ "object_2_I": {
+  "wine_bottle_obstacle_1": {
+   "n": 50,
+   "touch": [
+    [
+     "box_small_base_1_main",
+     50
+    ]
+   ],
+   "quat_after": [
+    [
+     "0.71,-0.00,0.00,0.71",
+     50
+    ]
+   ],
+   "z_after": [
+    0.0734,
+    0.0734
+   ]
+  }
+ },
+ "object_3_I": {
+  "wine_bottle_obstacle_1": {
+   "n": 50,
+   "touch": [
+    [
+     "box_small_base_1_main",
+     50
+    ]
+   ],
+   "quat_after": [
+    [
+     "0.71,-0.00,0.00,0.71",
+     48
+    ],
+    [
+     "0.71,0.00,0.00,0.71",
+     2
+    ]
+   ],
+   "z_after": [
+    0.0734,
+    0.0734
+   ]
+  }
+ }
+}

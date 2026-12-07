@@ -23,6 +23,7 @@ sys.path.insert(1, os.path.dirname(os.path.abspath(__file__)))
 from collisions import CollisionRecorder
 from robosuite.utils.errors import RandomizationError
 STRUCT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "summary.json")))
+ORIENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "orient.json")))   # note 4
 
 SUITES = ("safelibero_spatial", "safelibero_object", "safelibero_goal", "safelibero_long")
 LEVELS = ("I", "II")
@@ -60,7 +61,10 @@ def place_obstacles(env, key, rng):
     cand = [ks[0][0] for ks in v["kept_sets"] if len(ks[0]) == 1]
     w = np.array([ks[1] for ks in v["kept_sets"] if len(ks[0]) == 1], float)
     keep = cand[rng.choice(len(cand), p=w / w.sum())]
-    lo, hi = np.array(v["kept_xyz_min"]), np.array(v["kept_xyz_max"])
+    o = ORIENT[key][keep]               # note 4: this obstacle's own range (x, y after the wait; z as placed) and official orientation
+    lo = np.array(o["xyz_after_min"][:2] + [o["z0_min"]]); hi = np.array(o["xyz_after_max"][:2] + [o["z0_max"]])
+    qs = [np.array([float(x) for x in k.split(",")]) for k, _ in o["quat"]]; qw = np.array([c for _, c in o["quat"]], float)
+    quat = qs[rng.choice(len(qs), p=qw / qw.sum())]; quat = quat / np.linalg.norm(quat)
     park = {}
     for n, p, k in v["parked_top"]:
         park.setdefault(n, p)                  # parked_top is most-common first
@@ -69,7 +73,14 @@ def place_obstacles(env, key, rng):
         if "obstacle" in n and n.endswith("_joint0"):
             b = n.replace("_joint0", ""); a = m.jnt_qposadr[j]; da = m.jnt_dofadr[j]
             q[a:a + 3] = rng.uniform(lo, hi) if b == keep else park.get(b, GPARK[b])
+            if b == keep:
+                q[a + 3:a + 7] = quat; kept_xy = q[a:a + 2].copy()
             qv[da:da + 6] = 0.0
+    if key.startswith("object_"):          # note 4: the official kept obstacle stands on box_small_base_1 -> put the base under it
+        for j in range(m.njnt):
+            if m.joint(j).name == "box_small_base_1_joint0":
+                a = m.jnt_qposadr[j]; da = m.jnt_dofadr[j]
+                q[a:a + 2] = kept_xy; qv[da:da + 6] = 0.0     # height and orientation as reset left them
     env.sim.forward()
     return keep
 
