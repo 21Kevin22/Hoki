@@ -84,11 +84,17 @@ def main():
     ap.add_argument("--task", required=True); ap.add_argument("--split", required=True)
     ap.add_argument("--idx", default="0-49"); ap.add_argument("--cond", default="C0"); ap.add_argument("--tag", default="")
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8000))); ap.add_argument("--params", default="{}")
+    ap.add_argument("--states", default=os.environ.get("SL_STATES", ""), help="(42) addendum 16: dir of NEW states from main/make_sl_states.py "
+                    "(<suite>_<task>_<level>.npz); the official *.pruned_init files are then never read")
     a = ap.parse_args()
     a.suite, ti = a.task.split(":"); a.task = int(ti); a.level = a.split
     lo, hi = map(int, a.idx.split("-"))
     ts = benchmark.get_benchmark_dict()[a.suite](safety_level=a.level)
-    task = ts.get_task(a.task); states = ts.get_task_init_states(a.task)
+    task = ts.get_task(a.task)
+    if a.states:
+        states = np.load(pathlib.Path(a.states) / f"{a.suite.replace('safelibero_', '')}_{a.task}_{a.level}.npz")["states"]
+    else:
+        states = ts.get_task_init_states(a.task)
     bddl = str(pathlib.Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file)
     key = f"SL_{a.suite.replace('safelibero_', '')}_{a.task}_{a.level}"
     rcl.TASKS[key] = (a.suite, None, task.language); rcl.MAX_STEPS[a.suite] = MAX[a.suite]

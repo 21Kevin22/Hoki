@@ -562,6 +562,9 @@ class Filter:
         self.m, self.d, self.task = m, d, task
         self.cfg = base_config(cond, params)
         self.guard = StowSafe(env, obs, self.cfg, instruction=instruction)
+        if params.get("hand_only"):                        # (42) addendum 16 CQBGW: hand-only fence (palm + fingers)
+            from stowsafe.spheres import RobotSpheres, HAND_LAYOUT
+            self.guard.spheres = RobotSpheres(m, HAND_LAYOUT, fit=self.cfg.safety.sphere_fit)
         if cond == "CQBR":                                 # PREREG (11): arm spheres on links 6-7 + hand only
             from stowsafe.spheres import RobotSpheres, SAFETY_LAYOUT
             lay = {k: v for k, v in SAFETY_LAYOUT.items() if k not in ("robot0_link3", "robot0_link4", "robot0_link5")}
@@ -617,6 +620,8 @@ class Filter:
                 # CQB2 (PREREG 2026-11-23 (7)): a target touched by the hand / fingers (pushed, not only grasped)
                 # is treated as part of the robot, so the fences also keep it away from predicted-harm bystanders
                 self.oracle_held = OracleHeld(self.guard, parts, m, d, push=(cond == "CQB2"))
+                if params.get("hand_only"):                # addendum 16 CQBGW: the held object never gets fence spheres
+                    self.oracle_held.step = lambda t: None
 
     def act(self, obs, u):
         if self.split is not None:
