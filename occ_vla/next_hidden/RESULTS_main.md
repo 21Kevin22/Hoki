@@ -1370,3 +1370,10 @@ joint＋P の失敗 8 本（下 13・18・22・28・29、上 18・25・26）の�
   補足 8 の偏り：t200（遅い時点）ほど、また下の方が採用が少ない。
 - `.crash` 1 本（下 44、t100、DART 種 1）：`ValueError: executing action in terminated episode`（エピソードの歩数の上限を超えて動かそうとした）。json がないので失敗として数え、決まりどおり種 3・4 を足した。原因が分かっているので止めない。
 - 次：学習データへの変換と混ぜ方を PREREG に追記し、Kevin の承認と train-auditor の確認を得てから main44 を学習する（まだ始めない）。
+
+## 2026-12-07 (42) 追記 12 改訂 1 補足 10：main44 の学習データ（`occvla/microwave44_mix`、学習はまだ）
+`scripts/build_dataset44.py`（選び出し `results/k42/main44_selection.json`、10bb565・c568e7c）。main42 の `occvla/microwave42_mix`（4,128 本・1,125,995 コマ、dlsta から adam へ写し、バイト数一致）の後ろに足した。
+- 新しく足した 1,826 本・1,606,614 コマ（no-op で除いた 78,963 コマ）：段階 1 の巻き戻し型 785 本・660,726 コマ、追記 11 の取り出し 1,041 本・945,888 コマ。
+- 指示文：段階 1 は場所入り 393・あいまい 392、追記 11 は場所入り 521・あいまい 520（1 本に 1 つ、交互）。工程ごとの指示文なし。
+- 合計 5,954 本・2,732,609 コマ。割合：段階 1 24.2%、追記 11 34.6%、(42) の電子レンジ 21.2%、LIBERO（2 回ずつ）20.0%。
+- 置き場：adam `~/slocal1/lerobot/occvla/microwave44_mix`（`HF_LEROBOT_HOME=~/slocal1/lerobot`）。画像は main42 と同じ PNG。
