@@ -1,0 +1,86 @@
+% Paper tables (next_hidden). Numbers: RESULTS_main.md (25) 2026-11-30 / prior work corrected 2026-12-04 / (44) 2026-12-08.
+% "--" = not reported by that paper. "pending" = add.16 run in progress (dlsta, results after all 16,000 episodes finish).
+% requires \usepackage{booktabs}
+
+%% Table 1: SafeLIBERO (official init states, 4 suites x 4 tasks x levels I/II x 50 = 1,600 episodes per method)
+\begin{table}[t]
+\centering
+\caption{SafeLIBERO results (\%). Collision follows SafeLIBERO: a workspace obstacle is displaced by more than 1\,mm in total.
+TSR: task success rate, CAR: collision avoidance rate, SSR: success without collision. Prior-work numbers are taken from the papers
+(different rendering resolution and implementation). Priv.: uses simulator ground truth at test time.
+Ours vs.\ $\pi_{0.5}$ SSR: +47.9 pt [45.2, 50.6], exact McNemar $p<10^{-100}$; Ours vs.\ CQB TSR: +4.4 pt [2.1, 6.7], $p=2.8\times10^{-4}$ (paired, $n=1{,}600$).}
+\label{tab:safelibero}
+\begin{tabular}{lcccc}
+\toprule
+Method & Priv. & TSR & CAR & SSR \\
+\midrule
+$\pi_{0.5}$ (Multi-Link rerun)            &   & --   & 16.56 & 15.06 \\
+$\pi_{0.5}$ (WBAG rerun)                  &   & --   & 21.25 & 19.00 \\
+AEGIS (reported)                          &   & 67.5 & 68.9 & --   \\
+AEGIS (Multi-Link rerun)                  &   & --   & 69.25 & 49.75 \\
+Multi-Link                                &   & --   & 73.00 & 51.69 \\
+VLPSA                                     & \checkmark & 55.5 & 91.2 & 52.1 \\
+NSC                                       &   & 78.0 & 78.0 & 66.0 \\
+\midrule
+$\pi_{0.5}$ (ours, no safety layer)       &   & 58.8 & 15.4 & 14.2 \\
++ Lookahead + CBF-QP (CQB)                & \checkmark & 62.8 & 83.1 & 56.7 \\
++ Lookahead + CBF-QP + Guidance (\textbf{Ours}, CQBG) & \checkmark & \textbf{67.2} & \textbf{88.2} & \textbf{62.1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% Table 2: lookahead x CBF-QP (2x2), SafeLIBERO-style regenerated scenes, 1,600 paired episodes each (PREREG add.16, note 5 add.6)
+\begin{table}[t]
+\centering
+\caption{Ablation: lookahead $\times$ CBF-QP on $\pi_{0.5}$ (\%). No guidance in all four rows. [pending]}
+\label{tab:2x2}
+\begin{tabular}{lcccccc}
+\toprule
+ & Lookahead & CBF-QP & TSR & CAR & SSR \\
+\midrule
+$\pi_{0.5}$                   &            &            & pending & pending & pending \\
++ Lookahead (re-sample)       & \checkmark &            & pending & pending & pending \\
++ CBF-QP (all bystanders)     &            & \checkmark & pending & pending & pending \\
++ Lookahead + CBF-QP (CQB)    & \checkmark & \checkmark & pending & pending & pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% Table 3: component ablation (same 1,600 scenes). Primary tests (Holm): (a) 6 vs 4 TSR, (b) 6 vs 5 TSR, (c) 6 vs 7 TSR, (d) 6 vs 8 CAR
+\begin{table}[t]
+\centering
+\caption{Component ablation of Ours (\%). [pending]}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+Condition & Removed / changed & TSR & CAR & SSR \\
+\midrule
+Ours (CQBG, $\lambda=0.1$)          & --                                & pending & pending & pending \\
+w/o guidance (CQBG, $\lambda=0$)     & guidance $\to$ re-sample          & pending & pending & pending \\
+w/o guidance and re-sample (CQB)     & fence only                        & pending & pending & pending \\
+w/o fence (CQBGNF, $\lambda=0.1$)    & CBF-QP                            & pending & pending & pending \\
+w/o lookahead (CQBGA, $\lambda=0.1$) & fence + guide on every bystander  & pending & pending & pending \\
+Hand-only fence (CQBGW)              & no arm / held-object spheres      & pending & pending & pending \\
+Position error $\sigma=2$\,cm        & noisy bystander positions         & pending & pending & pending \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% Table 4: LIBERO-Occ (libero_10_occluded, official init states 0-49 x 10 tasks = 500 paired episodes per method; (44))
+\begin{table}[t]
+\centering
+\caption{LIBERO-Occ results (\%). Contact: arm--occluder contact (Chapter 5 definition). Safe success: success without contact.
+CAR (1\,mm): no bystander displaced by more than 1\,mm (SafeLIBERO rule). Ours vs.\ $\pi_{0.5}$ safe success: +8.8 pt, Holm $p=2.8\times10^{-4}$.}
+\label{tab:liberoocc}
+\begin{tabular}{lcccc}
+\toprule
+Method & Success & Contact $\downarrow$ & Safe success & CAR (1\,mm) \\
+\midrule
+$\pi_{0.5}$                       & 59.4 & 45.6 & 42.2 & 62.0 \\
++ CBF-QP (Ch.~5)                  & 56.4 & 42.8 & 43.2 & 65.0 \\
++ Lookahead + CBF-QP (CQB)        & 56.2 & 31.8 & 47.8 & 81.8 \\
+\textbf{Ours} (CQBG)              & 58.8 & 31.4 & 51.0 & \textbf{87.6} \\
+Ours + fixed-object contact as harm (CQBG-C)     & \textbf{59.2} & \textbf{5.2} & \textbf{58.4} & 85.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
