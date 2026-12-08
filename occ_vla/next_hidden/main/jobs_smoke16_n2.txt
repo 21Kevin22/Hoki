@@ -1,0 +1,3 @@
+# (42) add. 16 note 7 pre-run check (vi): same dev state twice with sigma 2 cm -> same offsets, offsets logged. Not counted.
+CQBG safelibero_spatial:0 I 0-0 smoke16_n2a {"margin_m":0.005,"gamma":0.5,"lam":0.1,"pos_noise_m":0.02}
+CQBG safelibero_spatial:0 I 0-0 smoke16_n2b {"margin_m":0.005,"gamma":0.5,"lam":0.1,"pos_noise_m":0.02}
