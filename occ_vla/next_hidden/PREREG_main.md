@@ -2533,3 +2533,10 @@ obj_of_interest に入る種類がある（(25) では 4,800 本で一度も落�
 - 確認用は `main/sl_states/confirm16b`（追加 4 の決まり、種 30000 ＋ 1000k ＋ j、300 回、1 種 50 個）。古い `confirm16` は追加 4 の前の決まりなので使わない。本番の job（`jobs_main16.txt`）は SL_STATES=main/sl_states/confirm16b、感度（`jobs_dev16_sens.txt`）は SL_STATES=main/sl_states/dev16_rule7 で回す。
 - (44) から「GPU 0 が空いた」の連絡を受けた（2026-12-08、occ44main 2,500 本終了）。dlsta の filters.py・run_closed_loop.py・consequence.py を今のコミットのものに写した（前のものは `results/smoke16/pre_add16_backup/`）。
 - 回す前の確認 (ii)〜(vi) は `main/jobs_smoke16r7.txt`（タグ smoke16r7、12-07 の smoke16 は古い状態なので使わない）。(vi) は CQBG σ = 2 cm を同じ状態から 2 本（smoke16r7_n2a・_n2b）。
+
+**追記 16 の補足 5 の追加 6（2026-12-08、Kevin「おすすめの案で進めて」。本番を 1 本も回していない時点で書く）：先読みと CBF-QP の 2×2 にするため、条件 10 を足す**
+- **条件 10 `CQBGA` λ = 0（タグ `main16_l0`）**：先読みなし、対象物以外の動かせる物すべてに毎歩 CBF-QP の柵。λ = 0 なので誘導はなく、毎回の問い合わせで元の π0.5 と同じ計算で引き直すだけ（分布は元のまま）。
+  ほかは条件 7（CQBGA λ = 0.1）と同じ。コードの変更なし（params の lam だけ）。job は `jobs_main16.txt` の CQBGA の各行のすぐ後に 1 行ずつ（320 job、1,600 本）。
+- 2×2（記述、副）：π0.5 ＝ 条件 1 `C0`、＋先読み ＝ 条件 2 `CQBGNF` λ = 0、＋CBF-QP ＝ 条件 10、＋先読み＋CBF-QP ＝ 条件 4 `CQB`。
+  各組（10 対 1、2 対 1、4 対 10、4 対 2）の TSR・CAR・SSR を McNemar の正確検定と Wald の 95% 区間で出す（調整なし、記述）。主の 4 つ（Holm）と対象の数は変えない。
+- 回す前の確認：開発用の spatial_0_I の 0 番で 1 本（タグ smoke16r7_l0）、柵が毎歩あり、誘導の最大の変化が 0 であること。
