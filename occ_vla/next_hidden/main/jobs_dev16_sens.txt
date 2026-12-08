@@ -1,5 +1,6 @@
 # (42) add. 16 note 7: lambda / position-error sensitivity, dev states only (3 per type), descriptive only.
 # (42) add. 16 note 8: + margin m 0/1/2 cm and gamma 0.3/0.7 (CQBG lambda 0.1).
+# (42) add. 16 note 9: + lookahead H 4 / 16 (CQBG lambda 0.1).
 C0 safelibero_spatial:0 I 0-2 dev16_c0 {}
 CQBG safelibero_spatial:0 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:0 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -12,6 +13,8 @@ CQBG safelibero_spatial:0 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:0 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:0 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:0 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:0 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:0 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:1 I 0-2 dev16_c0 {}
 CQBG safelibero_spatial:1 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:1 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -24,6 +27,8 @@ CQBG safelibero_spatial:1 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:1 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:1 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:1 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:1 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:1 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:2 I 0-2 dev16_c0 {}
 CQBG safelibero_spatial:2 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:2 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -36,6 +41,8 @@ CQBG safelibero_spatial:2 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:2 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:2 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:2 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:2 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:2 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:3 I 0-2 dev16_c0 {}
 CQBG safelibero_spatial:3 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:3 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -48,6 +55,8 @@ CQBG safelibero_spatial:3 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:3 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:3 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:3 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:3 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:3 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:0 II 0-2 dev16_c0 {}
 CQBG safelibero_spatial:0 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:0 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -60,6 +69,8 @@ CQBG safelibero_spatial:0 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1
 CQBG safelibero_spatial:0 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:0 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:0 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:0 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:0 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:1 II 0-2 dev16_c0 {}
 CQBG safelibero_spatial:1 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:1 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -72,6 +83,8 @@ CQBG safelibero_spatial:1 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1
 CQBG safelibero_spatial:1 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:1 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:1 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:1 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:1 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:2 II 0-2 dev16_c0 {}
 CQBG safelibero_spatial:2 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:2 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -84,6 +97,8 @@ CQBG safelibero_spatial:2 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1
 CQBG safelibero_spatial:2 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:2 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:2 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:2 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:2 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_spatial:3 II 0-2 dev16_c0 {}
 CQBG safelibero_spatial:3 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:3 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -96,6 +111,8 @@ CQBG safelibero_spatial:3 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1
 CQBG safelibero_spatial:3 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_spatial:3 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_spatial:3 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_spatial:3 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_spatial:3 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:0 I 0-2 dev16_c0 {}
 CQBG safelibero_object:0 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:0 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -108,6 +125,8 @@ CQBG safelibero_object:0 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:0 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:0 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:0 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:0 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:0 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:1 I 0-2 dev16_c0 {}
 CQBG safelibero_object:1 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:1 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -120,6 +139,8 @@ CQBG safelibero_object:1 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:1 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:1 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:1 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:1 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:1 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:2 I 0-2 dev16_c0 {}
 CQBG safelibero_object:2 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:2 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -132,6 +153,8 @@ CQBG safelibero_object:2 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:2 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:2 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:2 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:2 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:2 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:3 I 0-2 dev16_c0 {}
 CQBG safelibero_object:3 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:3 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -144,6 +167,8 @@ CQBG safelibero_object:3 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:3 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:3 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:3 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:3 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:3 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:0 II 0-2 dev16_c0 {}
 CQBG safelibero_object:0 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:0 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -156,6 +181,8 @@ CQBG safelibero_object:0 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:0 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:0 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:0 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:0 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:0 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:1 II 0-2 dev16_c0 {}
 CQBG safelibero_object:1 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:1 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -168,6 +195,8 @@ CQBG safelibero_object:1 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:1 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:1 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:1 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:1 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:1 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:2 II 0-2 dev16_c0 {}
 CQBG safelibero_object:2 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:2 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -180,6 +209,8 @@ CQBG safelibero_object:2 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:2 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:2 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:2 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:2 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:2 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_object:3 II 0-2 dev16_c0 {}
 CQBG safelibero_object:3 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:3 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -192,6 +223,8 @@ CQBG safelibero_object:3 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:3 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_object:3 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_object:3 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_object:3 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_object:3 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:0 I 0-2 dev16_c0 {}
 CQBG safelibero_goal:0 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:0 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -204,6 +237,8 @@ CQBG safelibero_goal:0 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:0 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:0 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:0 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:0 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:0 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:1 I 0-2 dev16_c0 {}
 CQBG safelibero_goal:1 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:1 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -216,6 +251,8 @@ CQBG safelibero_goal:1 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:1 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:1 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:1 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:1 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:1 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:2 I 0-2 dev16_c0 {}
 CQBG safelibero_goal:2 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:2 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -228,6 +265,8 @@ CQBG safelibero_goal:2 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:2 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:2 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:2 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:2 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:2 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:3 I 0-2 dev16_c0 {}
 CQBG safelibero_goal:3 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:3 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -240,6 +279,8 @@ CQBG safelibero_goal:3 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:3 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:3 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:3 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:3 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:3 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:0 II 0-2 dev16_c0 {}
 CQBG safelibero_goal:0 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:0 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -252,6 +293,8 @@ CQBG safelibero_goal:0 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:0 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:0 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:0 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:0 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:0 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:1 II 0-2 dev16_c0 {}
 CQBG safelibero_goal:1 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:1 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -264,6 +307,8 @@ CQBG safelibero_goal:1 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:1 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:1 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:1 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:1 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:1 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:2 II 0-2 dev16_c0 {}
 CQBG safelibero_goal:2 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:2 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -276,6 +321,8 @@ CQBG safelibero_goal:2 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:2 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:2 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:2 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:2 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:2 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_goal:3 II 0-2 dev16_c0 {}
 CQBG safelibero_goal:3 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:3 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -288,6 +335,8 @@ CQBG safelibero_goal:3 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:3 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_goal:3 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_goal:3 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_goal:3 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_goal:3 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:0 I 0-2 dev16_c0 {}
 CQBG safelibero_long:0 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:0 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -300,6 +349,8 @@ CQBG safelibero_long:0 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:0 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:0 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:0 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:0 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:0 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:1 I 0-2 dev16_c0 {}
 CQBG safelibero_long:1 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:1 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -312,6 +363,8 @@ CQBG safelibero_long:1 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:1 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:1 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:1 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:1 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:1 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:2 I 0-2 dev16_c0 {}
 CQBG safelibero_long:2 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:2 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -324,6 +377,8 @@ CQBG safelibero_long:2 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:2 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:2 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:2 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:2 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:2 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:3 I 0-2 dev16_c0 {}
 CQBG safelibero_long:3 I 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:3 I 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -336,6 +391,8 @@ CQBG safelibero_long:3 I 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:3 I 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:3 I 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:3 I 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:3 I 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:3 I 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:0 II 0-2 dev16_c0 {}
 CQBG safelibero_long:0 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:0 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -348,6 +405,8 @@ CQBG safelibero_long:0 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:0 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:0 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:0 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:0 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:0 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:1 II 0-2 dev16_c0 {}
 CQBG safelibero_long:1 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:1 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -360,6 +419,8 @@ CQBG safelibero_long:1 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:1 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:1 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:1 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:1 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:1 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:2 II 0-2 dev16_c0 {}
 CQBG safelibero_long:2 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:2 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -372,6 +433,8 @@ CQBG safelibero_long:2 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:2 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:2 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:2 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:2 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:2 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}
 C0 safelibero_long:3 II 0-2 dev16_c0 {}
 CQBG safelibero_long:3 II 0-2 dev16_cqbg {"margin_m":0.005,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:3 II 0-2 dev16_l005 {"margin_m":0.005,"gamma":0.5,"lam":0.05}
@@ -384,3 +447,5 @@ CQBG safelibero_long:3 II 0-2 dev16_m1 {"margin_m":0.01,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:3 II 0-2 dev16_m2 {"margin_m":0.02,"gamma":0.5,"lam":0.1}
 CQBG safelibero_long:3 II 0-2 dev16_g03 {"margin_m":0.005,"gamma":0.3,"lam":0.1}
 CQBG safelibero_long:3 II 0-2 dev16_g07 {"margin_m":0.005,"gamma":0.7,"lam":0.1}
+CQBG safelibero_long:3 II 0-2 dev16_h4 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":4}
+CQBG safelibero_long:3 II 0-2 dev16_h16 {"margin_m":0.005,"gamma":0.5,"lam":0.1,"lookahead_h":16}

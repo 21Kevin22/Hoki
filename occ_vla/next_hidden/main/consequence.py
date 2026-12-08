@@ -2,6 +2,7 @@
 Before executing a command, the next H commands (current + rest of the plan) are tried in the twin from the current state.
 Harm = some bystander (movable object that is not a target / destination / the task container) moves > 1 mm
 (SafeLIBERO: sum over axes of |displacement|). Only harmful commands are changed; contact itself is never a reason."""
+import time
 import numpy as np
 from collisions import CollisionRecorder
 from parts import TaskParts
@@ -39,8 +40,9 @@ def _perp(v):
 
 
 class ConsequenceFilter:
-    def __init__(self, twin, task, env=None):
+    def __init__(self, twin, task, env=None, h=None):
         self.twin, self.task, self.env = twin, task, env
+        self.H = H if h is None else int(h)       # (42) add. 16 note 9: lookahead length (default 8 = unchanged)
         m, d = twin.sim.model._model, twin.sim.data._data
         self.byst = CollisionRecorder(TaskParts(task, m, d), m, d).bystanders
         self.stats = dict(checks=0, harm_predicted=0, corrected=0, none_safe=0, rollouts=0)
@@ -64,6 +66,7 @@ class ConsequenceFilter:
 
     def predict(self, state, u, plan):
         """Bystander bodies the UNCHANGED commands would move > THR within H steps (for CQB's fences)."""
+        t_ = time.time()
         tw = self.twin
         tw.env.timestep = 0; tw.env.done = False
         tw.sim.set_state_from_flattened(state); tw.sim.forward()
@@ -73,11 +76,12 @@ class ConsequenceFilter:
         p0 = {b: d.xpos[b].copy() for b in self.byst}
         moved = set()
         seq = [np.asarray(u, float)] + [np.asarray(p, float) for p in plan]
-        seq += [seq[-1]] * (H - len(seq))          # the plan holds <= 4 more steps: hold the last command up to H
-        for a in seq[:H]:
+        seq += [seq[-1]] * (self.H - len(seq))     # the plan holds <= 4 more steps: hold the last command up to H
+        for a in seq[:self.H]:
             tw.step(np.clip(a, -1, 1).tolist())
             moved |= {b for b in self.byst if float(np.abs(d.xpos[b] - p0[b]).sum()) > THR}
         self.stats["checks"] += 1; self.stats["rollouts"] += 1
+        self.stats["predict_s"] = round(self.stats.get("predict_s", 0.0) + time.time() - t_, 3)   # add. 16 note 9: compute cost
         if moved:
             self.stats["harm_predicted"] += 1
         return moved
