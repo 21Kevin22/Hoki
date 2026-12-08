@@ -1,0 +1,13 @@
+# (42) add. 16 pre-run checks (ii)-(vi) on the rule-7 dev states, tag smoke16r7 (not counted): dev state spatial_0_I #0.
+# Run with SL_STATES=main/sl_states/dev16_rule7, SCRIPT=main/run_safelibero.py, NUM_STEPS_WAIT=20, no-init SafeLIBERO copy; guided server on dlsta GPU 0.
+C0 safelibero_spatial:0 I 0-0 smoke16r7 {}
+CQBGNF safelibero_spatial:0 I 0-0 smoke16r7_l0 {"margin_m":0.005,"gamma":0.5,"lam":0.0}
+CQBGNF safelibero_spatial:0 I 0-0 smoke16r7 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQB safelibero_spatial:0 I 0-0 smoke16r7 {"margin_m":0.005,"gamma":0.5}
+CQBG safelibero_spatial:0 I 0-0 smoke16r7_l0 {"margin_m":0.005,"gamma":0.5,"lam":0.0}
+CQBG safelibero_spatial:0 I 0-0 smoke16r7 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBGA safelibero_spatial:0 I 0-0 smoke16r7 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+CQBGW safelibero_spatial:0 I 0-0 smoke16r7 {"margin_m":0.005,"gamma":0.5,"lam":0.1}
+# (vi): CQBG sigma 2 cm twice from the same state -> the logged offsets must match
+CQBG safelibero_spatial:0 I 0-0 smoke16r7_n2a {"margin_m":0.005,"gamma":0.5,"lam":0.1,"pos_noise_m":0.02}
+CQBG safelibero_spatial:0 I 0-0 smoke16r7_n2b {"margin_m":0.005,"gamma":0.5,"lam":0.1,"pos_noise_m":0.02}

@@ -2527,3 +2527,9 @@ obj_of_interest に入る種類がある（(25) では 4,800 本で一度も落�
 
 (45) 追記 3（2026-12-08、dev の結果だけを見て、確認用は未実行）：開発用（タスク 0〜4、1212 枚、見えている 642・隠れている 288）の AUROC は p1 0.6651、p2 0.6668、p3 0.6348。規則（最大）どおり p2 を選ぶ。
 (45) 確認用の問い: p2
+
+**追記 16 の補足 5 の追加 5（2026-12-08、Kevin「おすすめの案で進めて、なる早で」。確認用・開発用のどちらも方策で 1 本も回していない時点で書く）：使う状態の置き場と回す前の確認**
+- 開発用は `main/sl_states/dev16_rule7`（追加 4 の決まり）。確認 (i)：5 種類（object_1_I・object_2_I・long_0_I・long_1_I・spatial_0_I）を 2 回ずつ作り直し、2 回の間も `dev16_rule7` とも状態が完全に一致した（`results/smoke16/check_i7.sh`）。
+- 確認用は `main/sl_states/confirm16b`（追加 4 の決まり、種 30000 ＋ 1000k ＋ j、300 回、1 種 50 個）。古い `confirm16` は追加 4 の前の決まりなので使わない。本番の job（`jobs_main16.txt`）は SL_STATES=main/sl_states/confirm16b、感度（`jobs_dev16_sens.txt`）は SL_STATES=main/sl_states/dev16_rule7 で回す。
+- (44) から「GPU 0 が空いた」の連絡を受けた（2026-12-08、occ44main 2,500 本終了）。dlsta の filters.py・run_closed_loop.py・consequence.py を今のコミットのものに写した（前のものは `results/smoke16/pre_add16_backup/`）。
+- 回す前の確認 (ii)〜(vi) は `main/jobs_smoke16r7.txt`（タグ smoke16r7、12-07 の smoke16 は古い状態なので使わない）。(vi) は CQBG σ = 2 cm を同じ状態から 2 本（smoke16r7_n2a・_n2b）。
