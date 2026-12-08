@@ -2417,3 +2417,9 @@ object_0_I の確認用 15 個のうち 9 個はボトルが 115° 倒れて台�
 （例：flat_stove_1、white_cabinet_1）を含むと、両指がそれに触れた時に `fit_spheres_slab` で落ちる（IndexError）と知らせがあった。SafeLIBERO の goal・long には固定物が
 obj_of_interest に入る種類がある（(25) では 4,800 本で一度も落ちていない）。直し：点が 0 個の候補は最初から候補に入れない（`main/filters.py`、OracleHeld.__init__）。
 点のある物の扱いは変えないので、(25) で落ちなかった本の動きは同じ。点のある固定物（例：戸棚）を両指でつかむと、それを持った物として球を付ける扱いは (25) のまま変えない（比べられるように）。
+
+**(44) の補足 3（2026-12-08、段階 0・1 の後・評価用を 1 本も回していない時点で書く）：評価用を回す時のコードの固定**
+- 評価用は `main/jobs_occ44_main.txt`（5 条件 × 10 タスク × 公式 0〜49、10 個ずつの 250 ジョブ、条件を交互に並べる、タグ occ44main）を `for pass in 1 2` で 2 回流す（2 回目は最後の json がない本だけを回す。起動直後の接続確認切れの対策）。
+- `main/filters.py` は、段階 0・1 で使った dlsta の版（md5 c159db7a…、6152464 時点のもの）のまま使う。追記 16 の直し（a75149d、点が 0 の対象を除く）は (44) では `OccOracleHeld` と同じ結果になるが、段階 0・1 と同じ版にそろえるため、評価用が終わるまで dlsta へ写さない（追記 16 の担当と合意済み）。
+- 評価用の起動前・1 回目と 2 回目の間・終わりに、使うファイル（run_liberoocc・run_closed_loop・filters・consequence・collisions・cbf_depth・guided_server・parts・register_libero_occ_suites・run_jobs_occ44・ジョブ一覧・stowsafe の kit）の md5 を `results/logs/occ44main_md5_{start,pass1,end}.txt` に記録し、変わっていないことを確かめる。
+- 終わったら：5 条件 × 500 ＝ 2,500 個の json があること、`.lock`・`.partial` が残っていないこと、`.err` に LOCKED がないことを確かめてから集計する。足りない本があれば、理由を書いてから同じジョブを流し直す（値は変えない）。集計が終わったら dlsta の LIBERO-Occ の資産を消す。
