@@ -331,6 +331,7 @@ class DynamicOracleMap(OracleMap):
         self.until = {}
         self.t = 0
         self.items = []
+        self.offsets = {}                  # (42) add. 16 note 7: root body -> fixed position error (empty = true positions)
 
     def set_predicted(self, moved_bodies):
         self.t += 1
@@ -350,7 +351,8 @@ class DynamicOracleMap(OracleMap):
             lo = np.full(mp.grid.shape, mp.cfg.log_odds_min, np.float32)
             zmax = np.full(mp.grid.shape, -np.inf, np.float32)
             if self.items:
-                P = np.concatenate([Q @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b, Q in self.items])
+                P = np.concatenate([Q @ d.xmat[b].reshape(3, 3).T + d.xpos[b] + self.offsets.get(int(self.m.body_rootid[b]), 0.0)
+                                    for b, Q in self.items])
                 P = P[mp.grid.contains(P)]
                 if len(P):
                     idx = np.unique(mp.grid.flat_index(P))

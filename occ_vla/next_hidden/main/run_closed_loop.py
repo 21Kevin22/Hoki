@@ -179,6 +179,18 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             Pb = body_surface_points(m, b, include_visual=False, spacing=0.01)
                             if len(Pb):
                                 gpts[b] = Pb
+                        # (42) add. 16 note 7: position error (sigma pos_noise_m, xy only, fixed per episode and per root body)
+                        noise_m = float((params or {}).get("pos_noise_m", 0.0))
+                        off_root = {}
+                        if noise_m > 0:
+                            import zlib
+                            nrng = np.random.RandomState(zlib.crc32(os.path.basename(out_stem).encode()))
+                            for r in sorted({int(m.body_rootid[b]) for b in rec.bystanders}):
+                                off_root[r] = np.array([*nrng.normal(0.0, noise_m, 2), 0.0])
+                            filt.dyn_map.offsets = off_root
+                            log["pos_noise"] = [(m.body(r).name, [round(float(v), 4) for v in o[:2]]) for r, o in off_root.items()]
+                        shift = lambda b: off_root.get(int(m.body_rootid[b]), 0.0)
+                        free_adr = {int(m.jnt_bodyid[j]): int(m.jnt_qposadr[j]) for j in range(m.njnt) if m.jnt_type[j] == 0}
                     if cond == "CQBGT":                  # PREREG (29): surfaces of the target and destination bodies
                         tpts = {}
                         for b in range(m.nbody):
@@ -261,6 +273,10 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
             if cond in ("CQBG", "CQBGH", "CQBGT", "CQBGA", "CQBGW", "CQBGNF"):    # PREREG (20)(24)(29): guided re-sample when harm is predicted or a fence is held
                 st = env.sim.get_state().flatten().copy()
                 c0 = np.asarray(chunk, float)
+                if off_root:                         # add. 16 note 7: the twin sees the shifted free bodies (qpos index = 1 + adr in the flat state)
+                    for r, o in off_root.items():
+                        if r in free_adr:
+                            st[1 + free_adr[r]:1 + free_adr[r] + 2] += o[:2]
                 if cond == "CQBGA":                  # addendum 16: no lookahead -> guide away from every bystander, every query
                     avoid = list(gpts)
                 else:
@@ -268,7 +284,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     held_roots = {r for r, u_ in filt.dyn_map.until.items() if u_ >= filt.dyn_map.t}
                     avoid = [b for b in gpts if b in pred or m.body_rootid[b] in held_roots]
                 if avoid:
-                    W = np.concatenate([gpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in avoid])
+                    W = np.concatenate([gpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] + shift(b) for b in avoid])
                     if len(W) > 512:
                         W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
@@ -391,6 +407,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                   if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction",
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
+               pos_noise=log.get("pos_noise"),
                guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3", "CQBGD4", "CQBGA", "CQBGW", "CQBGNF") else None,
                swap=dict(n=len(log["swap"]), any=int(sum(x[2] > 0 for x in log["swap"])), mean=round(float(np.mean([x[2] for x in log["swap"]])), 2) if log["swap"] else 0, first=log["swap"][:60]) if cond in ("SWAP", "C0S") else None,
                probes=dict(n=len(log["probes"]), held=int(sum(x[2] for x in log["probes"]))) if cond in ("CQBGD3", "CQBGD4") else None,
