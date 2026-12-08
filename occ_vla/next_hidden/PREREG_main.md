@@ -2401,3 +2401,14 @@ object_0_I の確認用 15 個のうち 9 個はボトルが 115° 倒れて台�
 - 回し方の詳細：`main/run_jobs_occ44.sh`（`run_jobs_parallel_gpu.sh` と同じ形、`run_liberoocc.py` を呼び、`--params` は渡さない＝`PARAMS` の固定値、開発用は `--states`）。
   サーバーは全条件で誘導サーバー `main/guided_server.py`（λ = 0・誘導の点なしなら元の π0.5 と同じ計算、(20) の確認 (a)。追記 16 と同じ）、dlsta GPU 0 に 1 つ、8 本並列。
   ジョブ：`main/jobs_occ44_stage0.txt`（5 条件 × 10 タスク × 開発用 0〜1、タグ occ44s0）、`main/jobs_occ44_stage1.txt`（C0 × 10 タスク × 開発用 0〜4、タグ occ44s1）。どちらも集計に入れない。
+
+**(44) の補足 2（2026-12-08、段階 0 の途中。集計に入れる本はまだ 1 本も回していない時点で書く）：段階 0 で見つけた不具合と直し**
+- 段階 0 の 1 回目（`occ44s0`）で、49 本が終わった時点で 3 つのジョブが落ちた。決まりどおり `results/STOP_NEW_EPISODES` で新しい本を止め、原因を調べた。
+  1. C0 のタスク 0・3（2 ジョブ）：`keepalive ping timeout`。起動直後、8 本が同時に最初の推論を頼み、サーバーの最初の計算（JIT）の間に接続確認が切れた。起動直後だけの現象で、条件・方策とは関係ない。直しはなし（もう一度流して、終わっていない本だけ回し直す）。
+  2. CQB のタスク 0：持った物の球の当てはめ（`filters.OracleHeld`）で、点が 0 個の物に当てはめようとして落ちた。
+     原因：LIBERO-Occ の対象（obj_of_interest）には固定物（`flat_stove_1`・`white_cabinet_1`・`microwave_1`・`desk_caddy_1`）が入る。両指が対象に触れると「持った」とする決まりが固定物にも当てはまり、
+     表面の点がない `flat_stove_1`・`white_cabinet_1` で落ちる。点のある `microwave_1` では、両指で扉に触れると電子レンジ全体の形を手に付けてしまう（落ちないが誤り）。SafeLIBERO（(25)）の対象は動く物だけで、この場合が起きなかった。
+- 直し：`run_liberoocc.py` の `OccOracleHeld`（`install` で `F.OracleHeld` を差し替え、(44) の実行だけに効く）。**柵の「持った物」は自由関節のある対象（手と一緒に動く物）だけ**にする。
+  衝突・遮蔽物との接触の指標（`collisions.py` の `_held`）は変えない。`filters.py` は変えないので、(25)・追記 16 の動きは変わらない。
+  確認：全 10 タスクで「持った物」の候補が動く対象だけになった（固定物 4 つが外れ、動く物は前と同じ点の数）（`main/occ_held_check.py`）。`main/smoke_liberoocc_main.py` は CQB・CQBGC とも PASS。
+- 段階 0 は直した版で続ける：CQB は直す前の 13 本を `main/runs/CQB_occ44s0_prefix`（集計に入れない）へ移して最初から回し直す。C0・CBF は持った物の球を使わないので、そのまま続きから回す。

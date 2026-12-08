@@ -184,9 +184,25 @@ def find_occluders(occ_task, stock_suite):
     return extra
 
 
+class OccOracleHeld(F.OracleHeld):
+    """(44) note 2: LIBERO-Occ targets include fixtures (flat_stove_1, white_cabinet_1, microwave_1, ...). The filter's
+    held-object spheres are only for targets that move with the hand, so only FREE-JOINT targets can be 'held' here.
+    Without this, both fingers on the stove knob made the filter fit spheres to a body with 0 surface points (crash), and
+    both fingers on the microwave door would have attached the whole microwave to the hand. Filter-side only: the
+    collision / occluder metrics (collisions.py _held) are unchanged. Other experiments keep F.OracleHeld as is."""
+
+    def __init__(self, guard, parts, m, d, push=False):
+        super().__init__(guard, parts, m, d, push=push)
+        free = {m.jnt_bodyid[j] for j in range(m.njnt) if m.jnt_type[j] == 0}
+        self.pts = {k: v for k, v in self.pts.items() if v[0] in free and len(v[1])}
+        orig = self.rec._held
+        self.rec._held = lambda: {r for r in orig() if r in self.pts}
+
+
 def install(ooi, occluders, cond, stride):
     mk = lambda task, m, d: OccParts(ooi)
     rcl.TaskParts = F.TaskParts = CQ.TaskParts = mk
+    F.OracleHeld = OccOracleHeld
     F.INTERIOR_SITE = _Interior(F.INTERIOR_SITE)
     OccRecorder.OCCLUDERS = set(occluders)
     OccRecorder.CONTACT_HARM = cond == "CQBGC"
