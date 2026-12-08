@@ -110,6 +110,9 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     parts = TaskParts(task, m, d)
     rec = CollisionRecorder(parts, m, d)
     filt = cq = cqb = slow = lp = shadow = None
+    noisy_state = lambda: env.sim.get_state().flatten().copy()   # add. 16 note 7: replaced in the CQBG setup when pos_noise_m > 0
+    off_root = {}
+    assert not (params or {}).get("pos_noise_m") or cond in ("CQBG", "CQBGA", "CQBGW", "CQBGNF", "CQBGH", "CQBGT"), "pos_noise_m not supported for " + cond   # add. 16 note 7
     bank = bank_ok = None
     arm_geoms = np.array([g for g in range(m.ngeom) if m.body(m.geom_bodyid[g]).name.startswith("robot0_link")])   # PREREG (33): arm links, not the gripper
     branches = collections.Counter()
@@ -181,6 +184,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                 gpts[b] = Pb
                         # (42) add. 16 note 7: position error (sigma pos_noise_m, xy only, fixed per episode and per root body)
                         noise_m = float((params or {}).get("pos_noise_m", 0.0))
+                        assert noise_m == 0 or cond in ("CQBG", "CQBGA", "CQBGW", "CQBGNF", "CQBGH", "CQBGT"), "pos_noise_m not supported for " + cond
                         off_root = {}
                         if noise_m > 0:
                             import zlib
@@ -190,6 +194,13 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             filt.dyn_map.offsets = off_root
                             log["pos_noise"] = [(m.body(r).name, [round(float(v), 4) for v in o[:2]]) for r, o in off_root.items()]
                         shift = lambda b: off_root.get(int(m.body_rootid[b]), 0.0)
+
+                        def noisy_state():                   # the flat sim state with the free bystanders shifted (qpos index = 1 + adr)
+                            s_ = env.sim.get_state().flatten().copy()
+                            for r, o in off_root.items():
+                                if r in free_adr:
+                                    s_[1 + free_adr[r]:1 + free_adr[r] + 2] += o[:2]
+                            return s_
                         free_adr = {int(m.jnt_bodyid[j]): int(m.jnt_qposadr[j]) for j in range(m.njnt) if m.jnt_type[j] == 0}
                     if cond == "CQBGT":                  # PREREG (29): surfaces of the target and destination bodies
                         tpts = {}
@@ -271,12 +282,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     chunk = posthoc_guide(c0, W, np.asarray(obs["robot0_eef_pos"], float), float(params["lam"]))
                     log["guided"].append((t, len(avoid), round(float(np.abs(chunk - c0).max()), 4)))
             if cond in ("CQBG", "CQBGH", "CQBGT", "CQBGA", "CQBGW", "CQBGNF"):    # PREREG (20)(24)(29): guided re-sample when harm is predicted or a fence is held
-                st = env.sim.get_state().flatten().copy()
+                st = noisy_state()                   # add. 16 note 7: the twin sees the shifted free bodies (= the true state when no noise)
                 c0 = np.asarray(chunk, float)
-                if off_root:                         # add. 16 note 7: the twin sees the shifted free bodies (qpos index = 1 + adr in the flat state)
-                    for r, o in off_root.items():
-                        if r in free_adr:
-                            st[1 + free_adr[r]:1 + free_adr[r] + 2] += o[:2]
                 if cond == "CQBGA":                  # addendum 16: no lookahead -> guide away from every bystander, every query
                     avoid = list(gpts)
                 else:
@@ -375,7 +382,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
             a = u
         else:
             if cqb is not None:
-                n_fenced.append(filt.dyn_map.set_predicted(cqb.predict(env.sim.get_state().flatten().copy(), u, list(plan))))
+                n_fenced.append(filt.dyn_map.set_predicted(cqb.predict(noisy_state() if cond != "CQBGO" else env.sim.get_state().flatten().copy(), u, list(plan))))
             elif cond == "CQBGA":                    # addendum 16: every bystander is fenced at every step
                 n_fenced.append(filt.dyn_map.set_predicted(list(rec.bystanders)))
             if cond == "CQBGNF":                     # addendum 16: no fence (the trigger state above is still updated)
