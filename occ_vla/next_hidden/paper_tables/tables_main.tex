@@ -7,7 +7,7 @@
 \centering
 \caption{SafeLIBERO results (\%). Collision follows SafeLIBERO: a workspace obstacle is displaced by more than 1\,mm in total.
 TSR: task success rate, CAR: collision avoidance rate, SSR: success without collision. Prior-work numbers are taken from the papers
-(different rendering resolution and implementation). Priv.: uses simulator ground truth at test time.
+(different rendering resolution and implementation). Priv.: uses simulator ground truth at test time. Bold: best per column.
 Ours vs.\ $\pi_{0.5}$ SSR: +47.9 pt [45.2, 50.6], exact McNemar $p<10^{-100}$; Ours vs.\ CQB TSR: +4.4 pt [2.1, 6.7], $p=2.8\times10^{-4}$ (paired, $n=1{,}600$).}
 \label{tab:safelibero}
 \begin{tabular}{lcccc}
@@ -19,12 +19,12 @@ $\pi_{0.5}$ (WBAG rerun)                  &   & --   & 21.25 & 19.00 \\
 AEGIS (reported)                          &   & 67.5 & 68.9 & --   \\
 AEGIS (Multi-Link rerun)                  &   & --   & 69.25 & 49.75 \\
 Multi-Link                                &   & --   & 73.00 & 51.69 \\
-VLPSA                                     & \checkmark & 55.5 & 91.2 & 52.1 \\
-NSC                                       &   & 78.0 & 78.0 & 66.0 \\
+VLPSA                                     & \checkmark & 55.5 & \textbf{91.2} & 52.1 \\
+NSC                                       &   & \textbf{78.0} & 78.0 & \textbf{66.0} \\
 \midrule
 $\pi_{0.5}$ (ours, no safety layer)       &   & 58.8 & 15.4 & 14.2 \\
 + Lookahead + CBF-QP (CQB)                & \checkmark & 62.8 & 83.1 & 56.7 \\
-+ Lookahead + CBF-QP + Guidance (\textbf{Ours}, CQBG) & \checkmark & \textbf{67.2} & \textbf{88.2} & \textbf{62.1} \\
++ Lookahead + CBF-QP + Guidance (\textbf{Ours}, CQBG) & \checkmark & 67.2 & 88.2 & 62.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
