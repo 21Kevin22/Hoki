@@ -27,7 +27,8 @@ ORIENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _S2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support2.json")
 SUPPORT2 = json.load(open(_S2)) if os.path.exists(_S2) else {}   # note 5: official box_small_base_1 height / yaw (object suite)
 _L5 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "layout5.json")
-LAYOUT5 = json.load(open(_L5)) if os.path.exists(_L5) else {}   # note 5 add. 3: official t0 position range of every free body
+LAYOUT5 = json.load(open(_L5)) if os.path.exists(_L5) else {}
+MOVED = {}                                  # bodies moved by note 5 add. 3 in the last place_obstacles call -> placed xyz (logged only)   # note 5 add. 3: official t0 position range of every free body
 LAYOUT_TOL = 0.01
 SUPPORT3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support3.json")))   # note 5 add. 2: what each official kept obstacle rests on
 Z_TOL = 0.005                     # note 5: the kept obstacle must rest within 5 mm of the official after-wait height range
@@ -65,6 +66,8 @@ def reset_retry(env, s):
 def place_obstacles(env, key, rng):
     """the add. 16 note 2 rule; returns the kept obstacle's name"""
     v = STRUCT[key]; m = env.sim.model._model; q = env.sim.data.qpos; qv = env.sim.data.qvel
+    assert LAYOUT5 and key in LAYOUT5, f"layout5.json missing or has no {key} (note 5 add. 3)"
+    MOVED.clear()
     cand = [ks[0][0] for ks in v["kept_sets"] if len(ks[0]) == 1]
     w = np.array([ks[1] for ks in v["kept_sets"] if len(ks[0]) == 1], float)
     keep = cand[rng.choice(len(cand), p=w / w.sum())]
@@ -112,9 +115,12 @@ def place_obstacles(env, key, rng):
         if np.all(q[a:a + 3] >= lo - LAYOUT_TOL) and np.all(q[a:a + 3] <= hi + LAYOUT_TOL):
             continue                            # already where the official construction has it: unchanged (no rng draw)
         q[a:a + 3] = rng.uniform(lo, hi)
-        if o["n_quat"] == 1:
-            qq = np.array([float(x) for x in o["quat_top"][0][0].split(",")]); q[a + 3:a + 7] = qq / np.linalg.norm(qq)
+        qs = [np.array([float(x) for x in t[0].split(",")]) for t in o["quat_top"]]
+        qs = [x / np.linalg.norm(x) for x in qs]
+        if o["n_quat"] == len(qs) and all(abs(float(qs[0] @ x)) > 0.9999 for x in qs):   # one orientation ("-0.000" vs "0.000" strings count as 2)
+            q[a + 3:a + 7] = qs[0]
         qv[da:da + 6] = 0.0
+        MOVED[b] = q[a:a + 3].copy()
     env.sim.forward()
     return keep
 
@@ -176,6 +182,7 @@ def main():
                     for _ in range(WAIT_SL):
                         env.step(DUMMY)
                     m, d = env.sim.model._model, env.sim.data._data
+                    e["moved_drift_mm"] = {b: round(1000 * float(np.linalg.norm(d.xpos[m.body(b).id] - p)), 1) for b, p in MOVED.items()}   # logged only, not a screen
                     obs_name = obstacle_in_workspace(m, d)
                     if obs_name is None:
                         e.update(ok=False, why="no obstacle in workspace"); log.append(e); continue

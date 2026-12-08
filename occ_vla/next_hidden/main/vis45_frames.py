@@ -78,13 +78,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--task", type=int, required=True); ap.add_argument("--eps", default="0-4")
     ap.add_argument("--out", default=str(HERE / "results" / "vis45" / "frames"))
-    ap.add_argument("--probe", action="store_true", help="first frame of the first episode only, with debug images")
+    ap.add_argument("--probe", action="store_true", help="first frames of the first episode only, with debug images (use another --out)")
     a = ap.parse_args()
     import register_libero_occ_suites  # noqa: F401
     bm = benchmark.get_benchmark_dict()
     ts, stock = bm[SUITE](), bm[STOCK]()
     task = ts.get_task(a.task)
-    states = np.load(HERE / "main" / "occ_states" / "dev" / f"{SUITE}_{a.task}.npz")["states"]
+    _z = np.load(HERE / "main" / "occ_states" / "dev" / f"{SUITE}_{a.task}.npz"); states, seeds = _z["states"], _z["seeds"]
     occluders = find_occluders(task, stock)
     env = OffScreenRenderEnv(bddl_file_name=os.path.join(get_libero_path("bddl_files"), task.problem_folder, task.bddl_file),
                              camera_heights=RES, camera_widths=RES, camera_depths=True,
@@ -103,6 +103,8 @@ def main():
         rec, J = np.load(f"{stem}.npz"), json.load(open(f"{stem}.json"))
         assert J["cond"] == "C0" and J["split"] == "dev" and J["state_source"]["index"] == ep and J["obj_of_interest"] == ooi
         assert J["occluders"] == occluders, (J["occluders"], occluders)
+        src = J["state_source"]
+        assert pathlib.Path(src["file"]).name == f"{SUITE}_{a.task}.npz" and src["seeds"] == [int(x) for x in seeds], "record used other dev states"
         env.reset(); obs = env.set_init_state(states[ep])
         sim = env.sim                                          # reset() may rebuild the sim: never keep an old handle
         r2 = geom_sets(sim.model, target, occluders)
@@ -113,7 +115,8 @@ def main():
         A, E = rec["a"], rec["eef"]
         for k in range(len(A)):
             dev.append(float(np.linalg.norm(obs["robot0_eef_pos"] - E[k])))
-            if k % EVERY == 0:
+            obs, _, _, _ = env.step(list(A[k]))
+            if k % EVERY == 0:                     # (44)'s rec.step(t) times: the state AFTER action k = 8j (W + 8j + 1 steps)
                 n_now, mk, s = seg_count(sim, tgt, np.array([], int))
                 n_cl, mc, _ = seg_count(sim, tgt, np.concatenate([rob, occ]))
                 n_cr, _, _ = seg_count(sim, tgt, rob)
@@ -137,7 +140,6 @@ def main():
                     Image.fromarray(dbg).save(out / f"probe_ep{ep:02d}_k{k:03d}.png")
                     if k >= 3 * EVERY:
                         return
-            obs, _, _, _ = env.step(list(A[k]))
         bad = dev[EEF_CHECK_STEP] > EEF_TOL if len(dev) > EEF_CHECK_STEP else True
         json.dump(dict(task=a.task, ep=ep, target=target, tgt_root=tgt_root, occluders=occluders, occ_roots=occ_roots,
                        instruction=task.language, rec_success=J["success"], n_steps=len(A),
@@ -147,7 +149,8 @@ def main():
         print(f"task {a.task} ep {ep}: {len(rows)} frames, eef dev@{EEF_CHECK_STEP}={dev[EEF_CHECK_STEP]:.4f} max={max(dev):.4f}"
               f" excluded={bad}", flush=True)
     env.close()
-    (out / "done").write_text("ok\n")
+    if not a.probe and all((out / f"ep{e:02d}.json").exists() for e in range(5)):   # done = all 5 dev episodes, not a partial --eps
+        (out / "done").write_text("ok\n")
 
 
 if __name__ == "__main__":
