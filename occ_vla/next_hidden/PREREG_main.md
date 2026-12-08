@@ -2423,3 +2423,11 @@ obj_of_interest に入る種類がある（(25) では 4,800 本で一度も落�
 - `main/filters.py` は、段階 0・1 で使った dlsta の版（md5 c159db7a…、6152464 時点のもの）のまま使う。追記 16 の直し（a75149d、点が 0 の対象を除く）は (44) では `OccOracleHeld` と同じ結果になるが、段階 0・1 と同じ版にそろえるため、評価用が終わるまで dlsta へ写さない（追記 16 の担当と合意済み）。
 - 評価用の起動前・1 回目と 2 回目の間・終わりに、使うファイル（run_liberoocc・run_closed_loop・filters・consequence・collisions・cbf_depth・guided_server・parts・register_libero_occ_suites・run_jobs_occ44・ジョブ一覧・stowsafe の kit）の md5 を `results/logs/occ44main_md5_{start,pass1,end}.txt` に記録し、変わっていないことを確かめる。
 - 終わったら：5 条件 × 500 ＝ 2,500 個の json があること、`.lock`・`.partial` が残っていないこと、`.err` に LOCKED がないことを確かめてから集計する。足りない本があれば、理由を書いてから同じジョブを流し直す（値は変えない）。集計が終わったら dlsta の LIBERO-Occ の資産を消す。
+
+**追記 16 の補足 5 の追加 2（2026-12-08、確認用の状態を 1 つも作っていない時点で書く）：動かせる台の決まりを全スイートに広げる**
+- 開発用の作り直し（`dev16_rule5`）で spatial_0_II が 100 回で 0/3（全部「残す障害物が公式の高さにない」）。調べると、公式の spatial の段階 II では残す障害物が動かせる台 `box_base_1` の上に載っていた（object スイートの `box_small_base_1` と同じ作り）。
+- adam で公式の状態を全 32 種類読んだ（`sl_support3.py`、待ちの 20 歩の後に残す障害物が何に触れているか・下の台の高さ・向き・ずれ。集計だけを持ち出し、`main/sl_structure16/support3.json`）。
+  動かせる台に載る種類：object 全 8 種類（`box_small_base_1`、前からの決まり）、spatial の段階 II 全 4 種類（`box_base_1`、待ちの後の高さ 0.8975、向き 0、ずれ 1 mm 未満）、long_0・long_1 の段階 I・II（`box_small_base_1`、高さ 0.4387、向き 0）。
+  ほかの種類（spatial の段階 I、goal、long_2・long_3）は机・戸棚・リビングの机など動かない物の上。
+- 決まり：object の 8 種類は補足 5 の追加のまま（台を公式の最初の高さ 0.035・向き 0 で置く）。**それ以外で公式の残す障害物が動かせる台に載る種類**では、その台を残す障害物の真下に、公式の待ちの後の高さ（support3 の中央値）・向き 0・傾き 0 で置き、速さを 0 にする。
+  ほかの決まり（高さの選別、50 個・seed・300 回、足りなければ止めて相談）は変えない。この直しの後、開発用を作り直して確認 (i) を繰り返し、障害物が立っているかを確かめてから確認用を作る。

@@ -26,6 +26,7 @@ STRUCT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ORIENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "orient.json")))   # note 4
 _S2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support2.json")
 SUPPORT2 = json.load(open(_S2)) if os.path.exists(_S2) else {}   # note 5: official box_small_base_1 height / yaw (object suite)
+SUPPORT3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support3.json")))   # note 5 add. 2: what each official kept obstacle rests on
 Z_TOL = 0.005                     # note 5: the kept obstacle must rest within 5 mm of the official after-wait height range
 
 SUITES = ("safelibero_spatial", "safelibero_object", "safelibero_goal", "safelibero_long")
@@ -87,6 +88,15 @@ def place_obstacles(env, key, rng):
                 if key in SUPPORT2:                            # note 5: official height and yaw of the base (bottle stays upright)
                     yaw = np.radians(SUPPORT2[key]["box_yaw0"][2])
                     q[a + 2] = SUPPORT2[key]["box_z0"][2]; q[a + 3:a + 7] = [np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)]
+    elif SUPPORT3.get(key, {}).get(keep, {}).get("movable_support"):   # note 5 add. 2: other types whose kept obstacle rests on a movable base
+        (sup, sv), = SUPPORT3[key][keep]["movable_support"].items()
+        jn = sup[:-len("_main")] + "_joint0" if sup.endswith("_main") else sup + "_joint0"
+        js = [j for j in range(m.njnt) if m.joint(j).name == jn]
+        assert len(js) == 1, (key, keep, jn)
+        a = m.jnt_qposadr[js[0]]; da = m.jnt_dofadr[js[0]]
+        yaw = np.radians(sv["yaw"][1])
+        q[a:a + 2] = kept_xy; q[a + 2] = sv["z"][1]; q[a + 3:a + 7] = [np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)]
+        qv[da:da + 6] = 0.0
     env.sim.forward()
     return keep
 
