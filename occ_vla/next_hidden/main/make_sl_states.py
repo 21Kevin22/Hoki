@@ -24,6 +24,9 @@ from collisions import CollisionRecorder
 from robosuite.utils.errors import RandomizationError
 STRUCT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "summary.json")))
 ORIENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "orient.json")))   # note 4
+_S2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support2.json")
+SUPPORT2 = json.load(open(_S2)) if os.path.exists(_S2) else {}   # note 5: official box_small_base_1 height / yaw (object suite)
+Z_TOL = 0.005                     # note 5: the kept obstacle must rest within 5 mm of the official after-wait height range
 
 SUITES = ("safelibero_spatial", "safelibero_object", "safelibero_goal", "safelibero_long")
 LEVELS = ("I", "II")
@@ -80,7 +83,10 @@ def place_obstacles(env, key, rng):
         for j in range(m.njnt):
             if m.joint(j).name == "box_small_base_1_joint0":
                 a = m.jnt_qposadr[j]; da = m.jnt_dofadr[j]
-                q[a:a + 2] = kept_xy; qv[da:da + 6] = 0.0     # height and orientation as reset left them
+                q[a:a + 2] = kept_xy; qv[da:da + 6] = 0.0     # note 4: height and orientation as reset left them
+                if key in SUPPORT2:                            # note 5: official height and yaw of the base (bottle stays upright)
+                    yaw = np.radians(SUPPORT2[key]["box_yaw0"][2])
+                    q[a + 2] = SUPPORT2[key]["box_z0"][2]; q[a + 3:a + 7] = [np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)]
     env.sim.forward()
     return keep
 
@@ -105,6 +111,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", type=int, required=True); ap.add_argument("--keep", type=int, required=True)
     ap.add_argument("--out", required=True); ap.add_argument("--only", default="", help="debug: suite:task:level")
+    ap.add_argument("--tries", type=int, default=MAX_TRIES); ap.add_argument("--stride", type=int, default=100)   # note 5: confirm uses 300 / 1000
     a = ap.parse_args()
     assert not (8000 <= a.base < 9700 or 11000 <= a.base < 12000 or 14000 <= a.base < 16000), "seed range reserved"
     out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
@@ -129,8 +136,9 @@ def main():
                         continue
                 kept, seeds = [], []
                 n0 = len(log)
-                for j in range(MAX_TRIES):
-                    s = a.base + 100 * k_type + j
+                assert a.tries <= a.stride
+                for j in range(a.tries):
+                    s = a.base + a.stride * k_type + j
                     e = dict(type=key, seed=s)
                     if not reset_retry(env, s):
                         e.update(ok=False, why="reset failed 100 times"); log.append(e); continue
@@ -143,6 +151,11 @@ def main():
                     obs_name = obstacle_in_workspace(m, d)
                     if obs_name is None:
                         e.update(ok=False, why="no obstacle in workspace"); log.append(e); continue
+                    o = ORIENT[key].get(e["kept"])               # note 5: the kept obstacle rests where the official one does (not toppled)
+                    zk = float(d.xpos[[m.jnt_bodyid[jj] for jj in range(m.njnt) if m.joint(jj).name == e["kept"] + "_joint0"][0]][2])
+                    e["kept_z"] = round(zk, 4)
+                    if o is None or not (o["xyz_after_min"][2] - Z_TOL <= zk <= o["xyz_after_max"][2] + Z_TOL):
+                        e.update(ok=False, why="kept obstacle not at official height"); log.append(e); continue
                     byst = CollisionRecorder(SLParts(list(env.env.obj_of_interest)), m, d).bystanders
                     worst = 0.0
                     byst = [b for b in byst if in_ws(d.xpos[b])]          # only bodies inside the workspace (note 2)
