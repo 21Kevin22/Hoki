@@ -516,6 +516,8 @@ class OracleHeld:
             n = m.body(b).name
             if n.endswith("_main") and n[:-5] in parts.target_roots:
                 P = body_surface_points(m, b, include_visual=False, spacing=0.01)
+                if len(P) == 0:       # (42) add. 16 note 6: a fixture target with no collision points can never be fitted (would crash in fit_spheres_slab)
+                    continue
                 self.pts[n[:-5]] = (b, P[np.random.default_rng(0).choice(len(P), min(len(P), 300), replace=False)])
         guard.held.update = lambda *a, **k: None          # map-based attachment off for the oracle
         self.current = None
