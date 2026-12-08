@@ -1,0 +1,846 @@
+{
+ "spatial_0_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 56.1,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.2,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.9,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 20.8,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_1_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 24.8,
+   "med_mm": 14.6,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.2,
+   "med_mm": 0.2,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.5,
+   "med_mm": 0.1,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_2_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.1,
+   "med_mm": 0.1,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 3.6,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_3_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 35.2,
+   "med_mm": 0.1,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_0_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 56.1,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.2,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.9,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 20.8,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_1_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 14.6,
+   "med_mm": 14.6,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.2,
+   "med_mm": 0.2,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.1,
+   "med_mm": 0.1,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_2_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.1,
+   "med_mm": 0.1,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "spatial_3_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.1,
+   "med_mm": 0.1,
+   "n": 50
+  },
+  "akita_black_bowl_2_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cookies_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "glazed_rim_porcelain_ramekin_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "object_0_I": {
+  "orange_juice_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "butter_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "salad_dressing_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "object_1_I": {
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "orange_juice_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "bbq_sauce_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "salad_dressing_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "alphabet_soup_1_main": {
+   "max_mm": 0.9,
+   "med_mm": 0.9,
+   "n": 50
+  }
+ },
+ "object_2_I": {
+  "milk_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "tomato_sauce_1_main": {
+   "max_mm": 0.2,
+   "med_mm": 0.2,
+   "n": 50
+  },
+  "butter_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "orange_juice_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "object_3_I": {
+  "bbq_sauce_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "salad_dressing_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "alphabet_soup_1_main": {
+   "max_mm": 0.9,
+   "med_mm": 0.9,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "object_0_II": {
+  "orange_juice_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "butter_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "bbq_sauce_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "salad_dressing_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "object_1_II": {
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "orange_juice_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "bbq_sauce_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "salad_dressing_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "alphabet_soup_1_main": {
+   "max_mm": 0.9,
+   "med_mm": 0.9,
+   "n": 50
+  }
+ },
+ "object_2_II": {
+  "milk_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "butter_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "orange_juice_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "object_3_II": {
+  "bbq_sauce_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "salad_dressing_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "alphabet_soup_1_main": {
+   "max_mm": 0.9,
+   "med_mm": 0.9,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_0_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_1_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_2_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_3_I": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 49
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_0_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_1_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_2_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "goal_3_II": {
+  "akita_black_bowl_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_0_I": {
+  "alphabet_soup_1_main": {
+   "max_mm": 2.8,
+   "med_mm": 2.8,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_1_I": {
+  "alphabet_soup_1_main": {
+   "max_mm": 1.9,
+   "med_mm": 1.9,
+   "n": 50
+  },
+  "tomato_sauce_1_main": {
+   "max_mm": 0.3,
+   "med_mm": 0.3,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "butter_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_2_I": {
+  "porcelain_mug_1_main": {
+   "max_mm": 56.4,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "white_yellow_mug_1_main": {
+   "max_mm": 52.3,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_2_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_3_I": {
+  "porcelain_mug_1_main": {
+   "max_mm": 295.6,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "akita_black_bowl_1_main": {
+   "max_mm": 223.5,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 75.6,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 201.2,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_0_II": {
+  "alphabet_soup_1_main": {
+   "max_mm": 1.9,
+   "med_mm": 1.9,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "tomato_sauce_1_main": {
+   "max_mm": 56.3,
+   "med_mm": 0.3,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_1_II": {
+  "alphabet_soup_1_main": {
+   "max_mm": 1.9,
+   "med_mm": 1.9,
+   "n": 50
+  },
+  "cream_cheese_1_main": {
+   "max_mm": 101.7,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "tomato_sauce_1_main": {
+   "max_mm": 0.3,
+   "med_mm": 0.3,
+   "n": 50
+  },
+  "ketchup_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "orange_juice_1_main": {
+   "max_mm": 105.3,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "butter_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "basket_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_2_II": {
+  "porcelain_mug_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "white_yellow_mug_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_2_main": {
+   "max_mm": 23.5,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ },
+ "long_3_II": {
+  "porcelain_mug_1_main": {
+   "max_mm": 82.4,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "akita_black_bowl_1_main": {
+   "max_mm": 144.4,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "plate_1_main": {
+   "max_mm": 49.8,
+   "med_mm": 0.0,
+   "n": 50
+  },
+  "chocolate_pudding_1_main": {
+   "max_mm": 0.0,
+   "med_mm": 0.0,
+   "n": 50
+  }
+ }
+}

@@ -30,6 +30,8 @@ _L5 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16",
 LAYOUT5 = json.load(open(_L5)) if os.path.exists(_L5) else {}
 MOVED = {}                                  # bodies moved by note 5 add. 3 in the last place_obstacles call -> placed xyz (logged only)   # note 5 add. 3: official t0 position range of every free body
 LAYOUT_TOL = 0.01
+SLIDE6 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "slide6.json")))   # note 5 add. 4: official sideways slide in the wait
+SLIDE_TOL_MM = 5.0
 SUPPORT3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support3.json")))   # note 5 add. 2: what each official kept obstacle rests on
 Z_TOL = 0.005                     # note 5: the kept obstacle must rest within 5 mm of the official after-wait height range
 
@@ -178,11 +180,19 @@ def main():
                         e.update(ok=False, why="reset failed 100 times"); log.append(e); continue
                     e["kept"] = place_obstacles(env, key, np.random.default_rng(s))
                     st = env.sim.get_state().flatten().copy()
-                    reset_retry(env, s); env.set_init_state(st)
+                    reset_retry(env, s); env.set_init_state(st); env.sim.forward()
+                    m, d = env.sim.model._model, env.sim.data._data
+                    fr = [(m.body(m.jnt_bodyid[jj]).name, m.jnt_bodyid[jj]) for jj in range(m.njnt) if m.jnt_type[jj] == 0
+                          and "obstacle" not in m.joint(jj).name and "base_1" not in m.body(m.jnt_bodyid[jj]).name]
+                    x0 = {n: d.xpos[b].copy() for n, b in fr if in_ws(d.xpos[b])}
                     for _ in range(WAIT_SL):
                         env.step(DUMMY)
                     m, d = env.sim.model._model, env.sim.data._data
+                    sl = {n: 1000 * float(np.linalg.norm(d.xpos[b][:2] - x0[n][:2])) for n, b in fr if n in x0}
+                    over = {n: round(v, 1) for n, v in sl.items() if v > SLIDE6[key].get(n, {}).get("max_mm", 0.0) + SLIDE_TOL_MM}
                     e["moved_drift_mm"] = {b: round(1000 * float(np.linalg.norm(d.xpos[m.body(b).id] - p)), 1) for b, p in MOVED.items()}   # logged only, not a screen
+                    if over:                                     # note 5 add. 4: a body slid sideways in the wait more than the official ever did (+5 mm)
+                        e.update(ok=False, why="slid in wait", slid_mm=over); log.append(e); continue
                     obs_name = obstacle_in_workspace(m, d)
                     if obs_name is None:
                         e.update(ok=False, why="no obstacle in workspace"); log.append(e); continue
