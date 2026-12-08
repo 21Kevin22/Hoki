@@ -112,6 +112,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     filt = cq = cqb = slow = lp = shadow = None
     noisy_state = lambda: env.sim.get_state().flatten().copy()   # add. 16 note 7: replaced in the CQBG setup when pos_noise_m > 0
     off_root = {}
+    assert (params or {}).get("lookahead_h") is None or int(params["lookahead_h"]) >= 1, "lookahead_h must be >= 1"
     assert (params or {}).get("lookahead_h") is None or cond in ("CQBG", "CQBGW", "CQBGNF", "CQBGH", "CQBGT"), "lookahead_h not supported for " + cond   # add. 16 note 9
     assert not (params or {}).get("pos_noise_m") or cond in ("CQBG", "CQBGA", "CQBGW", "CQBGNF", "CQBGH", "CQBGT"), "pos_noise_m not supported for " + cond   # add. 16 note 7
     bank = bank_ok = None
@@ -164,7 +165,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     # (42) addendum 16: CQBGA = no lookahead (fences + guide points on EVERY bystander, no twin prediction);
                     # CQBGW = CQBG with the fence on the hand only (palm + fingers; no arm links, no held object);
                     # CQBGNF = CQBG's trigger (lookahead + 20-step hold) and guidance, but the fence is never applied (a = u)
-                    cqb = None if cond == "CQBGA" else ConsequenceFilter(twin, task, env, h=(params or {}).get("lookahead_h"))   # add. 16 note 9
+                    cqb = None if cond == "CQBGA" else (ConsequenceFilter(twin, task, env) if (params or {}).get("lookahead_h") is None
+                                                           else ConsequenceFilter(twin, task, env, h=params["lookahead_h"]))   # add. 16 note 9: keyword only when set ((44) CQBGC subclass has no h)
                     fp = {k: v for k, v in (params or {}).items() if k != "lam"}
                     if cond == "CQBGW":
                         fp["hand_only"] = True
