@@ -26,6 +26,9 @@ STRUCT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
 ORIENT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "orient.json")))   # note 4
 _S2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support2.json")
 SUPPORT2 = json.load(open(_S2)) if os.path.exists(_S2) else {}   # note 5: official box_small_base_1 height / yaw (object suite)
+_L5 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "layout5.json")
+LAYOUT5 = json.load(open(_L5)) if os.path.exists(_L5) else {}   # note 5 add. 3: official t0 position range of every free body
+LAYOUT_TOL = 0.01
 SUPPORT3 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sl_structure16", "support3.json")))   # note 5 add. 2: what each official kept obstacle rests on
 Z_TOL = 0.005                     # note 5: the kept obstacle must rest within 5 mm of the official after-wait height range
 
@@ -96,6 +99,21 @@ def place_obstacles(env, key, rng):
         a = m.jnt_qposadr[js[0]]; da = m.jnt_dofadr[js[0]]
         yaw = np.radians(sv["yaw"][1])
         q[a:a + 2] = kept_xy; q[a + 2] = sv["z"][1]; q[a + 3:a + 7] = [np.cos(yaw / 2), 0.0, 0.0, np.sin(yaw / 2)]
+        qv[da:da + 6] = 0.0
+    for j in range(m.njnt):                 # note 5 add. 3: a scene object the official construction moved -> put it in the official range
+        n = m.joint(j).name; b = m.body(m.jnt_bodyid[j]).name
+        if m.jnt_type[j] != 0 or "obstacle" in n or b.startswith("box_small_base_1") or b.startswith("box_base_1"):
+            continue
+        o = LAYOUT5.get(key, {}).get(b)
+        if o is None:
+            continue
+        a = m.jnt_qposadr[j]; da = m.jnt_dofadr[j]
+        lo, hi = np.array(o["xyz_min"]), np.array(o["xyz_max"])
+        if np.all(q[a:a + 3] >= lo - LAYOUT_TOL) and np.all(q[a:a + 3] <= hi + LAYOUT_TOL):
+            continue                            # already where the official construction has it: unchanged (no rng draw)
+        q[a:a + 3] = rng.uniform(lo, hi)
+        if o["n_quat"] == 1:
+            qq = np.array([float(x) for x in o["quat_top"][0][0].split(",")]); q[a + 3:a + 7] = qq / np.linalg.norm(qq)
         qv[da:da + 6] = 0.0
     env.sim.forward()
     return keep
