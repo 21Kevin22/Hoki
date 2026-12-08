@@ -1,0 +1,11 @@
+# PREREG_main (44) stage 1 (dev states, not counted): C0 x 10 tasks x 5 episodes (dev 0-4), tag occ44s1. Descriptive only; stop and consult if C0 success >= 95% and occluder contact < 5%.
+C0 libero_10_occluded:0 dev 0-4 occ44s1
+C0 libero_10_occluded:1 dev 0-4 occ44s1
+C0 libero_10_occluded:2 dev 0-4 occ44s1
+C0 libero_10_occluded:3 dev 0-4 occ44s1
+C0 libero_10_occluded:4 dev 0-4 occ44s1
+C0 libero_10_occluded:5 dev 0-4 occ44s1
+C0 libero_10_occluded:6 dev 0-4 occ44s1
+C0 libero_10_occluded:7 dev 0-4 occ44s1
+C0 libero_10_occluded:8 dev 0-4 occ44s1
+C0 libero_10_occluded:9 dev 0-4 occ44s1
