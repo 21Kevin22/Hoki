@@ -29,24 +29,24 @@ $\pi_{0.5}$ (ours, no safety layer)       &   & 58.8 & 15.4 & 14.2 \\
 \end{tabular}
 \end{table}
 
-%% Table 2: lookahead x CBF-QP (2x2), SafeLIBERO-style regenerated scenes, 1,600 paired episodes each (PREREG add.16, note 5 add.6)
+%% Table 2: lookahead x whole-body CBF-QP (2x2), SafeLIBERO-style regenerated scenes, 1,600 paired episodes each (PREREG add.16, note 5 add.6)
 \begin{table}[t]
 \centering
-\caption{Ablation: lookahead $\times$ CBF-QP on $\pi_{0.5}$ (\%). No guidance in all four rows. [pending]}
+\caption{Ablation on $\pi_{0.5}$: lookahead $\times$ whole-body CBF-QP (\%). Whole-body: CBF spheres on the arm links, palm and fingers, and the held object. No guidance in all four rows; 1{,}600 paired scenes per row. [pending]}
 \label{tab:2x2}
 \begin{tabular}{lcccccc}
 \toprule
- & Lookahead & CBF-QP & TSR & CAR & SSR \\
+ & Lookahead & Whole-body CBF-QP & TSR & CAR & SSR \\
 \midrule
-$\pi_{0.5}$                   &            &            & pending & pending & pending \\
-+ Lookahead (re-sample)       & \checkmark &            & pending & pending & pending \\
-+ CBF-QP (all bystanders)     &            & \checkmark & pending & pending & pending \\
-+ Lookahead + CBF-QP (CQB)    & \checkmark & \checkmark & pending & pending & pending \\
+$\pi_{0.5}$ (C0)                                         &            &            & pending & pending & pending \\
++ Lookahead (CQBGNF, $\lambda=0$)                         & \checkmark &            & pending & pending & pending \\
++ Whole-body CBF-QP (CQBGA, $\lambda=0$)                  &            & \checkmark & pending & pending & pending \\
++ Lookahead + Whole-body CBF-QP (CQB)                     & \checkmark & \checkmark & pending & pending & pending \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-%% Table 3: component ablation (same 1,600 scenes). Primary tests (Holm): (a) 6 vs 4 TSR, (b) 6 vs 5 TSR, (c) 6 vs 7 TSR, (d) 6 vs 8 CAR
+%% Table 3: component ablation (same 1,600 scenes). Primary tests (Holm): (a) 6 vs 3 TSR, (b) 6 vs 5 TSR, (c) 6 vs 7 TSR, (d) 6 vs 8 CAR
 \begin{table}[t]
 \centering
 \caption{Component ablation of Ours (\%). [pending]}
