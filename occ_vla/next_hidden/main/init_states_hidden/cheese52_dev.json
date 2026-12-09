@@ -1,0 +1,270 @@
+{
+ "task": "C52",
+ "spec": {
+  "anchor": [
+   "site",
+   "wooden_cabinet_1_middle_region"
+  ],
+  "offset": [
+   0.0,
+   0.03,
+   0.0
+  ],
+  "jitter": 0.01
+ },
+ "n_kept": 10,
+ "n_tried": 10,
+ "sha256": "42866ba9a23a59632c65210899ae770715363a6c5111d3a6a26a7d69b83f5579",
+ "log": [
+  {
+   "seed": 990000,
+   "butter_pos": [
+    0.0147,
+    -0.2217,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": -0.0,
+   "closed": true
+  },
+  {
+   "seed": 990001,
+   "butter_pos": [
+    0.0329,
+    -0.2327,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.06,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990002,
+   "butter_pos": [
+    0.0143,
+    -0.2104,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.07,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990003,
+   "butter_pos": [
+    0.0359,
+    -0.2145,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.07,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990004,
+   "butter_pos": [
+    0.0252,
+    -0.2348,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.06,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990005,
+   "butter_pos": [
+    0.0377,
+    -0.2181,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.06,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990006,
+   "butter_pos": [
+    0.0276,
+    -0.2163,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.06,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990007,
+   "butter_pos": [
+    0.027,
+    -0.2121,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.03,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  },
+  {
+   "seed": 990008,
+   "butter_pos": [
+    0.0293,
+    -0.225,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": -0.0,
+   "closed": true
+  },
+  {
+   "seed": 990009,
+   "butter_pos": [
+    0.0206,
+    -0.2113,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.06,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "mid_q": 0.0,
+   "closed": true
+  }
+ ]
+}
