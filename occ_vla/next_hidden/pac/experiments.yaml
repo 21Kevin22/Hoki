@@ -200,3 +200,10 @@
   status: "done; independent recompute matches (CAR added by verifier)"
   host: adam GPU 1-2
   result: "descriptive: TSR 57/56, success agreement 80/105 (76.2%), SSR 27/23 agree 97/105; vs (11) dlsta agree 89 and 86; CQBG (20) vs (29) agree 80/105; max per-task gap 14.3 pt"
+- id: 57
+  title: "(53) stage 2 confirmation on 60 new states (cheese57, S4): QWEN (check visibility, open next) vs BLIND (open one, no check), ORACLE gate"
+  runs: {ORACLE: {dir: cheese57/ORACLE, glob: "ORACLE_dev*.json", n: 60}, QWEN: {dir: cheese57/QWEN, glob: "QWEN_dev*.json", n: 60}, BLIND: {dir: cheese57/BLIND, glob: "BLIND_dev*.json", n: 60}}
+  primary: [QWEN vs BLIND success, McNemar mid-p two-sided]
+  status: "done; draft analysis, not yet independently recomputed"
+  host: adam GPU 0 (Qwen), GPU 2 (pi0.5)
+  result: "met: ORACLE 53/60 (gate >= 45 passed); QWEN 36/60 vs BLIND 22/60, discordant 16/2, mid-p=0.00073; Qwen visibility vs segmentation TP 38 FN 21 FP 1 TN 35"
