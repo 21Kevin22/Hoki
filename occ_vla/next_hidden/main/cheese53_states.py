@@ -1,4 +1,4 @@
-"""PREREG (53) stage 2: 20 dev start states in scene S2 (no butter, no bowl): cream_cheese_1 in the closed TOP drawer
+"""PREREG (53) stage 2 (add. 2: SCENE=S3 OUTNAME=cheese53b_dev): 20 dev start states in scene S2 (no butter, no bowl): cream_cheese_1 in the closed TOP drawer
 (10, seeds 993_000 + i) or the closed MIDDLE drawer (10, seeds 993_500 + i); region site + (0, +0.03, 0), xy jitter
 +-0.01. Checks as main/hidden_initstates.py + that drawer joint |q| <= 5 mm.
   -> main/init_states_hidden/cheese53_dev.npz  (dev: 20 states, where: 'top'/'middle', seeds)"""
@@ -12,13 +12,15 @@ h.OBJ = "cream_cheese_1"
 
 
 def main():
-    env = OffScreenRenderEnv(bddl_file_name=os.path.join(h.HERE, "main", "bddl_cheese53", "S2.bddl"), camera_heights=h.RES,
+    env = OffScreenRenderEnv(bddl_file_name=os.path.join(h.HERE, "main", "bddl_cheese53", os.environ.get("SCENE", "S2") + ".bddl"), camera_heights=h.RES,
                              camera_widths=h.RES, camera_segmentations="element", horizon=10 ** 7)
-    out = os.path.join(h.HERE, "main", "init_states_hidden"); path = os.path.join(out, "cheese53_dev.npz")
+    out = os.path.join(h.HERE, "main", "init_states_hidden"); path = os.path.join(out, os.environ.get("OUTNAME", "cheese53_dev") + ".npz")
     assert not os.path.exists(path), "never overwritten"
     kept, where, seeds, log = [], [], [], []
     for lvl, base in (("top", 993_000), ("middle", 993_500)):
         h.SPEC["C53"] = dict(anchor=("site", f"wooden_cabinet_1_{lvl}_region"), offset=(0.0, 0.03, 0.0), jitter=0.01)
+        if os.environ.get("ROT90") == "1":      # add. 3 (SCENE=S3 OUTNAME=cheese53c_dev ROT90=1): box turned 90 deg, x at the drawer centre
+            h.SPEC["C53"].update(rot_z=np.pi / 2, x_anchor=("body", f"wooden_cabinet_1_cabinet_{lvl}"), x_offset=0.003)
         n = 0
         for i in range(30):
             if n >= 10:

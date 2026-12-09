@@ -6,7 +6,7 @@ from multiprocessing.connection import Client
 import numpy as np
 from scipy.stats import rankdata
 HERE = pathlib.Path(__file__).resolve().parent.parent
-C = HERE / "results" / "q53calib_open"
+C = HERE / "results" / os.environ.get("OUTDIR", "q53calib_open")
 
 
 def auroc(p, y):

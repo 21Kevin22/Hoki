@@ -71,8 +71,14 @@ def build(task, offset, seed, env, save_img=None):
         p = None
     else:
         p = anchor_pos(d, sp["anchor"]) + np.array(offset) + np.array([*rng.uniform(-sp["jitter"], sp["jitter"], 2), 0.0])
+    if p is not None and "x_anchor" in sp:               # PREREG (53) add. 3: x fixed at a body's x (+ x_offset), no x jitter
+        p[0] = anchor_pos(d, sp["x_anchor"])[0] + sp.get("x_offset", 0.0)
     if p is not None:
-        d.qpos[qa:qa + 3] = p; d.qvel[va:va + 6] = 0.0; mujoco.mj_forward(m, d)
+        d.qpos[qa:qa + 3] = p; d.qvel[va:va + 6] = 0.0
+        if sp.get("rot_z"):                               # PREREG (53) add. 3: turn the object about world z
+            q0, r = d.qpos[qa + 3:qa + 7].copy(), np.array([np.cos(sp["rot_z"] / 2), 0, 0, np.sin(sp["rot_z"] / 2)])
+            mujoco.mju_mulQuat(d.qpos[qa + 3:qa + 7], r, q0)
+        mujoco.mj_forward(m, d)
     for _ in range(40):
         env.step(DUMMY)
     movable = [b for b in range(1, m.nbody) if m.body_rootid[b] == b and not m.body(b).name.startswith(("robot", "mount", "gripper"))

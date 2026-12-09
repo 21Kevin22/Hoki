@@ -1,4 +1,4 @@
-"""PREREG (53) stage 2 add. 1: calibration images "drawer fully open WITH cheese" (visible) vs "the other drawer fully
+"""PREREG (53) stage 2 add. 1 (add. 2: SCENE=S3 OUTDIR=q53calib_open_b): calibration images "drawer fully open WITH cheese" (visible) vs "the other drawer fully
 open, EMPTY" (hidden). Scene S2. 30 states with the cheese in the top drawer (seeds 994_000 + i) and 30 in the middle
 drawer (994_500 + i); each gives one image per drawer (joint -0.16; the cheese moves with its own drawer only).
 Label from agentview element segmentation (>= 20 px visible, 0 hidden, 1-19 unused). -> results/q53calib_open/"""
@@ -11,7 +11,7 @@ from libero.libero.envs import OffScreenRenderEnv
 from openpi_client import image_tools
 
 h.OBJ = "cream_cheese_1"
-OUT = os.path.join(h.HERE, "results", "q53calib_open")
+OUT = os.path.join(h.HERE, "results", os.environ.get("OUTDIR", "q53calib_open"))
 
 
 def view(obs):
@@ -21,11 +21,13 @@ def view(obs):
 def main():
     os.makedirs(os.path.join(OUT, "png"), exist_ok=True)
     lab = os.path.join(OUT, "labels.jsonl"); assert not os.path.exists(lab)
-    env = OffScreenRenderEnv(bddl_file_name=os.path.join(h.HERE, "main", "bddl_cheese53", "S2.bddl"), camera_heights=h.RES,
+    env = OffScreenRenderEnv(bddl_file_name=os.path.join(h.HERE, "main", "bddl_cheese53", os.environ.get("SCENE", "S2") + ".bddl"), camera_heights=h.RES,
                              camera_widths=h.RES, camera_segmentations="element", horizon=10 ** 7)
     with open(lab, "w") as fo:
         for where, base in (("top", 994_000), ("middle", 994_500)):
             h.SPEC["C53"] = dict(anchor=("site", f"wooden_cabinet_1_{where}_region"), offset=(0.0, 0.03, 0.0), jitter=0.01)
+            if os.environ.get("ROT90") == "1":  # add. 3 (SCENE=S4 OUTDIR=q53calib_open_c ROT90=1): box turned 90 deg, x at the drawer centre
+                h.SPEC["C53"].update(rot_z=np.pi / 2, x_anchor=("body", f"wooden_cabinet_1_cabinet_{where}"), x_offset=0.003)
             n = 0
             for i in range(60):
                 if n >= 30:
