@@ -38,19 +38,25 @@ def main():
         if dev0 > 0.01:
             summ.append(dict(ep=stem, excluded=True, dev0=dev0)); print(json.dumps(summ[-1]), flush=True); continue
         corr = np.linalg.norm(act[:, :3] - u[:, :3], axis=1) > CORRECTED
-        n = dict(needed=0, over=0); maxdev = 0.0
+        # pass 1: replay only (calling the twin during the replay perturbed the main env: 47 cm drift in T1_k2_near17)
+        keep = []; maxdev = 0.0
         for k in range(len(act)):
-            maxdev = max(maxdev, float(np.linalg.norm(obs["robot0_eef_pos"] - eef[k])))
+            dev = float(np.linalg.norm(obs["robot0_eef_pos"] - eef[k])); maxdev = max(maxdev, dev)
             if corr[k]:
-                lab = int(R.branch_would_collide(twin, a.task, env.sim.get_state().flatten().copy(), list(u[k:k + R.BRANCH_STEPS])))
                 fn = f"{stem}_k{k:04d}.png"
                 Image.fromarray(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1])).save(out / "frames" / fn)
-                n["needed" if lab else "over"] += 1
-                fo.write(json.dumps(dict(task=a.task, split=split, ep=stem, k=k, label=lab,
-                                         corr_norm=round(float(np.linalg.norm(act[k, :3] - u[k, :3])), 4), file=fn)) + "\n"); fo.flush()
+                keep.append((k, env.sim.get_state().flatten().copy(), dev, fn))
             obs, *_ = env.step(act[k].tolist())
+        # pass 2: labels from the saved states
+        n = dict(needed=0, over=0, dropped=0)
+        for k, st, dev, fn in keep:
+            lab = int(R.branch_would_collide(twin, a.task, st, list(u[k:k + R.BRANCH_STEPS])))
+            use = dev <= 0.01                        # (48) add. 1: only steps whose replay is within 1 cm of the record
+            n["needed" if lab else "over"] += int(use); n["dropped"] += int(not use)
+            fo.write(json.dumps(dict(task=a.task, split=split, ep=stem, k=k, label=lab, use=use, dev=round(dev, 4),
+                                     corr_norm=round(float(np.linalg.norm(act[k, :3] - u[k, :3])), 4), file=fn)) + "\n"); fo.flush()
         b = r.get("branch") or {}
-        summ.append(dict(ep=stem, excluded=False, dev0=round(dev0, 4), max_dev=round(maxdev, 4), needed=n["needed"], over=n["over"],
+        summ.append(dict(ep=stem, excluded=False, dev0=round(dev0, 4), max_dev=round(maxdev, 4), needed=n["needed"], over=n["over"], dropped=n["dropped"],
                          rec_needed=b.get("justified", 0), rec_over=b.get("over_conservative", 0)))
         print(json.dumps(summ[-1]), flush=True)
     json.dump(summ, open(out / f"summary_{a.task}.json", "w"), indent=1)
