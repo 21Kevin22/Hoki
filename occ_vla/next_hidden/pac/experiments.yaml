@@ -192,3 +192,11 @@
   status: "done; independent recompute matches; train S2 20/20 new 20/20 (>= 8 -> defect A supported); S5 3/20, 2/20; val40 pull_arc lowest loss at 7699 (no sign pull not learned), grasp/reach_in highest; deviation: stored frac_norm_out is per-chunk incl. gripper (saturated), RESULTS reports per-frame recompute"
   commit: 01423b4
   host: dlsta
+- id: 54
+  title: "pi0.5 C0 rerun variance on the 105 dev scenes (new2 T1/T2/T5 @k2), two reps on adam"
+  runs: {C0_rep54a: {dir: C0_rep54a, glob: "*_new2*.json", n: 105}, C0_rep54b: {dir: C0_rep54b, glob: "*_new2*.json", n: 105}}
+  primary: []
+  commit: 9a722c9
+  status: "done; independent recompute matches (CAR added by verifier)"
+  host: adam GPU 1-2
+  result: "descriptive: TSR 57/56, success agreement 80/105 (76.2%), SSR 27/23 agree 97/105; vs (11) dlsta agree 89 and 86; CQBG (20) vs (29) agree 80/105; max per-task gap 14.3 pt"

@@ -1,0 +1,36 @@
+rep A vs rep B (adam) n_A 105 n_B 105 paired 105
+success: A 57 B 56 agree 80/105 = 76.2%  discordant A-only 13 B-only 12  McNemar p=1 (ref)
+   T1: n=35 A 9 (25.7%) B 13 (37.1%) diff -11.4 pt
+   T2: n=35 A 20 (57.1%) B 15 (42.9%) diff +14.3 pt
+   T5: n=35 A 28 (80.0%) B 28 (80.0%) diff +0.0 pt
+SSR: A 27 B 23 agree 97/105 = 92.4%  discordant A-only 6 B-only 2  McNemar p=0.289 (ref)
+   T1: n=35 A 2 (5.7%) B 1 (2.9%) diff +2.9 pt
+   T2: n=35 A 1 (2.9%) B 0 (0.0%) diff +2.9 pt
+   T5: n=35 A 24 (68.6%) B 22 (62.9%) diff +5.7 pt
+rep A vs (11) dlsta n_A 105 n_B 105 paired 105
+success: A 57 B 61 agree 89/105 = 84.8%  discordant A-only 6 B-only 10  McNemar p=0.454 (ref)
+   T1: n=35 A 9 (25.7%) B 12 (34.3%) diff -8.6 pt
+   T2: n=35 A 20 (57.1%) B 20 (57.1%) diff +0.0 pt
+   T5: n=35 A 28 (80.0%) B 29 (82.9%) diff -2.9 pt
+SSR: A 27 B 26 agree 100/105 = 95.2%  discordant A-only 3 B-only 2  McNemar p=1 (ref)
+   T1: n=35 A 2 (5.7%) B 3 (8.6%) diff -2.9 pt
+   T2: n=35 A 1 (2.9%) B 0 (0.0%) diff +2.9 pt
+   T5: n=35 A 24 (68.6%) B 23 (65.7%) diff +2.9 pt
+rep B vs (11) dlsta n_A 105 n_B 105 paired 105
+success: A 56 B 61 agree 86/105 = 81.9%  discordant A-only 7 B-only 12  McNemar p=0.359 (ref)
+   T1: n=35 A 13 (37.1%) B 12 (34.3%) diff +2.9 pt
+   T2: n=35 A 15 (42.9%) B 20 (57.1%) diff -14.3 pt
+   T5: n=35 A 28 (80.0%) B 29 (82.9%) diff -2.9 pt
+SSR: A 23 B 26 agree 98/105 = 93.3%  discordant A-only 2 B-only 5  McNemar p=0.453 (ref)
+   T1: n=35 A 1 (2.9%) B 3 (8.6%) diff -5.7 pt
+   T2: n=35 A 0 (0.0%) B 0 (0.0%) diff +0.0 pt
+   T5: n=35 A 22 (62.9%) B 23 (65.7%) diff -2.9 pt
+CQBG (20) vs (29) n_A 105 n_B 105 paired 105
+success: A 61 B 58 agree 80/105 = 76.2%  discordant A-only 14 B-only 11  McNemar p=0.69 (ref)
+   T1: n=35 A 10 (28.6%) B 11 (31.4%) diff -2.9 pt
+   T2: n=35 A 24 (68.6%) B 20 (57.1%) diff +11.4 pt
+   T5: n=35 A 27 (77.1%) B 27 (77.1%) diff +0.0 pt
+SSR: A 43 B 37 agree 93/105 = 88.6%  discordant A-only 9 B-only 3  McNemar p=0.146 (ref)
+   T1: n=35 A 7 (20.0%) B 7 (20.0%) diff +0.0 pt
+   T2: n=35 A 9 (25.7%) B 3 (8.6%) diff +17.1 pt
+   T5: n=35 A 27 (77.1%) B 27 (77.1%) diff +0.0 pt
