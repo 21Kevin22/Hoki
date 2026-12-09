@@ -1502,7 +1502,7 @@ dlsta GPU 0、誘導サーバー 1 つに 8 本並列（`main/run_jobs_occ44.sh`
 - CQB・CQBG・CQBG-C の先読みは特権（双子と物の形の正解）を使う上限版。
 - π0.5 のサンプリングの乱数は条件の間でそろえていない。
 - 評価用は 1 回だけ。数字は result-verifier が生の json から別に数え直し、すべて一致した（下書きの丸め 2 か所と先読みの回数 1 か所を直した）。`.err`・`.lock` と 2 回目の流しの 0 本は dlsta 上のログからの確認で、数え直しの対象外。
-- 集計の後に dlsta の LIBERO-Occ の資産を消す（2026-11-30 の決まり）。まだ消していない。
+- 集計の後に dlsta の LIBERO-Occ の資産を消す（2026-11-30 の決まり）。**2026-12-09 に消した**（Kevin「dlstaの方は消して良いです」）。消したのは `third_party/LIBERO/libero/libero/{bddl_files,init_files}/libero_{10,goal,object,spatial}_occluded` の 8 つ（合計約 2.5 MB、LIBERO の git では未追跡）。結果の json・ログ・開発用の状態は残した。
 
 ## 2026-12-08 (42) 追記 16 回す前の確認 (ii)〜(vi)：すべて通った（タグ smoke16r7、集計に入れない。開発用の状態 `main/sl_states/dev16_rule7`、spatial_0_I の 0 番）
 - (i) は PREREG 追記 16 補足 5 追加 5 のとおり（5 種類 × 2 回、`dev16_rule7` と完全一致）。
