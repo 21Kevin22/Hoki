@@ -1,0 +1,1506 @@
+{
+ "n_kept": 60,
+ "log": [
+  {
+   "seed": 998000,
+   "butter_pos": [
+    0.0333,
+    -0.2285,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998001,
+   "butter_pos": [
+    0.0327,
+    -0.223,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998002,
+   "butter_pos": [
+    0.0335,
+    -0.2198,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.03,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998003,
+   "butter_pos": [
+    0.0335,
+    -0.2224,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998004,
+   "butter_pos": [
+    0.0333,
+    -0.2269,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.02,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998005,
+   "butter_pos": [
+    0.0334,
+    -0.2213,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998006,
+   "butter_pos": [
+    0.0333,
+    -0.2225,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998007,
+   "butter_pos": [
+    0.0327,
+    -0.2168,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998008,
+   "butter_pos": [
+    0.0325,
+    -0.2234,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998009,
+   "butter_pos": [
+    0.0328,
+    -0.2269,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998010,
+   "butter_pos": [
+    0.0332,
+    -0.2312,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998011,
+   "butter_pos": [
+    0.0335,
+    -0.2264,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.07,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998012,
+   "butter_pos": [
+    0.0334,
+    -0.2249,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998013,
+   "butter_pos": [
+    0.0331,
+    -0.2236,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998014,
+   "butter_pos": [
+    0.0328,
+    -0.2176,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.05,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998015,
+   "butter_pos": [
+    0.0333,
+    -0.225,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998016,
+   "butter_pos": [
+    0.0331,
+    -0.222,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998017,
+   "butter_pos": [
+    0.0332,
+    -0.2256,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998018,
+   "butter_pos": [
+    0.0329,
+    -0.222,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.03,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998019,
+   "butter_pos": [
+    0.0334,
+    -0.2204,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998020,
+   "butter_pos": [
+    0.0327,
+    -0.219,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.03,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998021,
+   "butter_pos": [
+    0.0327,
+    -0.2174,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.02,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998022,
+   "butter_pos": [
+    0.033,
+    -0.2244,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998023,
+   "butter_pos": [
+    0.0331,
+    -0.2213,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.03,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998024,
+   "butter_pos": [
+    0.0329,
+    -0.2264,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998025,
+   "butter_pos": [
+    0.0334,
+    -0.2222,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.02,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998026,
+   "butter_pos": [
+    0.0331,
+    -0.2173,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998027,
+   "butter_pos": [
+    0.0333,
+    -0.2208,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998028,
+   "butter_pos": [
+    0.0326,
+    -0.2188,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.01,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998029,
+   "butter_pos": [
+    0.0329,
+    -0.2215,
+    1.0731
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.07,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "top"
+  },
+  {
+   "seed": 998500,
+   "butter_pos": [
+    0.0325,
+    -0.2237,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998501,
+   "butter_pos": [
+    0.0327,
+    -0.2214,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998502,
+   "butter_pos": [
+    0.0331,
+    -0.2221,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998503,
+   "butter_pos": [
+    0.0326,
+    -0.2205,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.06,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998504,
+   "butter_pos": [
+    0.0327,
+    -0.2191,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998505,
+   "butter_pos": [
+    0.0335,
+    -0.2266,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998506,
+   "butter_pos": [
+    0.0327,
+    -0.2303,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998507,
+   "butter_pos": [
+    0.0332,
+    -0.2194,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998508,
+   "butter_pos": [
+    0.0327,
+    -0.2281,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998509,
+   "butter_pos": [
+    0.0328,
+    -0.2175,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998510,
+   "butter_pos": [
+    0.0332,
+    -0.2216,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998511,
+   "butter_pos": [
+    0.0333,
+    -0.2232,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998512,
+   "butter_pos": [
+    0.0327,
+    -0.2286,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998513,
+   "butter_pos": [
+    0.0333,
+    -0.2273,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998514,
+   "butter_pos": [
+    0.0331,
+    -0.2176,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998515,
+   "butter_pos": [
+    0.0326,
+    -0.2184,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998516,
+   "butter_pos": [
+    0.0334,
+    -0.2216,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.02,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998517,
+   "butter_pos": [
+    0.0328,
+    -0.2195,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998518,
+   "butter_pos": [
+    0.0328,
+    -0.221,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998519,
+   "butter_pos": [
+    0.0331,
+    -0.2234,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998520,
+   "butter_pos": [
+    0.0332,
+    -0.2289,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998521,
+   "butter_pos": [
+    0.0334,
+    -0.2185,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998522,
+   "butter_pos": [
+    0.0333,
+    -0.2181,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998523,
+   "butter_pos": [
+    0.033,
+    -0.2263,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998524,
+   "butter_pos": [
+    0.0328,
+    -0.2179,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.01,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998525,
+   "butter_pos": [
+    0.0333,
+    -0.2229,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998526,
+   "butter_pos": [
+    0.0329,
+    -0.2262,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.03,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998527,
+   "butter_pos": [
+    0.033,
+    -0.2254,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998528,
+   "butter_pos": [
+    0.033,
+    -0.2262,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.0,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": -0.0,
+   "where": "middle"
+  },
+  {
+   "seed": 998529,
+   "butter_pos": [
+    0.0328,
+    -0.2214,
+    1.0034
+   ],
+   "pix_seg": [
+    0,
+    0
+   ],
+   "pix_rgb": [
+    0,
+    0
+   ],
+   "still_max_disp_mm": 0.04,
+   "worst_body": "cream_cheese_1_main",
+   "deepest_pen_mm": 0.01,
+   "hidden": true,
+   "stable": true,
+   "no_overlap": true,
+   "kept": true,
+   "q": 0.0,
+   "where": "middle"
+  }
+ ],
+ "sha256": "6bb19b3b3efb818d0e2a1c14a817a0660179f9bf743bbece3808bedaf0381a9d"
+}
