@@ -1,11 +1,11 @@
-"""PREREG (53) stage 1: score results/q53calib with main/qwen52_server.py ("vis"), AUROC (ties averaged) with a
+"""PREREG (53) stage 1 (and stage 2 top drawer with CALIB_DIR=q53calib_top: gate there is AUROC >= 0.7): score results/q53calib with main/qwen52_server.py ("vis"), AUROC (ties averaged) with a
 state-clustered bootstrap (10,000, seed 0) 95% CI; gate AUROC >= 0.8 and CI lower >= 0.7.  QWEN_PORT=6052"""
 import json, os, pathlib
 from multiprocessing.connection import Client
 import numpy as np
 from scipy.stats import rankdata
 HERE = pathlib.Path(__file__).resolve().parent.parent
-C = HERE / "results" / "q53calib"
+C = HERE / "results" / os.environ.get("CALIB_DIR", "q53calib")
 
 
 def auroc(p, y):
