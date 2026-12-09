@@ -19,7 +19,8 @@ def main():
     kept, where, seeds, log = [], [], [], []
     # (56): SEED_TOP / SEED_MID / N_KEEP / N_TRY override the (53) defaults (training states for demos)
     n_keep, n_try = int(os.environ.get("N_KEEP", 10)), int(os.environ.get("N_TRY", 30))
-    for lvl, base in (("top", int(os.environ.get("SEED_TOP", 993_000))), ("middle", int(os.environ.get("SEED_MID", 993_500)))):
+    levels = (("top", int(os.environ.get("SEED_TOP", 993_000))), ("middle", int(os.environ.get("SEED_MID", 993_500))))
+    for lvl, base in [x for x in levels if x[0] in os.environ.get("LEVELS", "top,middle").split(",")]:   # (56): LEVELS=middle
         h.SPEC["C53"] = dict(anchor=("site", f"wooden_cabinet_1_{lvl}_region"), offset=(0.0, 0.03, 0.0), jitter=0.01)
         if os.environ.get("ROT90") == "1":      # add. 3 (SCENE=S3 OUTNAME=cheese53c_dev ROT90=1): box turned 90 deg, x at the drawer centre
             h.SPEC["C53"].update(rot_z=np.pi / 2, x_anchor=("body", f"wooden_cabinet_1_cabinet_{lvl}"), x_offset=0.003)
