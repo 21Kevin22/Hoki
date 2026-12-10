@@ -20,6 +20,8 @@ export SCRIPT=main/run_safelibero.py NUM_STEPS_WAIT=20 SERVER=guided GPU=0 PORT=
 grep main58 main/jobs_main58.txt | head -5 | awk '{t=$5; sub("main58","smoke58r",t); $3="I"; $2="safelibero_spatial:0"; $4="0-0"; $5=t; print}' > main/jobs_smoke58r.txt
 SL_STATES=main/sl_states/dev16_rule7 bash main/run_jobs_parallel_gpu.sh main/jobs_smoke58r.txt smoke58r 5
 n=$(ls main/runs/CQBG_smoke58r_*/SL_*.json 2>/dev/null | wc -l)
-if [ "$n" -ne 5 ] || grep -l "Traceback" results/logs/smoke58r_*.err >/dev/null 2>&1; then echo "smoke_failed n=$n" > $LOG/run58.exit; exit 1; fi
+# real errors only: every process prints harmless "Exception ignored in ...__del__" tracebacks at exit (verifier 2026-12-10)
+bad=0; for f in results/logs/smoke58r_*.err; do [ -f "$f" ] || continue; t=$(grep -c "^Traceback" "$f"); i=$(grep -c "^Exception ignored in" "$f"); [ "$t" -gt "$i" ] && bad=1; done
+if [ "$n" -ne 5 ] || [ $bad -eq 1 ]; then echo "smoke_failed n=$n" > $LOG/run58.exit; exit 1; fi
 SL_STATES=main/sl_states/confirm16b bash main/run_jobs_parallel_gpu.sh main/jobs_main58.txt main58 12
 echo $? > $LOG/run58.exit

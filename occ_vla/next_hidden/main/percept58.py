@@ -18,6 +18,7 @@ MAX_SETTLE = 0.02      # a box that would move > 2 cm with the arm still has no 
 RAISED = 0.03           # lowest seen point more than 3 cm above the table -> the object rests on something: box from that point
 MASS = 0.2
 FRICTION = np.array([1.0, 0.005, 0.0001])
+SOLREF, SOLIMP = [0.02, 1.0], [0.9, 0.95, 0.001, 0.5, 2.0]   # MuJoCo default contact softness (PREREG (58) 補足 3)
 FAR = np.array([10.0, 10.0, 0.0])   # (E) never-seen objects: far from the table (as SafeLIBERO parks unused obstacles)
 
 
@@ -98,7 +99,8 @@ class TwinEdit:
     """Edits the twin's MjModel for the movable bystander roots; restore() returns the original arrays (call per episode)."""
     FIELDS = ("geom_type", "geom_size", "geom_pos", "geom_quat", "geom_dataid", "geom_rbound", "geom_aabb", "geom_contype",
               "geom_conaffinity", "geom_friction", "body_mass", "body_inertia", "body_ipos", "body_iquat",
-              "body_gravcomp")
+              "body_gravcomp", "geom_sameframe", "body_sameframe",
+              "body_contype", "body_conaffinity", "geom_solref", "geom_solimp")
 
     def __init__(self, twin, roots):
         self.m = twin.sim.model._model
@@ -143,10 +145,12 @@ class TwinEdit:
         import mujoco
         mujoco.mju_mat2Quat(q, R.T.ravel())               # box axes = world axes
         m.geom_quat[g] = q
+        m.geom_sameframe[g] = 0      # compile-time flag: if set, MuJoCo ignores geom_pos / geom_quat (audit 2026-12-10)
         m.geom_rbound[g] = float(np.linalg.norm(h))
         m.geom_aabb[g] = np.concatenate([np.zeros(3), h])
         m.geom_contype[g] = self.orig["geom_contype"][g] or 1
         m.geom_conaffinity[g] = self.orig["geom_conaffinity"][g] or 1
+        self._body_filter(r)
         import mujoco
         m.opt.disableflags = int(m.opt.disableflags) | int(mujoco.mjtDisableBit.mjDSBL_MIDPHASE)   # body BVHs are compiled: stale now
         return g
@@ -158,6 +162,15 @@ class TwinEdit:
             self.m.geom_contype[g] = 0; self.m.geom_conaffinity[g] = 0
         for b in self.sub[r]:
             self.m.body_gravcomp[b] = 1.0
+        self._body_filter(r)
+
+    def _body_filter(self, r):
+        """body_contype / body_conaffinity are compile-time ORs of the body's geoms (broadphase filter): keep them in step."""
+        m = self.m
+        for b in self.sub[r]:
+            gs = [g for g in range(m.ngeom) if m.geom_bodyid[g] == b]
+            m.body_contype[b] = int(np.bitwise_or.reduce([int(m.geom_contype[g]) for g in gs])) if gs else 0
+            m.body_conaffinity[b] = int(np.bitwise_or.reduce([int(m.geom_conaffinity[g]) for g in gs])) if gs else 0
 
     def set_box_physics(self, r, lo, hi):
         """(E) all of root r's mass (0.2 kg) on the root body at its origin (= the box centre), inertia of a uniform box."""
@@ -167,6 +180,7 @@ class TwinEdit:
         m.body_mass[r] = MASS
         m.body_inertia[r] = MASS / 12.0 * np.array([h[1] ** 2 + h[2] ** 2, h[0] ** 2 + h[2] ** 2, h[0] ** 2 + h[1] ** 2])
         m.body_ipos[r] = 0.0; m.body_iquat[r] = [1.0, 0.0, 0.0, 0.0]
+        m.body_sameframe[r] = 0      # 0 = always compute xipos from body_ipos (safe for any ipos)
         for b in self.sub[r]:
             m.body_gravcomp[b] = self.orig["body_gravcomp"][b]
 
@@ -181,7 +195,30 @@ class TwinEdit:
             for g in range(m.ngeom):
                 if m.geom_bodyid[g] in self.sub[r]:
                     m.geom_friction[g] = FRICTION
+                    m.geom_solref[g] = SOLREF; m.geom_solimp[g] = SOLIMP
         self.const()
+
+
+def lift_out(twin, state, geoms, robot_bodies, max_dz=0.05, tol=0.001):
+    """Vertical lift (m) per box geom so that it does not start inside anything (e.g. a box_base standing on a stove: the
+    box from the table height cuts 1.3 cm into the stove and the twin throws it 5 m; PREREG (58) 補足 3). From `state`, the
+    deepest penetration of each box geom; robot contacts are ignored (a gripper cutting into a box is the case to predict);
+    of two overlapping boxes only the upper one (higher centre) is lifted. Lift = depth + 0.5 mm if deeper than tol, at most
+    max_dz (the caller caps the total over rounds at max_dz too)."""
+    twin.sim.set_state_from_flattened(state); twin.sim.forward()
+    m, d = twin.sim.model._model, twin.sim.data._data
+    gs = set(geoms); deep = {g: 0.0 for g in geoms}
+    for k in range(d.ncon):
+        c = d.contact[k]; g1, g2 = int(c.geom1), int(c.geom2)
+        if m.geom_bodyid[g1] in robot_bodies or m.geom_bodyid[g2] in robot_bodies:
+            continue
+        if g1 in gs and g2 in gs:
+            hit = [g1 if d.geom_xpos[g1][2] >= d.geom_xpos[g2][2] else g2]
+        else:
+            hit = [g for g in (g1, g2) if g in gs]
+        for g in hit:
+            deep[g] = max(deep[g], -float(c.dist))
+    return {g: (min(max_dz, deep[g] + 0.0005) if deep[g] > tol else 0.0) for g in geoms}
 
 
 def null_rollout(twin, env, state, roots, grip, n):

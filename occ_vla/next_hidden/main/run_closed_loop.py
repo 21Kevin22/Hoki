@@ -243,6 +243,20 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                 # settle: shift each box vertically so it rests in the twin (a floating / sunk box would move > 1 mm
                                 # with the arm still, i.e. a false "harm"); 2 rounds of a 20-step still-arm rollout
                                 tm58 = te58.m; boxed = [r for r in gA58 if gA58[r] is not None]
+                                robot58 = {b for b in range(m.nbody) if rec.is_robot[b]}; tot58 = {}
+                                for _ in range(3):              # 補足 3: first lift each box out of anything it starts inside
+                                    lift = P58.lift_out(twin, noisy_state(), [gA58[r] for r in boxed], robot58)
+                                    if not any(lift.values()):
+                                        break
+                                    for r in boxed:
+                                        dz = min(lift[gA58[r]], 0.05 - tot58.get(r, 0.0))   # total lift at most 5 cm
+                                        if dz > 0:
+                                            tot58[r] = tot58.get(r, 0.0) + dz
+                                            gb = int(tm58.geom_bodyid[gA58[r]])
+                                            tm58.geom_pos[gA58[r]] += d.xmat[gb].reshape(3, 3).T @ np.array([0.0, 0.0, dz])
+                                            Q_ = filt.dyn_map.items_by_root[r][0][1] + d.xmat[r].reshape(3, 3).T @ np.array([0.0, 0.0, dz])
+                                            filt.dyn_map.items_by_root[r] = [(r, Q_)]; gpts[r] = Q_
+                                            log["p58"]["boxes"][m.body(r).name].setdefault("lift", []).append(round(dz, 4))
                                 for _ in range(2):
                                     disp, _w = P58.null_rollout(twin, env, noisy_state(), boxed, -1.0, 20)
                                     for r in boxed:
@@ -274,11 +288,13 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                             continue                           # not seen now (or mostly hidden): keep the last box
                                         nmax58[r] = max(nmax58.get(r, 0), n_)
                                         box58[r] = seen58.box(Pn[r])
+                                    gE58 = {}
+
                                     def place():
                                         for r in roots58:
                                             if r in box58:
                                                 lo, hi = box58[r]; c = 0.5 * (lo + hi)
-                                                te58.set_box(r, lo, hi, lambda b, c=c: (c + rel58[b][0], rel58[b][1]))
+                                                gE58[r] = te58.set_box(r, lo, hi, lambda b, c=c: (c + rel58[b][0], rel58[b][1]))
                                                 te58.set_box_physics(r, lo, hi)
                                                 if r in floatE58:              # no support under the box: float it
                                                     te58.m.body_gravcomp[te58.sub[r]] = 1.0
@@ -288,6 +304,17 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                     place()
                                     grip = float(log["a"][-1][6]) if log["a"] else -1.0
                                     seen_now = [r for r in roots58 if r in box58]
+                                    robot58 = {b for b in range(m.nbody) if rec.is_robot[b]}; tot58 = {}
+                                    for _ in range(3):              # 補足 3: lift boxes out of anything they start inside
+                                        lift = P58.lift_out(twin, noisy_state(), [gE58[r] for r in seen_now if gE58.get(r) is not None], robot58)
+                                        if not any(lift.values()):
+                                            break
+                                        for r in seen_now:
+                                            dz = min(lift.get(gE58.get(r), 0.0), 0.05 - tot58.get(r, 0.0))   # per query, at most 5 cm
+                                            if dz > 0:
+                                                tot58[r] = tot58.get(r, 0.0) + dz
+                                                box58[r] = (box58[r][0] + [0.0, 0.0, dz], box58[r][1] + [0.0, 0.0, dz])
+                                        place()
                                     for _ in range(2):                      # settle (as A): shift the perceived boxes so they rest
                                         disp, _w = P58.null_rollout(twin, env, noisy_state(), seen_now, grip, 20)
                                         for r in seen_now:
