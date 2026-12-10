@@ -46,6 +46,7 @@ class ConsequenceFilter:
         m, d = twin.sim.model._model, twin.sim.data._data
         self.byst = CollisionRecorder(TaskParts(task, m, d), m, d).bystanders
         self.stats = dict(checks=0, harm_predicted=0, corrected=0, none_safe=0, rollouts=0)
+        self.counterfactual = False            # PREREG (58): harm = difference from a still-arm rollout of the same twin
         if env is not None:                    # warm-up: the first step after a twin reset differs (pre-run check)
             warm_up(env, twin)
 
@@ -77,9 +78,22 @@ class ConsequenceFilter:
         moved = set()
         seq = [np.asarray(u, float)] + [np.asarray(p, float) for p in plan]
         seq += [seq[-1]] * (self.H - len(seq))     # the plan holds <= 4 more steps: hold the last command up to H
-        for a in seq[:self.H]:
+        if self.counterfactual:                    # (58): reference = the same H steps with the arm still (same gripper command)
+            ref = []
+            for a in seq[:self.H]:
+                tw.step([0.0] * 6 + [float(np.clip(a[6], -1, 1))])
+                ref.append({b: d.xpos[b].copy() for b in self.byst})
+            tw.env.timestep = 0; tw.env.done = False
+            tw.sim.set_state_from_flattened(state); tw.sim.forward()
+            if self.env is not None:
+                sync_internal(self.env, tw)
+            self.stats["rollouts"] += 1
+        for k, a in enumerate(seq[:self.H]):
             tw.step(np.clip(a, -1, 1).tolist())
-            moved |= {b for b in self.byst if float(np.abs(d.xpos[b] - p0[b]).sum()) > THR}
+            if self.counterfactual:
+                moved |= {b for b in self.byst if float(np.abs(d.xpos[b] - ref[k][b]).sum()) > THR}
+            else:
+                moved |= {b for b in self.byst if float(np.abs(d.xpos[b] - p0[b]).sum()) > THR}
         self.stats["checks"] += 1; self.stats["rollouts"] += 1
         self.stats["predict_s"] = round(self.stats.get("predict_s", 0.0) + time.time() - t_, 3)   # add. 16 note 9: compute cost
         if moved:

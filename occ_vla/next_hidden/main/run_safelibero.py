@@ -98,7 +98,9 @@ def main():
     bddl = str(pathlib.Path(get_libero_path("bddl_files")) / task.problem_folder / task.bddl_file)
     key = f"SL_{a.suite.replace('safelibero_', '')}_{a.task}_{a.level}"
     rcl.TASKS[key] = (a.suite, None, task.language); rcl.MAX_STEPS[a.suite] = MAX[a.suite]
-    env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=256, camera_widths=256, camera_depths=True,
+    _p58 = json.loads(a.params)
+    _seg = dict(camera_segmentations="element") if (_p58.get("shape") or _p58.get("percept")) else {}   # PREREG (58) A / E only
+    env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=256, camera_widths=256, camera_depths=True, **_seg,
                              camera_names=["agentview", "robot0_eye_in_hand"], horizon=MAX[a.suite] + 100)
     env.seed(7); env.reset()
     install(key, list(env.env.obj_of_interest))

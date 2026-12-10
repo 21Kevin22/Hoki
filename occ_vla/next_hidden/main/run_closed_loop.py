@@ -112,6 +112,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     filt = cq = cqb = slow = lp = shadow = None
     noisy_state = lambda: env.sim.get_state().flatten().copy()   # add. 16 note 7: replaced in the CQBG setup when pos_noise_m > 0
     off_root = {}
+    gworld58 = set()                      # PREREG (58) E: guide-point bodies whose points are already world coordinates
     assert (params or {}).get("lookahead_h") is None or int(params["lookahead_h"]) >= 1, "lookahead_h must be >= 1"
     assert (params or {}).get("lookahead_h") is None or cond in ("CQBG", "CQBGW", "CQBGNF", "CQBGH", "CQBGT"), "lookahead_h not supported for " + cond   # add. 16 note 9
     assert not (params or {}).get("pos_noise_m") or cond in ("CQBG", "CQBGA", "CQBGW", "CQBGNF", "CQBGH", "CQBGT"), "pos_noise_m not supported for " + cond   # add. 16 note 7
@@ -205,6 +206,117 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                     s_[1 + free_adr[r]:1 + free_adr[r] + 2] += o[:2]
                             return s_
                         free_adr = {int(m.jnt_bodyid[j]): int(m.jnt_qposadr[j]) for j in range(m.njnt) if m.jnt_type[j] == 0}
+                        # PREREG (58): one privileged input weakened (A shape / B physics / E depth+segmentation); off unless set
+                        if (params or {}).get("cf"):                 # PREREG (58): harm relative to the still-arm twin rollout
+                            assert cond == "CQBG", "cf only for CQBG"
+                            cqb.counterfactual = True
+                        pp58 = {k: (params or {}).get(k) for k in ("shape", "physics", "percept")}
+                        if any(pp58.values()):
+                            assert cond == "CQBG", "(58) params only for CQBG"
+                            import percept58 as P58
+                            roots58 = sorted(int(b) for b in rec.bystanders)       # free-joint bodies = roots
+                            if getattr(twin, "_te58", None) is None:
+                                twin._te58 = P58.TwinEdit(twin, roots58)            # originals saved once per twin (per task)
+                            te58 = twin._te58; te58.restore()
+                            log["p58"] = dict(params=pp58, boxes={}, unseen=[])
+                            floatA58 = set()
+                            if pp58["physics"] == "default" or pp58["percept"] == "depth_seg":
+                                te58.set_default_physics()
+                                log["p58"]["mass_true"] = {m.body(r).name: round(float(sum(te58.orig["body_mass"][b] for b in te58.sub[r])), 4) for r in roots58}
+                            if pp58["shape"] == "depth_box":                    # A: boxes from the agent camera, once
+                                seen58 = P58.Seen(env, roots58, ["agentview"]); P0 = seen58.points(obs); gA58 = {}
+                                for r in roots58:
+                                    if len(P0[r]) < P58.MIN_PTS:
+                                        log["p58"]["unseen"].append(m.body(r).name); continue
+                                    lo, hi = seen58.box(P0[r])
+                                    gA58[r] = te58.set_box(r, lo, hi, lambda b: (d.xpos[b].copy(), d.xmat[b].copy()))
+                                    Q = (P58.box_surface(lo, hi) - d.xpos[r]) @ d.xmat[r].reshape(3, 3)   # root frame (true pose)
+                                    gpts = {b: P for b, P in gpts.items() if int(m.body_rootid[b]) != r}; gpts[r] = Q
+                                    filt.dyn_map.items_by_root[r] = [(r, Q)]
+                                    Tw = np.concatenate([body_surface_points(m, b, include_visual=False, spacing=0.01)
+                                                         @ d.xmat[b].reshape(3, 3).T + d.xpos[b] for b in te58.sub[r]
+                                                         if len(body_surface_points(m, b, include_visual=False, spacing=0.01))] or [np.zeros((1, 3))])
+                                    log["p58"]["boxes"][m.body(r).name] = dict(n=int(len(P0[r])), lo=np.round(lo, 4).tolist(), hi=np.round(hi, 4).tolist(),
+                                                                                true_lo=np.round(Tw.min(0), 4).tolist(), true_hi=np.round(Tw.max(0), 4).tolist())
+                                # settle: shift each box vertically so it rests in the twin (a floating / sunk box would move > 1 mm
+                                # with the arm still, i.e. a false "harm"); 2 rounds of a 20-step still-arm rollout
+                                tm58 = te58.m; boxed = [r for r in gA58 if gA58[r] is not None]
+                                for _ in range(2):
+                                    disp, _w = P58.null_rollout(twin, env, noisy_state(), boxed, -1.0, 20)
+                                    for r in boxed:
+                                        gb = int(tm58.geom_bodyid[gA58[r]]); dz = float(disp[r][2])
+                                        if abs(dz) > P58.MAX_SETTLE or r in floatA58:   # no support under the box: keep it, float it
+                                            floatA58.add(r); tm58.body_gravcomp[te58.sub[r]] = 1.0; continue
+                                        tm58.geom_pos[gA58[r]] += d.xmat[gb].reshape(3, 3).T @ np.array([0.0, 0.0, dz])
+                                        Q_ = filt.dyn_map.items_by_root[r][0][1] + d.xmat[r].reshape(3, 3).T @ np.array([0.0, 0.0, dz])
+                                        filt.dyn_map.items_by_root[r] = [(r, Q_)]; gpts[r] = Q_
+                                        log["p58"]["boxes"][m.body(r).name].setdefault("settle_dz", []).append(round(dz, 4))
+                                log["p58"]["null_worst_m"] = round(P58.null_rollout(twin, env, noisy_state(), roots58, -1.0, 8)[1], 5)
+                                log["p58"]["floated"] = sorted(m.body(r).name for r in floatA58)
+                            if pp58["percept"] == "depth_seg":                  # E: shape + position from both cameras, every query
+                                seen58 = P58.Seen(env, roots58, ["agentview", "robot0_eye_in_hand"])
+                                rel58 = {}                                     # fixed body-in-root transforms (model geometry)
+                                for r in roots58:
+                                    Rr = d.xmat[r].reshape(3, 3)
+                                    for b in te58.sub[r]:
+                                        rel58[b] = (Rr.T @ (d.xpos[b] - d.xpos[r]), Rr.T @ d.xmat[b].reshape(3, 3))
+                                box58, nmax58, floatE58 = {}, {}, set()
+                                qvadr = {int(m.jnt_bodyid[j]): int(m.jnt_dofadr[j]) for j in range(m.njnt) if m.jnt_type[j] == 0}
+
+                                def perceive58(obs_, t_):
+                                    Pn = seen58.points(obs_)
+                                    floatE58.clear()
+                                    for r in roots58:
+                                        n_ = len(Pn[r])
+                                        if n_ < P58.MIN_PTS or n_ < P58.KEEP_FRAC * nmax58.get(r, 0):
+                                            continue                           # not seen now (or mostly hidden): keep the last box
+                                        nmax58[r] = max(nmax58.get(r, 0), n_)
+                                        box58[r] = seen58.box(Pn[r])
+                                    def place():
+                                        for r in roots58:
+                                            if r in box58:
+                                                lo, hi = box58[r]; c = 0.5 * (lo + hi)
+                                                te58.set_box(r, lo, hi, lambda b, c=c: (c + rel58[b][0], rel58[b][1]))
+                                                te58.set_box_physics(r, lo, hi)
+                                                if r in floatE58:              # no support under the box: float it
+                                                    te58.m.body_gravcomp[te58.sub[r]] = 1.0
+                                            else:
+                                                te58.hide(r)
+                                    place()
+                                    grip = float(log["a"][-1][6]) if log["a"] else -1.0
+                                    seen_now = [r for r in roots58 if r in box58]
+                                    for _ in range(2):                      # settle (as A): shift the perceived boxes so they rest
+                                        disp, _w = P58.null_rollout(twin, env, noisy_state(), seen_now, grip, 20)
+                                        for r in seen_now:
+                                            if abs(disp[r][2]) > P58.MAX_SETTLE:
+                                                floatE58.add(r); continue
+                                            box58[r] = (box58[r][0] + [0.0, 0.0, disp[r][2]], box58[r][1] + [0.0, 0.0, disp[r][2]])
+                                        place()
+                                    for r in roots58:
+                                        if r in box58:
+                                            W_ = P58.box_surface(*box58[r])
+                                            gpts[r] = W_; gworld58.add(r); filt.dyn_map.items_by_root[r] = [(-1, W_)]
+                                        else:
+                                            gpts.pop(r, None); filt.dyn_map.items_by_root[r] = []
+                                    nw = P58.null_rollout(twin, env, noisy_state(), roots58, grip, 8)[1]
+                                    log["p58_seen"].append((t_, sorted(m.body(r).name for r in box58), round(nw, 5),
+                                                            sorted(m.body(r).name for r in floatE58)))
+
+                                def noisy_state():                     # E: the twin sees the perceived boxes (identity orientation, at rest)
+                                    s_ = env.sim.get_state().flatten().copy()
+                                    for i, r in enumerate(roots58):
+                                        a_, v_ = 1 + free_adr[r], 1 + m.nq + qvadr[r]
+                                        s_[a_:a_ + 3] = 0.5 * (box58[r][0] + box58[r][1]) if r in box58 else P58.FAR + [0.0, 0.5 * i, 0.0]
+                                        s_[a_ + 3:a_ + 7] = [1.0, 0.0, 0.0, 0.0]
+                                        s_[v_:v_ + 6] = 0.0
+                                    return s_
+                                for r in roots58:                          # the true surfaces are never used in E
+                                    gpts = {b: P for b, P in gpts.items() if int(m.body_rootid[b]) != r}
+                                    filt.dyn_map.items_by_root[r] = []
+                                perceive58(obs, t)
+                            if "null_worst_m" not in log["p58"]:             # B (and A+B / E): false-alarm check with the arm still
+                                log["p58"]["null_worst_m"] = round(P58.null_rollout(twin, env, noisy_state(), roots58, -1.0, 8)[1], 5)
+                                log["p58"]["floated"] = sorted(m.body(r).name for r in floatA58)
                     if cond == "CQBGT":                  # PREREG (29): surfaces of the target and destination bodies
                         tpts = {}
                         for b in range(m.nbody):
@@ -222,6 +334,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
         if cond == "CQBGL" and lp is not None:      # PREREG (21): the VIS map is updated every step in shadow (as in feat19)
             shadow.act(obs, np.zeros(7))
         if not plan:
+            if (params or {}).get("percept") == "depth_seg" and cond == "CQBG":   # PREREG (58) E: perception at every query
+                perceive58(obs, t)
             el = {"observation/image": img, "observation/wrist_image": wimg,
                   "observation/state": np.concatenate((obs["robot0_eef_pos"], quat2axisangle(obs["robot0_eef_quat"]), obs["robot0_gripper_qpos"])),
                   "prompt": lang}
@@ -294,7 +408,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     held_roots = {r for r, u_ in filt.dyn_map.until.items() if u_ >= filt.dyn_map.t}
                     avoid = [b for b in gpts if b in pred or m.body_rootid[b] in held_roots]
                 if avoid:
-                    W = np.concatenate([gpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] + shift(b) for b in avoid])
+                    W = np.concatenate([gpts[b] if b in gworld58 else gpts[b] @ d.xmat[b].reshape(3, 3).T + d.xpos[b] + shift(b)
+                                        for b in avoid])   # (58) E: guide points already in world coordinates
                     if len(W) > 512:
                         W = W[np.random.RandomState(t).choice(len(W), 512, replace=False)]
                     el2 = dict(el, guide_points=W.astype(np.float32), guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
@@ -418,6 +533,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                            "attach_events")},
                blockers=None if filt is None else [list(map(str, b)) for b in filt.guard.stats.blockers[:30]],
                pos_noise=log.get("pos_noise"),
+               p58=(dict(log["p58"], seen_first=log["p58_seen"][:3], seen_last=log["p58_seen"][-1:], n_queries=len(log["p58_seen"]))
+                    if "p58" in log else None),
                guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3", "CQBGD4", "CQBGA", "CQBGW", "CQBGNF") else None,
                swap=dict(n=len(log["swap"]), any=int(sum(x[2] > 0 for x in log["swap"])), mean=round(float(np.mean([x[2] for x in log["swap"]])), 2) if log["swap"] else 0, first=log["swap"][:60]) if cond in ("SWAP", "C0S") else None,
                probes=dict(n=len(log["probes"]), held=int(sum(x[2] for x in log["probes"]))) if cond in ("CQBGD3", "CQBGD4") else None,

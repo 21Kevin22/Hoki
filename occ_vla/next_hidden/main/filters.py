@@ -351,7 +351,8 @@ class DynamicOracleMap(OracleMap):
             lo = np.full(mp.grid.shape, mp.cfg.log_odds_min, np.float32)
             zmax = np.full(mp.grid.shape, -np.inf, np.float32)
             if self.items:
-                P = np.concatenate([Q @ d.xmat[b].reshape(3, 3).T + d.xpos[b] + self.offsets.get(int(self.m.body_rootid[b]), 0.0)
+                P = np.concatenate([Q if b < 0 else      # PREREG (58) E: b = -1 marks points already in world coordinates
+                                    Q @ d.xmat[b].reshape(3, 3).T + d.xpos[b] + self.offsets.get(int(self.m.body_rootid[b]), 0.0)
                                     for b, Q in self.items])
                 P = P[mp.grid.contains(P)]
                 if len(P):
