@@ -207,3 +207,10 @@
   status: "done; draft analysis, not yet independently recomputed"
   host: adam GPU 0 (Qwen), GPU 2 (pi0.5)
   result: "met: ORACLE 53/60 (gate >= 45 passed); QWEN 36/60 vs BLIND 22/60, discordant 16/2, mid-p=0.00073; Qwen visibility vs segmentation TP 38 FN 21 FP 1 TN 35"
+- id: 58
+  title: "CQBG with one privileged input weakened on the main16 SafeLIBERO scenes: A depth box shape, B default physics, C position noise 4 cm, E depth+segmentation shape and position, F reference (counterfactual harm only)"
+  runs: {A: {dir: CQBG_main58_A, glob: "SL_*.json", n: 1600}, B: {dir: CQBG_main58_B, glob: "SL_*.json", n: 1600}, C: {dir: CQBG_main58_n4, glob: "SL_*.json", n: 1600}, E: {dir: CQBG_main58_E, glob: "SL_*.json", n: 1600}, F: {dir: CQBG_main58_F, glob: "SL_*.json", n: 1600}}
+  primary: [A/B/C/E vs C0_main16 SSR McNemar exact two-sided Holm(4), A/B/C/E vs CQBG_main16 SSR non-inferiority paired Wald lower bound > -5 pt Holm-ordered one-sided]
+  status: "registered; dummy-policy pre-run checks passed; real-policy smoke and runs wait for main16 (and the GPU 0 order with (56))"
+  commit: c8350b9
+  host: dlsta GPU 0 (planned), C/F may go to adam
