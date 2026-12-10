@@ -113,6 +113,14 @@ class TwinEdit:
         for f, v in self.orig.items():
             getattr(self.m, f)[...] = v
         self.m.opt.disableflags = self.orig_disable
+        self.const()
+
+    def const(self):
+        """Recompute the model constants that depend on mass / inertia (body_invweight0, dof_invweight0 -> contact
+        softness). Without this the twin keeps the TRUE masses' values after B / E edits (verifier, 2026-12-10).
+        Overwrites the twin's data; every rollout resets the twin state first."""
+        import mujoco
+        mujoco.mj_setConst(self.m, self.twin.sim.data._data)
 
     def set_box(self, r, lo, hi, pose_of):
         """Replace root r's collision geometry by the world box [lo, hi]; pose_of(body) = (xpos, xmat) the chosen geom's body
@@ -173,6 +181,7 @@ class TwinEdit:
             for g in range(m.ngeom):
                 if m.geom_bodyid[g] in self.sub[r]:
                     m.geom_friction[g] = FRICTION
+        self.const()
 
 
 def null_rollout(twin, env, state, roots, grip, n):

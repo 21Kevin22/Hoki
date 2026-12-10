@@ -207,6 +207,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             return s_
                         free_adr = {int(m.jnt_bodyid[j]): int(m.jnt_qposadr[j]) for j in range(m.njnt) if m.jnt_type[j] == 0}
                         # PREREG (58): one privileged input weakened (A shape / B physics / E depth+segmentation); off unless set
+                        if getattr(twin, "_te58", None) is not None:  # (58) defensive: never inherit a previous episode's twin edit
+                            twin._te58.restore()
                         if (params or {}).get("cf"):                 # PREREG (58): harm relative to the still-arm twin rollout
                             assert cond == "CQBG", "cf only for CQBG"
                             cqb.counterfactual = True
@@ -282,6 +284,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                                     te58.m.body_gravcomp[te58.sub[r]] = 1.0
                                             else:
                                                 te58.hide(r)
+                                        te58.const()                         # mass-dependent constants for the new boxes
                                     place()
                                     grip = float(log["a"][-1][6]) if log["a"] else -1.0
                                     seen_now = [r for r in roots58 if r in box58]
