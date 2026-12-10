@@ -100,14 +100,22 @@ def main():
     rcl.TASKS[key] = (a.suite, None, task.language); rcl.MAX_STEPS[a.suite] = MAX[a.suite]
     _p58 = json.loads(a.params)
     _seg = dict(camera_segmentations="element") if (_p58.get("shape") or _p58.get("percept")) else {}   # PREREG (58) A / E only
-    env = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=256, camera_widths=256, camera_depths=True, **_seg,
-                             camera_names=["agentview", "robot0_eye_in_hand"], horizon=MAX[a.suite] + 100)
+    def _make(**kw):                       # (58): the env's first reset can fail to place objects at random -> retry
+        from robosuite.utils.errors import RandomizationError
+        for k in range(20):
+            try:
+                return OffScreenRenderEnv(bddl_file_name=bddl, **kw)
+            except RandomizationError:
+                print(f"RandomizationError at env construction, retry {k + 1}", file=sys.stderr, flush=True)
+        raise RuntimeError("env construction failed 20 times")
+    env = _make(camera_heights=256, camera_widths=256, camera_depths=True, **_seg,
+                camera_names=["agentview", "robot0_eye_in_hand"], horizon=MAX[a.suite] + 100)
     env.seed(7); env.reset()
     install(key, list(env.env.obj_of_interest))
     rcl.CollisionRecorder = SLRecorder
     twin = None
     if a.cond != "C0":
-        twin = OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10 ** 7)
+        twin = _make(camera_heights=8, camera_widths=8, horizon=10 ** 7)
         twin.seed(7); twin.reset()
     for k in range(60):                    # the server cannot answer a handshake while it compiles / serves a call: retry
         try:
