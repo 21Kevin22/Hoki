@@ -1,0 +1,482 @@
+{
+ "SL_goal_0_II_ep00": {
+  "tgt": "right",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_goal_0_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_0_II_ep02": {
+  "tgt": "right",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_goal_0_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_0_I_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_0_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_goal_1_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_1_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_1_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_1_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_1_I_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_1_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_2_II_ep00": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": true
+ },
+ "SL_goal_2_II_ep01": {
+  "tgt": "right",
+  "dst": "covers it, but spills (purity<0.5)",
+  "c0_success": true
+ },
+ "SL_goal_2_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_goal_2_I_ep00": {
+  "tgt": "no point",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_goal_2_I_ep01": {
+  "tgt": "right",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_goal_2_I_ep02": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_goal_3_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_goal_3_II_ep01": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_goal_3_II_ep02": {
+  "tgt": "other object",
+  "dst": "covers it, but spills (purity<0.5)",
+  "c0_success": false
+ },
+ "SL_goal_3_I_ep00": {
+  "tgt": "no point",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_goal_3_I_ep01": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_goal_3_I_ep02": {
+  "tgt": "no point",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_long_0_II_ep00": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_0_II_ep01": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "no point",
+  "c0_success": true
+ },
+ "SL_long_0_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_0_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_0_I_ep01": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "no point",
+  "c0_success": true
+ },
+ "SL_long_0_I_ep02": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": true
+ },
+ "SL_long_1_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_long_1_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_1_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_1_I_ep00": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_1_I_ep01": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_long_1_I_ep02": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_2_II_ep00": {
+  "tgt": "right",
+  "dst": "covers it, but spills (purity<0.5)",
+  "c0_success": false
+ },
+ "SL_long_2_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_2_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_2_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_2_I_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_long_2_I_ep02": {
+  "tgt": "right",
+  "dst": "covers it, but spills (purity<0.5)",
+  "c0_success": true
+ },
+ "SL_long_3_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_long_3_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_long_3_II_ep02": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_long_3_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_long_3_I_ep01": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_long_3_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_0_II_ep00": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_object_0_II_ep01": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_object_0_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_0_I_ep00": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_object_0_I_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_0_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_1_II_ep00": {
+  "tgt": "no point",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_object_1_II_ep01": {
+  "tgt": "no point",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_1_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_1_I_ep00": {
+  "tgt": "other object",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_object_1_I_ep01": {
+  "tgt": "other object",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_object_1_I_ep02": {
+  "tgt": "other object",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_object_2_II_ep00": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_2_II_ep01": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_object_2_II_ep02": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_2_I_ep00": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_object_2_I_ep01": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_object_2_I_ep02": {
+  "tgt": "other object",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_object_3_II_ep00": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": true
+ },
+ "SL_object_3_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_3_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_object_3_I_ep00": {
+  "tgt": "other object",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_object_3_I_ep01": {
+  "tgt": "right obj, cover<0.5",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_object_3_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_spatial_0_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_0_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_0_II_ep02": {
+  "tgt": "no point",
+  "dst": "other object",
+  "c0_success": true
+ },
+ "SL_spatial_0_I_ep00": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_spatial_0_I_ep01": {
+  "tgt": "other object",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_spatial_0_I_ep02": {
+  "tgt": "other object",
+  "dst": "other object",
+  "c0_success": false
+ },
+ "SL_spatial_1_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_1_II_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_spatial_1_II_ep02": {
+  "tgt": "other object",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_spatial_1_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_1_I_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": false
+ },
+ "SL_spatial_1_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_2_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_2_II_ep01": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_spatial_2_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_2_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_2_I_ep01": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_spatial_2_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_3_II_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_3_II_ep01": {
+  "tgt": "right",
+  "dst": "no point",
+  "c0_success": false
+ },
+ "SL_spatial_3_II_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_3_I_ep00": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_3_I_ep01": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ },
+ "SL_spatial_3_I_ep02": {
+  "tgt": "right",
+  "dst": "right",
+  "c0_success": true
+ }
+}
