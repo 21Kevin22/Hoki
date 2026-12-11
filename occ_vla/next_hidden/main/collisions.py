@@ -132,5 +132,7 @@ class CollisionRecorder:
                     safelibero_10mm=max(self.max_disp_l1.values(), default=0.0) > 0.010,
                     l3=disp >= 0.01 or max([s["joint_move"] for s in S] + [0.0]) >= 0.01,
                     bystander_disp_m={self.m.body(b).name: round(v, 4) for b, v in self.max_disp.items()},
+                    # (59) 追記 5: per-object max L1 (SafeLIBERO metric) so 1 / 5 / 10 mm can all be counted afterwards
+                    bystander_disp_l1_m={self.m.body(b).name: round(v, 5) for b, v in self.max_disp_l1.items()},
                     container_max_disp_m=round(self.container_max_disp, 4),
                     pairs=dict(sorted(pairs.items(), key=lambda x: -x[1])[:10]))
