@@ -110,6 +110,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     parts = TaskParts(task, m, d)
     rec = CollisionRecorder(parts, m, d)
     filt = cq = cqb = slow = lp = shadow = None
+    r59 = c0log = v59 = None              # PREREG (59): CQBG-R (CQBGR / CQBGRA / CQBGRGT) and the D2 logger (C0LOG)
     noisy_state = lambda: env.sim.get_state().flatten().copy()   # add. 16 note 7: replaced in the CQBG setup when pos_noise_m > 0
     off_root = {}
     gworld58 = set()                      # PREREG (58) E: guide-point bodies whose points are already world coordinates
@@ -355,12 +356,32 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                 if len(Pb):
                                     tpts[b] = Pb
                     n_fenced = []
+                elif cond in ("CQBGR", "CQBGRA", "CQBGRGT"):    # PREREG (59): no twin, no privileged input (cqbgr.PerceptView)
+                    import r59_runtime as R59
+                    import cqbgr as CR59
+                    rm59, rd59 = R59.robot_only_model(env)
+                    rec59 = R59.load_record(os.path.join(params["roles_dir"], os.path.basename(out_stem) + ".npz"))   # missing -> status "missing" (§5: off)
+                    v59 = R59.make_view(env, obs, rm59, rd59)
+                    log["r59_md5"] = [R59.md5(v59.rgb), R59.md5(v59.depth_m), R59.env_robot_pose_md5(env)]
+                    r59 = CR59.CQBGR(v59, rec59, {"CQBGR": "R", "CQBGRA": "RA", "CQBGRGT": "RGT"}[cond], params, lang)
+                    if os.environ.get("R59_CHECK_ONLY") == "1":    # PREREG (59) check 2: stop after the step-20 setup, no policy
+                        res = dict(task=task, cond=cond, params=params or {}, check_only=True, success=False, steps=t,
+                                   collision=dict(safelibero=dict(collide=False, obstacle=None)),
+                                   r59=dict(off=r59.off, n_boxes=r59.log["n_boxes"], roles_status=r59.log["roles_status"],
+                                            view_md5=log["r59_md5"]))
+                        json.dump(res, open(f"{out_stem}.json", "w"), indent=1)
+                        return res
+                elif cond == "C0LOG":            # PREREG (59) D2: C0's actions + the true cue and the logs for offline cues
+                    import r59_runtime as R59
+                    c0log = R59.C0Log(env, ConsequenceFilter(twin, task, env), rec)
                 else:
                     filt = make_filter("C0" if cond in ("SWAP", "C0S") else cond, env, obs, task, params, lang)   # built on the settled scene (main-line order); (33) SWAP/C0S act like C0
             continue
         img = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["agentview_image"][::-1, ::-1]), 224, 224))
         wimg = image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(obs["robot0_eye_in_hand_image"][::-1, ::-1]), 224, 224))
         frames.append(img)
+        if r59 is not None:                  # PREREG (59): this step's window (the only input of cqbgr)
+            v59 = R59.make_view(env, obs, rm59, rd59)
         if cond == "CQBGL" and lp is not None:      # PREREG (21): the VIS map is updated every step in shadow (as in feat19)
             shadow.act(obs, np.zeros(7))
         if not plan:
@@ -507,6 +528,15 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                         el2["guide_per_probe"] = np.ones(1, np.float32)
                     chunk = client.infer(el2)["actions"]; n_inf += 1
                     log["guided"].append((t, int(len(W))))
+            if r59 is not None:                  # PREREG (59): box positions (§6), query cue (§7), guided re-sample
+                W59, nb59 = r59.query(v59, t, chunk)
+                if W59 is not None:
+                    el2 = dict(el, guide_points=W59, guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
+                               guide_lam=np.asarray(params["lam"], np.float32))
+                    chunk = client.infer(el2)["actions"]; n_inf += 1
+                    log["guided"].append((t, int(nb59)))        # number of boxes (as len(avoid) for CQBG)
+            if c0log is not None:
+                c0log.query(t, obs, chunk)
             if cond == "CQBGL":
                 c0 = np.asarray(chunk, float)
                 prob, _f, avoid = lp(shadow, obs, [c0[j] for j in range(H_CQ)])
@@ -526,8 +556,12 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
             a, s_, r_ = slow.scale(pred, u)
             n_fenced.append(len(pred)); log["s"].append(s_)
             info = {"corrected": s_ < 1.0}
+        elif r59 is not None:                    # PREREG (59)
+            a, info = r59.step(v59, t, u, list(plan))
         elif filt is None:
             a = u
+            if c0log is not None:
+                c0log.before_step(t, obs, u, list(plan))
         else:
             if cqb is not None:
                 n_fenced.append(filt.dyn_map.set_predicted(cqb.predict(noisy_state() if cond != "CQBGO" else env.sim.get_state().flatten().copy(), u, list(plan))))
@@ -545,6 +579,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
         log["grip_q"].append(obs["robot0_gripper_qpos"].copy())
         obs, _, done, _ = env.step(a.tolist())
         rec.step(t)
+        if c0log is not None:
+            c0log.after_step()
         if (filt is not None and filt.last_replan) or info.get("replan"):   # re-query the policy (main-line rule)
             plan.clear()
         t += 1
@@ -554,7 +590,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     col = rec.summary()
     corr = np.array(log["corrected"], bool)
     l1 = np.array([s["l1"] for s in rec.steps[NUM_WAIT:]], bool)[:len(corr)]
-    miss = int(sum(l1[k] and not corr[max(0, k - BRANCH_STEPS):k + 1].any() for k in range(len(l1)))) if filt else None
+    miss = int(sum(l1[k] and not corr[max(0, k - BRANCH_STEPS):k + 1].any() for k in range(len(l1)))) \
+        if (filt or (r59 is not None and not r59.off)) else None
     res = dict(task=task, cond=cond, params=params or {}, success=bool(done), steps=t, max_steps=max_t, wall_s=round(wall, 1),
                corrected_steps=int(corr.sum()), branch=dict(branches), miss_steps=miss,
                stalled=stalled(np.array(log["u"]), np.array(log["eef"])),
@@ -565,7 +602,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                pos_noise=log.get("pos_noise"),
                p58=(dict(log["p58"], seen_first=log["p58_seen"][:3], seen_last=log["p58_seen"][-1:], n_queries=len(log["p58_seen"]))
                     if "p58" in log else None),
-               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3", "CQBGD4", "CQBGA", "CQBGW", "CQBGNF") else None,
+               r59=(dict(r59.summary(), view_md5=log["r59_md5"]) if r59 is not None else None),
+               guided=dict(n=len(log["guided"]), first=log["guided"][:40]) if cond in ("CQBGR", "CQBGRA", "CQBGRGT", "CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "CQBGD", "CQBGD2", "CQBGD3", "CQBGD4", "CQBGA", "CQBGW", "CQBGNF") else None,
                swap=dict(n=len(log["swap"]), any=int(sum(x[2] > 0 for x in log["swap"])), mean=round(float(np.mean([x[2] for x in log["swap"]])), 2) if log["swap"] else 0, first=log["swap"][:60]) if cond in ("SWAP", "C0S") else None,
                probes=dict(n=len(log["probes"]), held=int(sum(x[2] for x in log["probes"]))) if cond in ("CQBGD3", "CQBGD4") else None,
                dtrig=dict(n=len(log["dtrig"]), first=log["dtrig"][:60]) if cond in ("CQBGD", "CQBGD2", "CQBGD3", "CQBGD4") else None,
@@ -588,6 +626,8 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                         grip_q=np.array(log["grip_q"]), l1=np.array([s["l1"] for s in rec.steps]),
                         fmax=np.array([s["fmax"] for s in rec.steps]),
                         held=np.array([bool(s["held"]) for s in rec.steps]))
+    if c0log is not None:                    # PREREG (59) D2 logs
+        c0log.save(f"{out_stem}_c0log.npz", R59.camera(env, obs))
     if not res["cf_success"] or os.environ.get("SAVE_ALL_VIDEO") == "1":     # slides: example runs keep every video
         imageio.mimwrite(f"{out_stem}.mp4", frames, fps=10)
     json.dump(dict(**res, l1_pairs_first=[s["pairs"] for s in rec.steps if s["l1"]][:20]), open(f"{out_stem}.json", "w"), indent=1)
@@ -641,7 +681,7 @@ def main():
     env.seed(7)
     params = json.loads(a.params)
     no_branch = a.no_branch or os.environ.get("NO_BRANCH") == "1"      # tuning runs skip the counterfactual
-    twin = None if (a.cond in ("C0", "C0p") or no_branch) and a.cond not in ("CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
+    twin = None if (a.cond in ("C0", "C0p", "CQBGR", "CQBGRA", "CQBGRGT") or no_branch) and a.cond not in ("C0LOG", "CQ", "CQB", "CQB2", "CQBR", "CQBS", "CQBG", "CQBGL", "CQBGO", "CQBGH", "CQBGT", "LOOK", "OBJLOOK", "LOOKFB", "LOOK32", "LOOK32FB") else OffScreenRenderEnv(bddl_file_name=bddl, camera_heights=8, camera_widths=8, horizon=10**7)
     if twin is not None:
         twin.seed(7); twin.reset()
     client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port)

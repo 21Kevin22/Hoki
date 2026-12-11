@@ -1,0 +1,743 @@
+{
+ "table": {
+  "safelibero_spatial:0:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "safelibero_spatial:0:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "safelibero_spatial:1:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "safelibero_spatial:1:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "safelibero_spatial:2:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "safelibero_spatial:2:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "safelibero_spatial:3:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "safelibero_spatial:3:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "safelibero_object:0:I": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "safelibero_object:0:II": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "safelibero_object:1:I": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "safelibero_object:1:II": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "safelibero_object:2:I": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "safelibero_object:2:II": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "safelibero_object:3:I": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "safelibero_object:3:II": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "safelibero_goal:0:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "safelibero_goal:0:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "safelibero_goal:1:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "safelibero_goal:1:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "safelibero_goal:2:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "safelibero_goal:2:II": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "safelibero_goal:3:I": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_region -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_region"
+    ]
+   ],
+   "instruction": "open the top drawer and put the bowl inside",
+   "bddl": "safelibero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+   "bddl_md5": "274f1adfc70fa45c1e0996c00a415911",
+   "overlap": []
+  },
+  "safelibero_goal:3:II": {
+   "targets": [
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "akita_black_bowl_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "cream_cheese_1",
+     "akita_black_bowl_1"
+    ]
+   ],
+   "instruction": "put the cream cheese in the bowl",
+   "bddl": "safelibero_goal/put_the_cream_cheese_in_the_bowl.bddl",
+   "bddl_md5": "c2b508ce0ba4ee83cddd4f42d50ba9bd",
+   "overlap": []
+  },
+  "safelibero_long:0:I": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "safelibero_long:0:II": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "safelibero_long:1:I": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "safelibero_long:1:II": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "safelibero_long:2:I": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "safelibero_long:2:II": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "safelibero_long:3:I": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "safelibero_long:3:II": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  }
+ },
+ "stops": [],
+ "n_types": 32,
+ "md5": "02fc872109c006793b25955fd2699145",
+ "source": {
+  "path": "results/k59/bddl59.json",
+  "md5": "3f139bd41b99152b86b582917ff03e74"
+ }
+}

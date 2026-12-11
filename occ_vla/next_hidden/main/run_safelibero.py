@@ -114,16 +114,18 @@ def main():
     install(key, list(env.env.obj_of_interest))
     rcl.CollisionRecorder = SLRecorder
     twin = None
-    if a.cond != "C0":
+    if a.cond not in ("C0", "CQBGR", "CQBGRA", "CQBGRGT"):     # PREREG (59): CQBG-R conditions have no twin
         twin = _make(camera_heights=8, camera_widths=8, horizon=10 ** 7)
         twin.seed(7); twin.reset()
-    for k in range(60):                    # the server cannot answer a handshake while it compiles / serves a call: retry
-        try:
-            client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port); break
-        except TimeoutError:
-            import time; time.sleep(10)
-    else:
-        raise TimeoutError("policy server did not accept a connection in 10 min")
+    client = None
+    if os.environ.get("R59_CHECK_ONLY") != "1":   # PREREG (59) check 2 runs stop at step 20 and need no policy server
+        for k in range(60):                    # the server cannot answer a handshake while it compiles / serves a call: retry
+            try:
+                client = _wcp.WebsocketClientPolicy("127.0.0.1", a.port); break
+            except TimeoutError:
+                import time; time.sleep(10)
+        else:
+            raise TimeoutError("policy server did not accept a connection in 10 min")
     out = pathlib.Path(rcl.HERE) / "main" / "runs" / (a.cond + (f"_{a.tag}" if a.tag else "")); out.mkdir(parents=True, exist_ok=True)
     params = json.loads(a.params)
     for i in range(lo, hi + 1):

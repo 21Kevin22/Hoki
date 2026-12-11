@@ -1,0 +1,166 @@
+# PREREG (59): StowSafe kit v5 -> v59 edits (lazy LIBERO imports, robot-only constructors, camera_geom.py copy). Apply in third_party/stowsafe_kit_v5/stowsafe with: patch -p1 < stowsafe_v59.patch
+diff --color -ruN a/stowsafe/__init__.py b/stowsafe/__init__.py
+--- a/stowsafe/__init__.py	2026-11-07 02:04:33.148204511 +0000
++++ b/stowsafe/__init__.py	2026-12-11 04:09:47.141223724 +0000
+@@ -3,8 +3,16 @@
+ (1) 3-state voxel map  (2) whole-body CBF-QP safety layer  (3) stall -> back off / rewind -> replan.
+ """
+ from .config import StowSafeConfig, MapConfig, SafetyConfig, RecoveryConfig, ActionScale, UnknownPolicy
+-from .stowsafe import StowSafe, StepResult
+-from .contacts import ContactMonitor
++# PREREG (59): StowSafe / StepResult / ContactMonitor are loaded on first use, so that importing any submodule
++# (e.g. stowsafe.safety_filter) no longer pulls in libero_env -> LIBERO's OffScreenRenderEnv.
++_LAZY = {"StowSafe": ".stowsafe", "StepResult": ".stowsafe", "ContactMonitor": ".contacts"}
++
++
++def __getattr__(name):
++    if name in _LAZY:
++        import importlib
++        return getattr(importlib.import_module(_LAZY[name], __name__), name)
++    raise AttributeError(name)
+ 
+ __version__ = "0.2.0"
+ 
+diff --color -ruN a/stowsafe/camera_geom.py b/stowsafe/camera_geom.py
+--- a/stowsafe/camera_geom.py	1970-01-01 00:00:00.000000000 +0000
++++ b/stowsafe/camera_geom.py	2026-12-11 04:09:47.082224455 +0000
+@@ -0,0 +1,41 @@
++"""PREREG (59): LIBERO-free copies of the camera geometry in libero_env.py (CameraView, back_project,
++estimate_table_height), so that a safety layer built on one camera's depth never imports LIBERO / robosuite envs.
++The three are verbatim copies; libero_env.py itself is unchanged (the CQBG path keeps using it)."""
++from dataclasses import dataclass
++import numpy as np
++
++WRIST_CAMERA = "robot0_eye_in_hand"
++
++
++@dataclass(frozen=True)
++class CameraView:
++    name: str
++    depth_m: np.ndarray        # [H, W] depth along the optical axis, OpenCV orientation (raw[::-1])
++    intrinsics: np.ndarray     # 3 x 3
++    camera_to_world: np.ndarray  # 4 x 4
++
++    @property
++    def is_wrist(self):
++        return self.name == WRIST_CAMERA
++
++
++def back_project(view, rows, cols):
++    """World points for the given pixel rows / columns of a view."""
++    K, T = view.intrinsics, view.camera_to_world
++    z = view.depth_m[rows, cols]
++    x = (cols - K[0, 2]) / K[0, 0] * z
++    y = (rows - K[1, 2]) / K[1, 1] * z
++    P = np.stack([x, y, z, np.ones_like(z)], -1).reshape(-1, 4) @ T.T
++    return P[:, :3]
++
++
++def estimate_table_height(agent_view, bin_m=0.01, min_share=0.3):
++    """Height of the table: the LOWEST strongly populated height bin of the agent camera's points
++    (furniture tops can be larger in the image than the table, but they are higher)."""
++    H, W = agent_view.depth_m.shape
++    rows, cols = np.mgrid[0:H, 0:W]
++    z = back_project(agent_view, rows, cols)[:, 2]
++    z = z[np.isfinite(z)]
++    hist, edges = np.histogram(z, bins=np.arange(z.min(), z.max() + bin_m, bin_m))
++    k = int(np.argmax(hist >= min_share * hist.max()))
++    return float(0.5 * (edges[k] + edges[k + 1]))
+diff --color -ruN a/stowsafe/perception.py b/stowsafe/perception.py
+--- a/stowsafe/perception.py	2026-11-22 03:05:04.137153225 +0000
++++ b/stowsafe/perception.py	2026-12-11 04:09:47.142223711 +0000
+@@ -3,19 +3,23 @@
+ import numpy as np
+ 
+ from .config import MapConfig, SafetyConfig
+-from .libero_env import camera_views, estimate_table_height
+ from .spheres import RobotSpheres, SELF_FILTER_LAYOUT
+ from .voxel_map import OccupancyMap, DistanceField, finger_obstacles, palm_obstacles, workspace_bounds
+ 
+ 
+ class Perception:
+     def __init__(self, env, model, data, obs, map_cfg: MapConfig = MapConfig(), safety_cfg: SafetyConfig = SafetyConfig(),
+-                 target_points=None):
++                 target_points=None, views_fn=None):
+         self.env, self.data = env, data
++        self.views_fn = views_fn                    # (59): views_fn(obs) -> [CameraView]; None = both env cameras
+         self.map_cfg, self.safety_cfg = map_cfg, safety_cfg
+         self.self_filter = RobotSpheres(model, SELF_FILTER_LAYOUT, include_visual=True, fit=map_cfg.self_filter_fit)
+         self.target_points = None if target_points is None else np.atleast_2d(target_points)
+-        views = camera_views(env, obs)
++        views = self._views(obs)
++        if views_fn is None:
++            from .libero_env import estimate_table_height
++        else:
++            from .camera_geom import estimate_table_height
+         self.table_z = estimate_table_height(views[0])
+         lo, hi = workspace_bounds(obs["robot0_eef_pos"], self.table_z, map_cfg)
+         self.map = OccupancyMap(lo, hi, map_cfg)
+@@ -26,6 +30,12 @@
+         self.interior_boxes = ()                                                   # v5: [(lo, hi)] world AABBs
+         self.update(obs, map_cfg.rays_per_side_first)
+ 
++    def _views(self, obs):
++        if self.views_fn is not None:
++            return self.views_fn(obs)
++        from .libero_env import camera_views          # (59): imported here, not at module level
++        return camera_views(self.env, obs)
++
+     arm_role_points = None
+ 
+     def set_roles(self, whole_body_points, hand_only_points):
+@@ -60,7 +70,7 @@
+             centres, radii = np.r_[centres, held.centres], np.r_[radii, held.radii]
+         for lo, hi in self.refresh_boxes:
+             self.map.refresh(lo, hi)
+-        for view in camera_views(self.env, obs):
++        for view in self._views(obs):
+             self.map.integrate(view.depth_m, view.intrinsics, view.camera_to_world,
+                                centres, radii,
+                                stride=max(1, view.depth_m.shape[0] // rays),
+diff --color -ruN a/stowsafe/stowsafe.py b/stowsafe/stowsafe.py
+--- a/stowsafe/stowsafe.py	2026-11-22 03:05:04.138153215 +0000
++++ b/stowsafe/stowsafe.py	2026-12-11 04:09:47.142223711 +0000
+@@ -14,7 +14,6 @@
+ import numpy as np
+ 
+ from .config import StowSafeConfig
+-from .libero_env import mujoco_handles
+ from .perception import Perception
+ from .recovery import RecoveryController, Mode
+ from .safety_filter import WholeBodySafetyFilter, SafetyResult
+@@ -61,10 +60,17 @@
+ 
+ 
+ class StowSafe:
+-    def __init__(self, env, obs, cfg: StowSafeConfig = StowSafeConfig(), target_points=None, instruction=None):
++    def __init__(self, env, obs, cfg: StowSafeConfig = StowSafeConfig(), target_points=None, instruction=None,
++                 _robot=None):
+         self.cfg = cfg
+-        self.model, self.data = mujoco_handles(env)
+-        self.perception = Perception(env, self.model, self.data, obs, cfg.map, cfg.safety, target_points)
++        if _robot is None:
++            from .libero_env import mujoco_handles          # (59): imported here, not at module level
++            self.model, self.data = mujoco_handles(env)
++            self.perception = Perception(env, self.model, self.data, obs, cfg.map, cfg.safety, target_points)
++        else:                                               # (59) from_robot: robot-only model, one camera
++            self.model, self.data, views_fn = _robot
++            self.perception = Perception(None, self.model, self.data, obs, cfg.map, cfg.safety, target_points,
++                                         views_fn=views_fn)
+         from .spheres import SAFETY_LAYOUT, HAND_LAYOUT
+         layout = HAND_LAYOUT if cfg.safety.sphere_set == "hand" else SAFETY_LAYOUT
+         self.spheres = RobotSpheres(self.model, layout, fit=cfg.safety.sphere_fit)
+@@ -87,6 +93,13 @@
+         self._last_cancelled_ratio = 0.0
+         self._last_replan = -cfg.replan_cooldown_steps
+ 
++    @classmethod
++    def from_robot(cls, model, data, obs, views_fn, cfg: StowSafeConfig = StowSafeConfig(), target_points=None,
++                   instruction=None):
++        """PREREG (59): build on a ROBOT-ONLY MuJoCo model / data (no objects, no scene) and the camera views given
++        by views_fn(obs) -> [CameraView] (stowsafe.camera_geom), instead of a LIBERO env."""
++        return cls(None, obs, cfg, target_points, instruction, _robot=(model, data, views_fn))
++
+     def observe_chunk(self, actions):
+         """Call with the policy's new action chunk (list of 7-D actions) right after querying the policy."""
+         self.intent.observe_chunk(self.data.site_xpos[self.intent.site], actions, self.cfg.scale.metres_per_step,
