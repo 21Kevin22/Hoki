@@ -1,6 +1,6 @@
 """PREREG (59) 追記 4 (adam, third_party/.venv_sam2): SAM 2.1 hiera-large point prompts at the d1i_59.py points pixels on the
-step-20 front RGB. Target: multimask_output=False (key <stem>|tgt|single). Destination: multimask_output=True, all 3 masks
-(keys <stem>|dst|0..2; d1i_59.py score picks the largest with area <= 25 %).
+step-20 front RGB. Target: multimask_output=False (key <stem>|tgt|<n>|single). Destination: multimask_output=True, all 3 masks
+(keys <stem>|dst|<n>|0..2; d1i_59.py score picks the largest with area <= 25 %). n = grasp number (long tasks: 2).
 Usage: python main/roles59_intent.py --points results/k59/d1i_points.json --frames main/step20_59/dev16_rule7 \
            --out results/k59/d1i_masks.npz"""
 import argparse, hashlib, json, os
@@ -25,15 +25,17 @@ if __name__ == "__main__":
         with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
             pred.set_image(rgb)
             for k, multi in (("tgt", False), ("dst", True)):
-                if r.get(k):
-                    y, x = r[k]["px"]
+                for n, pt in enumerate(r.get(k) or []):      # one point per grasp (long: 2nd target after placing)
+                    if not pt:
+                        continue
+                    y, x = pt["px"]
                     mk, sc, _ = pred.predict(point_coords=np.array([[x, y]], float), point_labels=np.array([1]),
                                              multimask_output=multi)
                     if multi:
                         for i in range(len(mk)):
-                            M[f"{s}|{k}|{i}"] = np.asarray(mk[i] > 0, bool)
+                            M[f"{s}|{k}|{n}|{i}"] = np.asarray(mk[i] > 0, bool)
                     else:
-                        M[f"{s}|{k}|single"] = np.asarray(mk[0] > 0, bool)
+                        M[f"{s}|{k}|{n}|single"] = np.asarray(mk[0] > 0, bool)
         print(s, flush=True)
     M["sam_ckpt_md5"] = np.array(hashlib.md5(open(SAM_CKPT, "rb").read()).hexdigest())
     np.savez_compressed(a.out, **M)
