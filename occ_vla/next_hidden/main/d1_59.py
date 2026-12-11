@@ -13,8 +13,8 @@ Rules (prereg D1):
     target-target / target-destination IoU > 0.5, §5 (a)(c)) count as wrong;
   - stop rule 1: accuracy < 0.90 (fewer than 87 of 96);
   - stop rule 2: states where some VISIBLE obstacle has >= half its visible pixels outside every kept (§3-filtered) obstacle
-    mask >= 6 (obstacles with no visible pixel are not counted, listed separately). Obstacles = as RGT (furniture included);
-    the movable-only (free joint) variant is reported beside it, descriptive.
+    mask >= 6 (obstacles with no visible pixel are not counted, listed separately). Obstacles = movable ones only (追記 3 (a));
+    the count with furniture included (as RGT) is reported beside it, descriptive.
   - descriptive: dropped masks per reason (and per real object), obstacle boxes matching no object, boxes on robot / table.
 Usage: python main/d1_59.py --step20 main/step20_59/dev16_rule7 --roles main/roles59/dev16_rule7 --gt results/k59/gt59.json \
            --out results/k59/d1_<prompt version>.json"""
@@ -27,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, "/home/ubuntu/slocal1/third_party/stowsafe_kit_v5/stowsafe")   # as run_closed_loop
 import cqbgr as CR
 import r59_runtime as R59
-from rgt59 import classify, type_key
+from rgt59 import classify, type_key, WS
 
 
 def majority_owner(mask, pix_root):
@@ -47,6 +47,8 @@ def score_state(stem, a, T):
     gt = T[type_key(stem)]
     names, groot, bfree = Sg["body_name"], Sg["geom_root_id"], Sg["body_free"]
     broot = Sg["body_root"]
+    bxpos = Sg["body_xpos"]
+    in_ws = lambda r: bool(WS(bxpos[r]))   # SafeLIBERO parks unused obstacles ~10-20 m away; they leak a few px at the horizon
     seg = Sg["seg"]
     pix_root = np.where(seg >= 0, groot[np.clip(seg, 0, len(groot) - 1)], -1)
     obj = lambda r: str(names[r]).rsplit("_main", 1)[0]
@@ -110,15 +112,16 @@ def score_state(stem, a, T):
     for mk in kept:
         cover |= mk
     unc, unc_mov, invisible = [], [], []
-    for o in sorted({obj(r) for r in roots if kind[r] == "obstacle"}):
-        rr = [r for r in roots if obj(r) == o]
+    for o in sorted({obj(r) for r in roots if kind[r] == "obstacle" and in_ws(r)}):   # obstacles inside the workspace only
+        rr = [r for r in roots if obj(r) == o and in_ws(r)]
         vis = np.isin(pix_root, rr)
         if (vis & ~cover).sum() >= 0.5 * vis.sum():
             unc.append(o)
             if any(movable[r] for r in rr):
                 unc_mov.append(o)
     gt_obst = {str(n).rsplit("_main", 1)[0] for b, n in enumerate(names) if broot[b] == b and b != 0
-               and not classify(str(n), b) and str(n).rsplit("_main", 1)[0] not in gt["targets"] + gt["destinations"]}
+               and not classify(str(n), b) and str(n).rsplit("_main", 1)[0] not in gt["targets"] + gt["destinations"]
+               and WS(bxpos[b]) and str(n) != "eef_marker"}
     invisible = sorted(gt_obst - {obj(r) for r in roots})
     out.update(uncovered=unc, uncovered_movable=unc_mov, invisible_obstacles=invisible, n_kept=len(kept))
     return out

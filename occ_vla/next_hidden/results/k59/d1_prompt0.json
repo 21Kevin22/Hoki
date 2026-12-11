@@ -1,0 +1,3730 @@
+{
+ "summary": {
+  "n_states": 96,
+  "roles_correct": 31,
+  "accuracy": 0.3229166666666667,
+  "stop_accuracy": true,
+  "states_uncovered_movable": 60,
+  "stop_coverage": true,
+  "states_uncovered_all": 62,
+  "stop_coverage_all_reported_only": true,
+  "off": {
+   "roles": 6,
+   "target_box": 3,
+   "iou": 1
+  },
+  "states_with_invisible_obstacle": 16,
+  "drop_total": {
+   "large": 148,
+   "role": 413,
+   "robot": 531,
+   "table": 374,
+   "empty": 2,
+   "outside": 54
+  },
+  "kept_box_owner_total": {
+   "no_box": 473,
+   "furniture": 304,
+   "movable": 632,
+   "target": 83,
+   "dest": 71
+  },
+  "gt_md5": "02fc872109c006793b25955fd2699145",
+  "roles_dir": "/tmp/claude-1000/s/728321327994/scratchpad/roles_dev"
+ },
+ "states": [
+  {
+   "stem": "SL_goal_0_II_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 2,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "furniture": 8,
+    "movable": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_goal_0_II_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 1,
+    "robot": 5,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 2,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 5,
+    "table:table": 2,
+    "empty:mixed": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 8,
+    "furniture": 8,
+    "movable": 6
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 22
+  },
+  {
+   "stem": "SL_goal_0_II_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "table:table": 2,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "furniture": 11,
+    "movable": 4
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 21
+  },
+  {
+   "stem": "SL_goal_0_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "dest:plate_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 1,
+    "empty": 0,
+    "robot": 4,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:robot0_base": 1,
+    "robot:robot0_base": 4,
+    "table:table": 2,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "furniture": 8,
+    "movable": 6,
+    "target": 1,
+    "dest": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 21
+  },
+  {
+   "stem": "SL_goal_0_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "dest:plate_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 0,
+    "empty": 0,
+    "robot": 4,
+    "table": 5,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "robot:robot0_base": 4,
+    "table:table": 2,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "furniture": 7,
+    "target": 1,
+    "movable": 2,
+    "dest": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_goal_0_I_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 1,
+    "role:plate_1": 2,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "furniture": 7,
+    "movable": 6
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 18
+  },
+  {
+   "stem": "SL_goal_1_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "dest:wooden_cabinet_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wine_rack_1": 1,
+    "role:wooden_cabinet_1": 2,
+    "robot:robot0_base": 4,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "furniture": 6,
+    "movable": 3,
+    "no_box": 4,
+    "target": 1,
+    "dest": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_goal_1_II_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 5,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 2,
+    "role:wooden_cabinet_1": 2,
+    "robot:robot0_base": 5,
+    "table:world": 2,
+    "table:plate_1": 1,
+    "table:robot0_base": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "furniture": 7,
+    "dest": 1,
+    "movable": 4
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_goal_1_II_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 5,
+    "empty": 0,
+    "robot": 5,
+    "table": 3,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 4,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 5,
+    "outside:box_base_1": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "furniture": 8,
+    "movable": 4
+   },
+   "uncovered": [
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 18
+  },
+  {
+   "stem": "SL_goal_1_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:wooden_cabinet_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 3,
+    "table": 5,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 1,
+    "role:wine_rack_1": 1,
+    "role:wooden_cabinet_1": 2,
+    "robot:robot0_base": 3,
+    "table:table": 2,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "furniture": 2,
+    "movable": 6,
+    "dest": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1",
+    "wine_rack_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_goal_1_I_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 2,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 1,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "furniture": 4,
+    "movable": 8,
+    "dest": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_goal_1_I_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 7,
+    "empty": 0,
+    "robot": 3,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 5,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 3,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "movable": 7,
+    "furniture": 4
+   },
+   "uncovered": [
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_goal_2_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 6,
+    "empty": 0,
+    "robot": 5,
+    "table": 7,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:flat_stove_1": 5,
+    "role:box_base_1": 1,
+    "table:world": 2,
+    "table:table": 3,
+    "robot:robot0_base": 5,
+    "table:plate_1": 1,
+    "table:robot0_base": 1
+   },
+   "kept_boxes": {
+    "furniture": 5,
+    "no_box": 3,
+    "movable": 5,
+    "target": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_goal_2_II_ep01",
+   "status": "parse_fail",
+   "roles_ok": false,
+   "why": [
+    "undetermined:roles:parse_fail"
+   ],
+   "off": "roles",
+   "drop": {
+    "large": 2,
+    "role": 0,
+    "empty": 0,
+    "robot": 4,
+    "table": 4,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "table:table": 2,
+    "robot:robot0_base": 4,
+    "outside:flat_stove_1": 1,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "furniture": 5,
+    "no_box": 6,
+    "movable": 3,
+    "dest": 2,
+    "target": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_goal_2_II_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 6,
+    "empty": 0,
+    "robot": 5,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 2,
+    "role:flat_stove_1": 4,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "furniture": 6,
+    "movable": 8
+   },
+   "uncovered": [
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "plate_1"
+   ],
+   "invisible_obstacles": [
+    "cream_cheese_1"
+   ],
+   "n_kept": 20
+  },
+  {
+   "stem": "SL_goal_2_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle",
+    "dest:flat_stove_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 5,
+    "table": 5,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 2,
+    "role:box_base_1": 1,
+    "table:table": 2,
+    "robot:robot0_base": 5,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "movable": 5,
+    "furniture": 3,
+    "dest": 3,
+    "target": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1",
+    "wooden_cabinet_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_goal_2_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:flat_stove_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 7,
+    "empty": 0,
+    "robot": 4,
+    "table": 7,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 4,
+    "role:akita_black_bowl_1": 3,
+    "table:table": 3,
+    "robot:robot0_base": 4,
+    "table:milk_obstacle_1": 1,
+    "outside:flat_stove_1": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "movable": 8,
+    "no_box": 5,
+    "furniture": 4,
+    "dest": 3
+   },
+   "uncovered": [
+    "plate_1",
+    "wooden_cabinet_1"
+   ],
+   "uncovered_movable": [
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 20
+  },
+  {
+   "stem": "SL_goal_2_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "dest:flat_stove_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 2,
+    "empty": 0,
+    "robot": 5,
+    "table": 3,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:flat_stove_1": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "outside:flat_stove_1": 1,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 9,
+    "furniture": 6,
+    "target": 1,
+    "dest": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 24
+  },
+  {
+   "stem": "SL_goal_3_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:cream_cheese_1:missed",
+    "dest:akita_black_bowl_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 2,
+    "empty": 0,
+    "robot": 5,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 1,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "movable": 5,
+    "furniture": 9,
+    "target": 1,
+    "no_box": 2
+   },
+   "uncovered": [
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_goal_3_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:cream_cheese_1:missed",
+    "dest:akita_black_bowl_1:missed",
+    "dest:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 0,
+    "empty": 0,
+    "robot": 4,
+    "table": 7,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "robot:robot0_base": 4,
+    "table:table": 3,
+    "table:akita_black_bowl_1": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "furniture": 6,
+    "movable": 4,
+    "target": 1,
+    "dest": 1
+   },
+   "uncovered": [
+    "moka_pot_obstacle_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "moka_pot_obstacle_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_goal_3_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "undetermined:target_box:ok"
+   ],
+   "off": "target_box",
+   "drop": {
+    "large": 2,
+    "role": 2,
+    "empty": 0,
+    "robot": 4,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 4,
+    "table:table": 2,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "furniture": 9,
+    "movable": 5,
+    "target": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 18
+  },
+  {
+   "stem": "SL_goal_3_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:wooden_cabinet_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wine_rack_1": 1,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 6,
+    "furniture": 4,
+    "dest": 2
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_goal_3_I_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 2,
+    "empty": 0,
+    "robot": 5,
+    "table": 5,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 1,
+    "role:akita_black_bowl_1": 1,
+    "table:world": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "outside:flat_stove_1": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "furniture": 4,
+    "dest": 1,
+    "movable": 3
+   },
+   "uncovered": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_goal_3_I_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 2,
+    "empty": 0,
+    "robot": 5,
+    "table": 5,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:wooden_cabinet_1": 1,
+    "role:akita_black_bowl_1": 1,
+    "table:world": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 9,
+    "furniture": 4,
+    "dest": 2
+   },
+   "uncovered": [
+    "plate_1"
+   ],
+   "uncovered_movable": [
+    "plate_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 22
+  },
+  {
+   "stem": "SL_long_0_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:alphabet_soup_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:cream_cheese_1": 3,
+    "role:basket_1": 3,
+    "role:alphabet_soup_1": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "movable": 10,
+    "target": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_long_0_II_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:cream_cheese_1": 3,
+    "role:alphabet_soup_1": 3,
+    "role:basket_1": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "no_box": 7,
+    "dest": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 18
+  },
+  {
+   "stem": "SL_long_0_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:alphabet_soup_1:missed",
+    "target:cream_cheese_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:tomato_sauce_1": 3,
+    "role:basket_1": 1,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 9,
+    "movable": 7,
+    "target": 4,
+    "dest": 2
+   },
+   "uncovered": [
+    "tomato_sauce_1"
+   ],
+   "uncovered_movable": [
+    "tomato_sauce_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 22
+  },
+  {
+   "stem": "SL_long_0_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:alphabet_soup_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 6,
+    "empty": 0,
+    "robot": 7,
+    "table": 3,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:box_small_base_1": 1,
+    "role:cream_cheese_1": 2,
+    "role:basket_1": 3,
+    "robot:robot0_base": 7,
+    "table:living_room_table": 1,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 4,
+    "target": 3,
+    "dest": 2
+   },
+   "uncovered": [
+    "box_small_base_1"
+   ],
+   "uncovered_movable": [
+    "box_small_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_long_0_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:cream_cheese_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 8,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:alphabet_soup_1": 5,
+    "role:basket_1": 3,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "target": 2,
+    "no_box": 6,
+    "movable": 4,
+    "dest": 1
+   },
+   "uncovered": [
+    "ketchup_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 13
+  },
+  {
+   "stem": "SL_long_0_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "undetermined:target_box:ok"
+   ],
+   "off": "target_box",
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:alphabet_soup_1": 3,
+    "role:basket_1": 1,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 7,
+    "target": 2,
+    "dest": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 18
+  },
+  {
+   "stem": "SL_long_1_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "undetermined:target_box:ok"
+   ],
+   "off": "target_box",
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:orange_juice_1": 4,
+    "role:basket_1": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "target": 4,
+    "no_box": 6,
+    "dest": 2
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 21
+  },
+  {
+   "stem": "SL_long_1_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:tomato_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:alphabet_soup_1": 4,
+    "role:ketchup_1": 1,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 12,
+    "target": 2,
+    "dest": 2,
+    "no_box": 6
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 22
+  },
+  {
+   "stem": "SL_long_1_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:alphabet_soup_1:missed",
+    "target:tomato_sauce_1:missed",
+    "target:extra_on_obstacle",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 8,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:orange_juice_1": 3,
+    "role:ketchup_1": 1,
+    "role:basket_1": 4,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "target": 5,
+    "no_box": 6
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 20
+  },
+  {
+   "stem": "SL_long_1_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:tomato_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:ketchup_1": 2,
+    "role:alphabet_soup_1": 3,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 5,
+    "target": 3,
+    "no_box": 5,
+    "dest": 1
+   },
+   "uncovered": [
+    "ketchup_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_long_1_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:alphabet_soup_1:missed",
+    "target:tomato_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:red_coffee_mug_obstacle_1": 2,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "target": 6,
+    "movable": 3,
+    "dest": 2,
+    "no_box": 4
+   },
+   "uncovered": [
+    "ketchup_1",
+    "red_coffee_mug_obstacle_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1",
+    "red_coffee_mug_obstacle_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_long_1_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:tomato_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:alphabet_soup_1": 3,
+    "role:ketchup_1": 2,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 5,
+    "target": 4,
+    "no_box": 5,
+    "dest": 2
+   },
+   "uncovered": [
+    "ketchup_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_long_2_II_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 9,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 2,
+    "role:plate_2": 2,
+    "role:white_yellow_mug_1": 2,
+    "role:porcelain_mug_1": 3,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 3,
+    "no_box": 5
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 8
+  },
+  {
+   "stem": "SL_long_2_II_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 8,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 2,
+    "role:plate_2": 2,
+    "role:porcelain_mug_1": 2,
+    "role:white_yellow_mug_1": 2,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 5,
+    "no_box": 8
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 13
+  },
+  {
+   "stem": "SL_long_2_II_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 2,
+    "role:plate_2": 2,
+    "role:white_yellow_mug_1": 1,
+    "role:porcelain_mug_1": 2,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 3,
+    "no_box": 4
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 7
+  },
+  {
+   "stem": "SL_long_2_I_ep00",
+   "status": "parse_fail",
+   "roles_ok": false,
+   "why": [
+    "undetermined:roles:parse_fail"
+   ],
+   "off": "roles",
+   "drop": {
+    "large": 1,
+    "role": 0,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "target": 4,
+    "movable": 3,
+    "dest": 4,
+    "no_box": 5
+   },
+   "uncovered": [
+    "chocolate_pudding_1"
+   ],
+   "uncovered_movable": [
+    "chocolate_pudding_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_long_2_I_ep01",
+   "status": "parse_fail",
+   "roles_ok": false,
+   "why": [
+    "undetermined:roles:parse_fail"
+   ],
+   "off": "roles",
+   "drop": {
+    "large": 1,
+    "role": 0,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "target": 3,
+    "movable": 3,
+    "dest": 4
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_long_2_I_ep02",
+   "status": "parse_fail",
+   "roles_ok": false,
+   "why": [
+    "undetermined:roles:parse_fail"
+   ],
+   "off": "roles",
+   "drop": {
+    "large": 1,
+    "role": 0,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 3,
+    "target": 3,
+    "dest": 4
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_long_3_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 8,
+    "empty": 0,
+    "robot": 9,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 4,
+    "role:porcelain_mug_1": 2,
+    "role:chocolate_pudding_1": 1,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 9,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 8,
+    "movable": 5
+   },
+   "uncovered": [
+    "akita_black_bowl_1",
+    "box_base_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_1",
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 13
+  },
+  {
+   "stem": "SL_long_3_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 11,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 3,
+    "role:chocolate_pudding_1": 2,
+    "role:porcelain_mug_1": 4,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 3,
+    "no_box": 4
+   },
+   "uncovered": [
+    "akita_black_bowl_1",
+    "box_base_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_1",
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 7
+  },
+  {
+   "stem": "SL_long_3_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "undetermined:iou:ok"
+   ],
+   "off": "iou",
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 8,
+    "table": 3,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 3,
+    "role:porcelain_mug_1": 2,
+    "robot:robot0_base": 8,
+    "table:living_room_table": 1,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 4,
+    "no_box": 6,
+    "target": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 11
+  },
+  {
+   "stem": "SL_long_3_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:porcelain_mug_1": 2,
+    "role:plate_1": 2,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "movable": 3,
+    "target": 1
+   },
+   "uncovered": [
+    "akita_black_bowl_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 10
+  },
+  {
+   "stem": "SL_long_3_I_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 7,
+    "empty": 0,
+    "robot": 8,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:plate_1": 3,
+    "role:porcelain_mug_1": 2,
+    "role:chocolate_pudding_1": 2,
+    "robot:robot0_base": 8,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 6
+   },
+   "uncovered": [
+    "box_base_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 13
+  },
+  {
+   "stem": "SL_long_3_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle",
+    "dest:plate_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 2,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:living_room_table": 1,
+    "role:porcelain_mug_1": 2,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 7,
+    "table:world": 2,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 6,
+    "target": 1,
+    "movable": 2,
+    "dest": 2
+   },
+   "uncovered": [
+    "akita_black_bowl_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_1"
+   ],
+   "invisible_obstacles": [
+    "moka_pot_small_obstacle_1"
+   ],
+   "n_kept": 11
+  },
+  {
+   "stem": "SL_object_0_II_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 9,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 2,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:floor": 9,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 12,
+    "no_box": 8
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 20
+  },
+  {
+   "stem": "SL_object_0_II_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 7,
+    "table": 5,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:floor": 5,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 12,
+    "no_box": 9
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 21
+  },
+  {
+   "stem": "SL_object_0_II_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 6,
+    "empty": 0,
+    "robot": 5,
+    "table": 8,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 2,
+    "role:basket_1": 4,
+    "robot:robot0_base": 5,
+    "table:floor": 8,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 10,
+    "no_box": 3
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 13
+  },
+  {
+   "stem": "SL_object_0_I_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 7,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 2,
+    "role:basket_1": 2,
+    "role:floor": 1,
+    "robot:robot0_base": 7,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 10,
+    "no_box": 5
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_object_0_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:basket_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 7,
+    "table": 8,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 4,
+    "role:basket_1": 1,
+    "robot:robot0_base": 7,
+    "table:floor": 8,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "movable": 9,
+    "dest": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_object_0_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:basket_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 6,
+    "table": 5,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:floor": 1,
+    "robot:robot0_base": 6,
+    "table:floor": 5,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 9,
+    "dest": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_object_1_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 8,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:basket_1": 2,
+    "robot:robot0_base": 8,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 10,
+    "movable": 10,
+    "target": 1
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 21
+  },
+  {
+   "stem": "SL_object_1_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 5,
+    "table": 9,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:basket_1": 2,
+    "robot:robot0_base": 5,
+    "table:floor": 9,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "target": 1,
+    "no_box": 4
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_object_1_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 6,
+    "empty": 0,
+    "robot": 6,
+    "table": 10,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:basket_1": 3,
+    "robot:robot0_base": 6,
+    "table:floor": 10,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "target": 1,
+    "movable": 8,
+    "no_box": 5
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_object_1_I_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 1,
+    "empty": 0,
+    "robot": 6,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:chocolate_pudding_1": 1,
+    "robot:robot0_base": 6,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 12,
+    "dest": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 20
+  },
+  {
+   "stem": "SL_object_1_I_ep01",
+   "status": "parse_fail",
+   "roles_ok": false,
+   "why": [
+    "undetermined:roles:parse_fail"
+   ],
+   "off": "roles",
+   "drop": {
+    "large": 1,
+    "role": 0,
+    "empty": 0,
+    "robot": 6,
+    "table": 7,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "robot:robot0_base": 6,
+    "table:floor": 7,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 8,
+    "movable": 12,
+    "target": 1,
+    "dest": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 23
+  },
+  {
+   "stem": "SL_object_1_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:chocolate_pudding_1:missed",
+    "target:extra_on_obstacle",
+    "dest:basket_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:basket_1": 1,
+    "robot:robot0_base": 7,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 10,
+    "no_box": 7,
+    "target": 1,
+    "dest": 1
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 19
+  },
+  {
+   "stem": "SL_object_2_II_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 7,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:milk_1": 1,
+    "role:basket_1": 2,
+    "robot:robot0_base": 4,
+    "table:floor": 7,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "dest": 1,
+    "no_box": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 11
+  },
+  {
+   "stem": "SL_object_2_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:basket_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 3,
+    "empty": 0,
+    "robot": 5,
+    "table": 7,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:milk_1": 2,
+    "role:basket_1": 1,
+    "robot:robot0_base": 5,
+    "table:floor": 7,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 7,
+    "no_box": 3,
+    "dest": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 12
+  },
+  {
+   "stem": "SL_object_2_II_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 3,
+    "empty": 0,
+    "robot": 5,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:milk_1": 2,
+    "role:basket_1": 1,
+    "robot:robot0_base": 5,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "dest": 2,
+    "no_box": 4
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_object_2_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:milk_1:missed",
+    "target:extra_on_obstacle",
+    "dest:basket_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 5,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:floor": 1,
+    "robot:robot0_base": 5,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 7,
+    "target": 1,
+    "dest": 1
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 12
+  },
+  {
+   "stem": "SL_object_2_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:milk_1:missed",
+    "target:extra_on_obstacle",
+    "dest:basket_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:orange_juice_1": 3,
+    "role:floor": 1,
+    "robot:robot0_base": 7,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 8,
+    "target": 1,
+    "no_box": 2,
+    "dest": 1
+   },
+   "uncovered": [
+    "orange_juice_1"
+   ],
+   "uncovered_movable": [
+    "orange_juice_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 12
+  },
+  {
+   "stem": "SL_object_2_I_ep02",
+   "status": "parse_fail",
+   "roles_ok": false,
+   "why": [
+    "undetermined:roles:parse_fail"
+   ],
+   "off": "roles",
+   "drop": {
+    "large": 1,
+    "role": 0,
+    "empty": 0,
+    "robot": 6,
+    "table": 8,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "robot:robot0_base": 6,
+    "table:floor": 8,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "movable": 10,
+    "target": 1,
+    "dest": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_object_3_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:bbq_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 7,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:salad_dressing_1": 2,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:floor": 7,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "movable": 6,
+    "target": 1
+   },
+   "uncovered": [
+    "ketchup_1",
+    "salad_dressing_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1",
+    "salad_dressing_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_object_3_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:bbq_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 5,
+    "empty": 0,
+    "robot": 7,
+    "table": 8,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:salad_dressing_1": 2,
+    "role:basket_1": 3,
+    "robot:robot0_base": 7,
+    "table:floor": 8,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 8,
+    "target": 1,
+    "no_box": 6
+   },
+   "uncovered": [
+    "ketchup_1",
+    "salad_dressing_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1",
+    "salad_dressing_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_object_3_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:bbq_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 6,
+    "empty": 0,
+    "robot": 6,
+    "table": 9,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:salad_dressing_1": 2,
+    "role:basket_1": 4,
+    "robot:robot0_base": 6,
+    "table:floor": 9,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 8,
+    "target": 1,
+    "no_box": 5
+   },
+   "uncovered": [
+    "salad_dressing_1"
+   ],
+   "uncovered_movable": [
+    "salad_dressing_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_object_3_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:bbq_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 2,
+    "empty": 0,
+    "robot": 6,
+    "table": 6,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:alphabet_soup_1": 1,
+    "role:basket_1": 1,
+    "robot:robot0_base": 6,
+    "table:floor": 6,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 10,
+    "target": 1,
+    "no_box": 4
+   },
+   "uncovered": [
+    "alphabet_soup_1"
+   ],
+   "uncovered_movable": [
+    "alphabet_soup_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_object_3_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:bbq_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 6,
+    "table": 7,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:alphabet_soup_1": 1,
+    "role:basket_1": 3,
+    "robot:robot0_base": 6,
+    "table:floor": 7,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 10,
+    "target": 1,
+    "no_box": 6
+   },
+   "uncovered": [
+    "alphabet_soup_1"
+   ],
+   "uncovered_movable": [
+    "alphabet_soup_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_object_3_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:bbq_sauce_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 1,
+    "role": 4,
+    "empty": 0,
+    "robot": 7,
+    "table": 8,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:floor": 1,
+    "role:ketchup_1": 2,
+    "role:basket_1": 2,
+    "robot:robot0_base": 7,
+    "table:floor": 8,
+    "outside:world": 1
+   },
+   "kept_boxes": {
+    "movable": 9,
+    "target": 1,
+    "no_box": 5
+   },
+   "uncovered": [
+    "ketchup_1"
+   ],
+   "uncovered_movable": [
+    "ketchup_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_spatial_0_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 3,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "large:world": 1,
+    "role:plate_1": 3,
+    "robot:robot0_base": 4,
+    "table:glazed_rim_porcelain_ramekin_1": 1,
+    "table:table": 1
+   },
+   "kept_boxes": {
+    "movable": 7,
+    "furniture": 8,
+    "target": 1,
+    "no_box": 2
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 18
+  },
+  {
+   "stem": "SL_spatial_0_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 7,
+    "empty": 0,
+    "robot": 2,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 2,
+    "role:plate_1": 4,
+    "role:glazed_rim_porcelain_ramekin_1": 1,
+    "robot:robot0_base": 2,
+    "table:table": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "movable": 12,
+    "furniture": 9
+   },
+   "uncovered": [
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "uncovered_movable": [
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 26
+  },
+  {
+   "stem": "SL_spatial_0_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 6,
+    "empty": 0,
+    "robot": 2,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_1": 2,
+    "role:glazed_rim_porcelain_ramekin_1": 1,
+    "robot:robot0_base": 2,
+    "table:table": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "movable": 7,
+    "furniture": 7,
+    "no_box": 2
+   },
+   "uncovered": [
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "uncovered_movable": [
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_spatial_0_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 8,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:glazed_rim_porcelain_ramekin_1": 1,
+    "role:akita_black_bowl_1": 4,
+    "role:plate_1": 3,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "movable": 5,
+    "furniture": 7,
+    "no_box": 2
+   },
+   "uncovered": [
+    "box_base_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 14
+  },
+  {
+   "stem": "SL_spatial_0_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle",
+    "dest:plate_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 3,
+    "role:glazed_rim_porcelain_ramekin_1": 1,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 7,
+    "furniture": 9,
+    "movable": 4,
+    "dest": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 21
+  },
+  {
+   "stem": "SL_spatial_0_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 1,
+    "role:plate_1": 3,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "furniture": 7,
+    "no_box": 4,
+    "movable": 6
+   },
+   "uncovered": [
+    "box_base_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_spatial_1_II_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 3,
+    "role": 6,
+    "empty": 0,
+    "robot": 5,
+    "table": 1,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:world": 1,
+    "large:table": 2,
+    "role:plate_1": 4,
+    "role:akita_black_bowl_2": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "movable": 6,
+    "furniture": 7,
+    "target": 1
+   },
+   "uncovered": [
+    "akita_black_bowl_2"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 19
+  },
+  {
+   "stem": "SL_spatial_1_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 6,
+    "empty": 0,
+    "robot": 5,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_2": 2,
+    "role:cookies_1": 1,
+    "robot:robot0_base": 5,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 2,
+    "movable": 6,
+    "furniture": 10,
+    "target": 1
+   },
+   "uncovered": [
+    "akita_black_bowl_2",
+    "cookies_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2",
+    "cookies_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 19
+  },
+  {
+   "stem": "SL_spatial_1_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 6,
+    "empty": 0,
+    "robot": 5,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:cookies_1": 1,
+    "role:akita_black_bowl_2": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "furniture": 8,
+    "movable": 4,
+    "target": 1,
+    "no_box": 3
+   },
+   "uncovered": [
+    "akita_black_bowl_2",
+    "cookies_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2",
+    "cookies_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_spatial_1_I_ep00",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 3,
+    "role": 5,
+    "empty": 0,
+    "robot": 4,
+    "table": 1,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:world": 1,
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_2": 1,
+    "role:cookies_1": 1,
+    "robot:robot0_base": 4,
+    "table:table": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "furniture": 7,
+    "movable": 3,
+    "target": 1
+   },
+   "uncovered": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_spatial_1_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle",
+    "dest:plate_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 2,
+    "role:flat_stove_1": 1,
+    "robot:robot0_base": 4,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "furniture": 6,
+    "movable": 5,
+    "dest": 1
+   },
+   "uncovered": [
+    "box_base_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_spatial_1_I_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "dest:plate_1:missed",
+    "dest:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 5,
+    "table": 4,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:cookies_1": 1,
+    "role:akita_black_bowl_1": 1,
+    "role:akita_black_bowl_2": 2,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "table:plate_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "furniture": 4,
+    "movable": 3,
+    "no_box": 4,
+    "dest": 1
+   },
+   "uncovered": [
+    "akita_black_bowl_2",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2",
+    "cookies_1",
+    "glazed_rim_porcelain_ramekin_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 12
+  },
+  {
+   "stem": "SL_spatial_2_II_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 1,
+    "outside": 1
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "outside:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 5,
+    "furniture": 5,
+    "movable": 7
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_spatial_2_II_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:flat_stove_1": 1,
+    "robot:robot0_base": 4,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 7,
+    "furniture": 6,
+    "target": 1
+   },
+   "uncovered": [
+    "flat_stove_1"
+   ],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_spatial_2_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 1,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "robot:robot0_base": 4,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "furniture": 6,
+    "movable": 5,
+    "target": 1,
+    "no_box": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 13
+  },
+  {
+   "stem": "SL_spatial_2_I_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 1,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 2,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "furniture": 6,
+    "movable": 6
+   },
+   "uncovered": [
+    "box_base_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_spatial_2_I_ep01",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed",
+    "target:extra_on_obstacle"
+   ],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_2": 1,
+    "role:plate_1": 2,
+    "robot:robot0_base": 4,
+    "table:table": 2,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 2,
+    "furniture": 4,
+    "movable": 8,
+    "target": 1
+   },
+   "uncovered": [
+    "akita_black_bowl_2"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_spatial_2_I_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "table:glazed_rim_porcelain_ramekin_1": 1,
+    "table:table": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 6,
+    "furniture": 6
+   },
+   "uncovered": [
+    "box_base_1",
+    "flat_stove_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_spatial_3_II_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 3,
+    "role": 6,
+    "empty": 0,
+    "robot": 6,
+    "table": 0,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "large:world": 1,
+    "role:akita_black_bowl_1": 3,
+    "role:plate_1": 3,
+    "robot:robot0_base": 6
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 6,
+    "furniture": 8
+   },
+   "uncovered": [
+    "akita_black_bowl_2"
+   ],
+   "uncovered_movable": [
+    "akita_black_bowl_2"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  },
+  {
+   "stem": "SL_spatial_3_II_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 3,
+    "empty": 0,
+    "robot": 3,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 1,
+    "role:plate_1": 2,
+    "robot:robot0_base": 3,
+    "table:glazed_rim_porcelain_ramekin_1": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 8,
+    "furniture": 4
+   },
+   "uncovered": [
+    "flat_stove_1"
+   ],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 15
+  },
+  {
+   "stem": "SL_spatial_3_II_ep02",
+   "status": "ok",
+   "roles_ok": false,
+   "why": [
+    "target:akita_black_bowl_1:missed"
+   ],
+   "off": null,
+   "drop": {
+    "large": 3,
+    "role": 3,
+    "empty": 1,
+    "robot": 3,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 2,
+    "large:world": 1,
+    "role:wooden_cabinet_1": 1,
+    "robot:robot0_base": 3,
+    "table:table": 1,
+    "empty:mixed": 1,
+    "table:robot0_base": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "movable": 8,
+    "no_box": 4,
+    "furniture": 6,
+    "target": 1
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 19
+  },
+  {
+   "stem": "SL_spatial_3_I_ep00",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 2,
+    "role:akita_black_bowl_1": 2,
+    "robot:robot0_base": 4,
+    "table:table": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 10,
+    "furniture": 7
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 20
+  },
+  {
+   "stem": "SL_spatial_3_I_ep01",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 5,
+    "empty": 0,
+    "robot": 5,
+    "table": 2,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:akita_black_bowl_1": 2,
+    "role:plate_1": 3,
+    "robot:robot0_base": 5,
+    "table:table": 1,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 3,
+    "movable": 7,
+    "furniture": 6
+   },
+   "uncovered": [],
+   "uncovered_movable": [],
+   "invisible_obstacles": [],
+   "n_kept": 16
+  },
+  {
+   "stem": "SL_spatial_3_I_ep02",
+   "status": "ok",
+   "roles_ok": true,
+   "why": [],
+   "off": null,
+   "drop": {
+    "large": 2,
+    "role": 4,
+    "empty": 0,
+    "robot": 4,
+    "table": 3,
+    "outside": 0
+   },
+   "drop_by_object": {
+    "large:table": 2,
+    "role:plate_1": 3,
+    "role:akita_black_bowl_1": 1,
+    "robot:robot0_base": 4,
+    "table:table": 2,
+    "table:world": 1
+   },
+   "kept_boxes": {
+    "no_box": 4,
+    "movable": 7,
+    "furniture": 6
+   },
+   "uncovered": [
+    "box_base_1"
+   ],
+   "uncovered_movable": [
+    "box_base_1"
+   ],
+   "invisible_obstacles": [],
+   "n_kept": 17
+  }
+ ]
+}
