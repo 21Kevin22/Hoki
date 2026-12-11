@@ -4,7 +4,7 @@ Inputs per stem: --runs <dir>/<stem>_c0log.npz (C0LOG), --step20 <dir>/<stem>.np
 --gt gt59.json.
 Order (prereg): rho first by the held rule (cue results not looked at), then the 12 cue candidates with the chosen rho only.
 Held (truth): both fingers touch a ground-truth TARGET (touch is logged after env.step, so R's latch at step i is compared with
-touch[i - 1]; step 0 skipped). R: held_box is not None. Pick: precision >= 0.80, max recall; else max F1; tie -> smaller rho.
+touch[i - 1]; step 0 skipped). R: held_box is not None. Pick: precision >= 0.80, max recall; else max F1; tie -> smaller rho. Episodes where R is off are left out (追記 3 b).
 Stop if the chosen recall < 0.80.
 Cue (truth): CQBG's per-step predict without cf (C0LOG true_cue, body names -> object = root name minus '_main'). R: the
 per-step cue of observe() ([u] + plan), no 20-step hold. Box -> object: >= half the box mask's pixels on that object (dev
@@ -154,8 +154,9 @@ def main():
     if a.rho is None:
         for rho in RHOS:
             eps = [replay(s, a, G[type_key(s)], rho, []) for s in stems]
-            out["rho_stage"][rho] = dict(held_metrics(eps), n_off=sum(bool(e["off"]) for e in eps),
-                                         without_off=held_metrics([e for e in eps if not e["off"]]))   # reported only
+            # 追記 3 (b): rho is picked on the episodes where R is not off; all episodes are reported only
+            out["rho_stage"][rho] = dict(held_metrics([e for e in eps if not e["off"]]), n_off=sum(bool(e["off"]) for e in eps),
+                                         all_episodes_reported_only=held_metrics(eps))
             print("rho", rho, out["rho_stage"][rho], flush=True)
         ok = [rho for rho in RHOS if out["rho_stage"][rho]["precision"] >= 0.80]
         rho = (max(ok, key=lambda x: (out["rho_stage"][x]["recall"], -x)) if ok

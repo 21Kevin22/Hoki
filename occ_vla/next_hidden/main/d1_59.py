@@ -137,9 +137,10 @@ def main():
     n = len(res); n_ok = sum(r["roles_ok"] for r in res)
     n_unc = sum(bool(r["uncovered"]) for r in res)
     summ = dict(n_states=n, roles_correct=n_ok, accuracy=n_ok / n if n else None,
-                stop_accuracy=n_ok < 0.90 * n, states_uncovered=n_unc, stop_coverage=n_unc >= 6,
+                stop_accuracy=n_ok < 0.90 * n,
                 states_uncovered_movable=sum(bool(r["uncovered_movable"]) for r in res),
-                stop_coverage_movable=sum(bool(r["uncovered_movable"]) for r in res) >= 6,   # which reading counts: Kevin
+                stop_coverage=sum(bool(r["uncovered_movable"]) for r in res) >= 6,   # 追記 3 (a): movable obstacles only
+                states_uncovered_all=n_unc, stop_coverage_all_reported_only=n_unc >= 6,  # incl. furniture, reported only
                 off=dict(Counter(str(r["off"]) for r in res if r["off"])),
                 states_with_invisible_obstacle=sum(bool(r["invisible_obstacles"]) for r in res),
                 drop_total=dict(sum((Counter(r["drop"]) for r in res), Counter())),
