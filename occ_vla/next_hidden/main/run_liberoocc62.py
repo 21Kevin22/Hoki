@@ -74,6 +74,8 @@ def main():
             os.write(fd, f"{os.uname().nodename} {os.getpid()}\n".encode()); os.close(fd)
         except FileExistsError:
             print(f"LOCKED: {lock}", file=sys.stderr, flush=True); skipped_locked.append(i); continue
+        if pathlib.Path(f"{stem}.json").exists():   # another worker finished this episode between the check and the lock
+            lock.unlink(missing_ok=True); continue
         tmp = f"{stem}.partial"
         try:
             OccRecorder.INSTANCES.clear(); holder.clear()

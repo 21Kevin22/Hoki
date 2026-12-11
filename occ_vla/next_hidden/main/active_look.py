@@ -223,6 +223,15 @@ class ActiveLook:
         # looking
         L = self.look
         rec, goal = L["rec"], np.asarray(L["rec"]["goals"][L["k"]], float)
+        if rec["obj"] in self.touched:         # PREREG (62) 補足 2: the hand touched the object being looked for -> end the look now
+            rec["steps"] = self.t - rec["t"] + 1
+            rec["wrist_px_end"] = None
+            rec["ended_by_touch"] = True
+            self.look, self.cool, self.run = None, COOLDOWN, {}
+            self.last_replan = True
+            a = np.zeros(7); a[6] = self.grip
+            self.t += 1
+            return a, {"corrected": True, "look": True}
         self.n_look_steps += 1
         self.n_look_contact += occ_contact
         if L["phase"] == "lift" and eef[2] >= goal[2] - REACH:
@@ -264,4 +273,5 @@ class ActiveLook:
                     occluder_ids={int(i): b for i, b in self.occ_ids.items()},
                     occluder_dropped={int(i): b for i, b in self.occ_dropped.items()},
                     touched=sorted(self.touched),
+                    ended_by_touch=sum(bool(r.get("ended_by_touch")) for r in self.looks),
                     detail=[{k: v for k, v in r.items()} for r in self.looks])

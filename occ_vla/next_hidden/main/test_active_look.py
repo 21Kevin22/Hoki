@@ -187,3 +187,24 @@ def test_one_budget_per_point_lift_plus_move():
     for _ in range(A.MOVE_MAX - 1):
         f.act(obs(eef), U)
     assert f.look["phase"] == "hold"
+
+
+def test_touch_target_during_look_ends_look_without_error():
+    for phase_steps in (1, A.MOVE_MAX - 1):              # touched during the lift, or during the hold
+        f = make(clouds={9: box_cloud()})
+        eef = np.array([0.5, 0.0, 0.2])                  # never rises (fake)
+        step_until_look(f, eef)
+        for _ in range(phase_steps):
+            f.act(obs(eef), U)
+        f._touch_now = {"pot_1"}
+        a, info = f.act(obs(eef), U)
+        f._touch_now = set()
+        assert f.look is None and f.last_replan and info["look"]
+        assert np.allclose(a[:6], 0)
+        rec = f.looks[0]
+        assert rec["ended_by_touch"] and "steps" in rec and rec["found_at"] is None
+        for _ in range(A.HOLD + A.COOLDOWN + 2 * A.TRIG):  # no KeyError, and the touched object never triggers again
+            a, info = f.act(obs(eef), U)
+            assert not info["look"]
+        s = f.summary()
+        assert s["looks"] == 1 and s["replans"] == 1 and s["ended_by_touch"] == 1
