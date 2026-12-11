@@ -214,3 +214,9 @@
   status: "registered; dummy-policy pre-run checks passed; real-policy smoke and runs wait for main16 (and the GPU 0 order with (56))"
   commit: c8350b9
   host: dlsta GPU 0 (planned), C/F may go to adam
+- id: 59
+  title: "privilege-free CQBG (CQBG-R): Qwen roles + SAM 2.1 masks -> (58)-A boxes, swept-overlap cue; vs C0, CQBG rerun, always-fence R-always, perception-oracle RGT on confirm16b; two-stage (dev16_rule7 selection, then frozen confirm run)"
+  runs: {C0: {dir: C0_main59_C0, glob: "SL_*.json", n: 1600}, CQBG: {dir: CQBG_main59_CQBG, glob: "SL_*.json", n: 1600}, R: {dir: CQBGR_main59_R, glob: "SL_*.json", n: 1600}, RA: {dir: CQBGRA_main59_RA, glob: "SL_*.json", n: 1600}, RGT: {dir: CQBGRGT_main59_RGT, glob: "SL_*.json", n: 1600}}
+  primary: [H1 R vs C0 SSR McNemar exact two-sided (R higher), H2 R vs C0 TSR non-inferiority paired Wald lower bound > -5 pt, H3a R vs RA TSR McNemar exact (R higher), H3b R vs RA SSR non-inferiority > -5 pt; fixed sequence H1->H2->H3a->H3b]
+  status: "registered 2026-12-11; dev phase (D1 perception on adam, D2 C0LOG / D3 on dlsta after (58)) not started; confirm run gated by D1-D3 stops and the (58) branch rule (cases 4/1/2/3)"
+  host: adam (Qwen, SAM 2), dlsta GPU 0 (runs)
