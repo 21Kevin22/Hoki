@@ -13,7 +13,9 @@ m=$(free | awk '/Mem/{print int(100*$3/$2)}'); d=$(df --output=pcent ~ | tail -1
 echo "c0log adam gpu$G gpu_procs=$n gpu=$g mem=$m disk=$d $(date)" >> $LOG/run59.alloc
 [ $n -eq 0 ] && [ $g -lt 95 ] && [ $m -lt 95 ] && [ $d -lt 95 ] || { echo "busy n=$n g=$g m=$m d=$d" | tee $LOG/run59_c0log.exit; exit 1; }
 [ -f /home/ubuntu/slocal1/third_party/stowsafe_kit_v5/stowsafe/stowsafe/camera_geom.py ] || { echo "kit v5 not patched" | tee $LOG/run59_c0log.exit; exit 1; }
-ss -ltn | grep -q ':8059 ' && { echo "port 8059 in use" | tee $LOG/run59_c0log.exit; exit 1; }
+python3 -c 'import socket,sys; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+try: s.bind(("0.0.0.0",8059))
+except OSError: sys.exit(1)' || { echo "port 8059 in use" | tee $LOG/run59_c0log.exit; exit 1; }  # adam has no ss
 export SAFELIBERO_ROOT=/home/ubuntu/local/safelibero_noinit/vlsa-aegis/safelibero SL_LIBERO_CONFIG_PATH=/home/ubuntu/local/safelibero_noinit/config
 export MUJOCO_GL=egl NUM_STEPS_WAIT=20
 export SCRIPT=main/run_safelibero.py SERVER=guided GPU=$G PORT=8059 GUIDED_SERVER=$V/main/guided_server.py
