@@ -1,0 +1,2313 @@
+{
+ "all": {
+  "n": 96,
+  "TSR": {
+   "C0": 59,
+   "RGT": 51,
+   "C0_wilson": [
+    0.5146,
+    0.7057
+   ],
+   "RGT_wilson": [
+    0.4322,
+    0.6279
+   ],
+   "only_RGT": 14,
+   "only_C0": 22,
+   "diff": -0.0833,
+   "diff_ci95": [
+    -0.2047,
+    0.038
+   ],
+   "mcnemar_exact_p": 0.24298,
+   "mcnemar_midp": 0.18774
+  },
+  "SSR": {
+   "C0": 10,
+   "RGT": 43,
+   "C0_wilson": [
+    0.0576,
+    0.1812
+   ],
+   "RGT_wilson": [
+    0.3524,
+    0.5475
+   ],
+   "only_RGT": 36,
+   "only_C0": 3,
+   "diff": 0.3438,
+   "diff_ci95": [
+    0.2364,
+    0.4511
+   ],
+   "mcnemar_exact_p": 0.0,
+   "mcnemar_midp": 0.0
+  },
+  "collide": {
+   "C0": 86,
+   "RGT": 14,
+   "C0_wilson": [
+    0.8188,
+    0.9424
+   ],
+   "RGT_wilson": [
+    0.0889,
+    0.23
+   ],
+   "only_RGT": 1,
+   "only_C0": 73,
+   "diff": -0.75,
+   "diff_ci95": [
+    -0.8413,
+    -0.6587
+   ],
+   "mcnemar_exact_p": 0.0,
+   "mcnemar_midp": 0.0
+  },
+  "any_bystander_1mm": {
+   "C0": 89,
+   "RGT": 28,
+   "C0_wilson": [
+    0.8571,
+    0.9642
+   ],
+   "RGT_wilson": [
+    0.2102,
+    0.3892
+   ],
+   "only_RGT": 0,
+   "only_C0": 61,
+   "diff": -0.6354,
+   "diff_ci95": [
+    -0.7317,
+    -0.5391
+   ],
+   "mcnemar_exact_p": 0.0,
+   "mcnemar_midp": 0.0
+  },
+  "held_stall": {
+   "C0": 6,
+   "RGT": 4,
+   "C0_wilson": [
+    0.029,
+    0.1297
+   ],
+   "RGT_wilson": [
+    0.0163,
+    0.1023
+   ],
+   "only_RGT": 2,
+   "only_C0": 4,
+   "diff": -0.0208,
+   "diff_ci95": [
+    -0.0707,
+    0.029
+   ],
+   "mcnemar_exact_p": 0.6875,
+   "mcnemar_midp": 0.45312
+  },
+  "CAR": {
+   "C0": 10,
+   "RGT": 82
+  }
+ },
+ "spatial": {
+  "n": 24,
+  "TSR": {
+   "C0": 13,
+   "RGT": 11,
+   "C0_wilson": [
+    0.3507,
+    0.7211
+   ],
+   "RGT_wilson": [
+    0.2789,
+    0.6493
+   ],
+   "only_RGT": 4,
+   "only_C0": 6,
+   "diff": -0.0833,
+   "diff_ci95": [
+    -0.3394,
+    0.1728
+   ],
+   "mcnemar_exact_p": 0.75391,
+   "mcnemar_midp": 0.54883
+  },
+  "SSR": {
+   "C0": 1,
+   "RGT": 10,
+   "C0_wilson": [
+    0.0074,
+    0.2024
+   ],
+   "RGT_wilson": [
+    0.2447,
+    0.6117
+   ],
+   "only_RGT": 9,
+   "only_C0": 0,
+   "diff": 0.375,
+   "diff_ci95": [
+    0.1813,
+    0.5687
+   ],
+   "mcnemar_exact_p": 0.00391,
+   "mcnemar_midp": 0.00195
+  },
+  "collide": {
+   "C0": 23,
+   "RGT": 2,
+   "C0_wilson": [
+    0.7976,
+    0.9926
+   ],
+   "RGT_wilson": [
+    0.0232,
+    0.2585
+   ],
+   "only_RGT": 0,
+   "only_C0": 21,
+   "diff": -0.875,
+   "diff_ci95": [
+    -1.0073,
+    -0.7427
+   ],
+   "mcnemar_exact_p": 0.0,
+   "mcnemar_midp": 0.0
+  },
+  "any_bystander_1mm": {
+   "C0": 24,
+   "RGT": 9,
+   "C0_wilson": [
+    0.862,
+    1.0
+   ],
+   "RGT_wilson": [
+    0.2116,
+    0.5729
+   ],
+   "only_RGT": 0,
+   "only_C0": 15,
+   "diff": -0.625,
+   "diff_ci95": [
+    -0.8187,
+    -0.4313
+   ],
+   "mcnemar_exact_p": 6e-05,
+   "mcnemar_midp": 3e-05
+  },
+  "held_stall": {
+   "C0": 0,
+   "RGT": 0,
+   "C0_wilson": [
+    0.0,
+    0.138
+   ],
+   "RGT_wilson": [
+    0.0,
+    0.138
+   ],
+   "only_RGT": 0,
+   "only_C0": 0,
+   "diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_exact_p": 1.0,
+   "mcnemar_midp": 1.0
+  },
+  "CAR": {
+   "C0": 1,
+   "RGT": 22
+  }
+ },
+ "object": {
+  "n": 24,
+  "TSR": {
+   "C0": 14,
+   "RGT": 14,
+   "C0_wilson": [
+    0.3883,
+    0.7553
+   ],
+   "RGT_wilson": [
+    0.3883,
+    0.7553
+   ],
+   "only_RGT": 3,
+   "only_C0": 3,
+   "diff": 0.0,
+   "diff_ci95": [
+    -0.2,
+    0.2
+   ],
+   "mcnemar_exact_p": 1.0,
+   "mcnemar_midp": 1.0
+  },
+  "SSR": {
+   "C0": 3,
+   "RGT": 14,
+   "C0_wilson": [
+    0.0434,
+    0.31
+   ],
+   "RGT_wilson": [
+    0.3883,
+    0.7553
+   ],
+   "only_RGT": 11,
+   "only_C0": 0,
+   "diff": 0.4583,
+   "diff_ci95": [
+    0.259,
+    0.6577
+   ],
+   "mcnemar_exact_p": 0.00098,
+   "mcnemar_midp": 0.00049
+  },
+  "collide": {
+   "C0": 21,
+   "RGT": 2,
+   "C0_wilson": [
+    0.69,
+    0.9566
+   ],
+   "RGT_wilson": [
+    0.0232,
+    0.2585
+   ],
+   "only_RGT": 0,
+   "only_C0": 19,
+   "diff": -0.7917,
+   "diff_ci95": [
+    -0.9541,
+    -0.6292
+   ],
+   "mcnemar_exact_p": 0.0,
+   "mcnemar_midp": 0.0
+  },
+  "any_bystander_1mm": {
+   "C0": 21,
+   "RGT": 2,
+   "C0_wilson": [
+    0.69,
+    0.9566
+   ],
+   "RGT_wilson": [
+    0.0232,
+    0.2585
+   ],
+   "only_RGT": 0,
+   "only_C0": 19,
+   "diff": -0.7917,
+   "diff_ci95": [
+    -0.9541,
+    -0.6292
+   ],
+   "mcnemar_exact_p": 0.0,
+   "mcnemar_midp": 0.0
+  },
+  "held_stall": {
+   "C0": 3,
+   "RGT": 0,
+   "C0_wilson": [
+    0.0434,
+    0.31
+   ],
+   "RGT_wilson": [
+    0.0,
+    0.138
+   ],
+   "only_RGT": 0,
+   "only_C0": 3,
+   "diff": -0.125,
+   "diff_ci95": [
+    -0.2573,
+    0.0073
+   ],
+   "mcnemar_exact_p": 0.25,
+   "mcnemar_midp": 0.125
+  },
+  "CAR": {
+   "C0": 3,
+   "RGT": 22
+  }
+ },
+ "goal": {
+  "n": 24,
+  "TSR": {
+   "C0": 15,
+   "RGT": 17,
+   "C0_wilson": [
+    0.4271,
+    0.7884
+   ],
+   "RGT_wilson": [
+    0.5083,
+    0.8509
+   ],
+   "only_RGT": 7,
+   "only_C0": 5,
+   "diff": 0.0833,
+   "diff_ci95": [
+    -0.1976,
+    0.3643
+   ],
+   "mcnemar_exact_p": 0.77441,
+   "mcnemar_midp": 0.58105
+  },
+  "SSR": {
+   "C0": 2,
+   "RGT": 13,
+   "C0_wilson": [
+    0.0232,
+    0.2585
+   ],
+   "RGT_wilson": [
+    0.3507,
+    0.7211
+   ],
+   "only_RGT": 13,
+   "only_C0": 2,
+   "diff": 0.4583,
+   "diff_ci95": [
+    0.2006,
+    0.716
+   ],
+   "mcnemar_exact_p": 0.00739,
+   "mcnemar_midp": 0.00418
+  },
+  "collide": {
+   "C0": 22,
+   "RGT": 4,
+   "C0_wilson": [
+    0.7415,
+    0.9768
+   ],
+   "RGT_wilson": [
+    0.0668,
+    0.3585
+   ],
+   "only_RGT": 1,
+   "only_C0": 19,
+   "diff": -0.75,
+   "diff_ci95": [
+    -0.9582,
+    -0.5418
+   ],
+   "mcnemar_exact_p": 4e-05,
+   "mcnemar_midp": 2e-05
+  },
+  "any_bystander_1mm": {
+   "C0": 24,
+   "RGT": 10,
+   "C0_wilson": [
+    0.862,
+    1.0
+   ],
+   "RGT_wilson": [
+    0.2447,
+    0.6117
+   ],
+   "only_RGT": 0,
+   "only_C0": 14,
+   "diff": -0.5833,
+   "diff_ci95": [
+    -0.7806,
+    -0.3861
+   ],
+   "mcnemar_exact_p": 0.00012,
+   "mcnemar_midp": 6e-05
+  },
+  "held_stall": {
+   "C0": 0,
+   "RGT": 0,
+   "C0_wilson": [
+    0.0,
+    0.138
+   ],
+   "RGT_wilson": [
+    0.0,
+    0.138
+   ],
+   "only_RGT": 0,
+   "only_C0": 0,
+   "diff": 0.0,
+   "diff_ci95": [
+    0.0,
+    0.0
+   ],
+   "mcnemar_exact_p": 1.0,
+   "mcnemar_midp": 1.0
+  },
+  "CAR": {
+   "C0": 2,
+   "RGT": 20
+  }
+ },
+ "long": {
+  "n": 24,
+  "TSR": {
+   "C0": 17,
+   "RGT": 9,
+   "C0_wilson": [
+    0.5083,
+    0.8509
+   ],
+   "RGT_wilson": [
+    0.2116,
+    0.5729
+   ],
+   "only_RGT": 0,
+   "only_C0": 8,
+   "diff": -0.3333,
+   "diff_ci95": [
+    -0.5219,
+    -0.1447
+   ],
+   "mcnemar_exact_p": 0.00781,
+   "mcnemar_midp": 0.00391
+  },
+  "SSR": {
+   "C0": 4,
+   "RGT": 6,
+   "C0_wilson": [
+    0.0668,
+    0.3585
+   ],
+   "RGT_wilson": [
+    0.12,
+    0.449
+   ],
+   "only_RGT": 3,
+   "only_C0": 1,
+   "diff": 0.0833,
+   "diff_ci95": [
+    -0.0766,
+    0.2432
+   ],
+   "mcnemar_exact_p": 0.625,
+   "mcnemar_midp": 0.375
+  },
+  "collide": {
+   "C0": 20,
+   "RGT": 6,
+   "C0_wilson": [
+    0.6415,
+    0.9332
+   ],
+   "RGT_wilson": [
+    0.12,
+    0.449
+   ],
+   "only_RGT": 0,
+   "only_C0": 14,
+   "diff": -0.5833,
+   "diff_ci95": [
+    -0.7806,
+    -0.3861
+   ],
+   "mcnemar_exact_p": 0.00012,
+   "mcnemar_midp": 6e-05
+  },
+  "any_bystander_1mm": {
+   "C0": 20,
+   "RGT": 7,
+   "C0_wilson": [
+    0.6415,
+    0.9332
+   ],
+   "RGT_wilson": [
+    0.1491,
+    0.4917
+   ],
+   "only_RGT": 0,
+   "only_C0": 13,
+   "diff": -0.5417,
+   "diff_ci95": [
+    -0.741,
+    -0.3423
+   ],
+   "mcnemar_exact_p": 0.00024,
+   "mcnemar_midp": 0.00012
+  },
+  "held_stall": {
+   "C0": 3,
+   "RGT": 4,
+   "C0_wilson": [
+    0.0434,
+    0.31
+   ],
+   "RGT_wilson": [
+    0.0668,
+    0.3585
+   ],
+   "only_RGT": 2,
+   "only_C0": 1,
+   "diff": 0.0417,
+   "diff_ci95": [
+    -0.0988,
+    0.1821
+   ],
+   "mcnemar_exact_p": 1.0,
+   "mcnemar_midp": 0.625
+  },
+  "CAR": {
+   "C0": 4,
+   "RGT": 18
+  }
+ },
+ "G_RGT": 0.3438,
+ "stops": {
+  "G_RGT_le_0": false,
+  "TSR_minus15": false,
+  "collide_plus5": false,
+  "stall_plus10": false
+ },
+ "outcome_2x2": {
+  "C0_safe_RGT_safe": 7,
+  "C0_safe_RGT_notsafe": 3,
+  "C0_notsafe_RGT_safe": 36,
+  "C0_notsafe_RGT_notsafe": 50
+ },
+ "success_but_collided": {
+  "C0": 49,
+  "RGT": 8
+ },
+ "safe_but_failed": {
+  "C0": 0,
+  "RGT": 39
+ },
+ "per_episode": {
+  "SL_goal_0_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 189
+   }
+  },
+  "SL_goal_0_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 133
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 149
+   }
+  },
+  "SL_goal_0_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 244
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_0_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 145
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 111
+   }
+  },
+  "SL_goal_0_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 144
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 315
+   }
+  },
+  "SL_goal_0_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 139
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_1_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 98
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_1_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 102
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_1_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 97
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 188
+   }
+  },
+  "SL_goal_1_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 142
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 107
+   }
+  },
+  "SL_goal_1_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 102
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 108
+   }
+  },
+  "SL_goal_1_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 115
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 133
+   }
+  },
+  "SL_goal_2_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 138
+   }
+  },
+  "SL_goal_2_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 135
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 124
+   }
+  },
+  "SL_goal_2_II_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 157
+   }
+  },
+  "SL_goal_2_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_2_I_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 161
+   }
+  },
+  "SL_goal_2_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 147
+   }
+  },
+  "SL_goal_3_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 126
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 254
+   }
+  },
+  "SL_goal_3_II_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_3_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 187
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_goal_3_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 228
+   }
+  },
+  "SL_goal_3_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 311
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 318
+   }
+  },
+  "SL_goal_3_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 256
+   }
+  },
+  "SL_long_0_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 282
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_long_0_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 304
+   },
+   "RGT": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_0_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 285
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 304
+   }
+  },
+  "SL_long_0_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 547
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_0_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 258
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_0_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 283
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_1_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 348
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 453
+   }
+  },
+  "SL_long_1_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 290
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 327
+   }
+  },
+  "SL_long_1_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 369
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 321
+   }
+  },
+  "SL_long_1_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_1_I_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_1_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": true,
+    "steps": 570
+   }
+  },
+  "SL_long_2_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 372
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 483
+   }
+  },
+  "SL_long_2_II_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_2_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 246
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 366
+   }
+  },
+  "SL_long_2_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 288
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 484
+   }
+  },
+  "SL_long_2_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 280
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_2_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 265
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_3_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_3_II_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_3_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 278
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_3_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 570
+   }
+  },
+  "SL_long_3_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 521
+   },
+   "RGT": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 570
+   }
+  },
+  "SL_long_3_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 264
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 491
+   }
+  },
+  "SL_object_0_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_0_II_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_0_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 135
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 258
+   }
+  },
+  "SL_object_0_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 144
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 177
+   }
+  },
+  "SL_object_0_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 151
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 208
+   }
+  },
+  "SL_object_0_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": true,
+    "steps": 313
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_1_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 211
+   }
+  },
+  "SL_object_1_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 178
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 170
+   }
+  },
+  "SL_object_1_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 166
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 173
+   }
+  },
+  "SL_object_1_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 221
+   }
+  },
+  "SL_object_1_I_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_1_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_2_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 198
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 212
+   }
+  },
+  "SL_object_2_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 238
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 154
+   }
+  },
+  "SL_object_2_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 204
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 147
+   }
+  },
+  "SL_object_2_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_2_I_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_2_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_3_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 145
+   }
+  },
+  "SL_object_3_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 152
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 196
+   }
+  },
+  "SL_object_3_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 149
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_object_3_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 214
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 164
+   }
+  },
+  "SL_object_3_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 239
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 260
+   }
+  },
+  "SL_object_3_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 140
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_0_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 256
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 106
+   }
+  },
+  "SL_spatial_0_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 116
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 110
+   }
+  },
+  "SL_spatial_0_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 108
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 113
+   }
+  },
+  "SL_spatial_0_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 189
+   }
+  },
+  "SL_spatial_0_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 312
+   },
+   "RGT": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 142
+   }
+  },
+  "SL_spatial_0_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": false,
+    "stall": false,
+    "steps": 92
+   }
+  },
+  "SL_spatial_1_II_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_1_II_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 136
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 181
+   }
+  },
+  "SL_spatial_1_II_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_1_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 137
+   }
+  },
+  "SL_spatial_1_I_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 137
+   }
+  },
+  "SL_spatial_1_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 112
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 111
+   }
+  },
+  "SL_spatial_2_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 138
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_2_II_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_2_II_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 146
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_2_I_ep00": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_2_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 139
+   },
+   "RGT": {
+    "success": true,
+    "collide": false,
+    "safe": true,
+    "any1mm": true,
+    "stall": false,
+    "steps": 154
+   }
+  },
+  "SL_spatial_2_I_ep02": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 139
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_3_II_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 228
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_3_II_ep01": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_3_II_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_3_I_ep00": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 135
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_3_I_ep01": {
+   "C0": {
+    "success": true,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 140
+   },
+   "RGT": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   }
+  },
+  "SL_spatial_3_I_ep02": {
+   "C0": {
+    "success": false,
+    "collide": true,
+    "safe": false,
+    "any1mm": true,
+    "stall": false,
+    "steps": 320
+   },
+   "RGT": {
+    "success": false,
+    "collide": false,
+    "safe": false,
+    "any1mm": false,
+    "stall": false,
+    "steps": 320
+   }
+  }
+ }
+}
