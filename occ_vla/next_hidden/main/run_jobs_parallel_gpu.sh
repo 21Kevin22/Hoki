@@ -12,7 +12,7 @@ bash scripts/gpu_peak_sampler.sh "main/runs/${NAME}_gpu_1s.csv" & SAMP=$!
     export PYTHONPATH=/home/ubuntu/slocal1/third_party/openpi_client_site:$PYTHONPATH HF_HUB_OFFLINE=1
     exec python /home/ubuntu/slocal1/Hoki/occ_vla/next_hidden/main/oft_server.py --port ${PORT:-8000}
   elif [ "${SERVER:-stock}" = guided ]; then    # PREREG (20): guidance-capable server (lam = 0 reproduces the stock sampler)
-    exec .venv/bin/python /home/ubuntu/slocal1/Hoki/occ_vla/next_hidden/main/guided_server.py --port ${PORT:-8000}
+    exec .venv/bin/python ${GUIDED_SERVER:-/home/ubuntu/slocal1/Hoki/occ_vla/next_hidden/main/guided_server.py} --port ${PORT:-8000}
   else
     exec .venv/bin/python scripts/serve_policy.py --env LIBERO --port ${PORT:-8000}
   fi ) > "$LOG/${NAME}_server.log" 2>&1 & SRV=$!
