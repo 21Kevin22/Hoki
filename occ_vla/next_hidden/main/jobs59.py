@@ -66,6 +66,8 @@ def main():
                 L.append(f"CQBGRGT {' '.join(x)} main59dev_RGT {G}")
         assert sum(l.startswith("CQBGRGT") for l in L) == 1
         write("jobs59_d3.txt", L)
+        # (59) 追記 5 / Kevin 2026-12-12 (plan 1a, descriptive): RGT on all 96 dev states, run first on its own
+        write("jobs59_rgt.txt", [f"CQBGRGT {' '.join(x)} main59dev_RGT {G}" for x in dev])
 
 
 if __name__ == "__main__":

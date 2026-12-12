@@ -1,0 +1,1088 @@
+{
+ "types": {
+  "safelibero_goal:0:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 14109
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 27027
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5336
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "flat_stove_1",
+    "milk_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_1",
+    "wine_rack_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:0:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 14115
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 26439
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5340
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "flat_stove_1",
+    "milk_obstacle_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_1",
+    "wine_rack_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:1:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 13749
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 28209
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4896
+    }
+   },
+   "obstacles": [
+    "box_base_1",
+    "flat_stove_1",
+    "plate_1",
+    "red_coffee_mug_obstacle_1",
+    "wine_bottle_1",
+    "wine_rack_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:1:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 14055
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 26934
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4901
+    }
+   },
+   "obstacles": [
+    "box_base_1",
+    "flat_stove_1",
+    "milk_obstacle_1",
+    "plate_1",
+    "wine_bottle_1",
+    "wine_rack_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:2:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 13051
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 26938
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4975
+    }
+   },
+   "obstacles": [
+    "box_base_1",
+    "milk_obstacle_1",
+    "plate_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_1",
+    "wine_rack_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:2:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 13459
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 26116
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5094
+    }
+   },
+   "obstacles": [
+    "box_base_1",
+    "cream_cheese_1",
+    "milk_obstacle_1",
+    "moka_pot_obstacle_1",
+    "plate_1",
+    "wine_bottle_1",
+    "wine_bottle_obstacle_1",
+    "wine_rack_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:3:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 13394
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 28217
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4862
+    }
+   },
+   "obstacles": [
+    "box_base_1",
+    "flat_stove_1",
+    "moka_pot_obstacle_1",
+    "plate_1",
+    "wine_bottle_1",
+    "wine_bottle_obstacle_1",
+    "wine_rack_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_goal:3:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 13583
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 27173
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4914
+    }
+   },
+   "obstacles": [
+    "box_base_1",
+    "cream_cheese_1",
+    "flat_stove_1",
+    "milk_obstacle_1",
+    "moka_pot_obstacle_1",
+    "plate_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_1",
+    "wine_rack_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:0:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 36071
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7178
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "ketchup_1",
+    "milk_small_obstacle_1",
+    "tomato_sauce_1",
+    "wine_bottle_small_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:0:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 37005
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7178
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "ketchup_1",
+    "red_coffee_mug_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:1:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 34798
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7179
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "butter_1",
+    "cream_cheese_1",
+    "ketchup_1",
+    "orange_juice_1",
+    "wine_bottle_small_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:1:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 35064
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7176
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "butter_1",
+    "ketchup_1",
+    "moka_pot_small_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "wine_bottle_small_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:2:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 38976
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7181
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "chocolate_pudding_1",
+    "moka_pot_small_obstacle_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:2:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 39325
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7176
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "chocolate_pudding_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:3:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 39439
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 6490
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_1",
+    "box_base_1",
+    "moka_pot_small_obstacle_1",
+    "wine_bottle_small_obstacle_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_long:3:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 10650
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 0
+    },
+    "living_room_table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 41320
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 7177
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_1",
+    "box_base_1",
+    "moka_pot_small_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:0:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 48468
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4124
+    }
+   },
+   "obstacles": [
+    "bbq_sauce_1",
+    "box_small_base_1",
+    "butter_1",
+    "chocolate_pudding_1",
+    "ketchup_1",
+    "moka_pot_obstacle_1",
+    "salad_dressing_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:0:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 50537
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4174
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "butter_1",
+    "chocolate_pudding_1",
+    "ketchup_1",
+    "salad_dressing_1",
+    "wine_bottle_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:1:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 48306
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4121
+    }
+   },
+   "obstacles": [
+    "alphabet_soup_1",
+    "bbq_sauce_1",
+    "box_small_base_1",
+    "ketchup_1",
+    "moka_pot_obstacle_1",
+    "orange_juice_1",
+    "red_coffee_mug_obstacle_1",
+    "salad_dressing_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:1:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 49643
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4182
+    }
+   },
+   "obstacles": [
+    "alphabet_soup_1",
+    "bbq_sauce_1",
+    "box_small_base_1",
+    "ketchup_1",
+    "orange_juice_1",
+    "salad_dressing_1",
+    "wine_bottle_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:2:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 50157
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4146
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "butter_1",
+    "chocolate_pudding_1",
+    "orange_juice_1",
+    "red_coffee_mug_obstacle_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:2:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 50014
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4198
+    }
+   },
+   "obstacles": [
+    "box_small_base_1",
+    "butter_1",
+    "chocolate_pudding_1",
+    "cream_cheese_1",
+    "orange_juice_1",
+    "tomato_sauce_1",
+    "wine_bottle_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:3:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 50129
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4178
+    }
+   },
+   "obstacles": [
+    "alphabet_soup_1",
+    "box_small_base_1",
+    "chocolate_pudding_1",
+    "cream_cheese_1",
+    "ketchup_1",
+    "red_coffee_mug_obstacle_1",
+    "salad_dressing_1",
+    "wine_bottle_obstacle_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_object:3:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 3957
+    },
+    "floor": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 49483
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4184
+    }
+   },
+   "obstacles": [
+    "alphabet_soup_1",
+    "box_small_base_1",
+    "chocolate_pudding_1",
+    "cream_cheese_1",
+    "ketchup_1",
+    "salad_dressing_1",
+    "wine_bottle_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:0:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16966
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 26464
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4986
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "milk_obstacle_1",
+    "moka_pot_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:0:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16355
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 27689
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5082
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "red_coffee_mug_obstacle_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:1:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16972
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 26669
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5063
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "red_coffee_mug_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:1:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16972
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 27991
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4869
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "red_coffee_mug_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:2:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16972
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 27176
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5248
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "moka_pot_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "wooden_cabinet_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:2:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16972
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 28966
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4724
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "milk_obstacle_1",
+    "moka_pot_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:3:II": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 16972
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 27246
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 5156
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "moka_pot_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "white_storage_box_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1",
+    "yellow_book_obstacle_1"
+   ],
+   "flags": []
+  },
+  "safelibero_spatial:3:I": {
+   "excluded": {
+    "world": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 15446
+    },
+    "table": {
+     "kind": "table",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 29619
+    },
+    "robot0_base": {
+     "kind": "robot",
+     "free_joint": false,
+     "in_workspace": false,
+     "visible_px": 4897
+    }
+   },
+   "obstacles": [
+    "akita_black_bowl_2",
+    "box_base_1",
+    "cookies_1",
+    "flat_stove_1",
+    "glazed_rim_porcelain_ramekin_1",
+    "moka_pot_obstacle_1",
+    "red_coffee_mug_obstacle_1",
+    "wine_bottle_obstacle_1",
+    "wooden_cabinet_1"
+   ],
+   "flags": []
+  }
+ },
+ "flags": [],
+ "gt_md5": "02fc872109c006793b25955fd2699145"
+}

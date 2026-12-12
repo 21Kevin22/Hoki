@@ -1,0 +1,1228 @@
+{
+ "summary": {
+  "n": 96,
+  "n_success": 59,
+  "both_right_success": 3,
+  "acc_success": 0.05084745762711865,
+  "stop": true,
+  "all_tgt": 27,
+  "all_dst": 5,
+  "all_both": 3,
+  "no_target_point": 3,
+  "no_dest_point": 37
+ },
+ "states": {
+  "SL_goal_0_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_0_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_0_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_0_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_0_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [],
+   "tgt": true,
+   "dst": true,
+   "both": true
+  },
+  "SL_goal_0_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [],
+   "tgt": true,
+   "dst": true,
+   "both": true
+  },
+  "SL_goal_1_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:wooden_cabinet_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_1_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:wooden_cabinet_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_1_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:wooden_cabinet_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_1_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:wooden_cabinet_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_1_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:wooden_cabinet_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_1_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:wooden_cabinet_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_2_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:flat_stove_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_2_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:flat_stove_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_2_II_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:flat_stove_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_2_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 0,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:akita_black_bowl_1:missed",
+    "dst:flat_stove_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_2_I_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "dst:flat_stove_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_2_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:flat_stove_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_3_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [],
+   "tgt": true,
+   "dst": true,
+   "both": true
+  },
+  "SL_goal_3_II_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:cream_cheese_1:missed",
+    "dst:akita_black_bowl_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_3_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:cream_cheese_1:missed",
+    "dst:akita_black_bowl_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_3_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:wooden_cabinet_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_3_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:wooden_cabinet_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_goal_3_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:wooden_cabinet_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_0_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 2,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_0_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_0_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 3,
+   "n_dst_masks": 3,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle",
+    "dst:extra_on_obstacle",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_0_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 4,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:alphabet_soup_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_0_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:alphabet_soup_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_0_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:alphabet_soup_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_1_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "tgt:tomato_sauce_1:missed",
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_1_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:tomato_sauce_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_1_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 3,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "tgt:tomato_sauce_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_1_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 2,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "tgt:tomato_sauce_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_1_I_ep01": {
+   "success": false,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 3,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "tgt:tomato_sauce_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_1_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:alphabet_soup_1:missed",
+    "tgt:tomato_sauce_1:missed"
+   ],
+   "tgt": false,
+   "dst": true,
+   "both": false
+  },
+  "SL_long_2_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "tgt:white_yellow_mug_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed",
+    "dst:plate_2:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_2_II_ep01": {
+   "success": false,
+   "n_tgt_masks": 4,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "tgt:white_yellow_mug_1:missed",
+    "tgt:extra_on_obstacle",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed",
+    "dst:plate_2:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_2_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 2,
+   "why": [
+    "undetermined",
+    "tgt:white_yellow_mug_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed",
+    "dst:plate_2:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_2_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 2,
+   "why": [
+    "undetermined",
+    "tgt:porcelain_mug_1:missed",
+    "dst:plate_1:missed",
+    "dst:plate_2:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_2_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed",
+    "dst:plate_2:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_2_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 3,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_3_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 3,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:chocolate_pudding_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_3_II_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:chocolate_pudding_1:missed",
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_3_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:porcelain_mug_1:missed",
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_3_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_3_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 2,
+   "n_dst_masks": 3,
+   "why": [
+    "tgt:chocolate_pudding_1:missed",
+    "tgt:porcelain_mug_1:missed",
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_long_3_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:chocolate_pudding_1:missed",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_0_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:orange_juice_1:missed",
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_0_II_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_0_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_0_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_0_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_0_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_1_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_1_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_1_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_1_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "tgt:chocolate_pudding_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_1_I_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:chocolate_pudding_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_1_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "tgt:chocolate_pudding_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_2_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:milk_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_2_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:milk_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_2_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:milk_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_2_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:milk_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_2_I_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:milk_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_2_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:milk_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_3_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_3_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_3_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_3_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 0,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:bbq_sauce_1:missed",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_3_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:bbq_sauce_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:basket_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_object_3_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:basket_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_0_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_0_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_0_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 0,
+   "n_dst_masks": 1,
+   "why": [
+    "undetermined",
+    "tgt:akita_black_bowl_1:missed",
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_0_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": true,
+   "both": false
+  },
+  "SL_spatial_0_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_0_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_1_II_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_1_II_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_1_II_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_1_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_1_I_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_1_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_2_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_2_II_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_2_II_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_2_I_ep00": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed",
+    "dst:extra_on_obstacle"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_2_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_2_I_ep02": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_3_II_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_3_II_ep01": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "dst:plate_1:missed"
+   ],
+   "tgt": true,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_3_II_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_3_I_ep00": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_3_I_ep01": {
+   "success": true,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 0,
+   "why": [
+    "undetermined",
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  },
+  "SL_spatial_3_I_ep02": {
+   "success": false,
+   "n_tgt_masks": 1,
+   "n_dst_masks": 1,
+   "why": [
+    "tgt:akita_black_bowl_1:missed",
+    "tgt:extra_on_obstacle",
+    "dst:plate_1:missed"
+   ],
+   "tgt": false,
+   "dst": false,
+   "both": false
+  }
+ }
+}

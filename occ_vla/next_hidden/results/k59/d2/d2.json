@@ -1,0 +1,290 @@
+{
+ "n_states": 96,
+ "rho_stage": {
+  "0.6": {
+   "precision": 0.7867366412213741,
+   "recall": 0.4128693039559339,
+   "f1": 0.5415435139573072,
+   "tp": 3298,
+   "fp": 894,
+   "fn": 4690,
+   "n_off": 10,
+   "all_episodes_reported_only": {
+    "precision": 0.7867366412213741,
+    "recall": 0.3743048462149586,
+    "f1": 0.5072675536414674,
+    "tp": 3298,
+    "fp": 894,
+    "fn": 5513
+   }
+  },
+  "0.7": {
+   "precision": 0.8008373205741627,
+   "recall": 0.5028793189784677,
+   "f1": 0.6178099046447246,
+   "tp": 4017,
+   "fp": 999,
+   "fn": 3971,
+   "n_off": 10,
+   "all_episodes_reported_only": {
+    "precision": 0.8008373205741627,
+    "recall": 0.4559073884916581,
+    "f1": 0.5810371013234975,
+    "tp": 4017,
+    "fp": 999,
+    "fn": 4794
+   }
+  },
+  "0.8": {
+   "precision": 0.8303641809869147,
+   "recall": 0.6593640460691037,
+   "f1": 0.7350498918428582,
+   "tp": 5267,
+   "fp": 1076,
+   "fn": 2721,
+   "n_off": 10,
+   "all_episodes_reported_only": {
+    "precision": 0.8303641809869147,
+    "recall": 0.5977755078878675,
+    "f1": 0.6951299986802164,
+    "tp": 5267,
+    "fp": 1076,
+    "fn": 3544
+   }
+  }
+ },
+ "rho": 0.8,
+ "stop_rho": true,
+ "candidates": [
+  {
+   "delta": 0.0,
+   "spheres": "hand",
+   "recall": 0.33369229664728267,
+   "precision": 0.6845530189886921,
+   "precision_all": 0.5600942655145326,
+   "f1_all": 0.41821873299697293,
+   "true_pairs": 13929,
+   "cued_pairs": 11457,
+   "cued_by_kind": {
+    "furniture": 0.0289779174303919,
+    "valid": 0.8181897529894387,
+    "target": 0.15283232958016932
+   },
+   "agnostic_recall": 0.5164683088845834,
+   "agnostic_precision": 0.7166816028677506
+  },
+  {
+   "delta": 0.0,
+   "spheres": "hand_held",
+   "recall": 0.35903510661210425,
+   "precision": 0.653464428160653,
+   "precision_all": 0.5088479595521849,
+   "f1_all": 0.42101128257890585,
+   "true_pairs": 13929,
+   "cued_pairs": 13845,
+   "cued_by_kind": {
+    "furniture": 0.044420368364030335,
+    "valid": 0.778692668833514,
+    "target": 0.17688696280245575
+   },
+   "agnostic_recall": 0.5534643417289418,
+   "agnostic_precision": 0.6572085889570553
+  },
+  {
+   "delta": 0.0,
+   "spheres": "hand_held_arm",
+   "recall": 0.4016799483092828,
+   "precision": 0.6533565272396615,
+   "precision_all": 0.5198490091223655,
+   "f1_all": 0.45318797945292294,
+   "true_pairs": 13929,
+   "cued_pairs": 15895,
+   "cued_by_kind": {
+    "furniture": 0.04938659955960994,
+    "valid": 0.7956590122680088,
+    "target": 0.15495438817238125
+   },
+   "agnostic_recall": 0.5923055632438416,
+   "agnostic_precision": 0.6604938271604939
+  },
+  {
+   "delta": 0.01,
+   "spheres": "hand",
+   "recall": 0.37698327230956996,
+   "precision": 0.6398807058238754,
+   "precision_all": 0.5102054296849198,
+   "f1_all": 0.43359188862602505,
+   "true_pairs": 13929,
+   "cued_pairs": 15139,
+   "cued_by_kind": {
+    "furniture": 0.03791531805271154,
+    "valid": 0.7973446066450889,
+    "target": 0.1647400753021996
+   },
+   "agnostic_recall": 0.5692407048620721,
+   "agnostic_precision": 0.674095924833388
+  },
+  {
+   "delta": 0.01,
+   "spheres": "hand_held",
+   "recall": 0.4011056070069639,
+   "precision": 0.6185392431158887,
+   "precision_all": 0.4609349281246571,
+   "f1_all": 0.4289440614481611,
+   "true_pairs": 13929,
+   "cued_pairs": 18226,
+   "cued_by_kind": {
+    "furniture": 0.04877647317019642,
+    "valid": 0.7451991660265554,
+    "target": 0.2060243608032481
+   },
+   "agnostic_recall": 0.6059599594058492,
+   "agnostic_precision": 0.6145209580838323
+  },
+  {
+   "delta": 0.01,
+   "spheres": "hand_held_arm",
+   "recall": 0.44252997343671474,
+   "precision": 0.6105658018130666,
+   "precision_all": 0.4668929578811493,
+   "f1_all": 0.45438512958877175,
+   "true_pairs": 13929,
+   "cued_pairs": 20917,
+   "cued_by_kind": {
+    "furniture": 0.05421427546971363,
+    "valid": 0.7646890089400966,
+    "target": 0.1810967155901898
+   },
+   "agnostic_recall": 0.6431405111172618,
+   "agnostic_precision": 0.6165207393649952
+  },
+  {
+   "delta": 0.02,
+   "spheres": "hand",
+   "recall": 0.4074233613324718,
+   "precision": 0.6054292500848321,
+   "precision_all": 0.4740673822935487,
+   "f1_all": 0.43822610229034314,
+   "true_pairs": 13929,
+   "cued_pairs": 18818,
+   "cued_by_kind": {
+    "furniture": 0.05112126687214369,
+    "valid": 0.7830268891486875,
+    "target": 0.16585184397916888
+   },
+   "agnostic_recall": 0.6105729310822031,
+   "agnostic_precision": 0.6513779527559055
+  },
+  {
+   "delta": 0.02,
+   "spheres": "hand_held",
+   "recall": 0.4327661712972934,
+   "precision": 0.5865314549429196,
+   "precision_all": 0.4277300504826853,
+   "f1_all": 0.43023337374634046,
+   "true_pairs": 13929,
+   "cued_pairs": 22582,
+   "cued_by_kind": {
+    "furniture": 0.05703657780533168,
+    "valid": 0.7292533876538836,
+    "target": 0.2137100345407847
+   },
+   "agnostic_recall": 0.6638988836608544,
+   "agnostic_precision": 0.5998666222074025
+  },
+  {
+   "delta": 0.02,
+   "spheres": "hand_held_arm",
+   "recall": 0.4731854404479862,
+   "precision": 0.5706639217704581,
+   "precision_all": 0.42965086991901424,
+   "f1_all": 0.4503685414221908,
+   "true_pairs": 13929,
+   "cued_pairs": 25807,
+   "cued_by_kind": {
+    "furniture": 0.057813771457356534,
+    "valid": 0.7528965009493548,
+    "target": 0.18928972759328863
+   },
+   "agnostic_recall": 0.6997878033028877,
+   "agnostic_precision": 0.6020319072942297
+  },
+  {
+   "delta": 0.03,
+   "spheres": "hand",
+   "recall": 0.4333405125996123,
+   "precision": 0.5579178885630498,
+   "precision_all": 0.4369506647232896,
+   "f1_all": 0.43513810082364696,
+   "true_pairs": 13929,
+   "cued_pairs": 22641,
+   "cued_by_kind": {
+    "furniture": 0.05600459343668566,
+    "valid": 0.7831809549048186,
+    "target": 0.16081445165849564
+   },
+   "agnostic_recall": 0.6360365347356767,
+   "agnostic_precision": 0.6186288585786073
+  },
+  {
+   "delta": 0.03,
+   "spheres": "hand_held",
+   "recall": 0.4627755043434561,
+   "precision": 0.5457464702584229,
+   "precision_all": 0.39884522257403615,
+   "f1_all": 0.428438623318662,
+   "true_pairs": 13929,
+   "cued_pairs": 26845,
+   "cued_by_kind": {
+    "furniture": 0.06049543676662321,
+    "valid": 0.7308251070962936,
+    "target": 0.20867945613708325
+   },
+   "agnostic_recall": 0.7121505673955162,
+   "agnostic_precision": 0.5839322187760042
+  },
+  {
+   "delta": 0.03,
+   "spheres": "hand_held_arm",
+   "recall": 0.49881542106396726,
+   "precision": 0.5401433851360378,
+   "precision_all": 0.40471106365941545,
+   "f1_all": 0.4468626499428455,
+   "true_pairs": 13929,
+   "cued_pairs": 29972,
+   "cued_by_kind": {
+    "furniture": 0.060856799679701055,
+    "valid": 0.7492659815828107,
+    "target": 0.18987721873748833
+   },
+   "agnostic_recall": 0.7438878125288311,
+   "agnostic_precision": 0.5854207507442097
+  }
+ ],
+ "pick": {
+  "delta": 0.03,
+  "spheres": "hand_held_arm",
+  "recall": 0.49881542106396726,
+  "precision": 0.5401433851360378,
+  "precision_all": 0.40471106365941545,
+  "f1_all": 0.4468626499428455,
+  "true_pairs": 13929,
+  "cued_pairs": 29972,
+  "cued_by_kind": {
+   "furniture": 0.060856799679701055,
+   "valid": 0.7492659815828107,
+   "target": 0.18987721873748833
+  },
+  "agnostic_recall": 0.7438878125288311,
+  "agnostic_precision": 0.5854207507442097
+ },
+ "pick_rule": "both thresholds",
+ "stop_cue": true,
+ "n_off": 10,
+ "off": {
+  "roles": 6,
+  "target_box": 3,
+  "iou": 1
+ },
+ "held_events": 98
+}

@@ -49,7 +49,8 @@ def make(seg_path, gt):
             sub = [b for b in range(len(names)) if broot[b] == r]
             free = bool(any(bfree[b] for b in sub))
             # Kevin 2026-12-11: the table itself is expected inside the workspace -> not flagged for that (free joint still is)
-            inws = r != 0 and "table" not in str(names[r]) and WS(bxpos[r])
+            # Kevin 2026-12-12: the floor (the support surface of the object / long scenes) is treated like the table
+            inws = r != 0 and not any(w in str(names[r]) for w in ("table", "floor")) and WS(bxpos[r])
             excl[str(names[r])] = dict(kind=c, free_joint=free, in_workspace=bool(inws), visible_px=int((pix_root == r).sum()))
             if free or inws:
                 flags.append(str(names[r]))

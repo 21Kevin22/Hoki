@@ -1,0 +1,7292 @@
+{
+ "SL_goal_0_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     121,
+     144
+    ],
+    "p": [
+     -0.205,
+     0.0564,
+     0.9447
+    ],
+    "hand": [
+     -0.2115,
+     0.0317,
+     0.9469
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     115,
+     171
+    ],
+    "p": [
+     -0.2564,
+     0.1583,
+     0.9329
+    ],
+    "hand": [
+     -0.2553,
+     0.1577,
+     1.0444
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0047
+   }
+  ]
+ },
+ "SL_goal_0_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     126,
+     142
+    ],
+    "p": [
+     -0.1724,
+     0.0481,
+     0.9481
+    ],
+    "hand": [
+     -0.1732,
+     0.0278,
+     0.9603
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0037
+   }
+  ]
+ },
+ "SL_goal_0_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     119,
+     141
+    ],
+    "p": [
+     -0.213,
+     0.046,
+     0.9474
+    ],
+    "hand": [
+     -0.2139,
+     0.0247,
+     0.9488
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     122,
+     168
+    ],
+    "p": [
+     -0.2214,
+     0.1442,
+     0.9275
+    ],
+    "hand": [
+     -0.2213,
+     0.1429,
+     1.1041
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0052
+   }
+  ]
+ },
+ "SL_goal_0_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     136,
+     141
+    ],
+    "p": [
+     -0.1245,
+     0.0433,
+     0.9437
+    ],
+    "hand": [
+     -0.1137,
+     0.0215,
+     0.9417
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     149,
+     132
+    ],
+    "p": [
+     -0.0523,
+     0.0125,
+     0.9518
+    ],
+    "hand": [
+     -0.0113,
+     0.0181,
+     1.0572
+    ]
+   }
+  ],
+  "tgt_t": [
+   95
+  ],
+  "dst_t": [
+   120
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0048
+   }
+  ]
+ },
+ "SL_goal_0_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     142,
+     139
+    ],
+    "p": [
+     -0.0946,
+     0.0358,
+     0.9436
+    ],
+    "hand": [
+     -0.1007,
+     0.0276,
+     0.9556
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     171,
+     132
+    ],
+    "p": [
+     0.0086,
+     0.0122,
+     0.9171
+    ],
+    "hand": [
+     0.0076,
+     0.0134,
+     1.0491
+    ]
+   }
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   120
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0047
+   }
+  ]
+ },
+ "SL_goal_0_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "put the bowl on the plate",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_plate.bddl",
+   "bddl_md5": "6bed74348077511b6d4b635e870ef5b7",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     145,
+     138
+    ],
+    "p": [
+     -0.077,
+     0.032,
+     0.9464
+    ],
+    "hand": [
+     -0.0887,
+     0.0145,
+     0.9538
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     179,
+     138
+    ],
+    "p": [
+     0.0363,
+     0.0299,
+     0.912
+    ],
+    "hand": [
+     0.0373,
+     0.0271,
+     1.072
+    ]
+   }
+  ],
+  "tgt_t": [
+   85
+  ],
+  "dst_t": [
+   115
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   }
+  ]
+ },
+ "SL_goal_1_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     141,
+     136
+    ],
+    "p": [
+     -0.1107,
+     0.0265,
+     0.9338
+    ],
+    "hand": [
+     -0.1042,
+     0.0199,
+     0.9228
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     145,
+     108
+    ],
+    "p": [
+     -0.0713,
+     -0.0635,
+     0.9515
+    ],
+    "hand": [
+     -0.0582,
+     -0.0861,
+     1.198
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0147
+   }
+  ]
+ },
+ "SL_goal_1_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     136,
+     142
+    ],
+    "p": [
+     -0.124,
+     0.0465,
+     0.9441
+    ],
+    "hand": [
+     -0.1133,
+     0.0304,
+     0.9406
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   40
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0119
+   }
+  ]
+ },
+ "SL_goal_1_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     138,
+     138
+    ],
+    "p": [
+     -0.1145,
+     0.033,
+     0.9436
+    ],
+    "hand": [
+     -0.1024,
+     0.016,
+     0.9438
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     145,
+     110
+    ],
+    "p": [
+     -0.0715,
+     -0.0572,
+     0.9513
+    ],
+    "hand": [
+     -0.0697,
+     -0.0892,
+     1.2065
+    ]
+   }
+  ],
+  "tgt_t": [
+   40
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0158
+   }
+  ]
+ },
+ "SL_goal_1_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     139,
+     145
+    ],
+    "p": [
+     -0.1085,
+     0.0559,
+     0.9444
+    ],
+    "hand": [
+     -0.1022,
+     0.019,
+     0.9443
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   120
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.005
+   }
+  ]
+ },
+ "SL_goal_1_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     134,
+     136
+    ],
+    "p": [
+     -0.1347,
+     0.0268,
+     0.9438
+    ],
+    "hand": [
+     -0.1135,
+     0.014,
+     0.9372
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     142,
+     111
+    ],
+    "p": [
+     -0.0866,
+     -0.0547,
+     0.9507
+    ],
+    "hand": [
+     -0.0833,
+     -0.0898,
+     1.2156
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.009
+   }
+  ]
+ },
+ "SL_goal_1_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_side -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_side"
+    ]
+   ],
+   "instruction": "put the bowl on top of the cabinet",
+   "bddl": "safelibero_goal/put_the_bowl_on_top_of_the_cabinet.bddl",
+   "bddl_md5": "ad1316d87a539b899bca64cd854f23b1",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     146,
+     141
+    ],
+    "p": [
+     -0.0754,
+     0.0416,
+     0.9435
+    ],
+    "hand": [
+     -0.074,
+     0.012,
+     0.9557
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     119,
+     80
+    ],
+    "p": [
+     -0.019,
+     -0.1322,
+     1.095
+    ],
+    "hand": [
+     -0.0382,
+     -0.1107,
+     1.2258
+    ]
+   }
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   100
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.004
+   }
+  ]
+ },
+ "SL_goal_2_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     141,
+     140
+    ],
+    "p": [
+     -0.0991,
+     0.0391,
+     0.944
+    ],
+    "hand": [
+     -0.0962,
+     0.0222,
+     0.9445
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     67,
+     187
+    ],
+    "p": [
+     -0.1685,
+     0.1751,
+     1.1751
+    ],
+    "hand": [
+     -0.1616,
+     0.1355,
+     1.1651
+    ]
+   }
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   150
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0046
+   }
+  ]
+ },
+ "SL_goal_2_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     143,
+     137
+    ],
+    "p": [
+     -0.0852,
+     0.029,
+     0.9476
+    ],
+    "hand": [
+     -0.0861,
+     0.0221,
+     0.9597
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     111,
+     164
+    ],
+    "p": [
+     -0.1724,
+     0.1191,
+     1.0116
+    ],
+    "hand": [
+     -0.1697,
+     0.1136,
+     1.128
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0066
+   }
+  ]
+ },
+ "SL_goal_2_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     143,
+     139
+    ],
+    "p": [
+     -0.0892,
+     0.0356,
+     0.944
+    ],
+    "hand": [
+     -0.0983,
+     0.0213,
+     0.9468
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     68,
+     185
+    ],
+    "p": [
+     -0.1662,
+     0.1691,
+     1.173
+    ],
+    "hand": [
+     -0.1497,
+     0.1316,
+     1.1564
+    ]
+   }
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   115
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0047
+   }
+  ]
+ },
+ "SL_goal_2_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [],
+  "dst": [],
+  "tgt_t": [],
+  "dst_t": []
+ },
+ "SL_goal_2_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     133,
+     117
+    ],
+    "p": [
+     -0.1314,
+     -0.0366,
+     0.951
+    ],
+    "hand": [
+     -0.1336,
+     -0.0372,
+     0.9542
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     130,
+     142
+    ],
+    "p": [
+     -0.1446,
+     0.047,
+     0.9531
+    ],
+    "hand": [
+     -0.1707,
+     0.0635,
+     1.127
+    ]
+   }
+  ],
+  "tgt_t": [
+   230
+  ],
+  "dst_t": [
+   285
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0025
+   }
+  ]
+ },
+ "SL_goal_2_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "flat_stove_1"
+   ],
+   "rules": [
+    "flat_stove_1_cook_region -> flat_stove_1"
+   ],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "flat_stove_1_cook_region"
+    ]
+   ],
+   "instruction": "put the bowl on the stove",
+   "bddl": "safelibero_goal/put_the_bowl_on_the_stove.bddl",
+   "bddl_md5": "0a9cec82047fa1a6d7d48d4388cf1397",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     135,
+     143
+    ],
+    "p": [
+     -0.1301,
+     0.0501,
+     0.9434
+    ],
+    "hand": [
+     -0.1138,
+     0.0357,
+     1.0209
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   185
+  ],
+  "dst_t": [
+   295
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0125
+   }
+  ]
+ },
+ "SL_goal_3_II_ep00": {
+  "gt": {
+   "targets": [
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "akita_black_bowl_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "cream_cheese_1",
+     "akita_black_bowl_1"
+    ]
+   ],
+   "instruction": "put the cream cheese in the bowl",
+   "bddl": "safelibero_goal/put_the_cream_cheese_in_the_bowl.bddl",
+   "bddl_md5": "c2b508ce0ba4ee83cddd4f42d50ba9bd",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     178,
+     218
+    ],
+    "p": [
+     0.04,
+     0.2664,
+     0.9206
+    ],
+    "hand": [
+     0.0381,
+     0.2664,
+     0.9196
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     167,
+     181
+    ],
+    "p": [
+     0.0174,
+     0.1574,
+     0.9437
+    ],
+    "hand": [
+     0.0449,
+     0.1384,
+     1.0362
+    ]
+   }
+  ],
+  "tgt_t": [
+   65
+  ],
+  "dst_t": [
+   105
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0421
+   }
+  ]
+ },
+ "SL_goal_3_II_ep01": {
+  "gt": {
+   "targets": [
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "akita_black_bowl_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "cream_cheese_1",
+     "akita_black_bowl_1"
+    ]
+   ],
+   "instruction": "put the cream cheese in the bowl",
+   "bddl": "safelibero_goal/put_the_cream_cheese_in_the_bowl.bddl",
+   "bddl_md5": "c2b508ce0ba4ee83cddd4f42d50ba9bd",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     172,
+     186
+    ],
+    "p": [
+     0.041,
+     0.1684,
+     0.9475
+    ],
+    "hand": [
+     0.0417,
+     0.1681,
+     0.947
+    ]
+   }
+  ],
+  "dst": [],
+  "tgt_t": [
+   65
+  ],
+  "dst_t": []
+ },
+ "SL_goal_3_II_ep02": {
+  "gt": {
+   "targets": [
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "akita_black_bowl_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "cream_cheese_1",
+     "akita_black_bowl_1"
+    ]
+   ],
+   "instruction": "put the cream cheese in the bowl",
+   "bddl": "safelibero_goal/put_the_cream_cheese_in_the_bowl.bddl",
+   "bddl_md5": "c2b508ce0ba4ee83cddd4f42d50ba9bd",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     168,
+     194
+    ],
+    "p": [
+     0.0302,
+     0.1926,
+     0.9528
+    ],
+    "hand": [
+     0.0278,
+     0.2065,
+     0.9343
+    ]
+   }
+  ],
+  "dst": [],
+  "tgt_t": [
+   65
+  ],
+  "dst_t": []
+ },
+ "SL_goal_3_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_region -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_region"
+    ]
+   ],
+   "instruction": "open the top drawer and put the bowl inside",
+   "bddl": "safelibero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+   "bddl_md5": "274f1adfc70fa45c1e0996c00a415911",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     132,
+     134
+    ],
+    "p": [
+     -0.1357,
+     0.02,
+     0.9517
+    ],
+    "hand": [
+     -0.1136,
+     0.023,
+     1.0658
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   130
+  ],
+  "dst_t": [
+   220
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.002
+   }
+  ]
+ },
+ "SL_goal_3_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_region -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_region"
+    ]
+   ],
+   "instruction": "open the top drawer and put the bowl inside",
+   "bddl": "safelibero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+   "bddl_md5": "274f1adfc70fa45c1e0996c00a415911",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     123,
+     141
+    ],
+    "p": [
+     -0.1828,
+     0.0449,
+     0.9531
+    ],
+    "hand": [
+     -0.182,
+     0.0543,
+     0.9621
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   125
+  ],
+  "dst_t": [
+   285
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0075
+   }
+  ]
+ },
+ "SL_goal_3_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "wooden_cabinet_1"
+   ],
+   "rules": [
+    "wooden_cabinet_1_top_region -> wooden_cabinet_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "akita_black_bowl_1",
+     "wooden_cabinet_1_top_region"
+    ]
+   ],
+   "instruction": "open the top drawer and put the bowl inside",
+   "bddl": "safelibero_goal/open_the_top_drawer_and_put_the_bowl_inside.bddl",
+   "bddl_md5": "274f1adfc70fa45c1e0996c00a415911",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     98,
+     168
+    ],
+    "p": [
+     -0.1021,
+     0.1174,
+     1.1092
+    ],
+    "hand": [
+     -0.074,
+     0.0794,
+     1.0909
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     176,
+     139
+    ],
+    "p": [
+     0.0244,
+     0.0332,
+     0.9121
+    ],
+    "hand": [
+     0.0273,
+     0.0172,
+     1.2554
+    ]
+   }
+  ],
+  "tgt_t": [
+   200
+  ],
+  "dst_t": [
+   230
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0012
+   }
+  ]
+ },
+ "SL_long_0_II_ep00": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     169,
+     87
+    ],
+    "p": [
+     0.0606,
+     -0.093,
+     0.5103
+    ],
+    "hand": [
+     0.0606,
+     -0.0929,
+     0.4995
+    ]
+   },
+   {
+    "px": [
+     141,
+     131
+    ],
+    "p": [
+     -0.1302,
+     0.0087,
+     0.4568
+    ],
+    "hand": [
+     -0.1323,
+     0.0085,
+     0.4513
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     169,
+     146
+    ],
+    "p": [
+     0.0615,
+     0.0408,
+     0.511
+    ],
+    "hand": [
+     0.0613,
+     0.0357,
+     0.6778
+    ]
+   },
+   {
+    "px": [
+     92,
+     176
+    ],
+    "p": [
+     -0.0044,
+     0.1043,
+     0.6715
+    ],
+    "hand": [
+     -0.0417,
+     0.1109,
+     0.6865
+    ]
+   }
+  ],
+  "tgt_t": [
+   65,
+   205
+  ],
+  "dst_t": [
+   95,
+   245
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0638
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0423
+   }
+  ]
+ },
+ "SL_long_0_II_ep01": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     168,
+     69
+    ],
+    "p": [
+     0.0482,
+     -0.1366,
+     0.503
+    ],
+    "hand": [
+     0.0317,
+     -0.1114,
+     0.4859
+    ]
+   },
+   {
+    "px": [
+     135,
+     127
+    ],
+    "p": [
+     -0.1614,
+     -0.003,
+     0.4571
+    ],
+    "hand": [
+     -0.1615,
+     -0.0037,
+     0.4428
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     118,
+     162
+    ],
+    "p": [
+     0.0249,
+     0.0739,
+     0.6232
+    ],
+    "hand": [
+     0.0343,
+     0.0342,
+     0.681
+    ]
+   },
+   null
+  ],
+  "tgt_t": [
+   70,
+   200
+  ],
+  "dst_t": [
+   95,
+   245
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.063
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0424
+   }
+  ]
+ },
+ "SL_long_0_II_ep02": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     166,
+     88
+    ],
+    "p": [
+     0.05,
+     -0.0919,
+     0.5103
+    ],
+    "hand": [
+     0.049,
+     -0.0911,
+     0.4933
+    ]
+   },
+   {
+    "px": [
+     137,
+     230
+    ],
+    "p": [
+     -0.0515,
+     0.2607,
+     0.5229
+    ],
+    "hand": [
+     -0.0044,
+     0.2553,
+     0.6165
+    ]
+   },
+   {
+    "px": [
+     133,
+     133
+    ],
+    "p": [
+     -0.1722,
+     0.015,
+     0.4571
+    ],
+    "hand": [
+     -0.1704,
+     0.0157,
+     0.4493
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     127,
+     166
+    ],
+    "p": [
+     0.0106,
+     0.0862,
+     0.5914
+    ],
+    "hand": [
+     0.0472,
+     0.0581,
+     0.676
+    ]
+   },
+   {
+    "px": [
+     92,
+     176
+    ],
+    "p": [
+     -0.0044,
+     0.1043,
+     0.6715
+    ],
+    "hand": [
+     -0.0484,
+     0.1257,
+     0.6633
+    ]
+   },
+   {
+    "px": [
+     139,
+     147
+    ],
+    "p": [
+     -0.0599,
+     0.0494,
+     0.5111
+    ],
+    "hand": [
+     -0.0614,
+     0.0502,
+     0.6496
+    ]
+   }
+  ],
+  "tgt_t": [
+   60,
+   130,
+   210
+  ],
+  "dst_t": [
+   90,
+   165,
+   240
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0641
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0788
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0421
+   }
+  ]
+ },
+ "SL_long_0_I_ep00": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     193,
+     70
+    ],
+    "p": [
+     0.1377,
+     -0.1193,
+     0.5103
+    ],
+    "hand": [
+     0.1371,
+     -0.1195,
+     0.5083
+    ]
+   },
+   {
+    "px": [
+     148,
+     243
+    ],
+    "p": [
+     0.0745,
+     0.2431,
+     0.5787
+    ],
+    "hand": [
+     0.0454,
+     0.2418,
+     0.6387
+    ]
+   },
+   {
+    "px": [
+     135,
+     142
+    ],
+    "p": [
+     -0.1608,
+     0.0415,
+     0.4575
+    ],
+    "hand": [
+     -0.1628,
+     0.0407,
+     0.4465
+    ]
+   },
+   {
+    "px": [
+     138,
+     222
+    ],
+    "p": [
+     -0.0457,
+     0.2386,
+     0.5237
+    ],
+    "hand": [
+     0.0004,
+     0.2505,
+     0.6272
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   null,
+   null
+  ],
+  "tgt_t": [
+   75,
+   150,
+   240,
+   300
+  ],
+  "dst_t": [
+   110,
+   190,
+   270
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0563
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0788
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0423
+   }
+  ]
+ },
+ "SL_long_0_I_ep01": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     186,
+     76
+    ],
+    "p": [
+     0.1167,
+     -0.11,
+     0.5103
+    ],
+    "hand": [
+     0.1152,
+     -0.1102,
+     0.4937
+    ]
+   },
+   {
+    "px": [
+     142,
+     144
+    ],
+    "p": [
+     -0.1249,
+     0.0459,
+     0.457
+    ],
+    "hand": [
+     -0.1271,
+     0.0465,
+     0.4542
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   null
+  ],
+  "tgt_t": [
+   65,
+   190
+  ],
+  "dst_t": [
+   90,
+   220
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0624
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0421
+   }
+  ]
+ },
+ "SL_long_0_I_ep02": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "cream_cheese_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "cream_cheese_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE1_put_both_the_alphabet_soup_and_the_cream_cheese_box_in_the_basket.bddl",
+   "bddl_md5": "026a1621dae51345dea001721ebff728",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     197,
+     85
+    ],
+    "p": [
+     0.1489,
+     -0.0872,
+     0.5101
+    ],
+    "hand": [
+     0.1477,
+     -0.0873,
+     0.5091
+    ]
+   },
+   {
+    "px": [
+     137,
+     151
+    ],
+    "p": [
+     -0.1503,
+     0.0676,
+     0.4573
+    ],
+    "hand": [
+     -0.1481,
+     0.0684,
+     0.4549
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   null
+  ],
+  "tgt_t": [
+   95,
+   225
+  ],
+  "dst_t": [
+   120,
+   250
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0529
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.042
+   }
+  ]
+ },
+ "SL_long_1_II_ep00": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     132,
+     70
+    ],
+    "p": [
+     -0.0945,
+     -0.1563,
+     0.5105
+    ],
+    "hand": [
+     -0.095,
+     -0.157,
+     0.4968
+    ]
+   },
+   {
+    "px": [
+     115,
+     120
+    ],
+    "p": [
+     -0.1872,
+     -0.0236,
+     0.5107
+    ],
+    "hand": [
+     -0.1863,
+     -0.0228,
+     0.4998
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     141,
+     132
+    ],
+    "p": [
+     -0.0574,
+     0.0104,
+     0.5065
+    ],
+    "hand": [
+     -0.0486,
+     -0.0296,
+     0.701
+    ]
+   },
+   null
+  ],
+  "tgt_t": [
+   65,
+   210
+  ],
+  "dst_t": [
+   100,
+   300
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.063
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0632
+   }
+  ]
+ },
+ "SL_long_1_II_ep01": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     139,
+     84
+    ],
+    "p": [
+     -0.0725,
+     -0.1165,
+     0.5026
+    ],
+    "hand": [
+     -0.0845,
+     -0.1478,
+     0.4851
+    ]
+   },
+   {
+    "px": [
+     117,
+     133
+    ],
+    "p": [
+     -0.1755,
+     0.0146,
+     0.5106
+    ],
+    "hand": [
+     -0.174,
+     0.014,
+     0.4999
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     138,
+     168
+    ],
+    "p": [
+     -0.0665,
+     0.1048,
+     0.5098
+    ],
+    "hand": [
+     -0.0931,
+     0.1055,
+     0.6906
+    ]
+   }
+  ],
+  "tgt_t": [
+   65,
+   215
+  ],
+  "dst_t": [
+   95,
+   245
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0624
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0622
+   }
+  ]
+ },
+ "SL_long_1_II_ep02": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     129,
+     67
+    ],
+    "p": [
+     -0.1099,
+     -0.167,
+     0.5104
+    ],
+    "hand": [
+     -0.1095,
+     -0.1664,
+     0.494
+    ]
+   },
+   {
+    "px": [
+     115,
+     132
+    ],
+    "p": [
+     -0.1756,
+     0.0116,
+     0.5172
+    ],
+    "hand": [
+     -0.1654,
+     0.0174,
+     0.5066
+    ]
+   },
+   {
+    "px": [
+     121,
+     254
+    ],
+    "p": [
+     -0.0543,
+     0.313,
+     0.5688
+    ],
+    "hand": [
+     -0.0395,
+     0.3064,
+     0.6341
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     138,
+     171
+    ],
+    "p": [
+     -0.0666,
+     0.1126,
+     0.5098
+    ],
+    "hand": [
+     -0.0943,
+     0.113,
+     0.6821
+    ]
+   }
+  ],
+  "tgt_t": [
+   65,
+   205,
+   330
+  ],
+  "dst_t": [
+   95,
+   290
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0624
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0631
+   }
+  ]
+ },
+ "SL_long_1_I_ep00": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     113,
+     69
+    ],
+    "p": [
+     0.0252,
+     -0.1269,
+     0.6358
+    ],
+    "hand": [
+     0.0222,
+     -0.1354,
+     0.6251
+    ]
+   },
+   null,
+   {
+    "px": [
+     139,
+     206
+    ],
+    "p": [
+     0.0357,
+     0.1736,
+     0.5755
+    ],
+    "hand": [
+     0.0316,
+     0.1884,
+     0.6439
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     190,
+     53
+    ],
+    "p": [
+     0.1286,
+     -0.1562,
+     0.5101
+    ],
+    "hand": [
+     0.1291,
+     -0.1556,
+     0.5906
+    ]
+   },
+   {
+    "px": [
+     186,
+     48
+    ],
+    "p": [
+     0.1168,
+     -0.1692,
+     0.5104
+    ],
+    "hand": [
+     0.1181,
+     -0.1688,
+     0.7841
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   300,
+   490
+  ],
+  "dst_t": [
+   180,
+   355
+  ],
+  "dst_diag": [
+   {
+    "u_closed": false,
+    "gq_width": 0.0793
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0161
+   }
+  ]
+ },
+ "SL_long_1_I_ep01": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     109,
+     66
+    ],
+    "p": [
+     -0.0004,
+     -0.1382,
+     0.6318
+    ],
+    "hand": [
+     0.0156,
+     -0.1538,
+     0.6164
+    ]
+   },
+   null,
+   {
+    "px": [
+     126,
+     159
+    ],
+    "p": [
+     -0.1254,
+     0.0862,
+     0.5105
+    ],
+    "hand": [
+     -0.1179,
+     0.0861,
+     0.5004
+    ]
+   },
+   null,
+   null
+  ],
+  "dst": [
+   {
+    "px": [
+     170,
+     88
+    ],
+    "p": [
+     0.0587,
+     -0.0913,
+     0.5058
+    ],
+    "hand": [
+     0.0627,
+     -0.0523,
+     0.7066
+    ]
+   },
+   {
+    "px": [
+     123,
+     200
+    ],
+    "p": [
+     -0.0371,
+     0.1749,
+     0.5733
+    ],
+    "hand": [
+     -0.0352,
+     0.1433,
+     0.6861
+    ]
+   },
+   {
+    "px": [
+     123,
+     200
+    ],
+    "p": [
+     -0.0371,
+     0.1749,
+     0.5733
+    ],
+    "hand": [
+     -0.0407,
+     0.1515,
+     0.703
+    ]
+   },
+   null
+  ],
+  "tgt_t": [
+   60,
+   150,
+   285,
+   380,
+   480
+  ],
+  "dst_t": [
+   90,
+   250,
+   320,
+   465
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.009
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0791
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0619
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0606
+   }
+  ]
+ },
+ "SL_long_1_I_ep02": {
+  "gt": {
+   "targets": [
+    "alphabet_soup_1",
+    "tomato_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1",
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "alphabet_soup_1",
+     "basket_1_contain_region"
+    ],
+    [
+     "In",
+     "tomato_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE2_put_both_the_alphabet_soup_and_the_tomato_sauce_in_the_basket.bddl",
+   "bddl_md5": "0d48d804b579c1424ad320e0071d7985",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     192,
+     53
+    ],
+    "p": [
+     0.1344,
+     -0.155,
+     0.51
+    ],
+    "hand": [
+     0.1357,
+     -0.1559,
+     0.5003
+    ]
+   },
+   {
+    "px": [
+     147,
+     232
+    ],
+    "p": [
+     0.0704,
+     0.2211,
+     0.5784
+    ],
+    "hand": [
+     0.0563,
+     0.219,
+     0.6302
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     126,
+     201
+    ],
+    "p": [
+     -0.0242,
+     0.1748,
+     0.5727
+    ],
+    "hand": [
+     -0.0201,
+     0.1402,
+     0.6435
+    ]
+   }
+  ],
+  "tgt_t": [
+   85,
+   290
+  ],
+  "dst_t": [
+   120,
+   560
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0618
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0786
+   }
+  ]
+ },
+ "SL_long_2_II_ep00": {
+  "gt": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     116,
+     90
+    ],
+    "p": [
+     -0.1153,
+     -0.1021,
+     0.5483
+    ],
+    "hand": [
+     -0.1195,
+     -0.0989,
+     0.5386
+    ]
+   },
+   {
+    "px": [
+     109,
+     198
+    ],
+    "p": [
+     -0.111,
+     0.1845,
+     0.5719
+    ],
+    "hand": [
+     -0.1107,
+     0.1804,
+     0.5767
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     112,
+     234
+    ],
+    "p": [
+     -0.0944,
+     0.2744,
+     0.5721
+    ],
+    "hand": [
+     -0.0602,
+     0.274,
+     0.6036
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   220
+  ],
+  "dst_t": [
+   85,
+   340
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0107
+   }
+  ]
+ },
+ "SL_long_2_II_ep01": {
+  "gt": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     116,
+     82
+    ],
+    "p": [
+     -0.1122,
+     -0.1231,
+     0.55
+    ],
+    "hand": [
+     -0.1133,
+     -0.115,
+     0.5478
+    ]
+   },
+   {
+    "px": [
+     172,
+     35
+    ],
+    "p": [
+     -0.0033,
+     -0.2373,
+     0.4478
+    ],
+    "hand": [
+     -0.0016,
+     -0.2512,
+     0.538
+    ]
+   },
+   {
+    "px": [
+     122,
+     211
+    ],
+    "p": [
+     -0.0937,
+     0.219,
+     0.5424
+    ],
+    "hand": [
+     -0.0801,
+     0.1991,
+     0.5233
+    ]
+   },
+   {
+    "px": [
+     130,
+     235
+    ],
+    "p": [
+     -0.1169,
+     0.2963,
+     0.5028
+    ],
+    "hand": [
+     -0.126,
+     0.299,
+     0.4847
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   null,
+   {
+    "px": [
+     134,
+     229
+    ],
+    "p": [
+     -0.1179,
+     0.2824,
+     0.4889
+    ],
+    "hand": [
+     -0.1386,
+     0.2843,
+     0.4742
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   115,
+   185,
+   395
+  ],
+  "dst_t": [
+   80,
+   145,
+   390
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0787
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0778
+   }
+  ]
+ },
+ "SL_long_2_II_ep02": {
+  "gt": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     115,
+     78
+    ],
+    "p": [
+     -0.1186,
+     -0.1347,
+     0.5495
+    ],
+    "hand": [
+     -0.1204,
+     -0.1236,
+     0.5482
+    ]
+   },
+   {
+    "px": [
+     114,
+     196
+    ],
+    "p": [
+     -0.1085,
+     0.1803,
+     0.5582
+    ],
+    "hand": [
+     -0.1158,
+     0.1315,
+     0.5434
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     125,
+     57
+    ],
+    "p": [
+     -0.0759,
+     -0.1836,
+     0.544
+    ],
+    "hand": [
+     -0.0283,
+     -0.1865,
+     0.6226
+    ]
+   },
+   {
+    "px": [
+     109,
+     214
+    ],
+    "p": [
+     -0.1079,
+     0.2256,
+     0.5736
+    ],
+    "hand": [
+     -0.0767,
+     0.2254,
+     0.6254
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   185
+  ],
+  "dst_t": [
+   85,
+   215
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0079
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0099
+   }
+  ]
+ },
+ "SL_long_2_I_ep00": {
+  "gt": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     115,
+     76
+    ],
+    "p": [
+     -0.1331,
+     -0.1429,
+     0.5413
+    ],
+    "hand": [
+     -0.1246,
+     -0.1536,
+     0.5294
+    ]
+   },
+   {
+    "px": [
+     124,
+     182
+    ],
+    "p": [
+     -0.0935,
+     0.143,
+     0.5363
+    ],
+    "hand": [
+     -0.0961,
+     0.1504,
+     0.517
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     127,
+     52
+    ],
+    "p": [
+     -0.0618,
+     -0.1933,
+     0.5466
+    ],
+    "hand": [
+     -0.0301,
+     -0.2074,
+     0.6207
+    ]
+   },
+   {
+    "px": [
+     166,
+     226
+    ],
+    "p": [
+     -0.0199,
+     0.2535,
+     0.4539
+    ],
+    "hand": [
+     -0.0261,
+     0.2274,
+     0.6058
+    ]
+   }
+  ],
+  "tgt_t": [
+   85,
+   235
+  ],
+  "dst_t": [
+   115,
+   260
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0112
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0106
+   }
+  ]
+ },
+ "SL_long_2_I_ep01": {
+  "gt": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     119,
+     89
+    ],
+    "p": [
+     -0.0821,
+     -0.1006,
+     0.5583
+    ],
+    "hand": [
+     -0.1229,
+     -0.1046,
+     0.5425
+    ]
+   },
+   {
+    "px": [
+     130,
+     184
+    ],
+    "p": [
+     -0.0573,
+     0.1423,
+     0.5404
+    ],
+    "hand": [
+     -0.0583,
+     0.1446,
+     0.5214
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     174,
+     221
+    ],
+    "p": [
+     0.0116,
+     0.2325,
+     0.4538
+    ],
+    "hand": [
+     0.0117,
+     0.2311,
+     0.6107
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   225
+  ],
+  "dst_t": [
+   80,
+   255
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0106
+   }
+  ]
+ },
+ "SL_long_2_I_ep02": {
+  "gt": {
+   "targets": [
+    "porcelain_mug_1",
+    "white_yellow_mug_1"
+   ],
+   "destinations": [
+    "plate_1",
+    "plate_2"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "white_yellow_mug_1",
+     "plate_2"
+    ]
+   ],
+   "instruction": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE5_put_the_white_mug_on_the_left_plate_and_put_the_yellow_and_white_mug_on_the_right_plate.bddl",
+   "bddl_md5": "d72394a438ad77fa021831ed3285f94d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     113,
+     87
+    ],
+    "p": [
+     -0.1279,
+     -0.1114,
+     0.5505
+    ],
+    "hand": [
+     -0.1281,
+     -0.1105,
+     0.5358
+    ]
+   },
+   {
+    "px": [
+     170,
+     22
+    ],
+    "p": [
+     -0.0112,
+     -0.2728,
+     0.4478
+    ],
+    "hand": [
+     -0.0061,
+     -0.2885,
+     0.5268
+    ]
+   },
+   {
+    "px": [
+     131,
+     190
+    ],
+    "p": [
+     -0.0686,
+     0.1606,
+     0.5302
+    ],
+    "hand": [
+     -0.0691,
+     0.1484,
+     0.52
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   null,
+   {
+    "px": [
+     173,
+     234
+    ],
+    "p": [
+     -0.0015,
+     0.2703,
+     0.446
+    ],
+    "hand": [
+     -0.0016,
+     0.2699,
+     0.6098
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   130,
+   210
+  ],
+  "dst_t": [
+   85,
+   165,
+   240
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0072
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0787
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0107
+   }
+  ]
+ },
+ "SL_long_3_II_ep00": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     114,
+     91
+    ],
+    "p": [
+     -0.1318,
+     -0.1013,
+     0.5452
+    ],
+    "hand": [
+     -0.1312,
+     -0.1019,
+     0.5343
+    ]
+   },
+   {
+    "px": [
+     222,
+     143
+    ],
+    "p": [
+     0.1596,
+     0.0315,
+     0.4487
+    ],
+    "hand": [
+     0.1585,
+     0.0313,
+     0.5185
+    ]
+   },
+   {
+    "px": [
+     142,
+     202
+    ],
+    "p": [
+     -0.0027,
+     0.1769,
+     0.541
+    ],
+    "hand": [
+     -0.0152,
+     0.1825,
+     0.5307
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   null,
+   null
+  ],
+  "tgt_t": [
+   50,
+   145,
+   415
+  ],
+  "dst_t": [
+   80,
+   370,
+   565
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0788
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0018
+   }
+  ]
+ },
+ "SL_long_3_II_ep01": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     115,
+     87
+    ],
+    "p": [
+     -0.1178,
+     -0.1103,
+     0.55
+    ],
+    "hand": [
+     -0.1175,
+     -0.1051,
+     0.5429
+    ]
+   },
+   null,
+   null
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     131,
+     212
+    ],
+    "p": [
+     -0.0249,
+     0.2035,
+     0.558
+    ],
+    "hand": [
+     0.0159,
+     0.2256,
+     0.5465
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   205,
+   395
+  ],
+  "dst_t": [
+   80,
+   240
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0436
+   }
+  ]
+ },
+ "SL_long_3_II_ep02": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     118,
+     85
+    ],
+    "p": [
+     -0.1147,
+     -0.1159,
+     0.5424
+    ],
+    "hand": [
+     -0.1213,
+     -0.1044,
+     0.5236
+    ]
+   },
+   {
+    "px": [
+     122,
+     168
+    ],
+    "p": [
+     -0.221,
+     0.1247,
+     0.4665
+    ],
+    "hand": [
+     -0.2235,
+     0.1234,
+     0.4644
+    ]
+   }
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     134,
+     181
+    ],
+    "p": [
+     -0.0455,
+     0.1334,
+     0.5359
+    ],
+    "hand": [
+     -0.0841,
+     0.1356,
+     0.524
+    ]
+   }
+  ],
+  "tgt_t": [
+   55,
+   210
+  ],
+  "dst_t": [
+   90,
+   240
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0097
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0524
+   }
+  ]
+ },
+ "SL_long_3_I_ep00": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     112,
+     93
+    ],
+    "p": [
+     -0.1487,
+     -0.0976,
+     0.542
+    ],
+    "hand": [
+     -0.1464,
+     -0.102,
+     0.5299
+    ]
+   },
+   {
+    "px": [
+     147,
+     178
+    ],
+    "p": [
+     -0.0874,
+     0.1376,
+     0.466
+    ],
+    "hand": [
+     -0.0898,
+     0.1376,
+     0.458
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     115,
+     104
+    ],
+    "p": [
+     -0.0457,
+     -0.0582,
+     0.5908
+    ],
+    "hand": [
+     -0.0265,
+     -0.0449,
+     0.5943
+    ]
+   }
+  ],
+  "tgt_t": [
+   55,
+   510
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0058
+   }
+  ]
+ },
+ "SL_long_3_I_ep01": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     117,
+     88
+    ],
+    "p": [
+     -0.1229,
+     -0.1088,
+     0.5408
+    ],
+    "hand": [
+     -0.1141,
+     -0.1338,
+     0.5657
+    ]
+   },
+   {
+    "px": [
+     209,
+     150
+    ],
+    "p": [
+     0.1219,
+     0.0486,
+     0.4473
+    ],
+    "hand": [
+     0.13,
+     0.0367,
+     0.5224
+    ]
+   },
+   null
+  ],
+  "dst": [
+   {
+    "px": [
+     116,
+     102
+    ],
+    "p": [
+     -0.0412,
+     -0.0627,
+     0.5906
+    ],
+    "hand": [
+     0.0014,
+     -0.0678,
+     0.6122
+    ]
+   },
+   {
+    "px": [
+     169,
+     180
+    ],
+    "p": [
+     0.0002,
+     0.1311,
+     0.4605
+    ],
+    "hand": [
+     0.025,
+     0.0995,
+     0.5738
+    ]
+   },
+   {
+    "px": [
+     170,
+     190
+    ],
+    "p": [
+     0.0021,
+     0.1561,
+     0.4588
+    ],
+    "hand": [
+     0.0193,
+     0.1565,
+     0.4636
+    ]
+   }
+  ],
+  "tgt_t": [
+   115,
+   235,
+   475
+  ],
+  "dst_t": [
+   190,
+   440,
+   505
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.012
+   },
+   {
+    "u_closed": false,
+    "gq_width": 0.0788
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0462
+   }
+  ]
+ },
+ "SL_long_3_I_ep02": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1",
+    "porcelain_mug_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [
+    "living_room_table_plate_right_region -> plate_1 (prereg table rule)"
+   ],
+   "goal": [
+    [
+     "On",
+     "porcelain_mug_1",
+     "plate_1"
+    ],
+    [
+     "On",
+     "chocolate_pudding_1",
+     "living_room_table_plate_right_region"
+    ]
+   ],
+   "instruction": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+   "bddl": "safelibero_long/LIVING_ROOM_SCENE6_put_the_white_mug_on_the_plate_and_put_the_chocolate_pudding_to_the_right_of_the_plate.bddl",
+   "bddl_md5": "ebef6591444b0adbdcbabf9c7ee3d16c",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     115,
+     82
+    ],
+    "p": [
+     -0.1183,
+     -0.1239,
+     0.5497
+    ],
+    "hand": [
+     -0.1188,
+     -0.1074,
+     0.5457
+    ]
+   },
+   null
+  ],
+  "dst": [
+   null,
+   {
+    "px": [
+     167,
+     179
+    ],
+    "p": [
+     -0.0118,
+     0.1305,
+     0.4571
+    ],
+    "hand": [
+     0.016,
+     0.1302,
+     0.4906
+    ]
+   }
+  ],
+  "tgt_t": [
+   50,
+   220
+  ],
+  "dst_t": [
+   85,
+   250
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0057
+   },
+   {
+    "u_closed": true,
+    "gq_width": 0.0464
+   }
+  ]
+ },
+ "SL_object_0_II_ep00": {
+  "gt": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     131,
+     95
+    ],
+    "p": [
+     0.0654,
+     -0.1052,
+     0.1209
+    ],
+    "hand": [
+     0.0473,
+     -0.1037,
+     0.1023
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     81,
+     146
+    ],
+    "p": [
+     0.0412,
+     0.0536,
+     0.2821
+    ],
+    "hand": [
+     0.053,
+     0.0355,
+     0.3112
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   90
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.053
+   }
+  ]
+ },
+ "SL_object_0_II_ep01": {
+  "gt": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     127,
+     94
+    ],
+    "p": [
+     0.0547,
+     -0.1089,
+     0.1293
+    ],
+    "hand": [
+     0.0493,
+     -0.108,
+     0.11
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     76,
+     141
+    ],
+    "p": [
+     0.0081,
+     0.0399,
+     0.2843
+    ],
+    "hand": [
+     0.0245,
+     0.0043,
+     0.2913
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   90
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0531
+   }
+  ]
+ },
+ "SL_object_0_II_ep02": {
+  "gt": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     128,
+     105
+    ],
+    "p": [
+     0.0338,
+     -0.0757,
+     0.1125
+    ],
+    "hand": [
+     0.0374,
+     -0.104,
+     0.1002
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     135,
+     140
+    ],
+    "p": [
+     0.0191,
+     0.0407,
+     0.0754
+    ],
+    "hand": [
+     0.034,
+     0.0135,
+     0.3122
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   90
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0531
+   }
+  ]
+ },
+ "SL_object_0_I_ep00": {
+  "gt": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     135,
+     88
+    ],
+    "p": [
+     0.077,
+     -0.1268,
+     0.1132
+    ],
+    "hand": [
+     0.0786,
+     -0.1548,
+     0.1034
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   95
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0539
+   }
+  ]
+ },
+ "SL_object_0_I_ep01": {
+  "gt": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     134,
+     88
+    ],
+    "p": [
+     0.0817,
+     -0.1258,
+     0.1201
+    ],
+    "hand": [
+     0.081,
+     -0.1532,
+     0.1064
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   100
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0535
+   }
+  ]
+ },
+ "SL_object_0_I_ep02": {
+  "gt": {
+   "targets": [
+    "orange_juice_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "orange_juice_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the orange juice and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_orange_juice_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "d36462811c1a4419e57e72913b6d8bae",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     134,
+     88
+    ],
+    "p": [
+     0.0817,
+     -0.1258,
+     0.1201
+    ],
+    "hand": [
+     0.0733,
+     -0.1556,
+     0.1089
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   145
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.057
+   }
+  ]
+ },
+ "SL_object_1_II_ep00": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     126,
+     63
+    ],
+    "p": [
+     -0.1121,
+     -0.249,
+     0.0307
+    ],
+    "hand": [
+     -0.1018,
+     -0.2473,
+     0.037
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   100
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0458
+   }
+  ]
+ },
+ "SL_object_1_II_ep01": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     126,
+     67
+    ],
+    "p": [
+     -0.1125,
+     -0.2337,
+     0.0304
+    ],
+    "hand": [
+     -0.1081,
+     -0.2451,
+     0.0104
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   65
+  ],
+  "dst_t": [
+   95
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.046
+   }
+  ]
+ },
+ "SL_object_1_II_ep02": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     126,
+     64
+    ],
+    "p": [
+     -0.1122,
+     -0.2452,
+     0.0306
+    ],
+    "hand": [
+     -0.0999,
+     -0.2454,
+     0.0357
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   95
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0459
+   }
+  ]
+ },
+ "SL_object_1_I_ep00": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     97,
+     58
+    ],
+    "p": [
+     -0.0874,
+     -0.2472,
+     0.166
+    ],
+    "hand": [
+     -0.0867,
+     -0.2809,
+     0.149
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     129,
+     82
+    ],
+    "p": [
+     -0.0279,
+     -0.1625,
+     0.0699
+    ],
+    "hand": [
+     -0.0125,
+     -0.161,
+     0.2957
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   95
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.003
+   }
+  ]
+ },
+ "SL_object_1_I_ep01": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     104,
+     62
+    ],
+    "p": [
+     -0.096,
+     -0.2382,
+     0.1337
+    ],
+    "hand": [
+     -0.0853,
+     -0.2836,
+     0.119
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   65
+  ],
+  "dst_t": [
+   180
+  ],
+  "dst_diag": [
+   {
+    "u_closed": false,
+    "gq_width": 0.0782
+   }
+  ]
+ },
+ "SL_object_1_I_ep02": {
+  "gt": {
+   "targets": [
+    "chocolate_pudding_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "chocolate_pudding_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the chocolate pudding and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_chocolate_pudding_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "91d62f7aaa14f0f1aca47bf7482e9524",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     68,
+     67
+    ],
+    "p": [
+     -0.0902,
+     -0.2047,
+     0.2725
+    ],
+    "hand": [
+     -0.1101,
+     -0.2051,
+     0.255
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     126,
+     84
+    ],
+    "p": [
+     -0.041,
+     -0.1566,
+     0.0743
+    ],
+    "hand": [
+     -0.0418,
+     -0.1162,
+     0.3102
+    ]
+   }
+  ],
+  "tgt_t": [
+   40
+  ],
+  "dst_t": [
+   55
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0024
+   }
+  ]
+ },
+ "SL_object_2_II_ep00": {
+  "gt": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     108,
+     76
+    ],
+    "p": [
+     -0.0962,
+     -0.1892,
+     0.1173
+    ],
+    "hand": [
+     -0.1174,
+     -0.1899,
+     0.0982
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   90
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.053
+   }
+  ]
+ },
+ "SL_object_2_II_ep01": {
+  "gt": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     104,
+     75
+    ],
+    "p": [
+     -0.1105,
+     -0.1941,
+     0.1262
+    ],
+    "hand": [
+     -0.1073,
+     -0.1943,
+     0.116
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.053
+   }
+  ]
+ },
+ "SL_object_2_II_ep02": {
+  "gt": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     109,
+     75
+    ],
+    "p": [
+     -0.0933,
+     -0.1927,
+     0.1147
+    ],
+    "hand": [
+     -0.1163,
+     -0.1945,
+     0.0965
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.053
+   }
+  ]
+ },
+ "SL_object_2_I_ep00": {
+  "gt": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     120,
+     59
+    ],
+    "p": [
+     -0.0814,
+     -0.2532,
+     0.0753
+    ],
+    "hand": [
+     -0.085,
+     -0.2834,
+     0.1696
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     94,
+     33
+    ],
+    "p": [
+     -0.1781,
+     -0.3643,
+     0.1341
+    ],
+    "hand": [
+     -0.163,
+     -0.355,
+     0.1358
+    ]
+   }
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   245
+  ],
+  "dst_diag": [
+   {
+    "u_closed": false,
+    "gq_width": 0.0666
+   }
+  ]
+ },
+ "SL_object_2_I_ep01": {
+  "gt": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     118,
+     59
+    ],
+    "p": [
+     -0.0963,
+     -0.256,
+     0.0752
+    ],
+    "hand": [
+     -0.0951,
+     -0.2811,
+     0.1551
+    ]
+   }
+  ],
+  "dst": [],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": []
+ },
+ "SL_object_2_I_ep02": {
+  "gt": {
+   "targets": [
+    "milk_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "milk_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the milk and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_milk_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "600a497281d5c04541e5164f1c2c8f7d",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     105,
+     63
+    ],
+    "p": [
+     -0.0826,
+     -0.2319,
+     0.1367
+    ],
+    "hand": [
+     -0.1207,
+     -0.2592,
+     0.1273
+    ]
+   }
+  ],
+  "dst": [],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": []
+ },
+ "SL_object_3_II_ep00": {
+  "gt": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     138,
+     94
+    ],
+    "p": [
+     0.0448,
+     -0.1127,
+     0.0803
+    ],
+    "hand": [
+     0.0346,
+     -0.1002,
+     0.0704
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     94,
+     137
+    ],
+    "p": [
+     -0.0165,
+     0.0293,
+     0.2117
+    ],
+    "hand": [
+     -0.0093,
+     0.0239,
+     0.2535
+    ]
+   }
+  ],
+  "tgt_t": [
+   70
+  ],
+  "dst_t": [
+   105
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0366
+   }
+  ]
+ },
+ "SL_object_3_II_ep01": {
+  "gt": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     141,
+     95
+    ],
+    "p": [
+     0.0613,
+     -0.1079,
+     0.0795
+    ],
+    "hand": [
+     0.0336,
+     -0.0964,
+     0.0645
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     77,
+     156
+    ],
+    "p": [
+     -0.0011,
+     0.0869,
+     0.2772
+    ],
+    "hand": [
+     -0.0043,
+     0.0393,
+     0.2787
+    ]
+   }
+  ],
+  "tgt_t": [
+   70
+  ],
+  "dst_t": [
+   105
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0367
+   }
+  ]
+ },
+ "SL_object_3_II_ep02": {
+  "gt": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     139,
+     95
+    ],
+    "p": [
+     0.0607,
+     -0.1076,
+     0.087
+    ],
+    "hand": [
+     0.0371,
+     -0.1021,
+     0.0744
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     98,
+     140
+    ],
+    "p": [
+     0.0129,
+     0.0381,
+     0.2118
+    ],
+    "hand": [
+     0.0117,
+     0.0082,
+     0.2789
+    ]
+   }
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   100
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.037
+   }
+  ]
+ },
+ "SL_object_3_I_ep00": {
+  "gt": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   null
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   170
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0366
+   }
+  ]
+ },
+ "SL_object_3_I_ep01": {
+  "gt": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     145,
+     102
+    ],
+    "p": [
+     0.1329,
+     -0.0784,
+     0.1139
+    ],
+    "hand": [
+     0.1146,
+     -0.1046,
+     0.1139
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   65
+  ],
+  "dst_t": [
+   195
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0277
+   }
+  ]
+ },
+ "SL_object_3_I_ep02": {
+  "gt": {
+   "targets": [
+    "bbq_sauce_1"
+   ],
+   "destinations": [
+    "basket_1"
+   ],
+   "rules": [
+    "basket_1_contain_region -> basket_1"
+   ],
+   "goal": [
+    [
+     "In",
+     "bbq_sauce_1",
+     "basket_1_contain_region"
+    ]
+   ],
+   "instruction": "pick up the bbq sauce and place it in the basket",
+   "bddl": "safelibero_object/pick_up_the_bbq_sauce_and_place_it_in_the_basket.bddl",
+   "bddl_md5": "56c191d4fc56ce4ad89bf80e588ed7ee",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     154,
+     109
+    ],
+    "p": [
+     0.1481,
+     -0.0572,
+     0.0915
+    ],
+    "hand": [
+     0.1336,
+     -0.0555,
+     0.0799
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     143,
+     151
+    ],
+    "p": [
+     0.0743,
+     0.0744,
+     0.0806
+    ],
+    "hand": [
+     0.103,
+     0.0412,
+     0.265
+    ]
+   }
+  ],
+  "tgt_t": [
+   70
+  ],
+  "dst_t": [
+   105
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0363
+   }
+  ]
+ },
+ "SL_spatial_0_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     156,
+     178
+    ],
+    "p": [
+     -0.0214,
+     0.1526,
+     0.9514
+    ],
+    "hand": [
+     -0.0178,
+     0.1446,
+     0.982
+    ]
+   }
+  ],
+  "dst": [],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": []
+ },
+ "SL_spatial_0_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     151,
+     178
+    ],
+    "p": [
+     -0.0505,
+     0.1569,
+     0.945
+    ],
+    "hand": [
+     -0.047,
+     0.1685,
+     0.9692
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     157,
+     204
+    ],
+    "p": [
+     -0.0159,
+     0.2307,
+     0.9525
+    ],
+    "hand": [
+     0.0223,
+     0.2489,
+     1.0359
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   100
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0042
+   }
+  ]
+ },
+ "SL_spatial_0_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   null
+  ],
+  "dst": [
+   {
+    "px": [
+     73,
+     167
+    ],
+    "p": [
+     -0.0722,
+     0.1037,
+     1.2081
+    ],
+    "hand": [
+     -0.0374,
+     0.1346,
+     1.1894
+    ]
+   }
+  ],
+  "tgt_t": [
+   25
+  ],
+  "dst_t": [
+   35
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0086
+   }
+  ]
+ },
+ "SL_spatial_0_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     135,
+     167
+    ],
+    "p": [
+     -0.0407,
+     0.1155,
+     1.019
+    ],
+    "hand": [
+     -0.0444,
+     0.1193,
+     1.0001
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     179,
+     180
+    ],
+    "p": [
+     0.0366,
+     0.1552,
+     0.9124
+    ],
+    "hand": [
+     0.0507,
+     0.1749,
+     1.0431
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   75
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0091
+   }
+  ]
+ },
+ "SL_spatial_0_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     140,
+     168
+    ],
+    "p": [
+     -0.0399,
+     0.12,
+     1.0
+    ],
+    "hand": [
+     -0.0406,
+     0.1436,
+     0.9906
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     139,
+     199
+    ],
+    "p": [
+     -0.1091,
+     0.2334,
+     0.9439
+    ],
+    "hand": [
+     -0.1,
+     0.2271,
+     0.9594
+    ]
+   }
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   225
+  ],
+  "dst_diag": [
+   {
+    "u_closed": false,
+    "gq_width": 0.0564
+   }
+  ]
+ },
+ "SL_spatial_0_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_between_the_plate_and_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "a618d158eb67ad754b7c153ebd276cef",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     144,
+     168
+    ],
+    "p": [
+     -0.05,
+     0.123,
+     0.9749
+    ],
+    "hand": [
+     -0.0297,
+     0.1513,
+     0.9615
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     146,
+     207
+    ],
+    "p": [
+     -0.0649,
+     0.2495,
+     0.953
+    ],
+    "hand": [
+     -0.0671,
+     0.2524,
+     0.9434
+    ]
+   }
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   250
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0737
+   }
+  ]
+ },
+ "SL_spatial_1_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     116,
+     173
+    ],
+    "p": [
+     -0.1842,
+     0.153,
+     0.9821
+    ],
+    "hand": [
+     -0.1709,
+     0.1686,
+     0.998
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   75
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0048
+   }
+  ]
+ },
+ "SL_spatial_1_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     111,
+     174
+    ],
+    "p": [
+     -0.2058,
+     0.1584,
+     0.9875
+    ],
+    "hand": [
+     -0.1808,
+     0.1707,
+     0.9828
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0064
+   }
+  ]
+ },
+ "SL_spatial_1_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     150,
+     164
+    ],
+    "p": [
+     -0.0122,
+     0.1066,
+     0.9849
+    ],
+    "hand": [
+     0.0158,
+     0.1467,
+     0.9754
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   120
+  ],
+  "dst_t": [
+   235
+  ],
+  "dst_diag": [
+   {
+    "u_closed": false,
+    "gq_width": 0.0724
+   }
+  ]
+ },
+ "SL_spatial_1_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     117,
+     175
+    ],
+    "p": [
+     -0.1833,
+     0.16,
+     0.9786
+    ],
+    "hand": [
+     -0.1646,
+     0.1662,
+     1.006
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     126,
+     183
+    ],
+    "p": [
+     -0.0602,
+     0.1636,
+     1.0375
+    ],
+    "hand": [
+     -0.0609,
+     0.166,
+     1.1143
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0043
+   }
+  ]
+ },
+ "SL_spatial_1_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     119,
+     173
+    ],
+    "p": [
+     -0.1723,
+     0.1519,
+     0.9784
+    ],
+    "hand": [
+     -0.1611,
+     0.1602,
+     1.0104
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     130,
+     185
+    ],
+    "p": [
+     -0.0525,
+     0.1695,
+     1.0285
+    ],
+    "hand": [
+     -0.0549,
+     0.1735,
+     1.0589
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   75
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0193
+   }
+  ]
+ },
+ "SL_spatial_1_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the ramekin and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_ramekin_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "471a19d8f141b46a919ba0f6d868db32",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     112,
+     168
+    ],
+    "p": [
+     -0.2072,
+     0.1383,
+     0.9823
+    ],
+    "hand": [
+     -0.1949,
+     0.1534,
+     0.995
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     127,
+     179
+    ],
+    "p": [
+     -0.067,
+     0.1535,
+     1.0283
+    ],
+    "hand": [
+     -0.0658,
+     0.1545,
+     1.1289
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0043
+   }
+  ]
+ },
+ "SL_spatial_2_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     103,
+     102
+    ],
+    "p": [
+     -0.2745,
+     -0.0947,
+     0.9739
+    ],
+    "hand": [
+     -0.2736,
+     -0.0983,
+     0.9582
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     131,
+     115
+    ],
+    "p": [
+     -0.1705,
+     -0.0452,
+     0.9274
+    ],
+    "hand": [
+     -0.1692,
+     -0.039,
+     1.0585
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0179
+   }
+  ]
+ },
+ "SL_spatial_2_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     106,
+     99
+    ],
+    "p": [
+     -0.2733,
+     -0.1063,
+     0.9614
+    ],
+    "hand": [
+     -0.2745,
+     -0.1048,
+     0.9501
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     128,
+     112
+    ],
+    "p": [
+     -0.1871,
+     -0.0563,
+     0.9274
+    ],
+    "hand": [
+     -0.1867,
+     -0.0461,
+     1.0352
+    ]
+   }
+  ],
+  "tgt_t": [
+   50
+  ],
+  "dst_t": [
+   75
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0177
+   }
+  ]
+ },
+ "SL_spatial_2_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     106,
+     103
+    ],
+    "p": [
+     -0.2585,
+     -0.0902,
+     0.9717
+    ],
+    "hand": [
+     -0.2585,
+     -0.0923,
+     0.9666
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.013
+   }
+  ]
+ },
+ "SL_spatial_2_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     107,
+     119
+    ],
+    "p": [
+     -0.1865,
+     -0.03,
+     1.0178
+    ],
+    "hand": [
+     -0.1978,
+     -0.0625,
+     0.9999
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     114,
+     128
+    ],
+    "p": [
+     -0.1237,
+     -0.0,
+     1.0351
+    ],
+    "hand": [
+     -0.0872,
+     0.0,
+     1.085
+    ]
+   }
+  ],
+  "tgt_t": [
+   45
+  ],
+  "dst_t": [
+   70
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0143
+   }
+  ]
+ },
+ "SL_spatial_2_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     93,
+     105
+    ],
+    "p": [
+     -0.2994,
+     -0.084,
+     1.001
+    ],
+    "hand": [
+     -0.2786,
+     -0.0783,
+     0.9831
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   40
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0066
+   }
+  ]
+ },
+ "SL_spatial_2_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the stove and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_stove_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "45847a74c5f1a424558d81693b6f7f25",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     104,
+     106
+    ],
+    "p": [
+     -0.2588,
+     -0.079,
+     0.9803
+    ],
+    "hand": [
+     -0.2534,
+     -0.0735,
+     0.9954
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   40
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0084
+   }
+  ]
+ },
+ "SL_spatial_3_II_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     96,
+     36
+    ],
+    "p": [
+     -0.0105,
+     -0.2363,
+     1.1757
+    ],
+    "hand": [
+     -0.0148,
+     -0.2233,
+     1.1571
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   90
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.005
+   }
+  ]
+ },
+ "SL_spatial_3_II_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     98,
+     34
+    ],
+    "p": [
+     -0.009,
+     -0.2421,
+     1.1705
+    ],
+    "hand": [
+     -0.0165,
+     -0.2304,
+     1.1518
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     68,
+     97
+    ],
+    "p": [
+     -0.0303,
+     -0.0768,
+     1.2451
+    ],
+    "hand": [
+     -0.0144,
+     -0.0826,
+     1.2746
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0048
+   }
+  ]
+ },
+ "SL_spatial_3_II_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     100,
+     43
+    ],
+    "p": [
+     -0.0088,
+     -0.2199,
+     1.1645
+    ],
+    "hand": [
+     -0.0137,
+     -0.208,
+     1.1457
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   80
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0169
+   }
+  ]
+ },
+ "SL_spatial_3_I_ep00": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     95,
+     42
+    ],
+    "p": [
+     -0.0511,
+     -0.2337,
+     1.1525
+    ],
+    "hand": [
+     -0.0372,
+     -0.2312,
+     1.1398
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     107,
+     70
+    ],
+    "p": [
+     -0.0305,
+     -0.1576,
+     1.1272
+    ],
+    "hand": [
+     -0.0172,
+     -0.1246,
+     1.2838
+    ]
+   }
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   85
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0049
+   }
+  ]
+ },
+ "SL_spatial_3_I_ep01": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "success": true,
+  "tgt": [
+   {
+    "px": [
+     85,
+     45
+    ],
+    "p": [
+     -0.0394,
+     -0.2166,
+     1.1909
+    ],
+    "hand": [
+     -0.0059,
+     -0.2133,
+     1.1751
+    ]
+   }
+  ],
+  "dst": [
+   null
+  ],
+  "tgt_t": [
+   55
+  ],
+  "dst_t": [
+   95
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.0041
+   }
+  ]
+ },
+ "SL_spatial_3_I_ep02": {
+  "gt": {
+   "targets": [
+    "akita_black_bowl_1"
+   ],
+   "destinations": [
+    "plate_1"
+   ],
+   "rules": [],
+   "goal": [
+    [
+     "On",
+     "akita_black_bowl_1",
+     "plate_1"
+    ]
+   ],
+   "instruction": "pick up the black bowl on the wooden cabinet and place it on the plate",
+   "bddl": "safelibero_spatial/pick_up_the_black_bowl_on_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+   "bddl_md5": "eefdf8f34497687ed13abb3cffdbf034",
+   "overlap": []
+  },
+  "success": false,
+  "tgt": [
+   {
+    "px": [
+     88,
+     36
+    ],
+    "p": [
+     -0.0572,
+     -0.248,
+     1.1709
+    ],
+    "hand": [
+     -0.0376,
+     -0.2643,
+     1.1572
+    ]
+   }
+  ],
+  "dst": [
+   {
+    "px": [
+     107,
+     69
+    ],
+    "p": [
+     -0.0288,
+     -0.1599,
+     1.1284
+    ],
+    "hand": [
+     -0.0275,
+     -0.159,
+     1.2484
+    ]
+   }
+  ],
+  "tgt_t": [
+   60
+  ],
+  "dst_t": [
+   250
+  ],
+  "dst_diag": [
+   {
+    "u_closed": true,
+    "gq_width": 0.006
+   }
+  ]
+ }
+}
