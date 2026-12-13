@@ -1,0 +1,192 @@
+{
+ "n": 60,
+ "success": {
+  "NONE": {
+   "all": 0,
+   "top": 0,
+   "middle": 0
+  },
+  "ORACLE": {
+   "all": 54,
+   "top": 30,
+   "middle": 24
+  },
+  "QWEN": {
+   "all": 34,
+   "top": 15,
+   "middle": 19
+  },
+  "BLIND": {
+   "all": 22,
+   "top": 0,
+   "middle": 22
+  }
+ },
+ "primary_QWEN_vs_BLIND": {
+  "a_only": 16,
+  "b_only": 4,
+  "p_exact": 0.01181793212890625,
+  "p_mid": 0.007197380065917969
+ },
+ "gate_ORACLE_ge_45": true,
+ "vs_NONE": {
+  "ORACLE": {
+   "a_only": 54,
+   "b_only": 0,
+   "p_exact": 1.1102230246251565e-16,
+   "p_mid": 5.551115123125783e-17
+  },
+  "QWEN": {
+   "a_only": 34,
+   "b_only": 0,
+   "p_exact": 1.1641532182693481e-10,
+   "p_mid": 5.820766091346741e-11
+  },
+  "BLIND": {
+   "a_only": 22,
+   "b_only": 0,
+   "p_exact": 4.76837158203125e-07,
+   "p_mid": 2.384185791015625e-07
+  }
+ },
+ "old57": {
+  "ORACLE": {
+   "old": 53,
+   "new": 54,
+   "old_vs_new": {
+    "a_only": 0,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_mid": 0.5
+   }
+  },
+  "QWEN": {
+   "old": 36,
+   "new": 34,
+   "old_vs_new": {
+    "a_only": 9,
+    "b_only": 7,
+    "p_exact": 0.803619384765625,
+    "p_mid": 0.629058837890625
+   }
+  },
+  "BLIND": {
+   "old": 22,
+   "new": 22,
+   "old_vs_new": {
+    "a_only": 1,
+    "b_only": 1,
+    "p_exact": 1.0,
+    "p_mid": 1.0
+   }
+  }
+ },
+ "return": {
+  "n": 216,
+  "reached": 216,
+  "dist_m_median": 0.0069,
+  "dist_m_max": 0.0085,
+  "dq_max": 0.0143,
+  "steps_median": 79.0,
+  "steps_max": 185
+ },
+ "drawers_opened": {
+  "NONE": {
+   "0": 60,
+   "1": 0,
+   "2": 0
+  },
+  "ORACLE": {
+   "0": 0,
+   "1": 60,
+   "2": 0
+  },
+  "QWEN": {
+   "0": 0,
+   "1": 24,
+   "2": 36
+  },
+  "BLIND": {
+   "0": 0,
+   "1": 60,
+   "2": 0
+  }
+ },
+ "steps_budgeted_median": {
+  "NONE": 600.0,
+  "ORACLE": 349.0,
+  "QWEN": 364.5,
+  "BLIND": 277.0
+ },
+ "qwen_vis": {
+  "top": {
+   "truth0": {
+    "n": 6,
+    "said_visible": 1
+   },
+   "truth1": {
+    "n": 30,
+    "said_visible": 15
+   }
+  },
+  "middle": {
+   "truth0": {
+    "n": 31,
+    "said_visible": 0
+   },
+   "truth1": {
+    "n": 29,
+    "said_visible": 24
+   }
+  }
+ },
+ "qwen_first_drawer": {
+  "top": 0,
+  "middle": 60
+ },
+ "end_event": {
+  "NONE": {
+   "budget_or_done_fail": 60
+  },
+  "ORACLE": {
+   "budget_or_done_ok": 54,
+   "retrieve_fail": 6
+  },
+  "QWEN": {
+   "budget_or_done_ok": 34,
+   "none_visible_fail": 20,
+   "retrieve_fail": 6
+  },
+  "BLIND": {
+   "retrieve_fail": 38,
+   "budget_or_done_ok": 22
+  }
+ },
+ "old57_note": "old vs new: success counts are the preregistered description; the McNemar p values are reference only",
+ "pi05_opened_middle": {
+  "QWEN": 56,
+  "BLIND": 59,
+  "ORACLE": 30
+ },
+ "pi05_opened_middle_note": "q_after_open <= -0.13 of the middle drawer opened by pi0.5 (ORACLE: middle states only, 30)",
+ "NONE_top_drawer_q_end": {
+  "le_013": 31,
+  "lt_005": 48,
+  "cheese_lifted": 0
+ },
+ "return_by_level": {
+  "top": {
+   "n": 66,
+   "steps_median": 185.0,
+   "dq_median": 0.0117,
+   "rot_max": 0.0189
+  },
+  "middle": {
+   "n": 150,
+   "steps_median": 77.0,
+   "dq_median": 0.01155,
+   "rot_max": 0.0232
+  }
+ },
+ "return_note": "ret.steps includes a 5-step hold that counts against the 600-step budget (k_ret does not include it)"
+}

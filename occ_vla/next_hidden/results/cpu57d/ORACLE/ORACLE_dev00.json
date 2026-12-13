@@ -1,0 +1,55 @@
+{
+ "return_mode": "osc_path",
+ "no_return_last": false,
+ "cond": "ORACLE",
+ "i": 0,
+ "where": "top",
+ "success": true,
+ "steps": 683,
+ "steps_return": 334,
+ "steps_budgeted": 349,
+ "events": [
+  {
+   "ev": "open",
+   "lvl": "top",
+   "steps": 533,
+   "q_after_open": -0.1599,
+   "q_after_backoff": -0.1599,
+   "seg_px_after_backoff": 469,
+   "returned": true,
+   "q_after_return": -0.1599,
+   "cheese_in": true,
+   "ret": {
+    "reached": false,
+    "wp_reached": 10,
+    "n_wp": 25,
+    "dist_m": 0.3099,
+    "rot_rad": 0.0058,
+    "dq": 2.9343,
+    "steps": 339
+   }
+  },
+  {
+   "ev": "budget_or_done",
+   "k": 683
+  }
+ ],
+ "qwen": [],
+ "opened": [
+  "top"
+ ],
+ "cheese_dz_max": 0.1865,
+ "cheese_end": [
+  -0.045,
+  0.169,
+  0.919
+ ],
+ "q_end": {
+  "top": -0.1591,
+  "middle": 0.0015
+ },
+ "wall_s": 196.7,
+ "script_middle": true,
+ "states": "cheese53c_dev",
+ "max_steps": 600
+}

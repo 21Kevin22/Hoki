@@ -1,0 +1,46 @@
+{
+ "no_return_last": true,
+ "cond": "ORACLE",
+ "i": 3,
+ "where": "top",
+ "success": false,
+ "steps": 600,
+ "steps_return": 0,
+ "steps_budgeted": 600,
+ "events": [
+  {
+   "ev": "open",
+   "lvl": "top",
+   "steps": 194,
+   "q_after_open": -0.16,
+   "q_after_backoff": -0.16,
+   "seg_px_after_backoff": 464,
+   "returned": false,
+   "q_after_return": -0.16,
+   "cheese_in": true,
+   "ret": null
+  },
+  {
+   "ev": "budget_or_done",
+   "k": 600
+  }
+ ],
+ "qwen": [],
+ "opened": [
+  "top"
+ ],
+ "cheese_dz_max": 0.0,
+ "cheese_end": [
+  0.033,
+  -0.063,
+  1.073
+ ],
+ "q_end": {
+  "top": -0.1587,
+  "middle": 0.0013
+ },
+ "wall_s": 161.2,
+ "script_middle": true,
+ "states": "cheese53c_dev",
+ "max_steps": 600
+}
