@@ -7,7 +7,7 @@ Usage (dlsta GPU 0, openpi venv, from third_party/openpi):
 import argparse, dataclasses, os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from train35 import build
+from train35_ft57 import build
 
 CKDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "checkpoints57e2e")
 
