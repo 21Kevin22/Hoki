@@ -29,7 +29,7 @@ def write(name, lines):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("what", choices=("render", "c0log", "check2", "d3"))
+    ap.add_argument("what", choices=("render", "c0log", "check2", "d3", "partial"))
     ap.add_argument("--rho", type=float); ap.add_argument("--delta", type=float); ap.add_argument("--spheres")
     ap.add_argument("--rgt-type", default="safelibero_spatial:0 I")
     a = ap.parse_args()
@@ -51,6 +51,16 @@ def main():
         L = [f"CQBGR {' '.join(x)} check59_dev {P}" for x in dev]
         L += [f"CQBGR {states[k][0]} {states[k][1]} {states[k][2]}-{states[k][2]} check59_conf {Q}" for k in pick]
         write("jobs59_check2.txt", L)
+    elif a.what == "partial":
+        # (59) 追記 7 (Kevin 2026-12-13, descriptive): one privilege at a time, same parameters as RGT, interleaved
+        P = dict(rho=0.8, delta_m=0.03, spheres="hand_held_arm", lam=0.1)
+        A = json.dumps(dict(P, roles_dir="main/roles59/dev16_rule7_gtrole_depthobs"), separators=(",", ":"))
+        B = json.dumps(dict(P, roles_dir="main/roles59/dev16_rule7_intent_gtobs"), separators=(",", ":"))
+        L = []
+        for x in dev:
+            L.append(f"CQBGRGT {' '.join(x)} main59dev_RGTrole {A}")
+            L.append(f"CQBGRGT {' '.join(x)} main59dev_RGTobs {B}")
+        write("jobs59_partial.txt", L)
     elif a.what == "c0log":
         write("jobs59_c0log.txt", [f"C0LOG {' '.join(x)} main59dev_C0 {{}}" for x in dev])
     else:

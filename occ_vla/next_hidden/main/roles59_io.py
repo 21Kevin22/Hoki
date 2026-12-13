@@ -15,7 +15,9 @@ def load_record(path):
     n = int(np.prod(shape))
     unpack = lambda k: [np.unpackbits(x)[:n].reshape(shape).astype(bool) for x in z[k]] if k in z and len(z[k]) else []
     return dict(status=str(z["status"]), targets=unpack("targets"), dests=unpack("dests"), auto=unpack("auto"),
-                obstacles=unpack("obstacles"), prefiltered=bool(z["prefiltered"]))
+                obstacles=unpack("obstacles"), prefiltered=bool(z["prefiltered"]),
+                # (59) 追記 7: obstacles made at run time from the step-20 depth (追記 4 §2) instead of masks in the record
+                obstacles_from_depth=bool(z["obstacles_from_depth"]) if "obstacles_from_depth" in z else False)
 
 
 def save_record(path, status, shape, targets=(), dests=(), auto=(), obstacles=(), prefiltered=False, **meta):

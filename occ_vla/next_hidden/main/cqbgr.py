@@ -282,6 +282,32 @@ def filter_obstacle_masks(auto_masks, role_masks, cam, robot_pts, table_z, detai
     return kept, drop
 
 
+def depth_obstacle_masks(cam, role_masks, robot_pts, table_z):
+    """(59) 追記 4 §2 / 追記 7: obstacles from the step-20 depth only. Every depth pixel, minus non-finite, outside the
+    workspace, within 2 cm of the robot, at or below table + 1 cm, and on the target / destination masks; the rest split
+    into 26-connected groups of occupied 1 cm voxels (points within 1 cm join); one (H, W) bool mask per group, largest
+    first. Boxes are then made by fit_box as for any obstacle mask (groups with < 20 points give no box)."""
+    Hh, W = cam.depth_m.shape
+    r, c = np.mgrid[0:Hh, 0:W]
+    P = back_project(cam, r.ravel(), c.ravel())
+    role = np.zeros(Hh * W, bool)
+    for m in role_masks:
+        role |= np.asarray(m, bool).ravel()
+    ok = np.all(np.isfinite(P), 1) & ~role
+    ok[ok] = in_workspace(P[ok])
+    ok[ok] = ~drop_robot(P[ok], robot_pts)
+    ok[ok] = P[ok, 2] > table_z + TABLE_PAD
+    if not ok.any():
+        return []
+    Q = P[ok]
+    idx = np.floor((Q - Q.min(0)) / VOX).astype(int)
+    grid = np.zeros(idx.max(0) + 1, bool); grid[tuple(idx.T)] = True
+    lab, n = ndimage.label(grid, structure=np.ones((3, 3, 3)))
+    L = np.zeros(Hh * W, int); L[ok] = lab[tuple(idx.T)]
+    sizes = np.bincount(L[ok], minlength=n + 1)
+    return [(L == k).reshape(Hh, W) for k in np.argsort(-sizes[1:]) + 1 if sizes[k] > 0]
+
+
 def iou(a, b):
     u = (a | b).sum()
     return float((a & b).sum() / u) if u else 0.0
@@ -393,7 +419,9 @@ class CQBGR:
             pairs = [(a, b) for i, a in enumerate(T) for b in T[i + 1:]] + [(a, b) for a in T for b in D]
             if any(iou(a, b) > 0.5 for a, b in pairs):                 # §5 (c)
                 self.off = "iou"
-            if record.get("prefiltered"):                               # RGT: obstacle masks from ground truth
+            if record.get("obstacles_from_depth"):                      # (59) 追記 7: obstacles from the step-20 depth
+                obs_masks, self.log["drop"] = depth_obstacle_masks(cam, T + D, robot20, self.table58), None
+            elif record.get("prefiltered"):                             # RGT: obstacle masks from ground truth
                 obs_masks, self.log["drop"] = [np.asarray(x, bool) for x in record["obstacles"]], None
             else:
                 obs_masks, self.log["drop"] = filter_obstacle_masks([np.asarray(x, bool) for x in record["auto"]],

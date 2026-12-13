@@ -1,0 +1,770 @@
+{
+ "SL_goal_0_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 4,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 4
+ },
+ "SL_goal_0_II_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 6,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_0_II_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 5,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_goal_0_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_0_I_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_0_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_1_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_1_II_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_1_II_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_1_I_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_1_I_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_1_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 5,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_2_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_2_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_2_II_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_2_I_ep00": {
+  "status": "no_intent",
+  "n_tgt": 0,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_goal_2_I_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_2_I_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_3_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_goal_3_II_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_3_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_3_I_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_3_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_goal_3_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 5,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_0_II_ep00": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 2,
+  "n_obs": 4,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_0_II_ep01": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 5,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_0_II_ep02": {
+  "status": "ok",
+  "n_tgt": 3,
+  "n_dst": 2,
+  "n_obs": 4,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_0_I_ep00": {
+  "status": "no_intent",
+  "n_tgt": 3,
+  "n_dst": 0,
+  "n_obs": 5,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_long_0_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 2,
+  "n_dst": 0,
+  "n_obs": 5,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_long_0_I_ep02": {
+  "status": "no_intent",
+  "n_tgt": 2,
+  "n_dst": 0,
+  "n_obs": 5,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_long_1_II_ep00": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_long_1_II_ep01": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_long_1_II_ep02": {
+  "status": "ok",
+  "n_tgt": 3,
+  "n_dst": 1,
+  "n_obs": 9,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_long_1_I_ep00": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 5,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_1_I_ep01": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 2,
+  "n_obs": 6,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_long_1_I_ep02": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_long_2_II_ep00": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 5,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_long_2_II_ep01": {
+  "status": "ok",
+  "n_tgt": 4,
+  "n_dst": 1,
+  "n_obs": 4,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_2_II_ep02": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 2,
+  "n_obs": 4,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_2_I_ep00": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 2,
+  "n_obs": 4,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_2_I_ep01": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 4,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_2_I_ep02": {
+  "status": "ok",
+  "n_tgt": 3,
+  "n_dst": 1,
+  "n_obs": 3,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 4
+ },
+ "SL_long_3_II_ep00": {
+  "status": "no_intent",
+  "n_tgt": 3,
+  "n_dst": 0,
+  "n_obs": 3,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_3_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 4,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_long_3_II_ep02": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 4,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_long_3_I_ep00": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 1,
+  "n_obs": 2,
+  "n_gt_objects": 5,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_3_I_ep01": {
+  "status": "ok",
+  "n_tgt": 2,
+  "n_dst": 2,
+  "n_obs": 3,
+  "n_gt_objects": 6,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_long_3_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 3,
+  "n_gt_objects": 5,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_object_0_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 4
+ },
+ "SL_object_0_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 8,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_object_0_II_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_object_0_I_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_0_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_0_I_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 8,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_1_II_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 10,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_1_II_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_1_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_1_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_object_1_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_1_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_object_2_II_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_object_2_II_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_object_2_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 7,
+  "n_gt_objects": 7,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_object_2_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_object_2_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_2_I_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_3_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_object_3_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_object_3_II_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_object_3_I_ep00": {
+  "status": "no_intent",
+  "n_tgt": 0,
+  "n_dst": 0,
+  "n_obs": 9,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_object_3_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_object_3_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_spatial_0_II_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 9,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_0_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 9,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_0_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 0,
+  "n_dst": 1,
+  "n_obs": 10,
+  "n_gt_objects": 12,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_spatial_0_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_0_I_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_spatial_0_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_spatial_1_II_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_spatial_1_II_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_spatial_1_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_1_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 4
+ },
+ "SL_spatial_1_I_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 4
+ },
+ "SL_spatial_1_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 6,
+  "n_gt_objects": 9,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_spatial_2_II_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 7,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_spatial_2_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 8,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 2
+ },
+ "SL_spatial_2_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_spatial_2_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 10,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_2_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 10,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_2_I_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 8,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 3
+ },
+ "SL_spatial_3_II_ep00": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 9,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_3_II_ep01": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 11,
+  "n_gt_objects": 12,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_3_II_ep02": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 10,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_3_I_ep00": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 9,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 1
+ },
+ "SL_spatial_3_I_ep01": {
+  "status": "no_intent",
+  "n_tgt": 1,
+  "n_dst": 0,
+  "n_obs": 11,
+  "n_gt_objects": 11,
+  "n_gt_taken_by_roles": 0
+ },
+ "SL_spatial_3_I_ep02": {
+  "status": "ok",
+  "n_tgt": 1,
+  "n_dst": 1,
+  "n_obs": 9,
+  "n_gt_objects": 10,
+  "n_gt_taken_by_roles": 1
+ }
+}
