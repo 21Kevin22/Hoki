@@ -1,0 +1,81 @@
+{
+ "q3b": {
+  "file": "results/k59/cmp/d1_q3b_recheck.json",
+  "n": 96,
+  "both_right": 31,
+  "n_c0log_success": 59,
+  "both_right_on_success": 21,
+  "acc_on_success": 0.3559322033898305,
+  "stop": true,
+  "per_suite": {
+   "goal": "11/24",
+   "long": "5/24",
+   "object": "7/24",
+   "spatial": "8/24"
+  },
+  "why_wrong": {
+   "target": 88,
+   "dest": 22,
+   "undetermined": 10
+  }
+ },
+ "q7b": {
+  "file": "results/k59/cmp/d1_q7b.json",
+  "n": 96,
+  "both_right": 2,
+  "n_c0log_success": 59,
+  "both_right_on_success": 2,
+  "acc_on_success": 0.03389830508474576,
+  "stop": true,
+  "per_suite": {
+   "goal": "0/24",
+   "long": "1/24",
+   "object": "0/24",
+   "spatial": "1/24"
+  },
+  "why_wrong": {
+   "undetermined": 62,
+   "target": 44,
+   "dest": 21
+  }
+ },
+ "gdino": {
+  "file": "results/k59/cmp/d1_gdino.json",
+  "n": 96,
+  "both_right": 34,
+  "n_c0log_success": 59,
+  "both_right_on_success": 18,
+  "acc_on_success": 0.3050847457627119,
+  "stop": true,
+  "per_suite": {
+   "goal": "14/24",
+   "long": "4/24",
+   "object": "5/24",
+   "spatial": "11/24"
+  },
+  "why_wrong": {
+   "undetermined": 23,
+   "target": 86
+  }
+ },
+ "molmo": {
+  "file": "results/k59/cmp/d1_molmo.json",
+  "n": 96,
+  "both_right": 16,
+  "n_c0log_success": 59,
+  "both_right_on_success": 11,
+  "acc_on_success": 0.1864406779661017,
+  "stop": true,
+  "per_suite": {
+   "goal": "5/24",
+   "long": "6/24",
+   "object": "3/24",
+   "spatial": "2/24"
+  },
+  "why_wrong": {
+   "target": 108,
+   "dest": 31,
+   "undetermined": 9
+  }
+ }
+}
