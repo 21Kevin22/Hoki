@@ -1,0 +1,2 @@
+C0LOG safelibero_spatial:0 I 0-2 smoke76_C0 {}
+CQBGRGT safelibero_spatial:0 I 0-2 smoke76_R73 {"rho":0.8,"delta_m":0.03,"spheres":"hand_held_arm","lam":0.1,"roles_dir":"main/roles59/dev16_rule7_roles73"}
