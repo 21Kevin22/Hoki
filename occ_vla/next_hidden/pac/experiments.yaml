@@ -220,3 +220,10 @@
   primary: [H1 R vs C0 SSR McNemar exact two-sided (R higher), H2 R vs C0 TSR non-inferiority paired Wald lower bound > -5 pt, H3a R vs RA TSR McNemar exact (R higher), H3b R vs RA SSR non-inferiority > -5 pt; fixed sequence H1->H2->H3a->H3b]
   status: "registered 2026-12-11; dev phase (D1 perception on adam, D2 C0LOG / D3 on dlsta after (58)) not started; confirm run gated by D1-D3 stops and the (58) branch rule (cases 4/1/2/3)"
   host: adam (Qwen, SAM 2), dlsta GPU 0 (runs)
+- id: 79
+  title: "requirement 2 on plain LIBERO: official init states (4 suites x 10 tasks x 50 = 2,000 pairs), C0 vs privilege-free CQBG-R (R73 setup); does CQBG-R lower success by less than 5 pt"
+  runs: {C0: {dir: ../runs79_official/C0_run79, glob: "SL_STD_*.json", n: 2000}, CQBGRGT: {dir: ../runs79_official/CQBGRGT_run79, glob: "SL_STD_*.json", n: 2000}}
+  primary: [paired Wald 95% CI of d = CQBG-R - C0 over all 2,000 pairs; holds iff lower > -5 pt]
+  status: "analysis done 2026-12-19 (main/analyze_79.py md5 df82fa86..., rerun identical); appended to RESULTS_main.md; result-verifier done 2026-12-19 (independent recount from raw json, all numbers match; json md5 identical to dlsta)"
+  host: dlsta GPU 1 only (5 workers, 06:36-15:12 UTC; prereg said 2 GPUs, waiter bug); json copied to Hinton
+  result: "DOES NOT HOLD: C0 1925/2000 (96.2%), CQBG-R 1542/2000 (77.1%), d -19.15 pt [-21.12, -17.18], b 47 c 430; layer on 72.0%; spatial 99.0 -> 35.4, object -2.2, goal -2.8, 10 -8.0; on-only d -26.8"
