@@ -81,7 +81,14 @@ smoke)
   k=$(ls main/runs/C0_smoke79$X/*.json main/runs/CQBGRGT_smoke79$X/*.json 2>/dev/null | wc -l); echo "episodes=$k want=4"; [ $k -eq 4 ]; echo $? > $E ;;
 run)
   if [ -z "$X" ]; then
-    [ "$(cat $LOG/run79_check.exit 2>/dev/null)" = "md5=0 n=2000 want=2000" ] || { echo "check not passed" | tee $E; exit 1; }
+    # PREREG (79) 補足 1 (Kevin 2026-12-19): the check also passes when its only mismatches are default-vs---seg renders
+    # ("seg render differs": the stove coil of libero_10 task 8 is not drawn lit with --seg; the run-vs-render comparison
+    # matched on all 2,000), and only with results/logs/run79_check.accepted present.
+    c=$(cat $LOG/run79_check.exit 2>/dev/null)
+    [ "$c" = "md5=0 n=2000 want=2000" ] || { [ "$c" = "md5=1 n=2000 want=2000" ] && [ -e $LOG/run79_check.accepted ] && python3 -c '
+import json,sys; d=json.load(open(sys.argv[1]))
+sys.exit(0 if d["n_states"]==2000 and d["n_run_views"]==2000 and d["bad"] and all(r=="seg render differs" and k.startswith("SL_STD_10_8_ep") for k,r in d["bad"]) else 1)' \
+      <(sed -n '/^{/,$p' $LOG/check79_md5.json); } || { echo "check not passed" | tee $E; exit 1; }
     JOBS=main/jobs79.txt
   else
     JOBS=$LOG/jobs79$X.txt
