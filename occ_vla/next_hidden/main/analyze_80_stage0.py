@@ -109,6 +109,8 @@ vx = collections.defaultdict(lambda: collections.Counter())
 chk = 0
 for s, (r, npz) in R["s0vx"].items():
     k = kind(s)
+    if r["off"]:                       # layer off: no columns are built (and none are used)
+        vx[k]["states_off"] += 1; continue
     z = np.load(npz)
     names = [str(n) for n in z["names"]]
     for b in r["boxes"]:

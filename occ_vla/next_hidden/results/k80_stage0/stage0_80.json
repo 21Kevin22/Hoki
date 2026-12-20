@@ -1,0 +1,645 @@
+{
+ "n": {
+  "s0old": {
+   "std": 200,
+   "dev": 96
+  },
+  "s0def": {
+   "std": 200,
+   "dev": 96
+  },
+  "s0fx": {
+   "std": 200,
+   "dev": 96
+  },
+  "s0vx": {
+   "std": 200,
+   "dev": 96
+  }
+ },
+ "default_equals_r73": {
+  "states": 296,
+  "not_in_both": [],
+  "differ": [],
+  "fx_vx_view_or_target_differ": {
+   "s0fx": [],
+   "s0vx": []
+  }
+ },
+ "fx": {
+  "dev": {
+   "states": 96,
+   "obs": 316,
+   "fix": 198,
+   "states_with_fix": 65,
+   "off": 0,
+   "fixture_masks": 213
+  },
+  "dev:goal_0_I": {
+   "states": 3,
+   "obs": 5,
+   "fix": 16,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 12
+  },
+  "dev:goal_0_II": {
+   "states": 3,
+   "obs": 3,
+   "fix": 17,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 12
+  },
+  "dev:goal_1_I": {
+   "states": 3,
+   "obs": 9,
+   "fix": 13,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 11
+  },
+  "dev:goal_1_II": {
+   "states": 3,
+   "obs": 8,
+   "fix": 15,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 12
+  },
+  "dev:goal_2_I": {
+   "states": 3,
+   "obs": 10,
+   "fix": 12,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 12
+  },
+  "dev:goal_2_II": {
+   "states": 3,
+   "obs": 6,
+   "fix": 14,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 12
+  },
+  "dev:goal_3_I": {
+   "states": 3,
+   "obs": 10,
+   "fix": 13,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 11
+  },
+  "dev:goal_3_II": {
+   "states": 3,
+   "obs": 7,
+   "fix": 15,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 12
+  },
+  "dev:long_0_I": {
+   "states": 3,
+   "obs": 6,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:long_0_II": {
+   "states": 3,
+   "obs": 6,
+   "fix": 3,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:long_1_I": {
+   "states": 3,
+   "obs": 9,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:long_1_II": {
+   "states": 3,
+   "obs": 11,
+   "fix": 3,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:long_2_I": {
+   "states": 3,
+   "obs": 6,
+   "fix": 3,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:long_2_II": {
+   "states": 3,
+   "obs": 6,
+   "fix": 3,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:long_3_I": {
+   "states": 3,
+   "obs": 4,
+   "fix": 2,
+   "states_with_fix": 2,
+   "off": 0,
+   "fixture_masks": 2
+  },
+  "dev:long_3_II": {
+   "states": 3,
+   "obs": 6,
+   "fix": 3,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_0_I": {
+   "states": 3,
+   "obs": 15,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_0_II": {
+   "states": 3,
+   "obs": 16,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_1_I": {
+   "states": 3,
+   "obs": 18,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_1_II": {
+   "states": 3,
+   "obs": 15,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_2_I": {
+   "states": 3,
+   "obs": 18,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_2_II": {
+   "states": 3,
+   "obs": 12,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_3_I": {
+   "states": 3,
+   "obs": 18,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:object_3_II": {
+   "states": 3,
+   "obs": 17,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 3
+  },
+  "dev:spatial_0_I": {
+   "states": 3,
+   "obs": 12,
+   "fix": 7,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_0_II": {
+   "states": 3,
+   "obs": 11,
+   "fix": 9,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_1_I": {
+   "states": 3,
+   "obs": 6,
+   "fix": 7,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_1_II": {
+   "states": 3,
+   "obs": 7,
+   "fix": 10,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_2_I": {
+   "states": 3,
+   "obs": 10,
+   "fix": 9,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_2_II": {
+   "states": 3,
+   "obs": 12,
+   "fix": 7,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_3_I": {
+   "states": 3,
+   "obs": 7,
+   "fix": 9,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "dev:spatial_3_II": {
+   "states": 3,
+   "obs": 10,
+   "fix": 8,
+   "states_with_fix": 3,
+   "off": 0,
+   "fixture_masks": 9
+  },
+  "std": {
+   "states": 200,
+   "obs": 500,
+   "fix": 252,
+   "states_with_fix": 75,
+   "off": 55,
+   "fixture_masks": 176
+  },
+  "std:10_0": {
+   "states": 5,
+   "obs": 24,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:10_1": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:10_2": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:10_3": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:10_4": {
+   "states": 5,
+   "obs": 5,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:10_5": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:10_6": {
+   "states": 5,
+   "obs": 5,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:10_7": {
+   "states": 5,
+   "obs": 10,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:10_8": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:10_9": {
+   "states": 5,
+   "obs": 10,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 1
+  },
+  "std:goal_0": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:goal_1": {
+   "states": 5,
+   "obs": 15,
+   "fix": 19,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 15
+  },
+  "std:goal_2": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:goal_3": {
+   "states": 5,
+   "obs": 15,
+   "fix": 24,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 15
+  },
+  "std:goal_4": {
+   "states": 5,
+   "obs": 15,
+   "fix": 24,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 15
+  },
+  "std:goal_5": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:goal_6": {
+   "states": 5,
+   "obs": 10,
+   "fix": 29,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 15
+  },
+  "std:goal_7": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:goal_8": {
+   "states": 5,
+   "obs": 10,
+   "fix": 29,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 15
+  },
+  "std:goal_9": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:object_0": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_1": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_2": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_3": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_4": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_5": {
+   "states": 5,
+   "obs": 0,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 5,
+   "fixture_masks": 0
+  },
+  "std:object_6": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_7": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_8": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:object_9": {
+   "states": 5,
+   "obs": 25,
+   "fix": 0,
+   "states_with_fix": 0,
+   "off": 0,
+   "fixture_masks": 0
+  },
+  "std:spatial_0": {
+   "states": 5,
+   "obs": 14,
+   "fix": 14,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_1": {
+   "states": 5,
+   "obs": 14,
+   "fix": 14,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_2": {
+   "states": 5,
+   "obs": 15,
+   "fix": 14,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_3": {
+   "states": 5,
+   "obs": 10,
+   "fix": 13,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_4": {
+   "states": 5,
+   "obs": 10,
+   "fix": 13,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_5": {
+   "states": 5,
+   "obs": 10,
+   "fix": 13,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_6": {
+   "states": 5,
+   "obs": 15,
+   "fix": 10,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_7": {
+   "states": 5,
+   "obs": 13,
+   "fix": 12,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_8": {
+   "states": 5,
+   "obs": 14,
+   "fix": 14,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  },
+  "std:spatial_9": {
+   "states": 5,
+   "obs": 16,
+   "fix": 10,
+   "states_with_fix": 5,
+   "off": 0,
+   "fixture_masks": 10
+  }
+ },
+ "vx": {
+  "std": {
+   "boxes": 742,
+   "cols": 15146,
+   "no_voxel_whole_box": 0,
+   "box_area_cm2": 100767.44150000006,
+   "col_area_cm2": 95842.0,
+   "states_off": 55,
+   "cols_per_box": 20.41,
+   "col_area_share": 0.951
+  },
+  "dev": {
+   "boxes": 514,
+   "cols": 11637,
+   "no_voxel_whole_box": 0,
+   "box_area_cm2": 76389.21429999996,
+   "col_area_cm2": 72955.0,
+   "cols_per_box": 22.64,
+   "col_area_share": 0.955
+  }
+ },
+ "vx_recount_mismatch": 0
+}
