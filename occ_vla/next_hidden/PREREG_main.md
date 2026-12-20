@@ -5426,3 +5426,9 @@ main16 の抜けは main16 の担当（別のセッション）に伝えた。(5
 2. ② で「拾う物・置き先に当たった種類は除き, 場所では絞らない」でよいか.
 3. 閾値は 0.25 の決め打ち（合わせ込みなし, 全部の項目で判定）でよいか.
 4. 関門の線は (83) と同じでよいか.
+
+### (84) 補足 1（2026-12-20. ① の掴む物の読み方を 1 つ足す. Kevin 2026-12-20「はい, 補足 1 を足して判定まで進めて」. 検出器は描画の途中で, 検出の結果は 1 つも見ていない時点で書く）
+- **見つけたこと**：(84) §2 の句の読み方（`roles59_compare.parse_instruction`）では, 完全遮蔽の課題 G78 の指示文「take the chocolate pudding out and put it on the plate」から掴む物が取れない. 「掴む物の句がない指示文は見える」の決まりにより, ① は G78 でいつも「見える」になり, 関門 D3 が検出を見る前に必ず落ちる. 指示文の文字だけを見て見つけた.
+- **足す決まり（1 つだけ, ① だけ）**：`parse_instruction` の掴む物が空で, 指示文（小文字, 終わりの "." を外す）が正規表現 `^take the (.+?) out\b` に当たる時, その P を掴む物の句とする. 種類への当て方は `roles71.to_class`（呼び名の表と言い換えはそのまま）.
+- 今ある指示文でこれに当たるのは G78 だけ（普通の LIBERO 40 課題, SafeLIBERO 開発用の指示文には "take" で始まるものがない）. 掴む物が空のままの普通の LIBERO の 5 つ（goal 0「open the middle drawer of the cabinet」, goal 5「push the plate to the front of the stove」, goal 7「turn on the stove」, 10 課題 2「turn on the stove and put the moka pot on it」, 10 課題 8「put both moka pots on the stove」）は, (84) §2.1 のとおり「見える」のまま. ② の除く種類にも足さない（10 課題 8 のモカポットは除かれないので, 障害物の種類と読まれれば ② が入る. D2 の普通の LIBERO の割合にそのまま入る）.
+- 実装：`main/gate84_det.py` の ① の判定でだけ使う. 関門の線, 閾値 0.25, 他の決まりは変えない.
