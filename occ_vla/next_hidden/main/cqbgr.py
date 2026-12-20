@@ -175,6 +175,26 @@ def voxelize(P):
     return GRID_O + (idx + 0.5) * VOX
 
 
+def column_boxes(V, side, bottom_z):
+    """PREREG (80) VX (補足 1): split a box's base voxel centres V (frame of lo20/hi20) into side x side vertical columns on
+    the fixed world grid. Every column with >= 1 voxel gets a box from the parent box's bottom bottom_z (= lo20[2]: one
+    depth view sees only the top or the front of an object, so a column's own lowest voxel is not its bottom) to its
+    highest voxel + VOX/2 (lower if a voxel lies below it; height >= MIN_H). The voxels already passed the box's own
+    MIN_PTS / assignment."""
+    out = []
+    if not len(V):
+        return out
+    key = np.floor((V[:, :2] - GRID_O[:2]) / side).astype(int)
+    _, inv = np.unique(key, axis=0, return_inverse=True)
+    for k in range(inv.max() + 1):
+        C = V[inv.ravel() == k]
+        lo, hi = C.min(0) - VOX / 2, C.max(0) + VOX / 2
+        lo[2] = min(bottom_z, lo[2])                                  # voxels are assigned within box + 3 cm (ASSIGN_PAD)
+        hi[2] = max(hi[2], lo[2] + MIN_H)
+        out.append((lo, hi))
+    return out
+
+
 def aabb_dist(P, lo, hi):
     """Euclidean distance from points P to the box [lo, hi] (0 inside)."""
     return np.linalg.norm(np.maximum(np.maximum(lo - P, 0.0), P - hi), axis=-1)
@@ -427,8 +447,21 @@ class CQBGR:
                 obs_masks, self.log["drop"] = filter_obstacle_masks([np.asarray(x, bool) for x in record["auto"]],
                                                                    T + D, cam, robot20, self.table58)
             self.obs_masks = obs_masks
+            # PREREG (80) FX: an obstacle mask with >= 50 % of its pixels inside the detector's fixture masks (the record's
+            # "fixtures") becomes a "fix" box: kept for point assignment / tracking, never cued, fenced or guided
+            FXU = None
+            if params.get("fixture"):
+                self.log["n_fixture_masks"] = len(record.get("fixtures", []))
+            if params.get("fixture") and len(record.get("fixtures", [])):
+                FXU = np.any(np.stack([np.asarray(x, bool) for x in record["fixtures"]]), axis=0)
+            kinds = [("tgt", m_) for m_ in T] + [("fix" if FXU is not None and m_.sum() and (m_ & FXU).sum() >= 0.5 * m_.sum()
+                                                   else "obs", m_) for m_ in obs_masks]
             for kind, masks in (("tgt", T), ("obs", obs_masks)):
                 for j, mk in enumerate(masks):
+                    if kind == "obs":
+                        kind_j = kinds[len(T) + j][0]
+                    else:
+                        kind_j = kind
                     fb = fit_box(cam, mk, self.table58)
                     if fb is None:
                         if kind == "tgt":
@@ -436,13 +469,16 @@ class CQBGR:
                         self.log["no_box"] += int(kind == "obs")
                         continue
                     lo, hi, _P = fb
-                    self.boxes.append(Box(kind, lo, hi, np.zeros((0, 3)), name=f"{kind}{j}"))
+                    self.boxes.append(Box(kind_j, lo, hi, np.zeros((0, 3)), name=f"{kind_j}{j}"))
             # (59) amendment 1 (2026-12-11): the reference points are made exactly as the query points (§6 steps 1 and 3)
             # from the step-20 image, so a box whose object has not moved has shift 0
             for i, V in self._assign(self._current_points(cam, robot20, None)).items():
                 self.boxes[i].base = V; self.boxes[i].visible = V.copy()
         self.log["off"] = self.off
         self.log["n_boxes"] = dict(tgt=sum(b.kind == "tgt" for b in self.boxes), obs=sum(b.kind == "obs" for b in self.boxes))
+        if params.get("fixture"):                                       # PREREG (80) FX
+            self.log["n_boxes"]["fix"] = sum(b.kind == "fix" for b in self.boxes)
+        self._init_columns(params)
         if self.off:
             return
         self.cfg = r_config(params.get("margin_m", 0.005), params.get("gamma", 0.5))
@@ -451,9 +487,25 @@ class CQBGR:
                                          instruction=instruction)
         self.fence = BoxFenceMap(self.guard)
         self.fence.install()
-        self.surf = {i: box_surface(b.lo20, b.hi20) for i, b in enumerate(self.boxes)}   # at off = 0
+        self.surf = {i: (np.concatenate([box_surface(lo, hi) for lo, hi in self.cols[i]] or [np.zeros((0, 3))]) if i in self.cols
+                         else box_surface(b.lo20, b.hi20)) for i, b in enumerate(self.boxes)}   # at off = 0
         self.d2 = mujoco.MjData(m)                                                     # scratch copy for the arm cue
         self.held_info = None
+
+    def _init_columns(self, params, allowed=True):
+        """PREREG (80) VX (補足 1): per obstacle box, column boxes (frame of lo20/hi20, off20 = 0 here) from its base voxels,
+        each from the box's bottom (column_boxes); a box with no base voxel keeps the whole box as its one column.
+        Sets self.cols / self.colm, which cue(), _fence_points() and summary() read, so every subclass __init__ must call it
+        (before any early return). allowed=False: the subclass does not implement VX, and column_m > 0 is an error."""
+        self.cols = {}
+        self.colm = float(params.get("column_m", 0) or 0)
+        if self.colm > 0 and not allowed:
+            raise ValueError(f"{type(self).__name__} does not support column_m (PREREG (80) VX); got {self.colm}")
+        if self.colm > 0 and not self.off:
+            for i, b in enumerate(self.boxes):
+                if b.kind == "obs":
+                    self.cols[i] = column_boxes(b.base, self.colm, float(b.lo20[2])) or [(b.lo20.copy(), b.hi20.copy())]
+            self.log["n_cols"] = {self.boxes[i].name: len(C) for i, C in self.cols.items()}
 
     # ------------------------------------------------------------ queries
     @property
@@ -474,17 +526,38 @@ class CQBGR:
             cue = self.cue(list(np.asarray(chunk, float)[:H]))
             self.log["cue_query"].append((t, sorted(cue)))
             avoid = set(cue) | {i for i, u in self.until.items() if u >= self.tc}
-        if not avoid:
+        if self.p.get("ablate") == "no_guide":           # PREREG (75): keep the per-step filter, never re-sample
+            self.log.setdefault("noguide_would", []).append((t, len(self._guidable(avoid, t))))
             return None, 0
-        W, counts = self.guide_points(sorted(avoid), t)
-        self.log["guided"].append((t, len(avoid)))
+        return self._guided_sample(avoid, t)
+
+    def _guidable(self, avoid, t=None):
+        """The boxes of avoid that have guide points, sorted. A box with an empty surface (not expected since PREREG (80)
+        補足 1: every VX box has >= 1 column) takes no share of the 512 points and alone never triggers a re-sample
+        (logged in guide_empty when t is given)."""
+        keep = sorted(i for i in avoid if len(self.surf[i]))
+        empty = sorted(self.boxes[i].name for i in avoid if not len(self.surf[i]))
+        if empty and t is not None:
+            self.log.setdefault("guide_empty", []).append((t, empty))
+        return keep
+
+    def _guided_sample(self, avoid, t):
+        """Guide points for the boxes of avoid (shared by every query()); (None, 0) when no box has points."""
+        keep = self._guidable(avoid, t)
+        if not keep:
+            return None, 0
+        W, counts = self.guide_points(keep, t)
+        self.log["guided"].append((t, len(keep)))
         self.log["quota"].append((t, counts))
-        return W, len(avoid)
+        return W, len(keep)
 
     def guide_points(self, avoid, t):
-        """Per-box quota floor(512 / k) points of each box's surface, RandomState(t); boxes with fewer use all."""
+        """Per-box quota floor(512 / k) points of each box's surface, RandomState(t); boxes with fewer use all.
+        avoid: boxes with a non-empty surface (see _guidable), k = len(avoid) >= 1."""
+        assert avoid and all(len(self.surf[i]) for i in avoid), avoid
         rng = np.random.RandomState(t)
         n = N_GUIDE // len(avoid)
+        assert n >= 1, len(avoid)
         out, counts = [], {}
         for i in avoid:
             S = self.surf[i] + self.boxes[i].off
@@ -582,7 +655,10 @@ class CQBGR:
                 if dists is None and i in cued:
                     continue
                 b = self.boxes[i]
-                c = float(aabb_dist(S, b.lo, b.hi).min() - r)
+                if i in self.cols:                                       # PREREG (80) VX
+                    c = float(min([aabb_dist(S, lo + b.off, hi + b.off).min() for lo, hi in self.cols[i]] or [np.inf]) - r)
+                else:
+                    c = float(aabb_dist(S, b.lo, b.hi).min() - r)
                 if dists is not None:
                     dists[kind][j] = c if dists[kind][j] is None else min(dists[kind][j], c)
                 if kind in use and c <= self.delta:
@@ -641,7 +717,10 @@ class CQBGR:
         out = []
         for i in active:
             b = self.boxes[i]
-            inside = np.all((s.centres >= b.lo - s.radii[:, None]) & (s.centres <= b.hi + s.radii[:, None]), axis=1)
+            LH = [(lo + b.off, hi + b.off) for lo, hi in self.cols[i]] if i in self.cols else [(b.lo, b.hi)]   # (80) VX
+            inside = np.zeros(len(s.centres), bool)
+            for lo, hi in LH:
+                inside |= np.all((s.centres >= lo - s.radii[:, None]) & (s.centres <= hi + s.radii[:, None]), axis=1)
             if inside.any():
                 out.append(b.visible if b.visible is not None else b.base); self.log["fence_visible"] += 1
             else:
@@ -672,6 +751,8 @@ class CQBGR:
             self.t = int(t)
             return np.asarray(u, float), dict(corrected=False, replan=False)
         active = self.observe(view, t, u, plan)
+        if self.p.get("ablate") == "no_filter":          # PREREG (75): keep the guided re-sample, pass the action unchanged
+            return np.asarray(u, float), dict(corrected=False, replan=False, n_fenced=len(active))
         self.fence.points = self._fence_points(active)
         step = self.guard.act(view.robot_obs, np.asarray(u, float))
         self.log["solved"].append((self.t, bool(step.safety.solved) if step.safety is not None else None))
@@ -686,4 +767,7 @@ class CQBGR:
                              if k in ("map_ms", "qp_ms", "unsolved_qp", "replans", "mean_correction")}
             out["boxes"] = [dict(name=b.name, lo=np.round(b.lo20, 4).tolist(), hi=np.round(b.hi20, 4).tolist(),
                                  n_base=int(len(b.base))) for b in self.boxes]
+            if self.cols:                                                # PREREG (80) VX
+                out["cols"] = {self.boxes[i].name: [[np.round(lo, 4).tolist(), np.round(hi, 4).tolist()] for lo, hi in C]
+                               for i, C in self.cols.items()}
         return out

@@ -133,7 +133,7 @@ def md5check(a):
     import glob, numpy as np
     sys.path[:0] = [SS, HERE]
     import r59_runtime as R59
-    bad, n, nr = [], 0, 0
+    bad, n, nr, skipped = [], 0, 0, {}
     for p in sorted(glob.glob(os.path.join(a.step20, "SL_*_ep[0-9][0-9].npz"))):
         stem = os.path.basename(p)[:-4]
         A = np.load(p); n += 1
@@ -155,12 +155,15 @@ def md5check(a):
             if list(r["view_md5"]) != want:
                 bad.append((stem, tag, "view md5 differs", [x == y for x, y in zip(r["view_md5"], want)]))
             rec = R59.load_record(os.path.join(os.path.dirname(HERE), j["params"]["roles_dir"], stem + ".npz"))
-            mode = {"CQBGR": "R", "CQBGRA": "RA", "CQBGRGT": "RGT"}[j["cond"]]
-            off = R59.offline_cqbgr(A, rec, mode)[0]
+            mode = {"CQBGR": "R", "CQBGRA": "RA", "CQBGRGT": "RGT"}.get(j["cond"])
+            if mode is None:                   # CQBGRMIX (cqbgr_mix.py) is not rebuilt here: counted, not compared
+                skipped[j["cond"]] = skipped.get(j["cond"], 0) + 1; continue
+            # PREREG (80): rebuild with the run's own params, so FX ("fix" boxes) and VX are rebuilt the same way
+            off = R59.offline_cqbgr(A, rec, mode, dict(dict(rho=0.7, delta_m=0.0, spheres="hand", lam=0.1), **j["params"]))[0]
             if (off.off, off.log["n_boxes"]) != (r.get("off"), r.get("n_boxes")):
                 bad.append((stem, tag, "boxes / off differ", (r.get("off"), r.get("n_boxes")), (off.off, off.log["n_boxes"])))
     ok = not bad and n > 0 and (nr > 0 or not a.runs)
-    print(json.dumps(dict(n_states=n, n_run_views=nr, bad=bad, ok=ok), indent=1, default=str))
+    print(json.dumps(dict(n_states=n, n_run_views=nr, bad=bad, ok=ok, skipped_conds=skipped), indent=1, default=str))
     return ok
 
 

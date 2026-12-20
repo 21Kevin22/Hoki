@@ -368,8 +368,23 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                         res = dict(task=task, cond=cond, params=params or {}, check_only=True, success=False, steps=t,
                                    collision=dict(safelibero=dict(collide=False, obstacle=None)),
                                    r59=dict(off=r59.off, n_boxes=r59.log["n_boxes"], roles_status=r59.log["roles_status"],
-                                            view_md5=log["r59_md5"]))
+                                            view_md5=log["r59_md5"],
+                                            # PREREG (80) Stage 0: the boxes themselves, the fixture-mask count and the columns
+                                            boxes=[dict(kind=b.kind, name=b.name, lo=np.round(b.lo20, 4).tolist(),
+                                                        hi=np.round(b.hi20, 4).tolist(), n_base=int(len(b.base))) for b in r59.boxes],
+                                            n_fixture_masks=r59.log.get("n_fixture_masks"),
+                                            cols={r59.boxes[i].name: [[np.round(lo, 4).tolist(), np.round(hi, 4).tolist()] for lo, hi in C]
+                                                  for i, C in getattr(r59, "cols", {}).items()}))
                         json.dump(res, open(f"{out_stem}.json", "w"), indent=1)
+                        if os.environ.get("R80_DUMP") == "1":       # PREREG (80) Stage 0 pictures: masks, kinds, the frame
+                            om = getattr(r59, "obs_masks", None) or []
+                            np.savez_compressed(f"{out_stem}_r80.npz", img=np.ascontiguousarray(obs["agentview_image"][::-1]),
+                                                obs_masks=np.array([np.packbits(np.asarray(x, bool).ravel()) for x in om], np.uint8),
+                                                fixtures=np.array([np.packbits(np.asarray(x, bool).ravel()) for x in rec59.get("fixtures", [])], np.uint8),
+                                                kinds=np.array([b.kind for b in r59.boxes]), names=np.array([b.name for b in r59.boxes]),
+                                                base_idx=np.concatenate([np.full(len(b.base), k) for k, b in enumerate(r59.boxes)] or [np.zeros(0, int)]),
+                                                base=np.concatenate([np.asarray(b.base, float).reshape(-1, 3) for b in r59.boxes] or [np.zeros((0, 3))]),
+                                                table=float(r59.table58) if hasattr(r59, "table58") else np.nan)
                         return res
                 elif cond == "C0LOG":            # PREREG (59) D2: C0's actions + the true cue and the logs for offline cues
                     import r59_runtime as R59
@@ -530,6 +545,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                     log["guided"].append((t, int(len(W))))
             if r59 is not None:                  # PREREG (59): box positions (§6), query cue (§7), guided re-sample
                 W59, nb59 = r59.query(v59, t, chunk)
+                assert W59 is None or (len(W59) and nb59 >= 1), (t, None if W59 is None else W59.shape, nb59)   # no zero-point "guided" re-sample
                 if W59 is not None:
                     el2 = dict(el, guide_points=W59, guide_p0=np.asarray(obs["robot0_eef_pos"], np.float32),
                                guide_lam=np.asarray(params["lam"], np.float32))
