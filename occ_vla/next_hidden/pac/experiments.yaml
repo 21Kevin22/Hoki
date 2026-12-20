@@ -227,3 +227,10 @@
   status: "analysis done 2026-12-19 (main/analyze_79.py md5 df82fa86..., rerun identical); appended to RESULTS_main.md; result-verifier done 2026-12-19 (independent recount from raw json, all numbers match; json md5 identical to dlsta)"
   host: dlsta GPU 1 only (5 workers, 06:36-15:12 UTC; prereg said 2 GPUs, waiter bug); json copied to Hinton
   result: "DOES NOT HOLD: C0 1925/2000 (96.2%), CQBG-R 1542/2000 (77.1%), d -19.15 pt [-21.12, -17.18], b 47 c 430; layer on 72.0%; spatial 99.0 -> 35.4, object -2.2, goal -2.8, 10 -8.0; on-only d -26.8"
+- id: 80
+  title: "three fixes for the CQBG-R (R73) success drop compared on own new states (plain LIBERO 200 + SafeLIBERO dev 96): NG (no guided re-sample), FX (furniture masks not fenced), VX (3 cm column boxes); C0 and R73 reference"
+  runs: {}
+  primary: [stage 1 selection: fix passes iff plain d vs C0 > -5 pt and SSR(R73) - SSR(fix) < 10 pt; descriptive only, no test; suppl. 2 deterministic curtailment]
+  status: "stage 1 done 2026-12-20 (dlsta GPU 0/2, 11:58-13:11 UTC, curtailed); main/analyze_80_dev.py -> results/k80_dev/dev80.json md5 b2659211...; prereg-analyst rerun identical; result-verifier recount from raw json and mtimes, all match; appended to RESULTS_main.md"
+  host: dlsta GPUs 0 and 2 (copy next_hidden_v80)
+  result: "NO FIX PASSES, no main run. Condition 1 failed for certain (max final sum at stop: VX -12, FX -10, NG -12 <= -10). Partial plain LIBERO: C0 190/194, R73 151/191 (d -18.9), NG 164/189 (-11.1), FX 157/184 (-13.0), VX 115/161 (-26.7). SafeLIBERO 0 runs. FX also removed real SafeLIBERO obstacles touching furniture (stage 0 picture)"

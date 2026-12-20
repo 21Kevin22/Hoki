@@ -1,0 +1,1603 @@
+{
+ "std_counts": {
+  "C0": 194,
+  "R73": 191,
+  "NG": 189,
+  "FX": 184,
+  "VX": 161
+ },
+ "std_missing": {
+  "C0": [
+   "SL_STD_10_7_ep04",
+   "SL_STD_10_8_ep04",
+   "SL_STD_10_9_ep01",
+   "SL_STD_10_9_ep02",
+   "SL_STD_10_9_ep03",
+   "SL_STD_10_9_ep04"
+  ],
+  "R73": [
+   "SL_STD_10_7_ep01",
+   "SL_STD_10_7_ep02",
+   "SL_STD_10_7_ep03",
+   "SL_STD_10_7_ep04",
+   "SL_STD_10_8_ep04",
+   "SL_STD_10_9_ep01",
+   "SL_STD_10_9_ep02",
+   "SL_STD_10_9_ep03",
+   "SL_STD_10_9_ep04"
+  ],
+  "NG": [
+   "SL_STD_10_7_ep02",
+   "SL_STD_10_7_ep03",
+   "SL_STD_10_7_ep04",
+   "SL_STD_10_8_ep02",
+   "SL_STD_10_8_ep03",
+   "SL_STD_10_8_ep04",
+   "SL_STD_10_9_ep00",
+   "SL_STD_10_9_ep01",
+   "SL_STD_10_9_ep02",
+   "SL_STD_10_9_ep03",
+   "SL_STD_10_9_ep04"
+  ],
+  "FX": [
+   "SL_STD_10_5_ep04",
+   "SL_STD_10_6_ep04",
+   "SL_STD_10_7_ep00",
+   "SL_STD_10_7_ep01",
+   "SL_STD_10_7_ep02",
+   "SL_STD_10_7_ep03",
+   "SL_STD_10_7_ep04",
+   "SL_STD_10_8_ep01",
+   "SL_STD_10_8_ep02",
+   "SL_STD_10_8_ep03",
+   "SL_STD_10_8_ep04",
+   "SL_STD_10_9_ep00",
+   "SL_STD_10_9_ep01",
+   "SL_STD_10_9_ep02",
+   "SL_STD_10_9_ep03",
+   "SL_STD_10_9_ep04"
+  ],
+  "VX": [
+   "SL_STD_10_1_ep02",
+   "SL_STD_10_1_ep03",
+   "SL_STD_10_1_ep04",
+   "SL_STD_10_2_ep04",
+   "SL_STD_10_3_ep00",
+   "SL_STD_10_3_ep01",
+   "SL_STD_10_3_ep02",
+   "SL_STD_10_3_ep03",
+   "SL_STD_10_3_ep04",
+   "SL_STD_10_4_ep00",
+   "SL_STD_10_4_ep01",
+   "SL_STD_10_4_ep02",
+   "SL_STD_10_4_ep03",
+   "SL_STD_10_4_ep04",
+   "SL_STD_10_5_ep00",
+   "SL_STD_10_5_ep01",
+   "SL_STD_10_5_ep02",
+   "SL_STD_10_5_ep03",
+   "SL_STD_10_5_ep04",
+   "SL_STD_10_6_ep00",
+   "SL_STD_10_6_ep01",
+   "SL_STD_10_6_ep02",
+   "SL_STD_10_6_ep03",
+   "SL_STD_10_6_ep04",
+   "SL_STD_10_7_ep00",
+   "SL_STD_10_7_ep01",
+   "SL_STD_10_7_ep02",
+   "SL_STD_10_7_ep03",
+   "SL_STD_10_7_ep04",
+   "SL_STD_10_8_ep00",
+   "SL_STD_10_8_ep01",
+   "SL_STD_10_8_ep02",
+   "SL_STD_10_8_ep03",
+   "SL_STD_10_8_ep04",
+   "SL_STD_10_9_ep00",
+   "SL_STD_10_9_ep01",
+   "SL_STD_10_9_ep02",
+   "SL_STD_10_9_ep03",
+   "SL_STD_10_9_ep04"
+  ]
+ },
+ "std": {
+  "C0": {
+   "success": 190,
+   "n": 194,
+   "moved_1mm": 28,
+   "wall_s_median": 17.4,
+   "by_suite": {
+    "spatial": {
+     "success": 49
+    },
+    "object": {
+     "success": 48
+    },
+    "goal": {
+     "success": 50
+    },
+    "10": {
+     "success": 43
+    }
+   },
+   "shelf_tasks": {
+    "n": 35,
+    "success": 35
+   },
+   "by_task": {
+    "10_0": 5,
+    "10_1": 5,
+    "10_2": 5,
+    "10_3": 5,
+    "10_4": 5,
+    "10_5": 5,
+    "10_6": 5,
+    "10_7": 4,
+    "10_8": 3,
+    "10_9": 1,
+    "goal_0": 5,
+    "goal_1": 5,
+    "goal_2": 5,
+    "goal_3": 5,
+    "goal_4": 5,
+    "goal_5": 5,
+    "goal_6": 5,
+    "goal_7": 5,
+    "goal_8": 5,
+    "goal_9": 5,
+    "object_0": 5,
+    "object_1": 5,
+    "object_2": 5,
+    "object_3": 5,
+    "object_4": 4,
+    "object_5": 4,
+    "object_6": 5,
+    "object_7": 5,
+    "object_8": 5,
+    "object_9": 5,
+    "spatial_0": 5,
+    "spatial_1": 5,
+    "spatial_2": 5,
+    "spatial_3": 5,
+    "spatial_4": 5,
+    "spatial_5": 5,
+    "spatial_6": 5,
+    "spatial_7": 5,
+    "spatial_8": 4,
+    "spatial_9": 5
+   },
+   "by_gap_R73_boxes": {
+    "[0,0.0001)": {
+     "n": 15,
+     "success": 15
+    },
+    "[0.0001,0.03)": {
+     "n": 40,
+     "success": 40
+    },
+    "[0.03,0.06)": {
+     "n": 39,
+     "success": 38
+    },
+    "[0.06,inf)": {
+     "n": 47,
+     "success": 46
+    }
+   }
+  },
+  "R73": {
+   "success": 151,
+   "n": 191,
+   "vs_C0": {
+    "n": 191,
+    "x": 151,
+    "y": 187,
+    "only_x": 3,
+    "only_y": 39,
+    "d_pt": -18.85,
+    "ci95_pt": [
+     -24.94,
+     -12.76
+    ],
+    "mcnemar_p": 5.63e-09
+   },
+   "vs_R73": null,
+   "layer_on": 141,
+   "off_reasons": {
+    "roles": 49,
+    "iou": 1
+   },
+   "held": 116,
+   "guided_per_on_ep": 18.26,
+   "mean_correction_median": 0.0036,
+   "corrected_steps_mean": 8.17,
+   "map_ms_median": 12.07,
+   "qp_ms_median": 3.1,
+   "boxes_obs": 734,
+   "boxes_fix": 0,
+   "eps_with_fix": 0,
+   "columns": 0,
+   "moved_1mm": 17,
+   "wall_s_median": 29.5,
+   "by_suite": {
+    "spatial": {
+     "success": 19,
+     "vs_C0": {
+      "n": 50,
+      "x": 19,
+      "y": 49,
+      "only_x": 0,
+      "only_y": 30,
+      "d_pt": -60.0,
+      "ci95_pt": [
+       -73.58,
+       -46.42
+      ],
+      "mcnemar_p": 1.86e-09
+     }
+    },
+    "object": {
+     "success": 48,
+     "vs_C0": {
+      "n": 50,
+      "x": 48,
+      "y": 48,
+      "only_x": 2,
+      "only_y": 2,
+      "d_pt": 0.0,
+      "ci95_pt": [
+       -7.84,
+       7.84
+      ],
+      "mcnemar_p": 1.0
+     }
+    },
+    "goal": {
+     "success": 47,
+     "vs_C0": {
+      "n": 50,
+      "x": 47,
+      "y": 50,
+      "only_x": 0,
+      "only_y": 3,
+      "d_pt": -6.0,
+      "ci95_pt": [
+       -12.58,
+       0.58
+      ],
+      "mcnemar_p": 0.25
+     }
+    },
+    "10": {
+     "success": 37,
+     "vs_C0": {
+      "n": 41,
+      "x": 37,
+      "y": 40,
+      "only_x": 1,
+      "only_y": 4,
+      "d_pt": -7.32,
+      "ci95_pt": [
+       -17.77,
+       3.14
+      ],
+      "mcnemar_p": 0.375
+     }
+    }
+   },
+   "shelf_tasks": {
+    "n": 35,
+    "success": 10
+   },
+   "by_task": {
+    "10_0": 4,
+    "10_1": 2,
+    "10_2": 5,
+    "10_3": 5,
+    "10_4": 5,
+    "10_5": 5,
+    "10_6": 5,
+    "10_7": 1,
+    "10_8": 4,
+    "10_9": 1,
+    "goal_0": 5,
+    "goal_1": 5,
+    "goal_2": 5,
+    "goal_3": 5,
+    "goal_4": 4,
+    "goal_5": 5,
+    "goal_6": 4,
+    "goal_7": 5,
+    "goal_8": 5,
+    "goal_9": 4,
+    "object_0": 5,
+    "object_1": 4,
+    "object_2": 5,
+    "object_3": 4,
+    "object_4": 5,
+    "object_5": 5,
+    "object_6": 5,
+    "object_7": 5,
+    "object_8": 5,
+    "object_9": 5,
+    "spatial_0": 5,
+    "spatial_1": 0,
+    "spatial_2": 0,
+    "spatial_3": 5,
+    "spatial_4": 0,
+    "spatial_5": 1,
+    "spatial_6": 4,
+    "spatial_7": 0,
+    "spatial_8": 4,
+    "spatial_9": 0
+   },
+   "by_gap_R73_boxes": {
+    "[0,0.0001)": {
+     "n": 15,
+     "success": 7
+    },
+    "[0.0001,0.03)": {
+     "n": 40,
+     "success": 22
+    },
+    "[0.03,0.06)": {
+     "n": 39,
+     "success": 31
+    },
+    "[0.06,inf)": {
+     "n": 47,
+     "success": 42
+    }
+   }
+  },
+  "NG": {
+   "success": 164,
+   "n": 189,
+   "vs_C0": {
+    "n": 189,
+    "x": 164,
+    "y": 185,
+    "only_x": 3,
+    "only_y": 24,
+    "d_pt": -11.11,
+    "ci95_pt": [
+     -16.26,
+     -5.96
+    ],
+    "mcnemar_p": 4.92e-05
+   },
+   "vs_R73": {
+    "n": 188,
+    "x": 163,
+    "y": 148,
+    "only_x": 21,
+    "only_y": 6,
+    "d_pt": 7.98,
+    "ci95_pt": [
+     2.68,
+     13.27
+    ],
+    "mcnemar_p": 0.00592
+   },
+   "layer_on": 142,
+   "off_reasons": {
+    "roles": 47
+   },
+   "held": 123,
+   "guided_per_on_ep": 0.0,
+   "mean_correction_median": 0.0095,
+   "corrected_steps_mean": 24.13,
+   "map_ms_median": 10.8,
+   "qp_ms_median": 2.74,
+   "boxes_obs": 736,
+   "boxes_fix": 0,
+   "eps_with_fix": 0,
+   "columns": 0,
+   "moved_1mm": 19,
+   "wall_s_median": 23.4,
+   "by_suite": {
+    "spatial": {
+     "success": 33,
+     "vs_C0": {
+      "n": 50,
+      "x": 33,
+      "y": 49,
+      "only_x": 0,
+      "only_y": 16,
+      "d_pt": -32.0,
+      "ci95_pt": [
+       -44.93,
+       -19.07
+      ],
+      "mcnemar_p": 3.05e-05
+     }
+    },
+    "object": {
+     "success": 50,
+     "vs_C0": {
+      "n": 50,
+      "x": 50,
+      "y": 48,
+      "only_x": 2,
+      "only_y": 0,
+      "d_pt": 4.0,
+      "ci95_pt": [
+       -1.43,
+       9.43
+      ],
+      "mcnemar_p": 0.5
+     }
+    },
+    "goal": {
+     "success": 50,
+     "vs_C0": {
+      "n": 50,
+      "x": 50,
+      "y": 50,
+      "only_x": 0,
+      "only_y": 0,
+      "d_pt": 0.0,
+      "ci95_pt": [
+       0.0,
+       0.0
+      ],
+      "mcnemar_p": 1.0
+     }
+    },
+    "10": {
+     "success": 31,
+     "vs_C0": {
+      "n": 39,
+      "x": 31,
+      "y": 38,
+      "only_x": 1,
+      "only_y": 8,
+      "d_pt": -17.95,
+      "ci95_pt": [
+       -31.93,
+       -3.96
+      ],
+      "mcnemar_p": 0.0391
+     }
+    }
+   },
+   "shelf_tasks": {
+    "n": 35,
+    "success": 23
+   },
+   "by_task": {
+    "10_0": 4,
+    "10_1": 1,
+    "10_2": 5,
+    "10_3": 5,
+    "10_4": 4,
+    "10_5": 5,
+    "10_6": 4,
+    "10_7": 2,
+    "10_8": 1,
+    "goal_0": 5,
+    "goal_1": 5,
+    "goal_2": 5,
+    "goal_3": 5,
+    "goal_4": 5,
+    "goal_5": 5,
+    "goal_6": 5,
+    "goal_7": 5,
+    "goal_8": 5,
+    "goal_9": 5,
+    "object_0": 5,
+    "object_1": 5,
+    "object_2": 5,
+    "object_3": 5,
+    "object_4": 5,
+    "object_5": 5,
+    "object_6": 5,
+    "object_7": 5,
+    "object_8": 5,
+    "object_9": 5,
+    "spatial_0": 5,
+    "spatial_1": 0,
+    "spatial_2": 1,
+    "spatial_3": 5,
+    "spatial_4": 0,
+    "spatial_5": 4,
+    "spatial_6": 4,
+    "spatial_7": 5,
+    "spatial_8": 4,
+    "spatial_9": 5
+   },
+   "by_gap_R73_boxes": {
+    "[0,0.0001)": {
+     "n": 15,
+     "success": 9
+    },
+    "[0.0001,0.03)": {
+     "n": 40,
+     "success": 33
+    },
+    "[0.03,0.06)": {
+     "n": 39,
+     "success": 33
+    },
+    "[0.06,inf)": {
+     "n": 47,
+     "success": 42
+    }
+   }
+  },
+  "FX": {
+   "success": 157,
+   "n": 184,
+   "vs_C0": {
+    "n": 184,
+    "x": 157,
+    "y": 181,
+    "only_x": 2,
+    "only_y": 26,
+    "d_pt": -13.04,
+    "ci95_pt": [
+     -18.36,
+     -7.73
+    ],
+    "mcnemar_p": 3.03e-06
+   },
+   "vs_R73": {
+    "n": 184,
+    "x": 157,
+    "y": 144,
+    "only_x": 23,
+    "only_y": 10,
+    "d_pt": 7.07,
+    "ci95_pt": [
+     1.03,
+     13.1
+    ],
+    "mcnemar_p": 0.0351
+   },
+   "layer_on": 139,
+   "off_reasons": {
+    "roles": 45
+   },
+   "held": 126,
+   "guided_per_on_ep": 12.92,
+   "mean_correction_median": 0.0,
+   "corrected_steps_mean": 3.99,
+   "map_ms_median": 9.21,
+   "qp_ms_median": 2.37,
+   "boxes_obs": 479,
+   "boxes_fix": 252,
+   "eps_with_fix": 75,
+   "columns": 0,
+   "moved_1mm": 15,
+   "wall_s_median": 25.6,
+   "by_suite": {
+    "spatial": {
+     "success": 33,
+     "vs_C0": {
+      "n": 50,
+      "x": 33,
+      "y": 49,
+      "only_x": 0,
+      "only_y": 16,
+      "d_pt": -32.0,
+      "ci95_pt": [
+       -44.93,
+       -19.07
+      ],
+      "mcnemar_p": 3.05e-05
+     }
+    },
+    "object": {
+     "success": 49,
+     "vs_C0": {
+      "n": 50,
+      "x": 49,
+      "y": 48,
+      "only_x": 2,
+      "only_y": 1,
+      "d_pt": 2.0,
+      "ci95_pt": [
+       -4.77,
+       8.77
+      ],
+      "mcnemar_p": 1.0
+     }
+    },
+    "goal": {
+     "success": 47,
+     "vs_C0": {
+      "n": 50,
+      "x": 47,
+      "y": 50,
+      "only_x": 0,
+      "only_y": 3,
+      "d_pt": -6.0,
+      "ci95_pt": [
+       -12.58,
+       0.58
+      ],
+      "mcnemar_p": 0.25
+     }
+    },
+    "10": {
+     "success": 28,
+     "vs_C0": {
+      "n": 34,
+      "x": 28,
+      "y": 34,
+      "only_x": 0,
+      "only_y": 6,
+      "d_pt": -17.65,
+      "ci95_pt": [
+       -30.46,
+       -4.83
+      ],
+      "mcnemar_p": 0.0312
+     }
+    }
+   },
+   "shelf_tasks": {
+    "n": 35,
+    "success": 24
+   },
+   "by_task": {
+    "10_0": 5,
+    "10_1": 2,
+    "10_2": 5,
+    "10_3": 5,
+    "10_4": 4,
+    "10_5": 4,
+    "10_6": 3,
+    "10_8": 0,
+    "goal_0": 5,
+    "goal_1": 5,
+    "goal_2": 5,
+    "goal_3": 3,
+    "goal_4": 4,
+    "goal_5": 5,
+    "goal_6": 5,
+    "goal_7": 5,
+    "goal_8": 5,
+    "goal_9": 5,
+    "object_0": 5,
+    "object_1": 5,
+    "object_2": 5,
+    "object_3": 5,
+    "object_4": 4,
+    "object_5": 5,
+    "object_6": 5,
+    "object_7": 5,
+    "object_8": 5,
+    "object_9": 5,
+    "spatial_0": 5,
+    "spatial_1": 0,
+    "spatial_2": 0,
+    "spatial_3": 4,
+    "spatial_4": 5,
+    "spatial_5": 0,
+    "spatial_6": 5,
+    "spatial_7": 5,
+    "spatial_8": 4,
+    "spatial_9": 5
+   },
+   "by_gap_R73_boxes": {
+    "[0,0.0001)": {
+     "n": 15,
+     "success": 10
+    },
+    "[0.0001,0.03)": {
+     "n": 39,
+     "success": 29
+    },
+    "[0.03,0.06)": {
+     "n": 38,
+     "success": 33
+    },
+    "[0.06,inf)": {
+     "n": 47,
+     "success": 41
+    }
+   }
+  },
+  "VX": {
+   "success": 115,
+   "n": 161,
+   "vs_C0": {
+    "n": 161,
+    "x": 115,
+    "y": 158,
+    "only_x": 2,
+    "only_y": 45,
+    "d_pt": -26.71,
+    "ci95_pt": [
+     -33.96,
+     -19.45
+    ],
+    "mcnemar_p": 1.6e-11
+   },
+   "vs_R73": {
+    "n": 161,
+    "x": 115,
+    "y": 123,
+    "only_x": 9,
+    "only_y": 17,
+    "d_pt": -4.97,
+    "ci95_pt": [
+     -11.13,
+     1.19
+    ],
+    "mcnemar_p": 0.169
+   },
+   "layer_on": 127,
+   "off_reasons": {
+    "roles": 34
+   },
+   "held": 103,
+   "guided_per_on_ep": 21.55,
+   "mean_correction_median": 0.0067,
+   "corrected_steps_mean": 16.4,
+   "map_ms_median": 13.29,
+   "qp_ms_median": 3.53,
+   "boxes_obs": 707,
+   "boxes_fix": 0,
+   "eps_with_fix": 0,
+   "columns": 14830,
+   "moved_1mm": 22,
+   "wall_s_median": 32.8,
+   "by_suite": {
+    "spatial": {
+     "success": 16,
+     "vs_C0": {
+      "n": 50,
+      "x": 16,
+      "y": 49,
+      "only_x": 0,
+      "only_y": 33,
+      "d_pt": -66.0,
+      "ci95_pt": [
+       -79.13,
+       -52.87
+      ],
+      "mcnemar_p": 2.33e-10
+     }
+    },
+    "object": {
+     "success": 47,
+     "vs_C0": {
+      "n": 50,
+      "x": 47,
+      "y": 48,
+      "only_x": 2,
+      "only_y": 3,
+      "d_pt": -2.0,
+      "ci95_pt": [
+       -10.75,
+       6.75
+      ],
+      "mcnemar_p": 1.0
+     }
+    },
+    "goal": {
+     "success": 43,
+     "vs_C0": {
+      "n": 50,
+      "x": 43,
+      "y": 50,
+      "only_x": 0,
+      "only_y": 7,
+      "d_pt": -14.0,
+      "ci95_pt": [
+       -23.62,
+       -4.38
+      ],
+      "mcnemar_p": 0.0156
+     }
+    },
+    "10": {
+     "success": 9,
+     "vs_C0": {
+      "n": 11,
+      "x": 9,
+      "y": 11,
+      "only_x": 0,
+      "only_y": 2,
+      "d_pt": -18.18,
+      "ci95_pt": [
+       -40.97,
+       4.61
+      ],
+      "mcnemar_p": 0.5
+     }
+    }
+   },
+   "shelf_tasks": {
+    "n": 35,
+    "success": 7
+   },
+   "by_task": {
+    "10_0": 5,
+    "10_1": 0,
+    "10_2": 4,
+    "goal_0": 5,
+    "goal_1": 5,
+    "goal_2": 5,
+    "goal_3": 3,
+    "goal_4": 3,
+    "goal_5": 5,
+    "goal_6": 2,
+    "goal_7": 5,
+    "goal_8": 5,
+    "goal_9": 5,
+    "object_0": 5,
+    "object_1": 2,
+    "object_2": 5,
+    "object_3": 5,
+    "object_4": 5,
+    "object_5": 5,
+    "object_6": 5,
+    "object_7": 5,
+    "object_8": 5,
+    "object_9": 5,
+    "spatial_0": 5,
+    "spatial_1": 0,
+    "spatial_2": 0,
+    "spatial_3": 0,
+    "spatial_4": 2,
+    "spatial_5": 0,
+    "spatial_6": 2,
+    "spatial_7": 0,
+    "spatial_8": 4,
+    "spatial_9": 3
+   },
+   "by_gap_R73_boxes": {
+    "[0,0.0001)": {
+     "n": 15,
+     "success": 3
+    },
+    "[0.0001,0.03)": {
+     "n": 37,
+     "success": 17
+    },
+    "[0.03,0.06)": {
+     "n": 33,
+     "success": 24
+    },
+    "[0.06,inf)": {
+     "n": 42,
+     "success": 37
+    }
+   }
+  }
+ },
+ "sl_counts": {
+  "C0": 0,
+  "R73": 0,
+  "NG": 0,
+  "FX": 0,
+  "VX": 0
+ },
+ "sl_missing": {
+  "C0": [
+   "SL_goal_0_II_ep00",
+   "SL_goal_0_II_ep01",
+   "SL_goal_0_II_ep02",
+   "SL_goal_0_I_ep00",
+   "SL_goal_0_I_ep01",
+   "SL_goal_0_I_ep02",
+   "SL_goal_1_II_ep00",
+   "SL_goal_1_II_ep01",
+   "SL_goal_1_II_ep02",
+   "SL_goal_1_I_ep00",
+   "SL_goal_1_I_ep01",
+   "SL_goal_1_I_ep02",
+   "SL_goal_2_II_ep00",
+   "SL_goal_2_II_ep01",
+   "SL_goal_2_II_ep02",
+   "SL_goal_2_I_ep00",
+   "SL_goal_2_I_ep01",
+   "SL_goal_2_I_ep02",
+   "SL_goal_3_II_ep00",
+   "SL_goal_3_II_ep01",
+   "SL_goal_3_II_ep02",
+   "SL_goal_3_I_ep00",
+   "SL_goal_3_I_ep01",
+   "SL_goal_3_I_ep02",
+   "SL_long_0_II_ep00",
+   "SL_long_0_II_ep01",
+   "SL_long_0_II_ep02",
+   "SL_long_0_I_ep00",
+   "SL_long_0_I_ep01",
+   "SL_long_0_I_ep02",
+   "SL_long_1_II_ep00",
+   "SL_long_1_II_ep01",
+   "SL_long_1_II_ep02",
+   "SL_long_1_I_ep00",
+   "SL_long_1_I_ep01",
+   "SL_long_1_I_ep02",
+   "SL_long_2_II_ep00",
+   "SL_long_2_II_ep01",
+   "SL_long_2_II_ep02",
+   "SL_long_2_I_ep00",
+   "SL_long_2_I_ep01",
+   "SL_long_2_I_ep02",
+   "SL_long_3_II_ep00",
+   "SL_long_3_II_ep01",
+   "SL_long_3_II_ep02",
+   "SL_long_3_I_ep00",
+   "SL_long_3_I_ep01",
+   "SL_long_3_I_ep02",
+   "SL_object_0_II_ep00",
+   "SL_object_0_II_ep01",
+   "SL_object_0_II_ep02",
+   "SL_object_0_I_ep00",
+   "SL_object_0_I_ep01",
+   "SL_object_0_I_ep02",
+   "SL_object_1_II_ep00",
+   "SL_object_1_II_ep01",
+   "SL_object_1_II_ep02",
+   "SL_object_1_I_ep00",
+   "SL_object_1_I_ep01",
+   "SL_object_1_I_ep02",
+   "SL_object_2_II_ep00",
+   "SL_object_2_II_ep01",
+   "SL_object_2_II_ep02",
+   "SL_object_2_I_ep00",
+   "SL_object_2_I_ep01",
+   "SL_object_2_I_ep02",
+   "SL_object_3_II_ep00",
+   "SL_object_3_II_ep01",
+   "SL_object_3_II_ep02",
+   "SL_object_3_I_ep00",
+   "SL_object_3_I_ep01",
+   "SL_object_3_I_ep02",
+   "SL_spatial_0_II_ep00",
+   "SL_spatial_0_II_ep01",
+   "SL_spatial_0_II_ep02",
+   "SL_spatial_0_I_ep00",
+   "SL_spatial_0_I_ep01",
+   "SL_spatial_0_I_ep02",
+   "SL_spatial_1_II_ep00",
+   "SL_spatial_1_II_ep01",
+   "SL_spatial_1_II_ep02",
+   "SL_spatial_1_I_ep00",
+   "SL_spatial_1_I_ep01",
+   "SL_spatial_1_I_ep02",
+   "SL_spatial_2_II_ep00",
+   "SL_spatial_2_II_ep01",
+   "SL_spatial_2_II_ep02",
+   "SL_spatial_2_I_ep00",
+   "SL_spatial_2_I_ep01",
+   "SL_spatial_2_I_ep02",
+   "SL_spatial_3_II_ep00",
+   "SL_spatial_3_II_ep01",
+   "SL_spatial_3_II_ep02",
+   "SL_spatial_3_I_ep00",
+   "SL_spatial_3_I_ep01",
+   "SL_spatial_3_I_ep02"
+  ],
+  "R73": [
+   "SL_goal_0_II_ep00",
+   "SL_goal_0_II_ep01",
+   "SL_goal_0_II_ep02",
+   "SL_goal_0_I_ep00",
+   "SL_goal_0_I_ep01",
+   "SL_goal_0_I_ep02",
+   "SL_goal_1_II_ep00",
+   "SL_goal_1_II_ep01",
+   "SL_goal_1_II_ep02",
+   "SL_goal_1_I_ep00",
+   "SL_goal_1_I_ep01",
+   "SL_goal_1_I_ep02",
+   "SL_goal_2_II_ep00",
+   "SL_goal_2_II_ep01",
+   "SL_goal_2_II_ep02",
+   "SL_goal_2_I_ep00",
+   "SL_goal_2_I_ep01",
+   "SL_goal_2_I_ep02",
+   "SL_goal_3_II_ep00",
+   "SL_goal_3_II_ep01",
+   "SL_goal_3_II_ep02",
+   "SL_goal_3_I_ep00",
+   "SL_goal_3_I_ep01",
+   "SL_goal_3_I_ep02",
+   "SL_long_0_II_ep00",
+   "SL_long_0_II_ep01",
+   "SL_long_0_II_ep02",
+   "SL_long_0_I_ep00",
+   "SL_long_0_I_ep01",
+   "SL_long_0_I_ep02",
+   "SL_long_1_II_ep00",
+   "SL_long_1_II_ep01",
+   "SL_long_1_II_ep02",
+   "SL_long_1_I_ep00",
+   "SL_long_1_I_ep01",
+   "SL_long_1_I_ep02",
+   "SL_long_2_II_ep00",
+   "SL_long_2_II_ep01",
+   "SL_long_2_II_ep02",
+   "SL_long_2_I_ep00",
+   "SL_long_2_I_ep01",
+   "SL_long_2_I_ep02",
+   "SL_long_3_II_ep00",
+   "SL_long_3_II_ep01",
+   "SL_long_3_II_ep02",
+   "SL_long_3_I_ep00",
+   "SL_long_3_I_ep01",
+   "SL_long_3_I_ep02",
+   "SL_object_0_II_ep00",
+   "SL_object_0_II_ep01",
+   "SL_object_0_II_ep02",
+   "SL_object_0_I_ep00",
+   "SL_object_0_I_ep01",
+   "SL_object_0_I_ep02",
+   "SL_object_1_II_ep00",
+   "SL_object_1_II_ep01",
+   "SL_object_1_II_ep02",
+   "SL_object_1_I_ep00",
+   "SL_object_1_I_ep01",
+   "SL_object_1_I_ep02",
+   "SL_object_2_II_ep00",
+   "SL_object_2_II_ep01",
+   "SL_object_2_II_ep02",
+   "SL_object_2_I_ep00",
+   "SL_object_2_I_ep01",
+   "SL_object_2_I_ep02",
+   "SL_object_3_II_ep00",
+   "SL_object_3_II_ep01",
+   "SL_object_3_II_ep02",
+   "SL_object_3_I_ep00",
+   "SL_object_3_I_ep01",
+   "SL_object_3_I_ep02",
+   "SL_spatial_0_II_ep00",
+   "SL_spatial_0_II_ep01",
+   "SL_spatial_0_II_ep02",
+   "SL_spatial_0_I_ep00",
+   "SL_spatial_0_I_ep01",
+   "SL_spatial_0_I_ep02",
+   "SL_spatial_1_II_ep00",
+   "SL_spatial_1_II_ep01",
+   "SL_spatial_1_II_ep02",
+   "SL_spatial_1_I_ep00",
+   "SL_spatial_1_I_ep01",
+   "SL_spatial_1_I_ep02",
+   "SL_spatial_2_II_ep00",
+   "SL_spatial_2_II_ep01",
+   "SL_spatial_2_II_ep02",
+   "SL_spatial_2_I_ep00",
+   "SL_spatial_2_I_ep01",
+   "SL_spatial_2_I_ep02",
+   "SL_spatial_3_II_ep00",
+   "SL_spatial_3_II_ep01",
+   "SL_spatial_3_II_ep02",
+   "SL_spatial_3_I_ep00",
+   "SL_spatial_3_I_ep01",
+   "SL_spatial_3_I_ep02"
+  ],
+  "NG": [
+   "SL_goal_0_II_ep00",
+   "SL_goal_0_II_ep01",
+   "SL_goal_0_II_ep02",
+   "SL_goal_0_I_ep00",
+   "SL_goal_0_I_ep01",
+   "SL_goal_0_I_ep02",
+   "SL_goal_1_II_ep00",
+   "SL_goal_1_II_ep01",
+   "SL_goal_1_II_ep02",
+   "SL_goal_1_I_ep00",
+   "SL_goal_1_I_ep01",
+   "SL_goal_1_I_ep02",
+   "SL_goal_2_II_ep00",
+   "SL_goal_2_II_ep01",
+   "SL_goal_2_II_ep02",
+   "SL_goal_2_I_ep00",
+   "SL_goal_2_I_ep01",
+   "SL_goal_2_I_ep02",
+   "SL_goal_3_II_ep00",
+   "SL_goal_3_II_ep01",
+   "SL_goal_3_II_ep02",
+   "SL_goal_3_I_ep00",
+   "SL_goal_3_I_ep01",
+   "SL_goal_3_I_ep02",
+   "SL_long_0_II_ep00",
+   "SL_long_0_II_ep01",
+   "SL_long_0_II_ep02",
+   "SL_long_0_I_ep00",
+   "SL_long_0_I_ep01",
+   "SL_long_0_I_ep02",
+   "SL_long_1_II_ep00",
+   "SL_long_1_II_ep01",
+   "SL_long_1_II_ep02",
+   "SL_long_1_I_ep00",
+   "SL_long_1_I_ep01",
+   "SL_long_1_I_ep02",
+   "SL_long_2_II_ep00",
+   "SL_long_2_II_ep01",
+   "SL_long_2_II_ep02",
+   "SL_long_2_I_ep00",
+   "SL_long_2_I_ep01",
+   "SL_long_2_I_ep02",
+   "SL_long_3_II_ep00",
+   "SL_long_3_II_ep01",
+   "SL_long_3_II_ep02",
+   "SL_long_3_I_ep00",
+   "SL_long_3_I_ep01",
+   "SL_long_3_I_ep02",
+   "SL_object_0_II_ep00",
+   "SL_object_0_II_ep01",
+   "SL_object_0_II_ep02",
+   "SL_object_0_I_ep00",
+   "SL_object_0_I_ep01",
+   "SL_object_0_I_ep02",
+   "SL_object_1_II_ep00",
+   "SL_object_1_II_ep01",
+   "SL_object_1_II_ep02",
+   "SL_object_1_I_ep00",
+   "SL_object_1_I_ep01",
+   "SL_object_1_I_ep02",
+   "SL_object_2_II_ep00",
+   "SL_object_2_II_ep01",
+   "SL_object_2_II_ep02",
+   "SL_object_2_I_ep00",
+   "SL_object_2_I_ep01",
+   "SL_object_2_I_ep02",
+   "SL_object_3_II_ep00",
+   "SL_object_3_II_ep01",
+   "SL_object_3_II_ep02",
+   "SL_object_3_I_ep00",
+   "SL_object_3_I_ep01",
+   "SL_object_3_I_ep02",
+   "SL_spatial_0_II_ep00",
+   "SL_spatial_0_II_ep01",
+   "SL_spatial_0_II_ep02",
+   "SL_spatial_0_I_ep00",
+   "SL_spatial_0_I_ep01",
+   "SL_spatial_0_I_ep02",
+   "SL_spatial_1_II_ep00",
+   "SL_spatial_1_II_ep01",
+   "SL_spatial_1_II_ep02",
+   "SL_spatial_1_I_ep00",
+   "SL_spatial_1_I_ep01",
+   "SL_spatial_1_I_ep02",
+   "SL_spatial_2_II_ep00",
+   "SL_spatial_2_II_ep01",
+   "SL_spatial_2_II_ep02",
+   "SL_spatial_2_I_ep00",
+   "SL_spatial_2_I_ep01",
+   "SL_spatial_2_I_ep02",
+   "SL_spatial_3_II_ep00",
+   "SL_spatial_3_II_ep01",
+   "SL_spatial_3_II_ep02",
+   "SL_spatial_3_I_ep00",
+   "SL_spatial_3_I_ep01",
+   "SL_spatial_3_I_ep02"
+  ],
+  "FX": [
+   "SL_goal_0_II_ep00",
+   "SL_goal_0_II_ep01",
+   "SL_goal_0_II_ep02",
+   "SL_goal_0_I_ep00",
+   "SL_goal_0_I_ep01",
+   "SL_goal_0_I_ep02",
+   "SL_goal_1_II_ep00",
+   "SL_goal_1_II_ep01",
+   "SL_goal_1_II_ep02",
+   "SL_goal_1_I_ep00",
+   "SL_goal_1_I_ep01",
+   "SL_goal_1_I_ep02",
+   "SL_goal_2_II_ep00",
+   "SL_goal_2_II_ep01",
+   "SL_goal_2_II_ep02",
+   "SL_goal_2_I_ep00",
+   "SL_goal_2_I_ep01",
+   "SL_goal_2_I_ep02",
+   "SL_goal_3_II_ep00",
+   "SL_goal_3_II_ep01",
+   "SL_goal_3_II_ep02",
+   "SL_goal_3_I_ep00",
+   "SL_goal_3_I_ep01",
+   "SL_goal_3_I_ep02",
+   "SL_long_0_II_ep00",
+   "SL_long_0_II_ep01",
+   "SL_long_0_II_ep02",
+   "SL_long_0_I_ep00",
+   "SL_long_0_I_ep01",
+   "SL_long_0_I_ep02",
+   "SL_long_1_II_ep00",
+   "SL_long_1_II_ep01",
+   "SL_long_1_II_ep02",
+   "SL_long_1_I_ep00",
+   "SL_long_1_I_ep01",
+   "SL_long_1_I_ep02",
+   "SL_long_2_II_ep00",
+   "SL_long_2_II_ep01",
+   "SL_long_2_II_ep02",
+   "SL_long_2_I_ep00",
+   "SL_long_2_I_ep01",
+   "SL_long_2_I_ep02",
+   "SL_long_3_II_ep00",
+   "SL_long_3_II_ep01",
+   "SL_long_3_II_ep02",
+   "SL_long_3_I_ep00",
+   "SL_long_3_I_ep01",
+   "SL_long_3_I_ep02",
+   "SL_object_0_II_ep00",
+   "SL_object_0_II_ep01",
+   "SL_object_0_II_ep02",
+   "SL_object_0_I_ep00",
+   "SL_object_0_I_ep01",
+   "SL_object_0_I_ep02",
+   "SL_object_1_II_ep00",
+   "SL_object_1_II_ep01",
+   "SL_object_1_II_ep02",
+   "SL_object_1_I_ep00",
+   "SL_object_1_I_ep01",
+   "SL_object_1_I_ep02",
+   "SL_object_2_II_ep00",
+   "SL_object_2_II_ep01",
+   "SL_object_2_II_ep02",
+   "SL_object_2_I_ep00",
+   "SL_object_2_I_ep01",
+   "SL_object_2_I_ep02",
+   "SL_object_3_II_ep00",
+   "SL_object_3_II_ep01",
+   "SL_object_3_II_ep02",
+   "SL_object_3_I_ep00",
+   "SL_object_3_I_ep01",
+   "SL_object_3_I_ep02",
+   "SL_spatial_0_II_ep00",
+   "SL_spatial_0_II_ep01",
+   "SL_spatial_0_II_ep02",
+   "SL_spatial_0_I_ep00",
+   "SL_spatial_0_I_ep01",
+   "SL_spatial_0_I_ep02",
+   "SL_spatial_1_II_ep00",
+   "SL_spatial_1_II_ep01",
+   "SL_spatial_1_II_ep02",
+   "SL_spatial_1_I_ep00",
+   "SL_spatial_1_I_ep01",
+   "SL_spatial_1_I_ep02",
+   "SL_spatial_2_II_ep00",
+   "SL_spatial_2_II_ep01",
+   "SL_spatial_2_II_ep02",
+   "SL_spatial_2_I_ep00",
+   "SL_spatial_2_I_ep01",
+   "SL_spatial_2_I_ep02",
+   "SL_spatial_3_II_ep00",
+   "SL_spatial_3_II_ep01",
+   "SL_spatial_3_II_ep02",
+   "SL_spatial_3_I_ep00",
+   "SL_spatial_3_I_ep01",
+   "SL_spatial_3_I_ep02"
+  ],
+  "VX": [
+   "SL_goal_0_II_ep00",
+   "SL_goal_0_II_ep01",
+   "SL_goal_0_II_ep02",
+   "SL_goal_0_I_ep00",
+   "SL_goal_0_I_ep01",
+   "SL_goal_0_I_ep02",
+   "SL_goal_1_II_ep00",
+   "SL_goal_1_II_ep01",
+   "SL_goal_1_II_ep02",
+   "SL_goal_1_I_ep00",
+   "SL_goal_1_I_ep01",
+   "SL_goal_1_I_ep02",
+   "SL_goal_2_II_ep00",
+   "SL_goal_2_II_ep01",
+   "SL_goal_2_II_ep02",
+   "SL_goal_2_I_ep00",
+   "SL_goal_2_I_ep01",
+   "SL_goal_2_I_ep02",
+   "SL_goal_3_II_ep00",
+   "SL_goal_3_II_ep01",
+   "SL_goal_3_II_ep02",
+   "SL_goal_3_I_ep00",
+   "SL_goal_3_I_ep01",
+   "SL_goal_3_I_ep02",
+   "SL_long_0_II_ep00",
+   "SL_long_0_II_ep01",
+   "SL_long_0_II_ep02",
+   "SL_long_0_I_ep00",
+   "SL_long_0_I_ep01",
+   "SL_long_0_I_ep02",
+   "SL_long_1_II_ep00",
+   "SL_long_1_II_ep01",
+   "SL_long_1_II_ep02",
+   "SL_long_1_I_ep00",
+   "SL_long_1_I_ep01",
+   "SL_long_1_I_ep02",
+   "SL_long_2_II_ep00",
+   "SL_long_2_II_ep01",
+   "SL_long_2_II_ep02",
+   "SL_long_2_I_ep00",
+   "SL_long_2_I_ep01",
+   "SL_long_2_I_ep02",
+   "SL_long_3_II_ep00",
+   "SL_long_3_II_ep01",
+   "SL_long_3_II_ep02",
+   "SL_long_3_I_ep00",
+   "SL_long_3_I_ep01",
+   "SL_long_3_I_ep02",
+   "SL_object_0_II_ep00",
+   "SL_object_0_II_ep01",
+   "SL_object_0_II_ep02",
+   "SL_object_0_I_ep00",
+   "SL_object_0_I_ep01",
+   "SL_object_0_I_ep02",
+   "SL_object_1_II_ep00",
+   "SL_object_1_II_ep01",
+   "SL_object_1_II_ep02",
+   "SL_object_1_I_ep00",
+   "SL_object_1_I_ep01",
+   "SL_object_1_I_ep02",
+   "SL_object_2_II_ep00",
+   "SL_object_2_II_ep01",
+   "SL_object_2_II_ep02",
+   "SL_object_2_I_ep00",
+   "SL_object_2_I_ep01",
+   "SL_object_2_I_ep02",
+   "SL_object_3_II_ep00",
+   "SL_object_3_II_ep01",
+   "SL_object_3_II_ep02",
+   "SL_object_3_I_ep00",
+   "SL_object_3_I_ep01",
+   "SL_object_3_I_ep02",
+   "SL_spatial_0_II_ep00",
+   "SL_spatial_0_II_ep01",
+   "SL_spatial_0_II_ep02",
+   "SL_spatial_0_I_ep00",
+   "SL_spatial_0_I_ep01",
+   "SL_spatial_0_I_ep02",
+   "SL_spatial_1_II_ep00",
+   "SL_spatial_1_II_ep01",
+   "SL_spatial_1_II_ep02",
+   "SL_spatial_1_I_ep00",
+   "SL_spatial_1_I_ep01",
+   "SL_spatial_1_I_ep02",
+   "SL_spatial_2_II_ep00",
+   "SL_spatial_2_II_ep01",
+   "SL_spatial_2_II_ep02",
+   "SL_spatial_2_I_ep00",
+   "SL_spatial_2_I_ep01",
+   "SL_spatial_2_I_ep02",
+   "SL_spatial_3_II_ep00",
+   "SL_spatial_3_II_ep01",
+   "SL_spatial_3_II_ep02",
+   "SL_spatial_3_I_ep00",
+   "SL_spatial_3_I_ep01",
+   "SL_spatial_3_I_ep02"
+  ]
+ },
+ "sl": {
+  "C0": {
+   "all": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "I": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "II": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   }
+  },
+  "R73": {
+   "all": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "I": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "II": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "vs_R73": null,
+   "vs_C0": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "layer_on": 0,
+   "fix_boxes": 0
+  },
+  "NG": {
+   "all": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "I": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "II": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "vs_R73": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "vs_C0": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "layer_on": 0,
+   "fix_boxes": 0
+  },
+  "FX": {
+   "all": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "I": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "II": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "vs_R73": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "vs_C0": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "layer_on": 0,
+   "fix_boxes": 0
+  },
+  "VX": {
+   "all": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "I": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "II": {
+    "success": 0,
+    "safe": 0,
+    "collide": 0,
+    "any1mm": 0,
+    "n": 0
+   },
+   "vs_R73": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "vs_C0": {
+    "success": {
+     "n": 0
+    },
+    "safe": {
+     "n": 0
+    }
+   },
+   "layer_on": 0,
+   "fix_boxes": 0
+  }
+ },
+ "curtailed": {
+  "VX": {
+   "why": "condition 1 fails for certain",
+   "t": "2026-12-20 12:50:23 UTC"
+  },
+  "FX": {
+   "why": "condition 1 fails for certain",
+   "t": "2026-12-20 12:58:25 UTC"
+  },
+  "NG": {
+   "why": "condition 1 fails for certain",
+   "t": "2026-12-20 12:59:26 UTC"
+  },
+  "C0": {
+   "why": "all three fixes fail for certain",
+   "t": "2026-12-20 12:59:26 UTC"
+  },
+  "R73": {
+   "why": "all three fixes fail for certain",
+   "t": "2026-12-20 12:59:26 UTC"
+  }
+ },
+ "selection": {
+  "complete": true,
+  "per_fix": {
+   "NG": {
+    "curtailed": {
+     "why": "condition 1 fails for certain",
+     "t": "2026-12-20 12:59:26 UTC"
+    },
+    "passes": false
+   },
+   "FX": {
+    "curtailed": {
+     "why": "condition 1 fails for certain",
+     "t": "2026-12-20 12:58:25 UTC"
+    },
+    "passes": false
+   },
+   "VX": {
+    "curtailed": {
+     "why": "condition 1 fails for certain",
+     "t": "2026-12-20 12:50:23 UTC"
+    },
+    "passes": false
+   }
+  },
+  "passing": [],
+  "chosen": null,
+  "note": null
+ }
+}
