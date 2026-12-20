@@ -6,6 +6,7 @@
 #         s0def  no new keys     -> must equal (80)'s s0old (the code before (80), the (73) records) on boxes and md5
 #         s0hq   + "hazard":1    -> HQ (one "obs" box, the rest "fix")
 #       R80_DUMP=1 also saves the frame, obstacle masks, the hazard mask and box kinds (for the gate and the pictures).
+#   TAGS=s0hq7: PREREG (82), the same with the Qwen2.5-VL-7B records (main/roles82).
 #   Stage 1 (dev) is added after Stage 0 passes.
 # Gate (as (80)): the GPU has no process, memory < 10 %, util < 10 %; host memory < 95 %; disk < 90 %.
 # Never uses the official init states.
@@ -44,6 +45,7 @@ stage0)
   { for TAG in $TAGS; do case $TAG in
       s0def) jobs s0def "" ;;
       s0hq)  jobs s0hq ',"hazard":1' ;;
+      s0hq7) STD_HQ=main/roles82/std_all40_hq7 DEV_HQ=main/roles82/dev16_rule7_hq7 jobs s0hq7 ',"hazard":1' ;;   # PREREG (82): 7B names
     esac; done; } > $LOG/run81_stage0_jobs.txt
   run1() {
     read -r K T TAG P <<< "$1"

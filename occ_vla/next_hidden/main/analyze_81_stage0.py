@@ -10,13 +10,17 @@
   4. Descriptive: per suite / level, what was named on a miss; plain LIBERO: states with an "obs" box.
   Pictures: SafeLIBERO and plain LIBERO ep00, red = the kept obstacle box's mask, blue = "fix" masks, yellow outline = the
   ground-truth obstacle (SafeLIBERO).
-usage: python main/analyze_81_stage0.py <v81 dir> <v80old dir> <std frames dir> <dev frames dir> <out dir>"""
+usage: python main/analyze_81_stage0.py <v81 dir> <v80old dir> <std frames dir> <dev frames dir> <out dir> [7b]
+  7b = PREREG (82): the s0hq7 runs, the main/roles82 records and the <stem>_ans7b.json answers; adds a 3B vs 7B comparison."""
 import collections, glob, json, os, sys
 
 import numpy as np
 from PIL import Image, ImageDraw
 
 V, OLD, FSTD, FDEV, OUT = sys.argv[1:6]
+M7 = len(sys.argv) > 6 and sys.argv[6] == "7b"                  # PREREG (82)
+HQT, RDIR, SUBS, ANS = ("s0hq7", "roles82", ("std_all40_hq7", "dev16_rule7_hq7"), "_ans7b.json") if M7 else \
+    ("s0hq", "roles81", ("std_all40_hq", "dev16_rule7_hq"), "_ans.json")
 os.makedirs(OUT, exist_ok=True)
 GATE = 86
 
@@ -26,7 +30,7 @@ def runs(d, tag):
             for f in glob.glob(f"{d}/main/runs/CQBGRGT_{tag}/SL_*_ep[0-9][0-9].json")}
 
 
-R = dict(s0old=runs(OLD, "s0old"), s0def=runs(V, "s0def"), s0hq=runs(V, "s0hq"))
+R = dict(s0old=runs(OLD, "s0old"), s0def=runs(V, "s0def"), s0hq=runs(V, HQT))
 kind = lambda s: "std" if s.startswith("SL_STD_") else "dev"
 group = lambda s: "_".join(s.split("_")[2:4]) if kind(s) == "std" else "_".join(s.split("_")[1:4])
 rep = {"n": {t: collections.Counter(kind(s) for s in R[t]) for t in R}}
@@ -43,18 +47,26 @@ rep["default_equals_r73"] = dict(
 
 # 2
 Q = {}
-for k, sub in (("std", "std_all40_hq"), ("dev", "dev16_rule7_hq")):
-    H = json.load(open(f"{V}/main/roles81/{sub}/hazard81.json"))
+for k, sub in (("std", SUBS[0]), ("dev", SUBS[1])):
+    H = json.load(open(f"{V}/main/{RDIR}/{sub}/hazard81.json"))
     pre = "prep_" + k
     mass = []
     for s in H:
-        a = json.load(open(f"{V}/main/roles81/{pre}/{s}_ans.json"))
+        a = json.load(open(f"{V}/main/roles81/{pre}/{s}{ANS}"))
         mass.append(a.get("mass", np.nan))
     Q[k] = dict(states=len(H), n_cand=dict(sorted(collections.Counter(v["n_cand"] for v in H.values()).items())),
                 named_class=dict(collections.Counter(v["cls"] for v in H.values()).most_common()),
                 named_obstacle_class=sum(bool(v["cls"]) and v["cls"].endswith("_obstacle") for v in H.values()),
                 letter_mass_median=float(np.nanmedian(mass)), letter_mass_min=float(np.nanmin(mass)))
 rep["qwen"] = Q
+if M7:                                                           # PREREG (82) §3 item 4: 3B vs 7B
+    for k, sub3, sub7 in (("std", "std_all40_hq", "std_all40_hq7"), ("dev", "dev16_rule7_hq", "dev16_rule7_hq7")):
+        A3 = json.load(open(f"{V}/main/roles81/{sub3}/hazard81.json")); A7 = json.load(open(f"{V}/main/roles82/{sub7}/hazard81.json"))
+        Q[k]["vs_3b"] = dict(same_letter=sum(A3[s]["letter"] == A7[s]["letter"] for s in A7),
+                             obstacle_class_3b=sum(bool(v["cls"]) and v["cls"].endswith("_obstacle") for v in A3.values()),
+                             obstacle_class_7b=sum(bool(v["cls"]) and v["cls"].endswith("_obstacle") for v in A7.values()),
+                             letters_3b=dict(sorted(collections.Counter(v["letter"] for v in A3.values()).items())),
+                             letters_7b=dict(sorted(collections.Counter(v["letter"] for v in A7.values()).items())))
 
 
 def unpack(a):
@@ -104,7 +116,7 @@ for s, (r, npz) in sorted(R["s0hq"].items()):
     for c in ("all", g.split("_")[0], f"level_{lv}"):
         gate[c]["n"] += 1; gate[c]["hit"] += int(hit)
     rows[s] = dict(hit=hit, why=why, share=round(share, 3), gt=names, gt_px=int(M.sum()),
-                   named=json.load(open(f"{V}/main/roles81/dev16_rule7_hq/hazard81.json"))[s]["cls"])
+                   named=json.load(open(f"{V}/main/{RDIR}/{SUBS[1]}/hazard81.json"))[s]["cls"])
     if not hit:
         miss.append(s)
 hits = gate["all"]["hit"]

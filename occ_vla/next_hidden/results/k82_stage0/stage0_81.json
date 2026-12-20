@@ -1,0 +1,1155 @@
+{
+ "n": {
+  "s0old": {
+   "std": 200,
+   "dev": 96
+  },
+  "s0def": {
+   "std": 200,
+   "dev": 96
+  },
+  "s0hq": {
+   "std": 200,
+   "dev": 96
+  }
+ },
+ "default_equals_r73": {
+  "states": 296,
+  "not_in_both": [],
+  "differ": [],
+  "hq_view_or_target_differ": []
+ },
+ "qwen": {
+  "std": {
+   "states": 200,
+   "n_cand": {
+    "1": 15,
+    "2": 28,
+    "3": 71,
+    "4": 50,
+    "5": 33,
+    "6": 3
+   },
+   "named_class": {
+    "akita_black_bowl": 39,
+    "wine_bottle_obstacle": 32,
+    "cookies": 24,
+    "alphabet_soup": 14,
+    "bbq_sauce": 11,
+    "ketchup": 10,
+    "red_coffee_mug_obstacle": 10,
+    "tomato_sauce": 9,
+    "moka_pot_obstacle": 7,
+    "plate": 6,
+    "chocolate_pudding": 6,
+    "white_yellow_mug": 5,
+    "porcelain_mug": 5,
+    "cream_cheese": 5,
+    "glazed_rim_porcelain_ramekin": 5,
+    "butter": 4,
+    "orange_juice": 3,
+    "yellow_book_obstacle": 2,
+    "milk": 2,
+    "salad_dressing": 1
+   },
+   "named_obstacle_class": 51,
+   "letter_mass_median": 0.9995744675397873,
+   "letter_mass_min": 0.8898340463638306,
+   "vs_3b": {
+    "same_letter": 95,
+    "obstacle_class_3b": 46,
+    "obstacle_class_7b": 51,
+    "letters_3b": {
+     "A": 29,
+     "B": 85,
+     "C": 46,
+     "D": 38,
+     "E": 2
+    },
+    "letters_7b": {
+     "A": 25,
+     "B": 61,
+     "C": 88,
+     "D": 25,
+     "E": 1
+    }
+   }
+  },
+  "dev": {
+   "states": 96,
+   "n_cand": {
+    "1": 7,
+    "2": 26,
+    "3": 12,
+    "4": 27,
+    "5": 7,
+    "6": 17
+   },
+   "named_class": {
+    "plate": 16,
+    "akita_black_bowl": 12,
+    "cookies": 12,
+    "alphabet_soup": 9,
+    "butter": 7,
+    "milk_obstacle": 5,
+    "chocolate_pudding": 5,
+    "red_coffee_mug_obstacle": 4,
+    "ketchup": 4,
+    "glazed_rim_porcelain_ramekin": 4,
+    "cream_cheese": 3,
+    "yellow_book_obstacle": 3,
+    "orange_juice": 3,
+    "white_storage_box_obstacle": 2,
+    "tomato_sauce": 2,
+    "wine_bottle_obstacle": 2,
+    "moka_pot_small_obstacle": 1,
+    "bbq_sauce": 1,
+    "salad_dressing": 1
+   },
+   "named_obstacle_class": 17,
+   "letter_mass_median": 0.9996129032224417,
+   "letter_mass_min": 0.9312993288040161,
+   "vs_3b": {
+    "same_letter": 58,
+    "obstacle_class_3b": 11,
+    "obstacle_class_7b": 17,
+    "letters_3b": {
+     "A": 11,
+     "B": 39,
+     "C": 25,
+     "D": 17,
+     "E": 4
+    },
+    "letters_7b": {
+     "A": 17,
+     "B": 27,
+     "C": 37,
+     "D": 15
+    }
+   }
+  }
+ },
+ "gate": {
+  "hits": 17,
+  "n": 96,
+  "line": 86,
+  "passes": false,
+  "by": {
+   "all": {
+    "n": 96,
+    "hit": 17
+   },
+   "goal": {
+    "n": 24,
+    "hit": 7
+   },
+   "level_I": {
+    "n": 48,
+    "hit": 14
+   },
+   "level_II": {
+    "n": 48,
+    "hit": 3
+   },
+   "long": {
+    "n": 24,
+    "hit": 7
+   },
+   "object": {
+    "n": 24,
+    "hit": 2
+   },
+   "spatial": {
+    "n": 24,
+    "hit": 1
+   }
+  },
+  "miss_why": {
+   "no_obs_box": 16,
+   "other_object": 62,
+   "gt_not_visible": 1
+  },
+  "miss_named": {
+   "plate": 16,
+   "cream_cheese": 3,
+   "tomato_sauce": 2,
+   "ketchup": 4,
+   "butter": 7,
+   "chocolate_pudding": 5,
+   "akita_black_bowl": 12,
+   "bbq_sauce": 1,
+   "salad_dressing": 1,
+   "alphabet_soup": 9,
+   "orange_juice": 3,
+   "cookies": 12,
+   "glazed_rim_porcelain_ramekin": 4
+  }
+ },
+ "std_hq": {
+  "states": 200,
+  "with_obs_box": 149,
+  "off": 55
+ },
+ "dev_rows": {
+  "SL_goal_0_II_ep00": {
+   "hit": true,
+   "why": null,
+   "share": 0.969,
+   "gt": [
+    "white_storage_box_obstacle_1_main"
+   ],
+   "gt_px": 2869,
+   "named": "white_storage_box_obstacle"
+  },
+  "SL_goal_0_II_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.969,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3233,
+   "named": "milk_obstacle"
+  },
+  "SL_goal_0_II_ep02": {
+   "hit": true,
+   "why": null,
+   "share": 0.962,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1370,
+   "named": "red_coffee_mug_obstacle"
+  },
+  "SL_goal_0_I_ep00": {
+   "hit": true,
+   "why": null,
+   "share": 0.975,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3394,
+   "named": "milk_obstacle"
+  },
+  "SL_goal_0_I_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.947,
+   "gt": [
+    "white_storage_box_obstacle_1_main"
+   ],
+   "gt_px": 2993,
+   "named": "white_storage_box_obstacle"
+  },
+  "SL_goal_0_I_ep02": {
+   "hit": true,
+   "why": null,
+   "share": 0.968,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3399,
+   "named": "milk_obstacle"
+  },
+  "SL_goal_1_II_ep00": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2434,
+   "named": "plate"
+  },
+  "SL_goal_1_II_ep01": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2432,
+   "named": "plate"
+  },
+  "SL_goal_1_II_ep02": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2437,
+   "named": "plate"
+  },
+  "SL_goal_1_I_ep00": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3354,
+   "named": "plate"
+  },
+  "SL_goal_1_I_ep01": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3359,
+   "named": "plate"
+  },
+  "SL_goal_1_I_ep02": {
+   "hit": true,
+   "why": null,
+   "share": 0.97,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3427,
+   "named": "milk_obstacle"
+  },
+  "SL_goal_2_II_ep00": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 2646,
+   "named": "plate"
+  },
+  "SL_goal_2_II_ep01": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "white_storage_box_obstacle_1_main"
+   ],
+   "gt_px": 2325,
+   "named": "plate"
+  },
+  "SL_goal_2_II_ep02": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 2642,
+   "named": "plate"
+  },
+  "SL_goal_2_I_ep00": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 3430,
+   "named": "plate"
+  },
+  "SL_goal_2_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3413,
+   "named": "cream_cheese"
+  },
+  "SL_goal_2_I_ep02": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3401,
+   "named": "plate"
+  },
+  "SL_goal_3_II_ep00": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1053,
+   "named": "plate"
+  },
+  "SL_goal_3_II_ep01": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 3162,
+   "named": "plate"
+  },
+  "SL_goal_3_II_ep02": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 3128,
+   "named": "plate"
+  },
+  "SL_goal_3_I_ep00": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 2958,
+   "named": "plate"
+  },
+  "SL_goal_3_I_ep01": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "white_storage_box_obstacle_1_main"
+   ],
+   "gt_px": 2480,
+   "named": "plate"
+  },
+  "SL_goal_3_I_ep02": {
+   "hit": false,
+   "why": "no_obs_box",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 2904,
+   "named": "plate"
+  },
+  "SL_long_0_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_small_obstacle_1_main"
+   ],
+   "gt_px": 829,
+   "named": "tomato_sauce"
+  },
+  "SL_long_0_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "milk_small_obstacle_1_main"
+   ],
+   "gt_px": 1395,
+   "named": "tomato_sauce"
+  },
+  "SL_long_0_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_small_obstacle_1_main"
+   ],
+   "gt_px": 829,
+   "named": "ketchup"
+  },
+  "SL_long_0_I_ep00": {
+   "hit": true,
+   "why": null,
+   "share": 0.993,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2586,
+   "named": "red_coffee_mug_obstacle"
+  },
+  "SL_long_0_I_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.994,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2603,
+   "named": "red_coffee_mug_obstacle"
+  },
+  "SL_long_0_I_ep02": {
+   "hit": true,
+   "why": null,
+   "share": 0.993,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2584,
+   "named": "red_coffee_mug_obstacle"
+  },
+  "SL_long_1_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_small_obstacle_1_main"
+   ],
+   "gt_px": 826,
+   "named": "butter"
+  },
+  "SL_long_1_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_small_obstacle_1_main"
+   ],
+   "gt_px": 826,
+   "named": "butter"
+  },
+  "SL_long_1_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_small_obstacle_1_main"
+   ],
+   "gt_px": 826,
+   "named": "butter"
+  },
+  "SL_long_1_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.001,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2603,
+   "named": "ketchup"
+  },
+  "SL_long_1_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2603,
+   "named": "butter"
+  },
+  "SL_long_1_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 2603,
+   "named": "butter"
+  },
+  "SL_long_2_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 2112,
+   "named": "chocolate_pudding"
+  },
+  "SL_long_2_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_small_obstacle_1_main"
+   ],
+   "gt_px": 1680,
+   "named": "chocolate_pudding"
+  },
+  "SL_long_2_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 2071,
+   "named": "chocolate_pudding"
+  },
+  "SL_long_2_I_ep00": {
+   "hit": true,
+   "why": null,
+   "share": 0.986,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1882,
+   "named": "yellow_book_obstacle"
+  },
+  "SL_long_2_I_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.986,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1898,
+   "named": "yellow_book_obstacle"
+  },
+  "SL_long_2_I_ep02": {
+   "hit": true,
+   "why": null,
+   "share": 0.982,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1946,
+   "named": "yellow_book_obstacle"
+  },
+  "SL_long_3_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_small_obstacle_1_main"
+   ],
+   "gt_px": 1996,
+   "named": "akita_black_bowl"
+  },
+  "SL_long_3_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_small_obstacle_1_main"
+   ],
+   "gt_px": 695,
+   "named": "akita_black_bowl"
+  },
+  "SL_long_3_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 2458,
+   "named": "akita_black_bowl"
+  },
+  "SL_long_3_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.002,
+   "gt": [
+    "moka_pot_small_obstacle_1_main"
+   ],
+   "gt_px": 1854,
+   "named": "akita_black_bowl"
+  },
+  "SL_long_3_I_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.984,
+   "gt": [
+    "moka_pot_small_obstacle_1_main"
+   ],
+   "gt_px": 1860,
+   "named": "moka_pot_small_obstacle"
+  },
+  "SL_long_3_I_ep02": {
+   "hit": false,
+   "why": "gt_not_visible",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_small_obstacle_1_main"
+   ],
+   "gt_px": 0,
+   "named": "akita_black_bowl"
+  },
+  "SL_object_0_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 2516,
+   "named": "bbq_sauce"
+  },
+  "SL_object_0_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 2516,
+   "named": "ketchup"
+  },
+  "SL_object_0_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1096,
+   "named": "salad_dressing"
+  },
+  "SL_object_0_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 980,
+   "named": "chocolate_pudding"
+  },
+  "SL_object_0_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 983,
+   "named": "chocolate_pudding"
+  },
+  "SL_object_0_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 974,
+   "named": "butter"
+  },
+  "SL_object_1_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 2516,
+   "named": "alphabet_soup"
+  },
+  "SL_object_1_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1191,
+   "named": "alphabet_soup"
+  },
+  "SL_object_1_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1191,
+   "named": "alphabet_soup"
+  },
+  "SL_object_1_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 972,
+   "named": "ketchup"
+  },
+  "SL_object_1_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 956,
+   "named": "alphabet_soup"
+  },
+  "SL_object_1_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 973,
+   "named": "alphabet_soup"
+  },
+  "SL_object_2_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1188,
+   "named": "orange_juice"
+  },
+  "SL_object_2_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1401,
+   "named": "orange_juice"
+  },
+  "SL_object_2_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1188,
+   "named": "orange_juice"
+  },
+  "SL_object_2_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 971,
+   "named": "butter"
+  },
+  "SL_object_2_I_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.995,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 979,
+   "named": "wine_bottle_obstacle"
+  },
+  "SL_object_2_I_ep02": {
+   "hit": true,
+   "why": null,
+   "share": 0.994,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 965,
+   "named": "wine_bottle_obstacle"
+  },
+  "SL_object_3_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1409,
+   "named": "alphabet_soup"
+  },
+  "SL_object_3_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1096,
+   "named": "alphabet_soup"
+  },
+  "SL_object_3_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1191,
+   "named": "alphabet_soup"
+  },
+  "SL_object_3_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1025,
+   "named": "cream_cheese"
+  },
+  "SL_object_3_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1019,
+   "named": "cream_cheese"
+  },
+  "SL_object_3_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1038,
+   "named": "alphabet_soup"
+  },
+  "SL_spatial_0_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1454,
+   "named": "cookies"
+  },
+  "SL_spatial_0_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 3787,
+   "named": "cookies"
+  },
+  "SL_spatial_0_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 4146,
+   "named": "cookies"
+  },
+  "SL_spatial_0_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1382,
+   "named": "glazed_rim_porcelain_ramekin"
+  },
+  "SL_spatial_0_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "white_storage_box_obstacle_1_main"
+   ],
+   "gt_px": 2486,
+   "named": "glazed_rim_porcelain_ramekin"
+  },
+  "SL_spatial_0_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "white_storage_box_obstacle_1_main"
+   ],
+   "gt_px": 2419,
+   "named": "cookies"
+  },
+  "SL_spatial_1_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1464,
+   "named": "glazed_rim_porcelain_ramekin"
+  },
+  "SL_spatial_1_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1464,
+   "named": "akita_black_bowl"
+  },
+  "SL_spatial_1_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1581,
+   "named": "glazed_rim_porcelain_ramekin"
+  },
+  "SL_spatial_1_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1319,
+   "named": "cookies"
+  },
+  "SL_spatial_1_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1319,
+   "named": "cookies"
+  },
+  "SL_spatial_1_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1465,
+   "named": "cookies"
+  },
+  "SL_spatial_2_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1804,
+   "named": "akita_black_bowl"
+  },
+  "SL_spatial_2_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1600,
+   "named": "cookies"
+  },
+  "SL_spatial_2_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1802,
+   "named": "akita_black_bowl"
+  },
+  "SL_spatial_2_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "red_coffee_mug_obstacle_1_main"
+   ],
+   "gt_px": 1134,
+   "named": "cookies"
+  },
+  "SL_spatial_2_I_ep01": {
+   "hit": true,
+   "why": null,
+   "share": 0.974,
+   "gt": [
+    "milk_obstacle_1_main"
+   ],
+   "gt_px": 2877,
+   "named": "milk_obstacle"
+  },
+  "SL_spatial_2_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1089,
+   "named": "cookies"
+  },
+  "SL_spatial_3_II_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1543,
+   "named": "akita_black_bowl"
+  },
+  "SL_spatial_3_II_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "moka_pot_obstacle_1_main"
+   ],
+   "gt_px": 4406,
+   "named": "cookies"
+  },
+  "SL_spatial_3_II_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "yellow_book_obstacle_1_main"
+   ],
+   "gt_px": 1954,
+   "named": "akita_black_bowl"
+  },
+  "SL_spatial_3_I_ep00": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1713,
+   "named": "cookies"
+  },
+  "SL_spatial_3_I_ep01": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1775,
+   "named": "akita_black_bowl"
+  },
+  "SL_spatial_3_I_ep02": {
+   "hit": false,
+   "why": "other_object",
+   "share": 0.0,
+   "gt": [
+    "wine_bottle_obstacle_1_main"
+   ],
+   "gt_px": 1799,
+   "named": "akita_black_bowl"
+  }
+ }
+}

@@ -4,11 +4,12 @@
         (IoU > 0.5 with a record target / destination mask) minus the 5 fixture classes, highest conf first, at most 10;
         the detector's 256x256 frame resized to 448x448 (BICUBIC) with a letter A, B, ... (white box, black letter,
         height 18 px) at each candidate mask's centroid; the question. Writes <out>/<stem>.png and <out>/<stem>.json.
-  ask   (adam, .venv_qwen37):  python main/qwen81_hazard.py ask <prep dir>
+  ask   (adam, .venv_qwen37):  python main/qwen81_hazard.py ask <prep dir> [3b|7b]
+        PREREG (82): 7b = Qwen2.5-VL-7B, answers in <stem>_ans7b.json (3b, the default, writes <stem>_ans.json as in (81)).
         first-token probability of each option letter (k42_vlm.Qwen.first_token_probs, case variants summed, no sampling);
         the answer is the letter with the highest probability (a tie goes to the earlier letter). Writes <stem>_ans.json.
         A state with 0 candidates is not asked (no hazard).
-  build (numpy, dlsta):        python main/qwen81_hazard.py build <records dir> <det dir> <prep dir> <out dir>
+  build (numpy, dlsta):        python main/qwen81_hazard.py build <records dir> <det dir> <prep dir> <out dir> [3b|7b]
         copies every record unchanged and adds "hazard" (the named detection's mask, bit-packed like "targets"; (0, 8192)
         when there is no candidate), "hazard_class" (logged only; never shown to Qwen) and "hazard_letter".
 The class names are never put in the image or the question."""
@@ -69,17 +70,18 @@ def prep(rec, det, frames, out):
     print("prep", len(stems(rec)))
 
 
-def ask(pdir):
+def ask(pdir, model="3b"):
+    suf = "_ans.json" if model == "3b" else f"_ans{model}.json"
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import k42_vlm as K
     from PIL import Image
-    q = K.Qwen("3b")
+    q = K.Qwen(model)
     n = 0
     for f in sorted(glob.glob(pdir + "/SL_*.json")):
-        if f.endswith("_ans.json"):
+        if "_ans" in os.path.basename(f):
             continue
         P = json.load(open(f))
-        o = f[:-5] + "_ans.json"
+        o = f[:-5] + suf
         if not P["marks"]:
             json.dump(dict(answer=None, probs={}), open(o, "w")); continue
         img = Image.open(f[:-5] + ".png").convert("RGB")
@@ -89,10 +91,11 @@ def ask(pdir):
         best = max(words, key=lambda w: (pr[w], -words.index(w)))
         json.dump(dict(answer=best.upper(), probs=pr, mass=sum(pr.values())), open(o, "w"), indent=1)
         n += 1
-    print("asked", n)
+    print("asked", n, model)
 
 
-def build(rec, det, pdir, out):
+def build(rec, det, pdir, out, model="3b"):
+    suf = "_ans.json" if model == "3b" else f"_ans{model}.json"
     if os.path.exists(out) and os.listdir(out):
         sys.exit(f"{out} exists and is not empty")
     os.makedirs(out, exist_ok=True)
@@ -100,7 +103,7 @@ def build(rec, det, pdir, out):
     for s in stems(rec):
         z = dict(np.load(os.path.join(rec, s + ".npz"), allow_pickle=False))
         assert "hazard" not in z, s
-        P, A = json.load(open(os.path.join(pdir, s + ".json"))), json.load(open(os.path.join(pdir, s + "_ans.json")))
+        P, A = json.load(open(os.path.join(pdir, s + ".json"))), json.load(open(os.path.join(pdir, s + suf)))
         D = np.load(os.path.join(det, s + ".npz"))
         m = [x for x in P["marks"] if x["letter"] == A["answer"]]
         assert len(m) == (1 if P["marks"] else 0), s
@@ -115,4 +118,4 @@ def build(rec, det, pdir, out):
 
 if __name__ == "__main__":
     w = sys.argv[1]
-    {"prep": lambda: prep(*sys.argv[2:6]), "ask": lambda: ask(sys.argv[2]), "build": lambda: build(*sys.argv[2:6])}[w]()
+    {"prep": lambda: prep(*sys.argv[2:6]), "ask": lambda: ask(*sys.argv[2:4]), "build": lambda: build(*sys.argv[2:7])}[w]()

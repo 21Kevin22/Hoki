@@ -241,3 +241,16 @@
   status: "stage 0 done 2026-12-20 (Qwen adam GPU 0, check-only dlsta GPU 0); GATE FAILED, stage 1 not run; RESULTS_main.md (81)"
   host: adam GPU 0 (Qwen), dlsta GPU 0 (check-only)
   result: "default = R73 on 296/296; gate 11/96 (line 86): obstacle among candidates 95/96, Qwen named another object 67, no box 17; letter B chosen 39/96 (dev), 85/200 (std)"
+- id: 82
+  title: "(81) HQ naming redone with Qwen2.5-VL-7B (HQ7, model only; same candidates, marks, question, gate)"
+  runs: {}
+  primary: [stage 0 gate: SafeLIBERO dev 96, kept box holds >= 50 % of the true obstacle's pixels in >= 86 states; then stage 1 as (81)]
+  status: "stage 0 done 2026-12-20 (Qwen 7B adam GPU 0, check-only dlsta GPU 0); GATE FAILED, stage 1 not run; result-verifier matched; RESULTS_main.md (82)"
+  host: adam GPU 0 (Qwen 7B), dlsta GPU 0 (check-only)
+  result: "gate 17/96 (line 86; 3B 11): named another object 62, no box 16, GT not visible 1; obstacle class named dev 17 (3B 11), std 51 (3B 46); letter C chosen 37/96 (dev), 88/200 (std)"
+- id: 83
+  title: "Unified system: Qwen answers split into plan (target visible? -> original instruction or the (78) search flow) and hazard (UNI-S = R73 safety layer / UNI-N = none, both reported)"
+  runs: {}
+  primary: [stage 0 gate 1: visibility question on same-scene target-hidden renders, held-out half, visible -> yes >= 0.98 and hidden -> no >= 0.95]
+  status: "preregistered 2026-12-20 (PREREG_main.md (83)); stage 0 preparation"
+  host: dlsta (renders, check-only), adam or dlsta (Qwen 3B)
