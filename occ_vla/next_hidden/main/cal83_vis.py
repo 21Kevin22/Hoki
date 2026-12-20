@@ -12,7 +12,7 @@ threshold, all without a policy, own states only.
           obs  neg1 label 0 : the same dev states with the obstacle hidden.
           obs  neg2 label 0 : every std state's pos pair (no obstacle added).
   add <manifest.json> <items.json>             append items made elsewhere (G78 gate 3, the (78) calibration pairs)
-  ask <manifest.json> <image root> <out.json> [3b|7b]   (Qwen host) p(yes) of every item = k42_vlm.Qwen.ask(.., want_pyes=True),
+  ask <manifest.json> <image root> <out.json> [3b|7b] [obs]   (Qwen host) p(yes) of every item = k42_vlm.Qwen.ask(.., want_pyes=True),
         images resized to 448 BICUBIC (as qwen77_server).
   gate <manifest.json> <answers.json> <out.json>
         gate 1 : tau_vis = argmax Youden J on the fit half (vis); check half: pos yes >= 0.98, neg no >= 0.95 and the exact
@@ -44,8 +44,10 @@ def visible(r):
 
 def manifest(vis, logs, out):
     items, cnt = [], dict(vis_pos_dropped=0, vis_pos_unverified=0, obs_pos_dropped=0)
-    for fam, sub in (("std", "std"), ("dev", "dev")):
-        for l in open(f"{logs}/run83_render_{fam}.jsonl"):
+    for fam, sub, jl in (("std", "std", "std"), ("std", "std", "stdx"), ("dev", "dev", "dev")):   # stdx: suppl. 2 added states
+        if not os.path.exists(f"{logs}/run83_render_{jl}.jsonl"):
+            continue
+        for l in open(f"{logs}/run83_render_{jl}.jsonl"):
             r = json.loads(l); s = r["stem"]; sp = "fit" if epi(s) % 2 == 0 else "check"
             pair = lambda tag: dict(front=f"{sub}/{s}_{tag}_front.png", wrist=f"{sub}/{s}_{tag}_wrist.png")
             base = dict(stem=s, family=fam, split=sp, name=r["name"], instr=r["instruction"])
@@ -70,7 +72,7 @@ def manifest(vis, logs, out):
     print(json.dumps(cnt), len(items))
 
 
-def ask(man, root, out, key="3b"):
+def ask(man, root, out, key="3b", only=""):              # only="obs": suppl. 1 §2.1, 7B asked the gate-2 items only
     from PIL import Image
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import k42_vlm as K
@@ -78,7 +80,7 @@ def ask(man, root, out, key="3b"):
     done = json.load(open(out)) if os.path.exists(out) else {}
     load = lambda p: Image.open(os.path.join(root, p)).convert("RGB").resize((K.SIDE, K.SIDE), Image.BICUBIC)
     for n, it in enumerate(M["items"]):
-        if it["id"] in done:
+        if it["id"] in done or (only and it["q"] != only):
             continue
         text = VIS.format(name=it["name"]) if it["q"] == "vis" else OBS.format(instr=it["instr"])
         txt, (p, mass) = q.ask([load(it["front"]), load(it["wrist"])], text, 4, want_pyes=True)
@@ -154,6 +156,6 @@ if __name__ == "__main__":
     elif c == "add":
         M = json.load(open(sys.argv[2])); M["items"] += json.load(open(sys.argv[3])); json.dump(M, open(sys.argv[2], "w"), indent=1)
     elif c == "ask":
-        ask(*sys.argv[2:6])
+        ask(*sys.argv[2:7])
     elif c == "gate":
         gate(*sys.argv[2:5])

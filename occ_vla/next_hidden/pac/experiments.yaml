@@ -252,5 +252,6 @@
   title: "Unified system: Qwen answers split into plan (target visible? -> original instruction or the (78) search flow) and hazard (UNI-S = R73 safety layer / UNI-N = none, both reported)"
   runs: {}
   primary: [stage 0 gate 1: visibility question on same-scene target-hidden renders, held-out half, visible -> yes >= 0.98 and hidden -> no >= 0.95]
-  status: "preregistered 2026-12-20 (PREREG_main.md (83)); stage 0 preparation"
+  status: "stage 0 done 2026-12-20 (renders dlsta GPU 2, Qwen adam GPU 0); GATES 1 AND 2 FAILED (gate 3 passed), stage 1 not run; result-verifier matched; RESULTS_main.md (83)"
+  result: "gate 1 (3B) visible yes 100/136, hidden no 71/96 (AUROC 0.77); gate 2 obstacle yes 3B 7/32, 7B 24/32 with neg2 no 60/104 (AUROC 3B 0.51, 7B 0.66-0.69); gate 3 40/40; answers driven by the object name"
   host: dlsta (renders, check-only), adam or dlsta (Qwen 3B)

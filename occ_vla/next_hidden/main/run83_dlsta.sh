@@ -44,4 +44,16 @@ renderobs)
   xargs -d '\n' -P $NP -I{} bash -c 'one "$1"' _ {} < $LOG/run83_jobs_obs.txt
   n=$(wc -l < $LOG/run83_renderobs.jsonl); tb=$(grep -c '^Traceback' $LOG/run83_renderobs.err); echo "obs=$n tracebacks=$tb"
   [ "$n" -eq 96 ] && [ "$tb" -eq 0 ]; echo $? > $LOG/run83_renderobs.exit ;;
+addstates)   # suppl. 2: 2 new own states (seeds 90000 + ...) for each of the 24 tasks with negatives, rendered as ep05 / ep06
+  rm -f $LOG/run83_addstates.exit $LOG/run83_render_stdx.jsonl $LOG/run83_addstates.err
+  X=~/slocal1/Hoki/occ_vla/next_hidden_std/main/std_states/vis83x
+  T24="libero_object:0 libero_object:1 libero_object:2 libero_object:3 libero_object:4 libero_object:5 libero_object:6 libero_object:7 libero_object:8 libero_object:9 libero_goal:1 libero_goal:2 libero_goal:3 libero_goal:4 libero_goal:5 libero_goal:6 libero_goal:8 libero_goal:9 libero_10:0 libero_10:1 libero_10:4 libero_10:5 libero_10:6 libero_10:7"
+  one() { T=$1; ( cd ~/slocal1/Hoki/occ_vla/next_hidden_std && NUM_STEPS_WAIT=10 python main/make_std_states.py --task $T --base 90000 --keep 2 --out $X \
+      2>>~/slocal1/Hoki/occ_vla/next_hidden_v81/$LOG/run83_addstates.err | grep -c "^{" >/dev/null ) && \
+    NUM_STEPS_WAIT=10 python main/render_vis83.py --family std --task $T --idx 0-1 --ep-offset 5 --states $X --out main/vis83/std \
+      2>>$LOG/run83_addstates.err | grep "^{" >> $LOG/run83_render_stdx.jsonl; }
+  export -f one; export LOG X
+  printf "%s\n" $T24 | xargs -P $NP -I{} bash -c 'one "$1"' _ {}
+  n=$(wc -l < $LOG/run83_render_stdx.jsonl); tb=$(grep -c "^Traceback" $LOG/run83_addstates.err); echo "stdx=$n tracebacks=$tb"
+  [ "$n" -eq 48 ] && [ "$tb" -eq 0 ]; echo $? > $LOG/run83_addstates.exit ;;
 esac

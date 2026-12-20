@@ -29,6 +29,7 @@ ap.add_argument("--family", choices=["std", "sl"], required=True)
 ap.add_argument("--task", required=True); ap.add_argument("--split", default="")
 ap.add_argument("--idx", required=True); ap.add_argument("--states", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--hide", choices=["target", "obstacle"], default="target")   # obstacle: PREREG (83) suppl. 1 gate 2
+ap.add_argument("--ep-offset", type=int, default=0)   # suppl. 2: the added states are ep05, ep06 (state i -> stem ep{i + offset})
 a = ap.parse_args()
 if a.family == "sl":                                     # same import order as render59_step20.py
     ROOT = os.environ["SAFELIBERO_ROOT"]
@@ -103,7 +104,7 @@ def main():
         env.reset(); obs = env.set_init_state(states[i])
         for _ in range(wait):
             obs, *_ = env.step([0.0] * 6 + [-1.0])
-        stem = f"{key}_ep{i:02d}"
+        stem = f"{key}_ep{i + a.ep_offset:02d}"
         sim = env.sim; m = sim.model._model                 # fresh: reset() may rebuild the MjSim (hard reset)
         if a.hide == "obstacle":                           # in the workspace now (|x|, |y| < 0.5, z > 0), as the (81) gate
             dd = sim.data._data
