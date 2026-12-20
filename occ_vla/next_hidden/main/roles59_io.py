@@ -9,7 +9,7 @@ import numpy as np
 def load_record(path):
     """A missing record = roles not determined (PREREG (59) §5 (a)): status 'missing', the layer is off."""
     if not os.path.exists(path):
-        return dict(status="missing", targets=[], dests=[], auto=[], obstacles=[], prefiltered=False, fixtures=[])
+        return dict(status="missing", targets=[], dests=[], auto=[], obstacles=[], prefiltered=False, fixtures=[], hazard=[])
     z = np.load(path, allow_pickle=False)
     shape = tuple(int(x) for x in z["shape"])
     n = int(np.prod(shape))
@@ -19,7 +19,9 @@ def load_record(path):
                 # (59) 追記 7: obstacles made at run time from the step-20 depth (追記 4 §2) instead of masks in the record
                 obstacles_from_depth=bool(z["obstacles_from_depth"]) if "obstacles_from_depth" in z else False,
                 # PREREG (80) FX: detector masks of the fixture classes (absent in older records = none)
-                fixtures=unpack("fixtures"))
+                fixtures=unpack("fixtures"),
+                # PREREG (81) HQ: the mask of the detection Qwen named (absent = none)
+                hazard=unpack("hazard"))
 
 
 def save_record(path, status, shape, targets=(), dests=(), auto=(), obstacles=(), prefiltered=False, **meta):

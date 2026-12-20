@@ -456,6 +456,17 @@ class CQBGR:
                 FXU = np.any(np.stack([np.asarray(x, bool) for x in record["fixtures"]]), axis=0)
             kinds = [("tgt", m_) for m_ in T] + [("fix" if FXU is not None and m_.sum() and (m_ & FXU).sum() >= 0.5 * m_.sum()
                                                    else "obs", m_) for m_ in obs_masks]
+            # PREREG (81) HQ: only the obstacle mask holding >= 50 % of the pixels of the detection Qwen named (the record's
+            # "hazard", one mask, or none) stays "obs" (the one with the most such pixels); every other obstacle mask is "fix"
+            if params.get("hazard"):
+                HZ = [np.asarray(x, bool) for x in record.get("hazard", [])]
+                hz = HZ[0] if HZ else None
+                cover = [int((m_ & hz).sum()) if hz is not None and hz.sum() else 0 for m_ in obs_masks]
+                ok = [j for j, c in enumerate(cover) if hz is not None and hz.sum() and c >= 0.5 * hz.sum()]
+                keep = max(ok, key=lambda j: (cover[j], -j)) if ok else None
+                kinds = [("tgt", m_) for m_ in T] + [("obs" if j == keep else "fix", m_) for j, m_ in enumerate(obs_masks)]
+                self.log["hazard"] = dict(n_masks=len(HZ), px=int(hz.sum()) if hz is not None else 0, keep=keep,
+                                          cover=cover[keep] if keep is not None else 0)
             for kind, masks in (("tgt", T), ("obs", obs_masks)):
                 for j, mk in enumerate(masks):
                     if kind == "obs":
@@ -476,7 +487,7 @@ class CQBGR:
                 self.boxes[i].base = V; self.boxes[i].visible = V.copy()
         self.log["off"] = self.off
         self.log["n_boxes"] = dict(tgt=sum(b.kind == "tgt" for b in self.boxes), obs=sum(b.kind == "obs" for b in self.boxes))
-        if params.get("fixture"):                                       # PREREG (80) FX
+        if params.get("fixture") or params.get("hazard"):               # PREREG (80) FX, (81) HQ
             self.log["n_boxes"]["fix"] = sum(b.kind == "fix" for b in self.boxes)
         self._init_columns(params)
         if self.off:

@@ -373,6 +373,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                                             boxes=[dict(kind=b.kind, name=b.name, lo=np.round(b.lo20, 4).tolist(),
                                                         hi=np.round(b.hi20, 4).tolist(), n_base=int(len(b.base))) for b in r59.boxes],
                                             n_fixture_masks=r59.log.get("n_fixture_masks"),
+                                            hazard=r59.log.get("hazard"),          # PREREG (81) HQ
                                             cols={r59.boxes[i].name: [[np.round(lo, 4).tolist(), np.round(hi, 4).tolist()] for lo, hi in C]
                                                   for i, C in getattr(r59, "cols", {}).items()}))
                         json.dump(res, open(f"{out_stem}.json", "w"), indent=1)
@@ -381,6 +382,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
                             np.savez_compressed(f"{out_stem}_r80.npz", img=np.ascontiguousarray(obs["agentview_image"][::-1]),
                                                 obs_masks=np.array([np.packbits(np.asarray(x, bool).ravel()) for x in om], np.uint8),
                                                 fixtures=np.array([np.packbits(np.asarray(x, bool).ravel()) for x in rec59.get("fixtures", [])], np.uint8),
+                                                hazard=np.array([np.packbits(np.asarray(x, bool).ravel()) for x in rec59.get("hazard", [])], np.uint8),
                                                 kinds=np.array([b.kind for b in r59.boxes]), names=np.array([b.name for b in r59.boxes]),
                                                 base_idx=np.concatenate([np.full(len(b.base), k) for k, b in enumerate(r59.boxes)] or [np.zeros(0, int)]),
                                                 base=np.concatenate([np.asarray(b.base, float).reshape(-1, 3) for b in r59.boxes] or [np.zeros((0, 3))]),

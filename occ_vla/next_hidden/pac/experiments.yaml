@@ -234,3 +234,10 @@
   status: "stage 1 done 2026-12-20 (dlsta GPU 0/2, 11:58-13:11 UTC, curtailed); main/analyze_80_dev.py -> results/k80_dev/dev80.json md5 b2659211...; prereg-analyst rerun identical; result-verifier recount from raw json and mtimes, all match; appended to RESULTS_main.md"
   host: dlsta GPUs 0 and 2 (copy next_hidden_v80)
   result: "NO FIX PASSES, no main run. Condition 1 failed for certain (max final sum at stop: VX -12, FX -10, NG -12 <= -10). Partial plain LIBERO: C0 190/194, R73 151/191 (d -18.9), NG 164/189 (-11.1), FX 157/184 (-13.0), VX 115/161 (-26.7). SafeLIBERO 0 runs. FX also removed real SafeLIBERO obstacles touching furniture (stage 0 picture)"
+- id: 81
+  title: "CQBG-R fences only the one object Qwen2.5-VL-3B names (HQ; Set-of-Mark letters on detector candidates minus roles and 5 fixture classes); stage 0 gate then stage 1 as (80)"
+  runs: {}
+  primary: [stage 0 gate: SafeLIBERO dev 96, kept box holds >= 50 % of the true obstacle's pixels in >= 86 states; then stage 1 as (80)]
+  status: "stage 0 done 2026-12-20 (Qwen adam GPU 0, check-only dlsta GPU 0); GATE FAILED, stage 1 not run; RESULTS_main.md (81)"
+  host: adam GPU 0 (Qwen), dlsta GPU 0 (check-only)
+  result: "default = R73 on 296/296; gate 11/96 (line 86): obstacle among candidates 95/96, Qwen named another object 67, no box 17; letter B chosen 39/96 (dev), 85/200 (std)"
