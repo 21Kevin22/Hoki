@@ -132,6 +132,8 @@ def main():
         stem = out / f"{key}_ep{i:02d}"
         if pathlib.Path(f"{stem}.json").exists():
             continue
+        if a.tag and (pathlib.Path(rcl.HERE) / "results" / f"SKIP80_{a.tag}").exists():   # PREREG (80) 補足 2: curtailed
+            print(f"skip {a.tag} (curtailed)", file=sys.stderr, flush=True); break
         lock = pathlib.Path(f"{stem}.lock")
         try:
             os.close(os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY))

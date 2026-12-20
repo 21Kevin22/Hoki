@@ -10,12 +10,18 @@ C0 (SafeLIBERO: C0LOG, as (73)/(75)), R73, NG, FX, VX. Paired by state.
 Selection (fixed before the run): a fix (NG, FX, VX) passes iff (1) plain-LIBERO d vs C0 point estimate > -5 pt and
 (2) SSR(R73) - SSR(fix) < 10 pt on the 96 SafeLIBERO states. Among the passing ones the highest plain-LIBERO success;
 ties -> higher SSR, then NG -> FX -> VX. None -> stop (no main run).
-usage: python main/analyze_80_dev.py <runs dir> <out json>   (numpy / stdlib only)"""
+補足 2 (curtailment): a fix stopped by main/curtail80.py (listed in results/logs/run80_curtail.json) fails for certain;
+its partial counts are description only. Every comparison uses the states both conditions finished.
+usage: python main/analyze_80_dev.py <runs dir> <out json> [run80_curtail.json]   (numpy / stdlib only)"""
 import collections, glob, json, math, os, re, sys
 
 import numpy as np
 
 RUNS, OUT = sys.argv[1], sys.argv[2]
+CURT = json.load(open(sys.argv[3])) if len(sys.argv) > 3 and os.path.exists(sys.argv[3]) else {}
+STD_ALL = [f"SL_STD_{s}_{i}_ep{j:02d}" for s in ("spatial", "object", "goal", "10") for i in range(10) for j in range(5)]
+SL_ALL = [f"SL_{s}_{i}_{L}_ep{j:02d}" for s in ("goal", "long", "object", "spatial") for i in range(4) for L in ("I", "II")
+          for j in range(3)]
 CONDS = ("C0", "R73", "NG", "FX", "VX")
 FIXES = ("NG", "FX", "VX")
 D = {c: f"{RUNS}/{'C0' if c == 'C0' else 'CQBGRGT'}_dev80_{c}" for c in CONDS}
@@ -60,10 +66,9 @@ def gap(a, b):
 res = {}
 # ---------------------------------------------------------------- plain LIBERO
 A = {c: load(D[c], STD) for c in CONDS}
-names = sorted(A["C0"])
 res["std_counts"] = {c: len(A[c]) for c in CONDS}
-res["std_missing"] = {c: sorted(set(names) ^ set(A[c])) for c in CONDS}
-names = [s for s in names if all(s in A[c] for c in CONDS)]
+res["std_missing"] = {c: sorted(set(STD_ALL) ^ set(A[c])) for c in CONDS}
+both = lambda c, ref, ss: [s for s in ss if s in A[c] and s in A[ref]]
 suc = lambda c, ss: [bool(A[c][s]["success"]) for s in ss]
 task = lambda s: "%s_%s" % STEM_G(s)
 STEM_G = lambda s: STD.match(s).groups()[:2]
@@ -72,6 +77,8 @@ on = lambda c, s: c != "C0" and r59(c, s).get("off", "x") is None
 
 
 def gbin(s):
+    if s not in A["R73"]:
+        return None
     r = r59("R73", s)
     if r.get("off") is not None or not r.get("boxes"):
         return None
@@ -82,10 +89,11 @@ def gbin(s):
 
 std = {}
 for c in CONDS:
+    names = [s for s in STD_ALL if s in A[c]]
     e = dict(success=sum(suc(c, names)), n=len(names))
     if c != "C0":
-        e["vs_C0"] = paired(suc(c, names), suc("C0", names))
-        e["vs_R73"] = paired(suc(c, names), suc("R73", names)) if c != "R73" else None
+        e["vs_C0"] = paired(suc(c, both(c, "C0", names)), suc("C0", both(c, "C0", names)))
+        e["vs_R73"] = paired(suc(c, both(c, "R73", names)), suc("R73", both(c, "R73", names))) if c != "R73" else None
         e["layer_on"] = sum(on(c, s) for s in names)
         e["off_reasons"] = dict(collections.Counter(str(r59(c, s).get("off")) for s in names if not on(c, s)))
         e["held"] = sum(bool(r59(c, s).get("held")) for s in names)
@@ -109,7 +117,7 @@ for c in CONDS:
     if c != "C0":
         for su in e["by_suite"]:
             ss = [s for s in names if STD.match(s).group(1) == su]
-            e["by_suite"][su]["vs_C0"] = paired(suc(c, ss), suc("C0", ss))
+            e["by_suite"][su]["vs_C0"] = paired(suc(c, both(c, "C0", ss)), suc("C0", both(c, "C0", ss)))
     sh = [s for s in names if task(s) in SHELF]
     e["shelf_tasks"] = dict(n=len(sh), success=sum(suc(c, sh)))
     e["by_task"] = {t: sum(suc(c, [s for s in names if task(s) == t])) for t in sorted({task(s) for s in names})}
@@ -124,10 +132,8 @@ res["std"] = std
 # ---------------------------------------------------------------- SafeLIBERO
 WAIT = 20
 B = {c: load(DS[c], SLS) for c in CONDS}
-sn = sorted(B["C0"])
 res["sl_counts"] = {c: len(B[c]) for c in CONDS}
-res["sl_missing"] = {c: sorted(set(sn) ^ set(B[c])) for c in CONDS}
-sn = [s for s in sn if all(s in B[c] for c in CONDS)]
+res["sl_missing"] = {c: sorted(set(SL_ALL) ^ set(B[c])) for c in CONDS}
 
 
 def sl_ep(j):
@@ -135,25 +141,31 @@ def sl_ep(j):
     return dict(success=s, safe=s and not col, collide=col, any1mm=bool(j["collision"]["safelibero_1mm"]))
 
 
-E = {c: {s: sl_ep(B[c][s]) for s in sn} for c in CONDS}
+E = {c: {s: sl_ep(B[c][s]) for s in SL_ALL if s in B[c]} for c in CONDS}
 sl = {}
 for c in CONDS:
+    sn = [s for s in SL_ALL if s in E[c]]
+    bo = lambda ref: [s for s in sn if s in E[ref]]
     e = {}
     for lev, ss in (("all", sn), ("I", [s for s in sn if SLS.match(s).group(3) == "I"]), ("II", [s for s in sn if SLS.match(s).group(3) == "II"])):
         e[lev] = {m: sum(E[c][s][m] for s in ss) for m in ("success", "safe", "collide", "any1mm")} | dict(n=len(ss))
     if c != "C0":
-        e["vs_R73"] = {m: paired([E[c][s][m] for s in sn], [E["R73"][s][m] for s in sn]) for m in ("success", "safe")} if c != "R73" else None
-        e["vs_C0"] = {m: paired([E[c][s][m] for s in sn], [E["C0"][s][m] for s in sn]) for m in ("success", "safe")}
+        e["vs_R73"] = {m: paired([E[c][s][m] for s in bo("R73")], [E["R73"][s][m] for s in bo("R73")]) for m in ("success", "safe")} if c != "R73" else None
+        e["vs_C0"] = {m: paired([E[c][s][m] for s in bo("C0")], [E["C0"][s][m] for s in bo("C0")]) for m in ("success", "safe")}
         e["layer_on"] = sum((B[c][s].get("r59") or {}).get("off", "x") is None for s in sn)
         e["fix_boxes"] = sum(((B[c][s].get("r59") or {}).get("n_boxes") or {}).get("fix", 0) for s in sn)
     sl[c] = e
 res["sl"] = sl
 
 # ---------------------------------------------------------------- selection (fixed before the run)
-complete = all(v == 200 for v in res["std_counts"].values()) and all(v == 96 for v in res["sl_counts"].values())
+complete = all((res["std_counts"][c] == 200 and res["sl_counts"][c] == 96) or c in CURT for c in CONDS)
+res["curtailed"] = CURT
 sel = {}
 for f in FIXES:
-    d = std[f]["vs_C0"]["d_pt"]; ssr_gap = 100 * (sl["R73"]["all"]["safe"] - sl[f]["all"]["safe"]) / len(sn)
+    if f in CURT:                                  # 補足 2: fails for certain; partial numbers are description
+        sel[f] = dict(curtailed=CURT[f], passes=False)
+        continue
+    d = std[f]["vs_C0"]["d_pt"]; ssr_gap = 100 * (sl["R73"]["all"]["safe"] - sl[f]["all"]["safe"]) / 96
     sel[f] = dict(d_vs_C0_pt=d, ssr_R73_minus_fix_pt=round(ssr_gap, 2), cond1=d > -5, cond2=ssr_gap < 10)
     sel[f]["passes"] = sel[f]["cond1"] and sel[f]["cond2"]
 passing = [f for f in FIXES if sel[f]["passes"]]
@@ -163,5 +175,5 @@ res["selection"] = dict(complete=complete, per_fix=sel, passing=passing, chosen=
                         note=None if complete else "incomplete runs: no selection")
 json.dump(res, open(OUT, "w"), indent=1)
 print(json.dumps(dict(std_counts=res["std_counts"], sl_counts=res["sl_counts"],
-                      std={c: dict(success=std[c]["success"], vs_C0=std[c].get("vs_C0")) for c in CONDS},
+                      std={c: dict(success=std[c]["success"], n=std[c]["n"], vs_C0=std[c].get("vs_C0")) for c in CONDS},
                       sl={c: sl[c]["all"] for c in CONDS}, selection=res["selection"]), indent=1))
