@@ -9,6 +9,8 @@ Target = the first argument of every (On a b) / (In a b) goal atom of the bddl t
 only to MAKE the calibration data; the plan head at run time never reads it). States whose goal has another predicate
 (Open, TurnOn, ...), whose first argument is a fixture, or where another :objects entry of the same kind as a target stays in
 the scene (e.g. the other black bowls of libero_spatial: no true negative) get pos only (no neg), counted in the output.
+--hide obstacle (PREREG (83) suppl. 1 gate 2): hide every :objects entry with "obstacle" in its name that is in the
+workspace after the wait (|x|, |y| < 0.5, z > 0; the (81) gate truth) instead; files <stem>_negobs_*. No obstacle there -> pos only.
 restored = pixels that differ between pos and a forced re-render after the alpha is put back (should be 0).
 Visibility check (no labels assumed): pixels that change between pos and neg, front and wrist; a pos with 0 changed pixels in
 both views is NOT visible and is flagged (excluded from the positives by cal83_vis.py, counted).
@@ -26,6 +28,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--family", choices=["std", "sl"], required=True)
 ap.add_argument("--task", required=True); ap.add_argument("--split", default="")
 ap.add_argument("--idx", required=True); ap.add_argument("--states", required=True); ap.add_argument("--out", required=True)
+ap.add_argument("--hide", choices=["target", "obstacle"], default="target")   # obstacle: PREREG (83) suppl. 1 gate 2
 a = ap.parse_args()
 if a.family == "sl":                                     # same import order as render59_step20.py
     ROOT = os.environ["SAFELIBERO_ROOT"]
@@ -74,10 +77,12 @@ def main():
     P = parse(open(bddl).read())
     atoms = P["goal"]
     tg = [x[1] for x in atoms if x[0].lower() in ("on", "in") and len(x) >= 3 and x[1] in P["objects"]]
-    has_neg = bool(tg) and len(tg) == len(atoms)          # every goal atom moves an object (else pos only)
+    if a.hide == "obstacle":                               # suppl. 1 §2.1: the (81) gate truth, chosen after the wait (below)
+        tg = [o for o in P["objects"] if "obstacle" in o]
+    has_neg = bool(tg) and (a.hide == "obstacle" or len(tg) == len(atoms))   # target: every goal atom moves an object
     kind = lambda o: qname([o])
     same_kind = sorted(o for o in P["objects"] if o not in tg and kind(o) in {kind(t) for t in tg})
-    if same_kind:                                          # another object of the same kind stays visible -> no true negative
+    if same_kind and a.hide == "target":                    # another object of the same kind stays visible -> no true negative
         has_neg = False
     kw = dict(camera_heights=256, camera_widths=256, camera_names=["agentview", "robot0_eye_in_hand"], horizon=horizon)
     for k in range(20):
@@ -92,7 +97,7 @@ def main():
     sim = env.sim; m = sim.model._model
     roots = [m.body(m.body_rootid[m.geom_bodyid[g]]).name for g in range(m.ngeom)]
     gids = [g for g in range(m.ngeom) if any(r == t or r == f"{t}_main" for t in tg for r in (roots[g],))]
-    if has_neg and not gids:
+    if has_neg and not gids and a.hide == "target":
         raise RuntimeError(f"no geoms for targets {tg}")
     for i in range(lo, hi + 1):
         env.reset(); obs = env.set_init_state(states[i])
@@ -100,13 +105,20 @@ def main():
             obs, *_ = env.step([0.0] * 6 + [-1.0])
         stem = f"{key}_ep{i:02d}"
         sim = env.sim; m = sim.model._model                 # fresh: reset() may rebuild the MjSim (hard reset)
+        if a.hide == "obstacle":                           # in the workspace now (|x|, |y| < 0.5, z > 0), as the (81) gate
+            dd = sim.data._data
+            ws = [t for t in tg if any(m.body(b_).name in (t, f"{t}_main") and abs(dd.xpos[b_][0]) < 0.5 and abs(dd.xpos[b_][1]) < 0.5
+                                       and dd.xpos[b_][2] > 0 for b_ in range(m.nbody))]
+            gids = [g for g in range(m.ngeom) if any(r == t or r == f"{t}_main" for t in ws for r in (roots[g],))]
+            has_neg = bool(gids)
         o1 = env.env._get_observations(force_update=True)     # pos and neg from the same forced render (the step obs differs
         pos = {n: view(o1, k) for n, k in KEYS}               # from it by a few pixels; counted as step_vs_forced)
-        rec = dict(stem=stem, family=a.family, instruction=task.language, targets=tg, name=qname(tg), has_neg=has_neg, same_kind=same_kind,
-                   n_geoms=len(gids), step_vs_forced={n: int((np.abs(view(obs, k).astype(int) - pos[n].astype(int)).sum(-1) > 0).sum())
+        rec = dict(stem=stem, family=a.family, hide=a.hide, instruction=task.language, targets=tg, name=qname(tg), has_neg=has_neg, same_kind=same_kind,
+                   n_geoms=len(gids), hidden=(ws if a.hide == "obstacle" else tg), step_vs_forced={n: int((np.abs(view(obs, k).astype(int) - pos[n].astype(int)).sum(-1) > 0).sum())
                                                        for n, k in KEYS})
         for n in pos:
             Image.fromarray(pos[n]).save(out / f"{stem}_pos_{n}.png")
+        NEG = "neg" if a.hide == "target" else "negobs"
         if has_neg:
             alpha = m.geom_rgba[gids, 3].copy()
             m.geom_rgba[gids, 3] = 0.0; sim.forward()
@@ -116,7 +128,7 @@ def main():
             o3 = env.env._get_observations(force_update=True)     # restore check: must equal pos again
             back = {n: int((np.abs(view(o3, k).astype(int) - pos[n].astype(int)).sum(-1) > 0).sum()) for n, k in KEYS}
             for n in neg:
-                Image.fromarray(neg[n]).save(out / f"{stem}_neg_{n}.png")
+                Image.fromarray(neg[n]).save(out / f"{stem}_{NEG}_{n}.png")
             rec.update({f"changed_{n}": int((np.abs(pos[n].astype(int) - neg[n].astype(int)).sum(-1) > 0).sum()) for n in pos},
                        restored=back)
         print(json.dumps(rec), flush=True)
