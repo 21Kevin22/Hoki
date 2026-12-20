@@ -255,3 +255,10 @@
   status: "stage 0 done 2026-12-20 (renders dlsta GPU 2, Qwen adam GPU 0); GATES 1 AND 2 FAILED (gate 3 passed), stage 1 not run; result-verifier matched; RESULTS_main.md (83)"
   result: "gate 1 (3B) visible yes 100/136, hidden no 71/96 (AUROC 0.77); gate 2 obstacle yes 3B 7/32, 7B 24/32 with neg2 no 60/104 (AUROC 3B 0.51, 7B 0.66-0.69); gate 3 40/40; answers driven by the object name"
   host: dlsta (renders, check-only), adam or dlsta (Qwen 3B)
+- id: 84
+  title: "Unified system with plan (1) and hazard gate (2) decided by the (73) detector (UNI-D)"
+  runs: {}
+  primary: [stage 0 gates D1-D3 on the (83) items: D1 visible >= 0.98 / hidden >= 0.95; D2 SafeLIBERO on >= 0.90, obstacle-hidden off >= 0.80, std off >= 0.95; D3 G78 not visible >= 38/40]
+  status: "stage 0 done 2026-12-20 (renders + detector dlsta GPU 2, G78 adam CPU); GATES D1 AND D2 FAILED (D3 passed), stage 1 not run, UNI-D not built; result-verifier matched; RESULTS_main.md (84)"
+  result: "D1 visible 317/344 (whole std tasks: wine bottle read as wine_bottle_obstacle, tomato sauce, LIBERO book), hidden 232/240; D2 SafeLIBERO on 95/95, obstacle-hidden off 95/95, std off 147/248 (wine_bottle_obstacle 72); D3 40/40"
+  host: dlsta (renders, detector), adam CPU (G78 renders)

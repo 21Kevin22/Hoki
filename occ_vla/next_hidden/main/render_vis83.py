@@ -29,6 +29,7 @@ ap.add_argument("--family", choices=["std", "sl"], required=True)
 ap.add_argument("--task", required=True); ap.add_argument("--split", default="")
 ap.add_argument("--idx", required=True); ap.add_argument("--states", required=True); ap.add_argument("--out", required=True)
 ap.add_argument("--hide", choices=["target", "obstacle"], default="target")   # obstacle: PREREG (83) suppl. 1 gate 2
+ap.add_argument("--det-out", default="")   # PREREG (84): also save the detector input (front 256, raw[::-1], same forced render)
 ap.add_argument("--ep-offset", type=int, default=0)   # suppl. 2: the added states are ep05, ep06 (state i -> stem ep{i + offset})
 a = ap.parse_args()
 if a.family == "sl":                                     # same import order as render59_step20.py
@@ -60,6 +61,12 @@ def qname(objs):
         if n not in out:
             out.append(n)
     return " and ".join(out)
+
+
+def det_save(o, s, instr):
+    d = pathlib.Path(a.det_out); d.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(np.ascontiguousarray(o["agentview_image"][::-1])).save(d / f"{s}.png")
+    np.savez_compressed(d / f"{s}.npz", instruction=np.array(instr))
 
 
 def main():
@@ -119,6 +126,8 @@ def main():
                                                        for n, k in KEYS})
         for n in pos:
             Image.fromarray(pos[n]).save(out / f"{stem}_pos_{n}.png")
+        if a.det_out:                                      # (84): <det-out>/<stem>_pos.png + .npz (instruction), roles71.py input
+            det_save(o1, f"{stem}_pos", task.language)
         NEG = "neg" if a.hide == "target" else "negobs"
         if has_neg:
             alpha = m.geom_rgba[gids, 3].copy()
@@ -130,6 +139,8 @@ def main():
             back = {n: int((np.abs(view(o3, k).astype(int) - pos[n].astype(int)).sum(-1) > 0).sum()) for n, k in KEYS}
             for n in neg:
                 Image.fromarray(neg[n]).save(out / f"{stem}_{NEG}_{n}.png")
+            if a.det_out:
+                det_save(o2, f"{stem}_{NEG}", task.language)
             rec.update({f"changed_{n}": int((np.abs(pos[n].astype(int) - neg[n].astype(int)).sum(-1) > 0).sum()) for n in pos},
                        restored=back)
         print(json.dumps(rec), flush=True)

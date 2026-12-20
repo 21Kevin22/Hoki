@@ -6,7 +6,7 @@
   cal78 : the single-threshold check. The (78) calibration run main/runs/task78_cal/CHECK/b78_cal (both drawers opened by frozen
           pi0.5, tau = 2): 30 states x 2 drawers, the saved post-open front / wrist pngs, label = the drawer is the hidden one,
           p78 = that run's own p(yes) (the (77) vis question), tau78 = 0.40733340004593027 ((78) gate 2).
-  python main/g78_items83.py <out dir>   -> <out>/g78/*.png, <out>/cal78/*.png (copies), <out>/items_g78_cal78.json
+  python main/g78_items83.py <out dir> [<det dir>]   -> <out>/g78/*.png, <out>/cal78/*.png (copies), <out>/items_g78_cal78.json
 Item paths are relative to <out> (= the image root for cal83_vis.py ask)."""
 import json, os, pathlib, shutil, sys
 import numpy as np
@@ -22,7 +22,10 @@ TAU78 = 0.40733340004593027
 view = lambda o, k: image_tools.convert_to_uint8(image_tools.resize_with_pad(np.ascontiguousarray(o[k][::-1, ::-1]), 224, 224))
 
 
-def main(out):
+G78_INSTR = "take the chocolate pudding out and put it on the plate"   # G78.bddl :language
+
+
+def main(out, det=None):
     out = pathlib.Path(out); (out / "g78").mkdir(parents=True, exist_ok=True); (out / "cal78").mkdir(exist_ok=True)
     items = []
     env = P.make_env(256); env.seed(7)
@@ -33,6 +36,10 @@ def main(out):
             obs = G.reset(env, Z["states"][i]); s = f"{npz}_{i}"
             for n, k in (("front", "agentview_image"), ("wrist", "robot0_eye_in_hand_image")):
                 Image.fromarray(view(obs, k)).save(out / "g78" / f"{s}_{n}.png")
+            if det:                                     # PREREG (84): detector input, front 256 raw[::-1] (stem SL_G78_..., roles71 glob)
+                d = pathlib.Path(det); d.mkdir(parents=True, exist_ok=True)
+                Image.fromarray(np.ascontiguousarray(obs["agentview_image"][::-1])).save(d / f"SL_G78_{s}_neg.png")
+                np.savez_compressed(d / f"SL_G78_{s}_neg.npz", instruction=np.array(G78_INSTR))
             items.append(dict(id=f"vis|g78|{s}", q="vis", set="g78", label=0, split="all", family="g78", stem=s, hidden=place,
                               name="chocolate pudding", instr="", front=f"g78/{s}_front.png", wrist=f"g78/{s}_wrist.png"))
     env.close()
@@ -51,4 +58,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)   # (84): optional detector-input dir

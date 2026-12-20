@@ -1,0 +1,772 @@
+{
+ "classes": [
+  "akita_black_bowl",
+  "alphabet_soup",
+  "basket",
+  "bbq_sauce",
+  "box_base",
+  "box_small_base",
+  "butter",
+  "chocolate_pudding",
+  "cookies",
+  "cream_cheese",
+  "flat_stove",
+  "glazed_rim_porcelain_ramekin",
+  "ketchup",
+  "milk",
+  "milk_obstacle",
+  "milk_small_obstacle",
+  "moka_pot_obstacle",
+  "moka_pot_small_obstacle",
+  "orange_juice",
+  "plate",
+  "porcelain_mug",
+  "red_coffee_mug_obstacle",
+  "salad_dressing",
+  "tomato_sauce",
+  "white_storage_box_obstacle",
+  "white_yellow_mug",
+  "wine_bottle",
+  "wine_bottle_obstacle",
+  "wine_bottle_small_obstacle",
+  "wine_rack",
+  "wooden_cabinet",
+  "yellow_book_obstacle"
+ ],
+ "conf": 0.25,
+ "syn": {
+  "drawer": "cabinet"
+ },
+ "map": {
+  "take the chocolate pudding out and put it on the plate": {
+   "targets": [],
+   "destinations": []
+  },
+  "put both the alphabet soup and the tomato sauce in the basket": {
+   "targets": [
+    {
+     "phrase": "alphabet soup",
+     "cls": "alphabet_soup",
+     "side": null,
+     "rel": null
+    },
+    {
+     "phrase": "tomato sauce",
+     "cls": "tomato_sauce",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put both the cream cheese box and the butter in the basket": {
+   "targets": [
+    {
+     "phrase": "cream cheese box",
+     "cls": "cream_cheese",
+     "side": null,
+     "rel": null
+    },
+    {
+     "phrase": "butter",
+     "cls": "butter",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "turn on the stove and put the moka pot on it": {
+   "targets": [],
+   "destinations": []
+  },
+  "put the black bowl in the bottom drawer of the cabinet and close it": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "bottom drawer of the cabinet and close it",
+     "cls": "wooden_cabinet",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put the white mug on the left plate and put the yellow and white mug on the right plate": {
+   "targets": [
+    {
+     "phrase": "white mug",
+     "cls": "porcelain_mug",
+     "side": null,
+     "rel": null
+    },
+    {
+     "phrase": "yellow and white mug",
+     "cls": "white_yellow_mug",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "left plate",
+     "cls": "plate",
+     "side": "left",
+     "rel": null
+    },
+    {
+     "phrase": "right plate",
+     "cls": "plate",
+     "side": "right",
+     "rel": null
+    }
+   ]
+  },
+  "pick up the book and place it in the back compartment of the caddy": {
+   "targets": [
+    {
+     "phrase": "book",
+     "cls": "yellow_book_obstacle",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "back compartment of the caddy",
+     "cls": null,
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put the white mug on the plate and put the chocolate pudding to the right of the plate": {
+   "targets": [
+    {
+     "phrase": "white mug",
+     "cls": "porcelain_mug",
+     "side": null,
+     "rel": null
+    },
+    {
+     "phrase": "chocolate pudding",
+     "cls": "chocolate_pudding",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put both the alphabet soup and the cream cheese box in the basket": {
+   "targets": [
+    {
+     "phrase": "alphabet soup",
+     "cls": "alphabet_soup",
+     "side": null,
+     "rel": null
+    },
+    {
+     "phrase": "cream cheese box",
+     "cls": "cream_cheese",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put both moka pots on the stove": {
+   "targets": [],
+   "destinations": []
+  },
+  "put the yellow and white mug in the microwave and close it": {
+   "targets": [
+    {
+     "phrase": "yellow and white mug",
+     "cls": "white_yellow_mug",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "microwave and close it",
+     "cls": "white_yellow_mug",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "open the middle drawer of the cabinet": {
+   "targets": [],
+   "destinations": []
+  },
+  "put the bowl on the stove": {
+   "targets": [
+    {
+     "phrase": "bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "stove",
+     "cls": "flat_stove",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put the wine bottle on top of the cabinet": {
+   "targets": [
+    {
+     "phrase": "wine bottle",
+     "cls": "wine_bottle",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "cabinet",
+     "cls": "wooden_cabinet",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "open the top drawer and put the bowl inside": {
+   "targets": [
+    {
+     "phrase": "bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "top drawer",
+     "cls": "wooden_cabinet",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put the bowl on top of the cabinet": {
+   "targets": [
+    {
+     "phrase": "bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "cabinet",
+     "cls": "wooden_cabinet",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "push the plate to the front of the stove": {
+   "targets": [],
+   "destinations": []
+  },
+  "put the cream cheese in the bowl": {
+   "targets": [
+    {
+     "phrase": "cream cheese",
+     "cls": "cream_cheese",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "turn on the stove": {
+   "targets": [],
+   "destinations": []
+  },
+  "put the bowl on the plate": {
+   "targets": [
+    {
+     "phrase": "bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "put the wine bottle on the rack": {
+   "targets": [
+    {
+     "phrase": "wine bottle",
+     "cls": "wine_bottle",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "rack",
+     "cls": "wine_rack",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the alphabet soup and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "alphabet soup",
+     "cls": "alphabet_soup",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the cream cheese and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "cream cheese",
+     "cls": "cream_cheese",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the salad dressing and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "salad dressing",
+     "cls": "salad_dressing",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the bbq sauce and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "bbq sauce",
+     "cls": "bbq_sauce",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the ketchup and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "ketchup",
+     "cls": "ketchup",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the tomato sauce and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "tomato sauce",
+     "cls": "tomato_sauce",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the butter and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "butter",
+     "cls": "butter",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the milk and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "milk",
+     "cls": "milk",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the chocolate pudding and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "chocolate pudding",
+     "cls": "chocolate_pudding",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the orange juice and place it in the basket": {
+   "targets": [
+    {
+     "phrase": "orange juice",
+     "cls": "orange_juice",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "basket",
+     "cls": "basket",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl between the plate and the ramekin and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": {
+      "kind": "between",
+      "a": {
+       "phrase": "plate",
+       "cls": "plate"
+      },
+      "b": {
+       "phrase": "ramekin",
+       "cls": "glazed_rim_porcelain_ramekin"
+      }
+     }
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl next to the ramekin and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl from table center and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl on the cookie box and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": {
+      "kind": "on",
+      "x": {
+       "phrase": "cookie box",
+       "cls": "cookies"
+      }
+     }
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl in the top drawer of the wooden cabinet and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": {
+      "kind": "on",
+      "x": {
+       "phrase": "top drawer of the wooden cabinet",
+       "cls": "wooden_cabinet"
+      }
+     }
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl on the ramekin and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": {
+      "kind": "on",
+      "x": {
+       "phrase": "ramekin",
+       "cls": "glazed_rim_porcelain_ramekin"
+      }
+     }
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl next to the cookie box and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl on the stove and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": {
+      "kind": "on",
+      "x": {
+       "phrase": "stove",
+       "cls": "flat_stove"
+      }
+     }
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl next to the plate and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": null
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  },
+  "pick up the black bowl on the wooden cabinet and place it on the plate": {
+   "targets": [
+    {
+     "phrase": "black bowl",
+     "cls": "akita_black_bowl",
+     "side": null,
+     "rel": {
+      "kind": "on",
+      "x": {
+       "phrase": "wooden cabinet",
+       "cls": "wooden_cabinet"
+      }
+     }
+    }
+   ],
+   "destinations": [
+    {
+     "phrase": "plate",
+     "cls": "plate",
+     "side": null,
+     "rel": null
+    }
+   ]
+  }
+ }
+}
