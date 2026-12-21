@@ -1,0 +1,128 @@
+{
+ "task": "SL_object_0_II",
+ "cond": "CQBGRGT",
+ "params": {
+  "rho": 0.8,
+  "delta_m": 0.03,
+  "spheres": "hand_held_arm",
+  "lam": 0.1,
+  "roles_dir": "main/roles85sl/main85_roles73"
+ },
+ "check_only": true,
+ "success": false,
+ "steps": 20,
+ "collision": {
+  "safelibero": {
+   "collide": false,
+   "obstacle": null
+  }
+ },
+ "r59": {
+  "off": null,
+  "n_boxes": {
+   "tgt": 1,
+   "obs": 5
+  },
+  "roles_status": "ok",
+  "view_md5": [
+   "87df6a1e34a0b55c0963776c09dd770c",
+   "f820b6bd105c570488ccebd965505c1a",
+   "fa07e4426f21a8311deb970567db8b04"
+  ],
+  "boxes": [
+   {
+    "kind": "tgt",
+    "name": "tgt0",
+    "lo": [
+     0.0054,
+     -0.1387,
+     0.0027
+    ],
+    "hi": [
+     0.0757,
+     -0.0763,
+     0.1374
+    ],
+    "n_base": 117
+   },
+   {
+    "kind": "obs",
+    "name": "obs0",
+    "lo": [
+     -0.0397,
+     0.0318,
+     0.0027
+    ],
+    "hi": [
+     0.0676,
+     0.1536,
+     0.2133
+    ],
+    "n_base": 359
+   },
+   {
+    "kind": "obs",
+    "name": "obs1",
+    "lo": [
+     0.1416,
+     -0.0,
+     0.0027
+    ],
+    "hi": [
+     0.1701,
+     0.0556,
+     0.1487
+    ],
+    "n_base": 124
+   },
+   {
+    "kind": "obs",
+    "name": "obs2",
+    "lo": [
+     -0.2028,
+     -0.1083,
+     0.0027
+    ],
+    "hi": [
+     -0.1803,
+     -0.0559,
+     0.1489
+    ],
+    "n_base": 101
+   },
+   {
+    "kind": "obs",
+    "name": "obs3",
+    "lo": [
+     0.1044,
+     -0.2138,
+     0.0027
+    ],
+    "hi": [
+     0.1237,
+     -0.1721,
+     0.1139
+    ],
+    "n_base": 73
+   },
+   {
+    "kind": "obs",
+    "name": "obs4",
+    "lo": [
+     -0.1445,
+     -0.2531,
+     0.0027
+    ],
+    "hi": [
+     -0.0819,
+     -0.2239,
+     0.0205
+    ],
+    "n_base": 41
+   }
+  ],
+  "n_fixture_masks": null,
+  "hazard": null,
+  "cols": {}
+ }
+}

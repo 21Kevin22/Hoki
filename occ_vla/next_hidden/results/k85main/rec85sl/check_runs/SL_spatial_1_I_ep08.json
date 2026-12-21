@@ -1,0 +1,158 @@
+{
+ "task": "SL_spatial_1_I",
+ "cond": "CQBGRGT",
+ "params": {
+  "rho": 0.8,
+  "delta_m": 0.03,
+  "spheres": "hand_held_arm",
+  "lam": 0.1,
+  "roles_dir": "main/roles85sl/main85_roles73"
+ },
+ "check_only": true,
+ "success": false,
+ "steps": 20,
+ "collision": {
+  "safelibero": {
+   "collide": false,
+   "obstacle": null
+  }
+ },
+ "r59": {
+  "off": null,
+  "n_boxes": {
+   "tgt": 1,
+   "obs": 7
+  },
+  "roles_status": "ok",
+  "view_md5": [
+   "24814f0ddbf4fff59317ce5123c882e4",
+   "8a96c5da2ba74d78aed4222bb4fb5ae5",
+   "2dbd9f5ffa621da5d460c89db423f509"
+  ],
+  "boxes": [
+   {
+    "kind": "tgt",
+    "name": "tgt0",
+    "lo": [
+     -0.254,
+     0.1521,
+     0.9459
+    ],
+    "hi": [
+     -0.201,
+     0.2499,
+     0.9997
+    ],
+    "n_base": 112
+   },
+   {
+    "kind": "obs",
+    "name": "obs0",
+    "lo": [
+     -0.1317,
+     -0.3525,
+     0.9019
+    ],
+    "hi": [
+     0.1704,
+     -0.1531,
+     1.1286
+    ],
+    "n_base": 1291
+   },
+   {
+    "kind": "obs",
+    "name": "obs1",
+    "lo": [
+     -0.3354,
+     -0.2023,
+     0.9019
+    ],
+    "hi": [
+     -0.1586,
+     -0.0476,
+     0.933
+    ],
+    "n_base": 391
+   },
+   {
+    "kind": "obs",
+    "name": "obs2",
+    "lo": [
+     -0.1207,
+     0.1587,
+     0.9019
+    ],
+    "hi": [
+     -0.0356,
+     0.277,
+     1.0384
+    ],
+    "n_base": 284
+   },
+   {
+    "kind": "obs",
+    "name": "obs3",
+    "lo": [
+     -0.4791,
+     -0.012,
+     0.9019
+    ],
+    "hi": [
+     -0.3711,
+     0.121,
+     1.0428
+    ],
+    "n_base": 421
+   },
+   {
+    "kind": "obs",
+    "name": "obs4",
+    "lo": [
+     0.0044,
+     -0.017,
+     0.9019
+    ],
+    "hi": [
+     0.0979,
+     0.0877,
+     0.9693
+    ],
+    "n_base": 234
+   },
+   {
+    "kind": "obs",
+    "name": "obs5",
+    "lo": [
+     -0.4366,
+     -0.1792,
+     0.9019
+    ],
+    "hi": [
+     -0.3609,
+     -0.1007,
+     0.9617
+    ],
+    "n_base": 136
+   },
+   {
+    "kind": "obs",
+    "name": "obs6",
+    "lo": [
+     -0.2181,
+     0.1603,
+     0.9019
+    ],
+    "hi": [
+     -0.171,
+     0.1746,
+     0.944
+    ],
+    "n_base": 49
+   }
+  ],
+  "n_fixture_masks": null,
+  "hazard": null,
+  "cols": {}
+ }
+}

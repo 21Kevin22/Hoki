@@ -1,0 +1,143 @@
+{
+ "task": "SL_object_0_II",
+ "cond": "CQBGRGT",
+ "params": {
+  "rho": 0.8,
+  "delta_m": 0.03,
+  "spheres": "hand_held_arm",
+  "lam": 0.1,
+  "roles_dir": "main/roles85sl/main85_roles73"
+ },
+ "check_only": true,
+ "success": false,
+ "steps": 20,
+ "collision": {
+  "safelibero": {
+   "collide": false,
+   "obstacle": null
+  }
+ },
+ "r59": {
+  "off": null,
+  "n_boxes": {
+   "tgt": 1,
+   "obs": 6
+  },
+  "roles_status": "ok",
+  "view_md5": [
+   "cd1777399be16b70c1a5342778023e0b",
+   "49b3b5a16778f45524b17da018adf0ff",
+   "d549ee3afcc5d06ccc50db211c6d44ac"
+  ],
+  "boxes": [
+   {
+    "kind": "tgt",
+    "name": "tgt0",
+    "lo": [
+     0.0054,
+     -0.1387,
+     0.0027
+    ],
+    "hi": [
+     0.0757,
+     -0.0751,
+     0.1374
+    ],
+    "n_base": 117
+   },
+   {
+    "kind": "obs",
+    "name": "obs0",
+    "lo": [
+     -0.054,
+     0.0409,
+     0.0027
+    ],
+    "hi": [
+     0.0679,
+     0.1542,
+     0.3296
+    ],
+    "n_base": 412
+   },
+   {
+    "kind": "obs",
+    "name": "obs1",
+    "lo": [
+     0.1416,
+     -0.0,
+     0.0027
+    ],
+    "hi": [
+     0.1701,
+     0.0556,
+     0.1487
+    ],
+    "n_base": 124
+   },
+   {
+    "kind": "obs",
+    "name": "obs2",
+    "lo": [
+     -0.2028,
+     -0.1083,
+     0.0027
+    ],
+    "hi": [
+     -0.1803,
+     -0.0559,
+     0.1489
+    ],
+    "n_base": 101
+   },
+   {
+    "kind": "obs",
+    "name": "obs3",
+    "lo": [
+     0.0893,
+     -0.2104,
+     0.0027
+    ],
+    "hi": [
+     0.1092,
+     -0.1684,
+     0.1139
+    ],
+    "n_base": 73
+   },
+   {
+    "kind": "obs",
+    "name": "obs4",
+    "lo": [
+     -0.1446,
+     -0.2544,
+     0.0027
+    ],
+    "hi": [
+     -0.0827,
+     -0.2245,
+     0.0205
+    ],
+    "n_base": 42
+   },
+   {
+    "kind": "obs",
+    "name": "obs5",
+    "lo": [
+     -0.1818,
+     0.0393,
+     0.0027
+    ],
+    "hi": [
+     -0.1492,
+     0.0724,
+     0.031
+    ],
+    "n_base": 32
+   }
+  ],
+  "n_fixture_masks": null,
+  "hazard": null,
+  "cols": {}
+ }
+}

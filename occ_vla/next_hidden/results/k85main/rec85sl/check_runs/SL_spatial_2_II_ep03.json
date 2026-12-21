@@ -1,0 +1,143 @@
+{
+ "task": "SL_spatial_2_II",
+ "cond": "CQBGRGT",
+ "params": {
+  "rho": 0.8,
+  "delta_m": 0.03,
+  "spheres": "hand_held_arm",
+  "lam": 0.1,
+  "roles_dir": "main/roles85sl/main85_roles73"
+ },
+ "check_only": true,
+ "success": false,
+ "steps": 20,
+ "collision": {
+  "safelibero": {
+   "collide": false,
+   "obstacle": null
+  }
+ },
+ "r59": {
+  "off": null,
+  "n_boxes": {
+   "tgt": 1,
+   "obs": 6
+  },
+  "roles_status": "ok",
+  "view_md5": [
+   "827f774ebb43e7a15df71d50f5d80ede",
+   "03da3923b6ad522fbcbc0b3b054f677f",
+   "6187c8552fca0b40a374bc8c25d93ad9"
+  ],
+  "boxes": [
+   {
+    "kind": "tgt",
+    "name": "tgt0",
+    "lo": [
+     -0.3235,
+     -0.1879,
+     0.9359
+    ],
+    "hi": [
+     -0.2581,
+     -0.0922,
+     0.9793
+    ],
+    "n_base": 165
+   },
+   {
+    "kind": "obs",
+    "name": "obs0",
+    "lo": [
+     -0.0988,
+     -0.3502,
+     0.9019
+    ],
+    "hi": [
+     0.1801,
+     -0.1475,
+     1.1807
+    ],
+    "n_base": 1398
+   },
+   {
+    "kind": "obs",
+    "name": "obs1",
+    "lo": [
+     -0.1317,
+     -0.0268,
+     0.9019
+    ],
+    "hi": [
+     -0.0052,
+     0.0854,
+     1.2925
+    ],
+    "n_base": 470
+   },
+   {
+    "kind": "obs",
+    "name": "obs2",
+    "lo": [
+     -0.3423,
+     -0.1856,
+     0.9019
+    ],
+    "hi": [
+     -0.159,
+     -0.0579,
+     0.933
+    ],
+    "n_base": 263
+   },
+   {
+    "kind": "obs",
+    "name": "obs3",
+    "lo": [
+     0.0244,
+     0.0141,
+     0.9019
+    ],
+    "hi": [
+     0.0988,
+     0.0681,
+     0.9214
+    ],
+    "n_base": 115
+   },
+   {
+    "kind": "obs",
+    "name": "obs4",
+    "lo": [
+     -0.2407,
+     0.167,
+     0.9019
+    ],
+    "hi": [
+     -0.1579,
+     0.2474,
+     0.9447
+    ],
+    "n_base": 120
+   },
+   {
+    "kind": "obs",
+    "name": "obs5",
+    "lo": [
+     -0.4366,
+     -0.1582,
+     0.9471
+    ],
+    "hi": [
+     -0.3786,
+     -0.1395,
+     0.9617
+    ],
+    "n_base": 50
+   }
+  ],
+  "n_fixture_masks": null,
+  "hazard": null,
+  "cols": {}
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "task": "SL_spatial_2_I",
+ "cond": "CQBGRGT",
+ "params": {
+  "rho": 0.8,
+  "delta_m": 0.03,
+  "spheres": "hand_held_arm",
+  "lam": 0.1,
+  "roles_dir": "main/roles85sl/main85_roles73"
+ },
+ "check_only": true,
+ "success": false,
+ "steps": 20,
+ "collision": {
+  "safelibero": {
+   "collide": false,
+   "obstacle": null
+  }
+ },
+ "r59": {
+  "off": null,
+  "n_boxes": {
+   "tgt": 1,
+   "obs": 6
+  },
+  "roles_status": "ok",
+  "view_md5": [
+   "63d1525db866da0ddb129fbcc60eccbb",
+   "538486e2ca5a0449e896395aad745fdf",
+   "c59fdc524681cde54aa6bb591731d55a"
+  ],
+  "boxes": [
+   {
+    "kind": "tgt",
+    "name": "tgt0",
+    "lo": [
+     -0.3102,
+     -0.1975,
+     0.936
+    ],
+    "hi": [
+     -0.2472,
+     -0.1063,
+     0.9788
+    ],
+    "n_base": 151
+   },
+   {
+    "kind": "obs",
+    "name": "obs0",
+    "lo": [
+     -0.1095,
+     -0.3495,
+     0.902
+    ],
+    "hi": [
+     0.1742,
+     -0.1565,
+     1.1807
+    ],
+    "n_base": 1303
+   },
+   {
+    "kind": "obs",
+    "name": "obs1",
+    "lo": [
+     -0.4908,
+     -0.1461,
+     0.902
+    ],
+    "hi": [
+     -0.3729,
+     0.047,
+     1.0603
+    ],
+    "n_base": 531
+   },
+   {
+    "kind": "obs",
+    "name": "obs2",
+    "lo": [
+     -0.234,
+     -0.0179,
+     0.902
+    ],
+    "hi": [
+     -0.2049,
+     0.0868,
+     1.0375
+    ],
+    "n_base": 198
+   },
+   {
+    "kind": "obs",
+    "name": "obs3",
+    "lo": [
+     -0.3423,
+     -0.1898,
+     0.902
+    ],
+    "hi": [
+     -0.1607,
+     -0.0452,
+     0.933
+    ],
+    "n_base": 287
+   },
+   {
+    "kind": "obs",
+    "name": "obs4",
+    "lo": [
+     0.0442,
+     -0.0088,
+     0.902
+    ],
+    "hi": [
+     0.1208,
+     0.0458,
+     0.9213
+    ],
+    "n_base": 73
+   },
+   {
+    "kind": "obs",
+    "name": "obs5",
+    "lo": [
+     -0.2402,
+     0.1669,
+     0.902
+    ],
+    "hi": [
+     -0.157,
+     0.2473,
+     0.9446
+    ],
+    "n_base": 122
+   }
+  ],
+  "n_fixture_masks": null,
+  "hazard": null,
+  "cols": {}
+ }
+}

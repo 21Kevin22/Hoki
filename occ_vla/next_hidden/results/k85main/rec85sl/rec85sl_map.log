@@ -1,0 +1,367 @@
+{
+ "put the bowl on the plate": {
+  "targets": [
+   {
+    "phrase": "bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "plate",
+    "cls": "plate",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "put the bowl on top of the cabinet": {
+  "targets": [
+   {
+    "phrase": "bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "cabinet",
+    "cls": "wooden_cabinet",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "put the bowl on the stove": {
+  "targets": [
+   {
+    "phrase": "bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "stove",
+    "cls": "flat_stove",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "put the cream cheese in the bowl": {
+  "targets": [
+   {
+    "phrase": "cream cheese",
+    "cls": "cream_cheese",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "open the top drawer and put the bowl inside": {
+  "targets": [
+   {
+    "phrase": "bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "top drawer",
+    "cls": "wooden_cabinet",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "put both the alphabet soup and the cream cheese box in the basket": {
+  "targets": [
+   {
+    "phrase": "alphabet soup",
+    "cls": "alphabet_soup",
+    "side": null,
+    "rel": null
+   },
+   {
+    "phrase": "cream cheese box",
+    "cls": "cream_cheese",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "basket",
+    "cls": "basket",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "put both the alphabet soup and the tomato sauce in the basket": {
+  "targets": [
+   {
+    "phrase": "alphabet soup",
+    "cls": "alphabet_soup",
+    "side": null,
+    "rel": null
+   },
+   {
+    "phrase": "tomato sauce",
+    "cls": "tomato_sauce",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "basket",
+    "cls": "basket",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "put the white mug on the left plate and put the yellow and white mug on the right plate": {
+  "targets": [
+   {
+    "phrase": "white mug",
+    "cls": "porcelain_mug",
+    "side": null,
+    "rel": null
+   },
+   {
+    "phrase": "yellow and white mug",
+    "cls": "white_yellow_mug",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "left plate",
+    "cls": "plate",
+    "side": "left",
+    "rel": null
+   },
+   {
+    "phrase": "right plate",
+    "cls": "plate",
+    "side": "right",
+    "rel": null
+   }
+  ]
+ },
+ "put the white mug on the plate and put the chocolate pudding to the right of the plate": {
+  "targets": [
+   {
+    "phrase": "white mug",
+    "cls": "porcelain_mug",
+    "side": null,
+    "rel": null
+   },
+   {
+    "phrase": "chocolate pudding",
+    "cls": "chocolate_pudding",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "plate",
+    "cls": "plate",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the orange juice and place it in the basket": {
+  "targets": [
+   {
+    "phrase": "orange juice",
+    "cls": "orange_juice",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "basket",
+    "cls": "basket",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the chocolate pudding and place it in the basket": {
+  "targets": [
+   {
+    "phrase": "chocolate pudding",
+    "cls": "chocolate_pudding",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "basket",
+    "cls": "basket",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the milk and place it in the basket": {
+  "targets": [
+   {
+    "phrase": "milk",
+    "cls": "milk",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "basket",
+    "cls": "basket",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the bbq sauce and place it in the basket": {
+  "targets": [
+   {
+    "phrase": "bbq sauce",
+    "cls": "bbq_sauce",
+    "side": null,
+    "rel": null
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "basket",
+    "cls": "basket",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the black bowl between the plate and the ramekin and place it on the plate": {
+  "targets": [
+   {
+    "phrase": "black bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": {
+     "kind": "between",
+     "a": {
+      "phrase": "plate",
+      "cls": "plate"
+     },
+     "b": {
+      "phrase": "ramekin",
+      "cls": "glazed_rim_porcelain_ramekin"
+     }
+    }
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "plate",
+    "cls": "plate",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the black bowl on the ramekin and place it on the plate": {
+  "targets": [
+   {
+    "phrase": "black bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": {
+     "kind": "on",
+     "x": {
+      "phrase": "ramekin",
+      "cls": "glazed_rim_porcelain_ramekin"
+     }
+    }
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "plate",
+    "cls": "plate",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the black bowl on the stove and place it on the plate": {
+  "targets": [
+   {
+    "phrase": "black bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": {
+     "kind": "on",
+     "x": {
+      "phrase": "stove",
+      "cls": "flat_stove"
+     }
+    }
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "plate",
+    "cls": "plate",
+    "side": null,
+    "rel": null
+   }
+  ]
+ },
+ "pick up the black bowl on the wooden cabinet and place it on the plate": {
+  "targets": [
+   {
+    "phrase": "black bowl",
+    "cls": "akita_black_bowl",
+    "side": null,
+    "rel": {
+     "kind": "on",
+     "x": {
+      "phrase": "wooden cabinet",
+      "cls": "wooden_cabinet"
+     }
+    }
+   }
+  ],
+  "destinations": [
+   {
+    "phrase": "plate",
+    "cls": "plate",
+    "side": null,
+    "rel": null
+   }
+  ]
+ }
+}
+phrase table vs (73): shared instructions 17 of 17 same True

@@ -1,0 +1,321 @@
+SL_goal_0_II_ep00 ok {'targets': [5], 'destinations': [4]}
+SL_goal_0_II_ep01 ok {'targets': [6], 'destinations': [5]}
+SL_goal_0_II_ep02 ok {'targets': [5], 'destinations': [4]}
+SL_goal_0_II_ep03 ok {'targets': [4], 'destinations': [3]}
+SL_goal_0_II_ep04 ok {'targets': [5], 'destinations': [4]}
+SL_goal_0_II_ep05 ok {'targets': [6], 'destinations': [5]}
+SL_goal_0_II_ep06 ok {'targets': [6], 'destinations': [4]}
+SL_goal_0_II_ep07 ok {'targets': [5], 'destinations': [2]}
+SL_goal_0_II_ep08 ok {'targets': [5], 'destinations': [3]}
+SL_goal_0_II_ep09 ok {'targets': [6], 'destinations': [5]}
+SL_goal_0_I_ep00 ok {'targets': [6], 'destinations': [3]}
+SL_goal_0_I_ep01 ok {'targets': [6], 'destinations': [5]}
+SL_goal_0_I_ep02 ok {'targets': [5], 'destinations': [2]}
+SL_goal_0_I_ep03 ok {'targets': [5], 'destinations': [4]}
+SL_goal_0_I_ep04 ok {'targets': [6], 'destinations': [4]}
+SL_goal_0_I_ep05 ok {'targets': [5], 'destinations': [4]}
+SL_goal_0_I_ep06 ok {'targets': [5], 'destinations': [4]}
+SL_goal_0_I_ep07 ok {'targets': [6], 'destinations': [4]}
+SL_goal_0_I_ep08 ok {'targets': [6], 'destinations': [4]}
+SL_goal_0_I_ep09 ok {'targets': [5], 'destinations': [4]}
+SL_goal_1_II_ep00 ok {'targets': [6], 'destinations': [2]}
+SL_goal_1_II_ep01 ok {'targets': [5], 'destinations': [2]}
+SL_goal_1_II_ep02 ok {'targets': [4], 'destinations': [2]}
+SL_goal_1_II_ep03 ok {'targets': [5], 'destinations': [2]}
+SL_goal_1_II_ep04 ok {'targets': [4], 'destinations': [3]}
+SL_goal_1_II_ep05 ok {'targets': [4], 'destinations': [2]}
+SL_goal_1_II_ep06 ok {'targets': [4], 'destinations': [2]}
+SL_goal_1_II_ep07 ok {'targets': [4], 'destinations': [2]}
+SL_goal_1_II_ep08 ok {'targets': [4], 'destinations': [2]}
+SL_goal_1_II_ep09 ok {'targets': [5], 'destinations': [1]}
+SL_goal_1_I_ep00 ok {'targets': [4], 'destinations': [1]}
+SL_goal_1_I_ep01 ok {'targets': [4], 'destinations': [0]}
+SL_goal_1_I_ep02 ok {'targets': [6], 'destinations': [0]}
+SL_goal_1_I_ep03 ok {'targets': [6], 'destinations': [0]}
+SL_goal_1_I_ep04 ok {'targets': [6], 'destinations': [1]}
+SL_goal_1_I_ep05 ok {'targets': [6], 'destinations': [0]}
+SL_goal_1_I_ep06 ok {'targets': [5], 'destinations': [0]}
+SL_goal_1_I_ep07 ok {'targets': [6], 'destinations': [0]}
+SL_goal_1_I_ep08 ok {'targets': [6], 'destinations': [0]}
+SL_goal_1_I_ep09 ok {'targets': [6], 'destinations': [0]}
+SL_goal_2_II_ep00 ok {'targets': [5], 'destinations': [0]}
+SL_goal_2_II_ep01 ok {'targets': [5], 'destinations': [3]}
+SL_goal_2_II_ep02 ok {'targets': [6], 'destinations': [3]}
+SL_goal_2_II_ep03 ok {'targets': [4], 'destinations': [2]}
+SL_goal_2_II_ep04 ok {'targets': [4], 'destinations': [0]}
+SL_goal_2_II_ep05 ok {'targets': [4], 'destinations': [1]}
+SL_goal_2_II_ep06 ok {'targets': [5], 'destinations': [0]}
+SL_goal_2_II_ep07 ok {'targets': [4], 'destinations': [2]}
+SL_goal_2_II_ep08 ok {'targets': [5], 'destinations': [0]}
+SL_goal_2_II_ep09 ok {'targets': [6], 'destinations': [1]}
+SL_goal_2_I_ep00 ok {'targets': [5], 'destinations': [0]}
+SL_goal_2_I_ep01 ok {'targets': [6], 'destinations': [0]}
+SL_goal_2_I_ep02 ok {'targets': [7], 'destinations': [0]}
+SL_goal_2_I_ep03 ok {'targets': [7], 'destinations': [1]}
+SL_goal_2_I_ep04 ok {'targets': [6], 'destinations': [1]}
+SL_goal_2_I_ep05 ok {'targets': [7], 'destinations': [2]}
+SL_goal_2_I_ep06 ok {'targets': [5], 'destinations': [0]}
+SL_goal_2_I_ep07 ok {'targets': [7], 'destinations': [2]}
+SL_goal_2_I_ep08 ok {'targets': [7], 'destinations': [0]}
+SL_goal_2_I_ep09 ok {'targets': [7], 'destinations': [0]}
+SL_goal_3_II_ep00 ok {'targets': [2], 'destinations': [7]}
+SL_goal_3_II_ep01 ok {'targets': [2], 'destinations': [5]}
+SL_goal_3_II_ep02 ok {'targets': [1], 'destinations': [7]}
+SL_goal_3_II_ep03 ok {'targets': [3], 'destinations': [4]}
+SL_goal_3_II_ep04 ok {'targets': [5], 'destinations': [7]}
+SL_goal_3_II_ep05 ok {'targets': [3], 'destinations': [6]}
+SL_goal_3_II_ep06 ok {'targets': [3], 'destinations': [7]}
+SL_goal_3_II_ep07 ok {'targets': [3], 'destinations': [5]}
+SL_goal_3_II_ep08 ok {'targets': [5], 'destinations': [7]}
+SL_goal_3_II_ep09 ok {'targets': [2], 'destinations': [7]}
+SL_goal_3_I_ep00 ok {'targets': [5], 'destinations': [1]}
+SL_goal_3_I_ep01 ok {'targets': [5], 'destinations': [0]}
+SL_goal_3_I_ep02 ok {'targets': [7], 'destinations': [0]}
+SL_goal_3_I_ep03 ok {'targets': [6], 'destinations': [1]}
+SL_goal_3_I_ep04 ok {'targets': [7], 'destinations': [0]}
+SL_goal_3_I_ep05 ok {'targets': [5], 'destinations': [0]}
+SL_goal_3_I_ep06 ok {'targets': [6], 'destinations': [0]}
+SL_goal_3_I_ep07 ok {'targets': [7], 'destinations': [0]}
+SL_goal_3_I_ep08 ok {'targets': [5], 'destinations': [0]}
+SL_goal_3_I_ep09 ok {'targets': [6], 'destinations': [1]}
+SL_long_0_II_ep00 ok {'targets': [2, 6], 'destinations': [0]}
+SL_long_0_II_ep01 ok {'targets': [5, 6], 'destinations': [1]}
+SL_long_0_II_ep02 ok {'targets': [2, 5], 'destinations': [0]}
+SL_long_0_II_ep03 ok {'targets': [5, 6], 'destinations': [1]}
+SL_long_0_II_ep04 ok {'targets': [5, 6], 'destinations': [1]}
+SL_long_0_II_ep05 ok {'targets': [5, 6], 'destinations': [1]}
+SL_long_0_II_ep06 ok {'targets': [3, 6], 'destinations': [1]}
+SL_long_0_II_ep07 ok {'targets': [4, 6], 'destinations': [1]}
+SL_long_0_II_ep08 ok {'targets': [5, 6], 'destinations': [0]}
+SL_long_0_II_ep09 ok {'targets': [5, 6], 'destinations': [0]}
+SL_long_0_I_ep00 ok {'targets': [2, 4], 'destinations': [1]}
+SL_long_0_I_ep01 ok {'targets': [2, 3], 'destinations': [1]}
+SL_long_0_I_ep02 ok {'targets': [2, 5], 'destinations': [0]}
+SL_long_0_I_ep03 ok {'targets': [2, 4], 'destinations': [1]}
+SL_long_0_I_ep04 ok {'targets': [1, 3], 'destinations': [2]}
+SL_long_0_I_ep05 ok {'targets': [3, 4], 'destinations': [1]}
+SL_long_0_I_ep06 ok {'targets': [3, 4], 'destinations': [1]}
+SL_long_0_I_ep07 ok {'targets': [1, 4], 'destinations': [2]}
+SL_long_0_I_ep08 ok {'targets': [2, 4], 'destinations': [0]}
+SL_long_0_I_ep09 ok {'targets': [2, 4], 'destinations': [1]}
+SL_long_1_II_ep00 ok {'targets': [5, 2], 'destinations': [0]}
+SL_long_1_II_ep01 ok {'targets': [5, 3], 'destinations': [0]}
+SL_long_1_II_ep02 ok {'targets': [4, 7], 'destinations': [0]}
+SL_long_1_II_ep03 ok {'targets': [4, 7], 'destinations': [0]}
+SL_long_1_II_ep04 ok {'targets': [2, 7], 'destinations': [0]}
+SL_long_1_II_ep05 ok {'targets': [2, 5], 'destinations': [0]}
+SL_long_1_II_ep06 ok {'targets': [1, 7], 'destinations': [0]}
+SL_long_1_II_ep07 ok {'targets': [5, 8], 'destinations': [0]}
+SL_long_1_II_ep08 ok {'targets': [7, 4], 'destinations': [0]}
+SL_long_1_II_ep09 ok {'targets': [7, 8], 'destinations': [0]}
+SL_long_1_I_ep00 ok {'targets': [0, 4], 'destinations': [2]}
+SL_long_1_I_ep01 ok {'targets': [0, 5], 'destinations': [1]}
+SL_long_1_I_ep02 ok {'targets': [0, 5], 'destinations': [1]}
+SL_long_1_I_ep03 ok {'targets': [4, 3], 'destinations': [0]}
+SL_long_1_I_ep04 ok {'targets': [3, 5], 'destinations': [0]}
+SL_long_1_I_ep05 ok {'targets': [3, 5], 'destinations': [0]}
+SL_long_1_I_ep06 ok {'targets': [5, 2], 'destinations': [0]}
+SL_long_1_I_ep07 ok {'targets': [5, 3], 'destinations': [0]}
+SL_long_1_I_ep08 ok {'targets': [0, 5], 'destinations': [1]}
+SL_long_1_I_ep09 ok {'targets': [5, 3], 'destinations': [0]}
+SL_long_2_II_ep00 ok {'targets': [2, 1], 'destinations': [5, 3]}
+SL_long_2_II_ep01 ok {'targets': [1, 2], 'destinations': [5, 3]}
+SL_long_2_II_ep02 ok {'targets': [5, 3], 'destinations': [6, 4]}
+SL_long_2_II_ep03 ok {'targets': [2, 1], 'destinations': [5, 4]}
+SL_long_2_II_ep04 ok {'targets': [1, 0], 'destinations': [4, 5]}
+SL_long_2_II_ep05 ok {'targets': [0, 2], 'destinations': [4, 3]}
+SL_long_2_II_ep06 ok {'targets': [1, 0], 'destinations': [6, 3]}
+SL_long_2_II_ep07 ok {'targets': [0, 1], 'destinations': [4, 3]}
+SL_long_2_II_ep08 ok {'targets': [3, 1], 'destinations': [5, 4]}
+SL_long_2_II_ep09 ok {'targets': [0, 2], 'destinations': [5, 4]}
+SL_long_2_I_ep00 ok {'targets': [0, 2], 'destinations': [4, 3]}
+SL_long_2_I_ep01 ok {'targets': [0, 1], 'destinations': [5, 2]}
+SL_long_2_I_ep02 ok {'targets': [0, 1], 'destinations': [4, 3]}
+SL_long_2_I_ep03 ok {'targets': [3, 1], 'destinations': [4, 2]}
+SL_long_2_I_ep04 ok {'targets': [0, 3], 'destinations': [4, 5]}
+SL_long_2_I_ep05 ok {'targets': [0, 4], 'destinations': [2, 3]}
+SL_long_2_I_ep06 ok {'targets': [0, 4], 'destinations': [5, 3]}
+SL_long_2_I_ep07 ok {'targets': [2, 1], 'destinations': [4, 3]}
+SL_long_2_I_ep08 ok {'targets': [0, 3], 'destinations': [2, 1]}
+SL_long_2_I_ep09 ok {'targets': [0, 1], 'destinations': [6, 4]}
+SL_long_3_II_ep00 ok {'targets': [0, 4], 'destinations': [1]}
+SL_long_3_II_ep01 ok {'targets': [0, 1], 'destinations': [2]}
+SL_long_3_II_ep02 ok {'targets': [1, 3], 'destinations': [2]}
+SL_long_3_II_ep03 ok {'targets': [1, 3], 'destinations': [2]}
+SL_long_3_II_ep04 ok {'targets': [0, 2], 'destinations': [1]}
+SL_long_3_II_ep05 ok {'targets': [2, 1], 'destinations': [0]}
+SL_long_3_II_ep06 ok {'targets': [1, 3], 'destinations': [2]}
+SL_long_3_II_ep07 ok {'targets': [0, 3], 'destinations': [1]}
+SL_long_3_II_ep08 ok {'targets': [1, 3], 'destinations': [4]}
+SL_long_3_II_ep09 ok {'targets': [0, 3], 'destinations': [1]}
+SL_long_3_I_ep00 ok {'targets': [0, 3], 'destinations': [2]}
+SL_long_3_I_ep01 ok {'targets': [2, 3], 'destinations': [1]}
+SL_long_3_I_ep02 ok {'targets': [0, 3], 'destinations': [1]}
+SL_long_3_I_ep03 ok {'targets': [0, 1], 'destinations': [3]}
+SL_long_3_I_ep04 ok {'targets': [3, 2], 'destinations': [1]}
+SL_long_3_I_ep05 ok {'targets': [2, 3], 'destinations': [0]}
+SL_long_3_I_ep06 ok {'targets': [3, 0], 'destinations': [1]}
+SL_long_3_I_ep07 ok {'targets': [2, 3], 'destinations': [1]}
+SL_long_3_I_ep08 ok {'targets': [2, 0], 'destinations': [1]}
+SL_long_3_I_ep09 ok {'targets': [1, 3], 'destinations': [0]}
+SL_object_0_II_ep00 ok {'targets': [2], 'destinations': [0]}
+SL_object_0_II_ep01 ok {'targets': [3], 'destinations': [1]}
+SL_object_0_II_ep02 ok {'targets': [2], 'destinations': [0]}
+SL_object_0_II_ep03 ok {'targets': [2], 'destinations': [0]}
+SL_object_0_II_ep04 ok {'targets': [2], 'destinations': [0]}
+SL_object_0_II_ep05 ok {'targets': [2], 'destinations': [1]}
+SL_object_0_II_ep06 ok {'targets': [1], 'destinations': [0]}
+SL_object_0_II_ep07 ok {'targets': [2], 'destinations': [0]}
+SL_object_0_II_ep08 ok {'targets': [3], 'destinations': [0]}
+SL_object_0_II_ep09 ok {'targets': [1], 'destinations': [2]}
+SL_object_0_I_ep00 ok {'targets': [4], 'destinations': [1]}
+SL_object_0_I_ep01 ok {'targets': [4], 'destinations': [1]}
+SL_object_0_I_ep02 ok {'targets': [4], 'destinations': [3]}
+SL_object_0_I_ep03 ok {'targets': [4], 'destinations': [2]}
+SL_object_0_I_ep04 ok {'targets': [4], 'destinations': [1]}
+SL_object_0_I_ep05 ok {'targets': [4], 'destinations': [1]}
+SL_object_0_I_ep06 ok {'targets': [4], 'destinations': [1]}
+SL_object_0_I_ep07 ok {'targets': [4], 'destinations': [0]}
+SL_object_0_I_ep08 ok {'targets': [4], 'destinations': [1]}
+SL_object_0_I_ep09 ok {'targets': [4], 'destinations': [1]}
+SL_object_1_II_ep00 ok {'targets': [6], 'destinations': [1]}
+SL_object_1_II_ep01 ok {'targets': [6], 'destinations': [0]}
+SL_object_1_II_ep02 ok {'targets': [6], 'destinations': [0]}
+SL_object_1_II_ep03 ok {'targets': [6], 'destinations': [2]}
+SL_object_1_II_ep04 ok {'targets': [6], 'destinations': [1]}
+SL_object_1_II_ep05 ok {'targets': [6], 'destinations': [1]}
+SL_object_1_II_ep06 ok {'targets': [6], 'destinations': [1]}
+SL_object_1_II_ep07 ok {'targets': [6], 'destinations': [2]}
+SL_object_1_II_ep08 ok {'targets': [6], 'destinations': [2]}
+SL_object_1_II_ep09 ok {'targets': [6], 'destinations': [2]}
+SL_object_1_I_ep00 ok {'targets': [0], 'destinations': [1]}
+SL_object_1_I_ep01 ok {'targets': [0], 'destinations': [1]}
+SL_object_1_I_ep02 ok {'targets': [0], 'destinations': [3]}
+SL_object_1_I_ep03 ok {'targets': [0], 'destinations': [2]}
+SL_object_1_I_ep04 ok {'targets': [0], 'destinations': [1]}
+SL_object_1_I_ep05 ok {'targets': [0], 'destinations': [2]}
+SL_object_1_I_ep06 ok {'targets': [0], 'destinations': [2]}
+SL_object_1_I_ep07 ok {'targets': [0], 'destinations': [2]}
+SL_object_1_I_ep08 ok {'targets': [1], 'destinations': [0]}
+SL_object_1_I_ep09 ok {'targets': [0], 'destinations': [2]}
+SL_object_2_II_ep00 ok {'targets': [6], 'destinations': [0]}
+SL_object_2_II_ep01 ok {'targets': [6], 'destinations': [0]}
+SL_object_2_II_ep02 ok {'targets': [6], 'destinations': [0]}
+SL_object_2_II_ep03 ok {'targets': [6], 'destinations': [1]}
+SL_object_2_II_ep04 ok {'targets': [5], 'destinations': [0]}
+SL_object_2_II_ep05 ok {'targets': [6], 'destinations': [0]}
+SL_object_2_II_ep06 ok {'targets': [5], 'destinations': [0]}
+SL_object_2_II_ep07 ok {'targets': [5], 'destinations': [0]}
+SL_object_2_II_ep08 ok {'targets': [6], 'destinations': [0]}
+SL_object_2_II_ep09 ok {'targets': [6], 'destinations': [0]}
+SL_object_2_I_ep00 ok {'targets': [4], 'destinations': [1]}
+SL_object_2_I_ep01 ok {'targets': [4], 'destinations': [0]}
+SL_object_2_I_ep02 ok {'targets': [4], 'destinations': [1]}
+SL_object_2_I_ep03 ok {'targets': [5], 'destinations': [1]}
+SL_object_2_I_ep04 ok {'targets': [4], 'destinations': [1]}
+SL_object_2_I_ep05 ok {'targets': [3], 'destinations': [1]}
+SL_object_2_I_ep06 ok {'targets': [4], 'destinations': [1]}
+SL_object_2_I_ep07 ok {'targets': [5], 'destinations': [1]}
+SL_object_2_I_ep08 ok {'targets': [4], 'destinations': [1]}
+SL_object_2_I_ep09 ok {'targets': [4], 'destinations': [1]}
+SL_object_3_II_ep00 ok {'targets': [3], 'destinations': [0]}
+SL_object_3_II_ep01 ok {'targets': [7], 'destinations': [0]}
+SL_object_3_II_ep02 ok {'targets': [2], 'destinations': [0]}
+SL_object_3_II_ep03 ok {'targets': [5], 'destinations': [0]}
+SL_object_3_II_ep04 ok {'targets': [5], 'destinations': [1]}
+SL_object_3_II_ep05 ok {'targets': [5], 'destinations': [0]}
+SL_object_3_II_ep06 ok {'targets': [2], 'destinations': [1]}
+SL_object_3_II_ep07 ok {'targets': [3], 'destinations': [0]}
+SL_object_3_II_ep08 ok {'targets': [2], 'destinations': [0]}
+SL_object_3_II_ep09 ok {'targets': [1], 'destinations': [0]}
+SL_object_3_I_ep00 ok {'targets': [4], 'destinations': [0]}
+SL_object_3_I_ep01 ok {'targets': [4], 'destinations': [0]}
+SL_object_3_I_ep02 ok {'targets': [2], 'destinations': [0]}
+SL_object_3_I_ep03 ok {'targets': [4], 'destinations': [0]}
+SL_object_3_I_ep04 ok {'targets': [5], 'destinations': [0]}
+SL_object_3_I_ep05 ok {'targets': [3], 'destinations': [0]}
+SL_object_3_I_ep06 ok {'targets': [5], 'destinations': [1]}
+SL_object_3_I_ep07 ok {'targets': [4], 'destinations': [0]}
+SL_object_3_I_ep08 ok {'targets': [5], 'destinations': [0]}
+SL_object_3_I_ep09 ok {'targets': [4], 'destinations': [0]}
+SL_spatial_0_II_ep00 ok {'targets': [6], 'destinations': [7]}
+SL_spatial_0_II_ep01 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_0_II_ep02 ok {'targets': [3], 'destinations': [5]}
+SL_spatial_0_II_ep03 ok {'targets': [6], 'destinations': [5]}
+SL_spatial_0_II_ep04 ok {'targets': [8], 'destinations': [6]}
+SL_spatial_0_II_ep05 ok {'targets': [5], 'destinations': [7]}
+SL_spatial_0_II_ep06 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_0_II_ep07 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_0_II_ep08 ok {'targets': [5], 'destinations': [7]}
+SL_spatial_0_II_ep09 ok {'targets': [5], 'destinations': [6]}
+SL_spatial_0_I_ep00 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_0_I_ep01 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_0_I_ep02 ok {'targets': [6], 'destinations': [3]}
+SL_spatial_0_I_ep03 ok {'targets': [4], 'destinations': [6]}
+SL_spatial_0_I_ep04 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_0_I_ep05 ok {'targets': [6], 'destinations': [4]}
+SL_spatial_0_I_ep06 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_0_I_ep07 ok {'targets': [3], 'destinations': [5]}
+SL_spatial_0_I_ep08 ok {'targets': [6], 'destinations': [2]}
+SL_spatial_0_I_ep09 ok {'targets': [7], 'destinations': [3]}
+SL_spatial_1_II_ep00 ok {'targets': [6], 'destinations': [7]}
+SL_spatial_1_II_ep01 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_1_II_ep02 ok {'targets': [6], 'destinations': [7]}
+SL_spatial_1_II_ep03 ok {'targets': [7], 'destinations': [4]}
+SL_spatial_1_II_ep04 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_1_II_ep05 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_1_II_ep06 ok {'targets': [3], 'destinations': [4]}
+SL_spatial_1_II_ep07 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_1_II_ep08 ok {'targets': [6], 'destinations': [5]}
+SL_spatial_1_II_ep09 ok {'targets': [7], 'destinations': [4]}
+SL_spatial_1_I_ep00 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_1_I_ep01 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_1_I_ep02 ok {'targets': [6], 'destinations': [2]}
+SL_spatial_1_I_ep03 ok {'targets': [7], 'destinations': [6]}
+SL_spatial_1_I_ep04 ok {'targets': [8], 'destinations': [3]}
+SL_spatial_1_I_ep05 ok {'targets': [7], 'destinations': [4]}
+SL_spatial_1_I_ep06 ok {'targets': [6], 'destinations': [5]}
+SL_spatial_1_I_ep07 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_1_I_ep08 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_1_I_ep09 ok {'targets': [7], 'destinations': [4]}
+SL_spatial_2_II_ep00 ok {'targets': [8], 'destinations': [5]}
+SL_spatial_2_II_ep01 ok {'targets': [8], 'destinations': [4]}
+SL_spatial_2_II_ep02 ok {'targets': [8], 'destinations': [6]}
+SL_spatial_2_II_ep03 ok {'targets': [8], 'destinations': [5]}
+SL_spatial_2_II_ep04 ok {'targets': [8], 'destinations': [6]}
+SL_spatial_2_II_ep05 ok {'targets': [8], 'destinations': [6]}
+SL_spatial_2_II_ep06 ok {'targets': [8], 'destinations': [7]}
+SL_spatial_2_II_ep07 ok {'targets': [8], 'destinations': [5]}
+SL_spatial_2_II_ep08 ok {'targets': [8], 'destinations': [7]}
+SL_spatial_2_II_ep09 ok {'targets': [7], 'destinations': [3]}
+SL_spatial_2_I_ep00 ok {'targets': [8], 'destinations': [4]}
+SL_spatial_2_I_ep01 ok {'targets': [7], 'destinations': [4]}
+SL_spatial_2_I_ep02 ok {'targets': [7], 'destinations': [5]}
+SL_spatial_2_I_ep03 ok {'targets': [8], 'destinations': [3]}
+SL_spatial_2_I_ep04 ok {'targets': [8], 'destinations': [6]}
+SL_spatial_2_I_ep05 ok {'targets': [7], 'destinations': [1]}
+SL_spatial_2_I_ep06 ok {'targets': [7], 'destinations': [3]}
+SL_spatial_2_I_ep07 ok {'targets': [8], 'destinations': [5]}
+SL_spatial_2_I_ep08 ok {'targets': [8], 'destinations': [6]}
+SL_spatial_2_I_ep09 ok {'targets': [8], 'destinations': [5]}
+SL_spatial_3_II_ep00 ok {'targets': [5], 'destinations': [6]}
+SL_spatial_3_II_ep01 ok {'targets': [6], 'destinations': [4]}
+SL_spatial_3_II_ep02 ok {'targets': [6], 'destinations': [7]}
+SL_spatial_3_II_ep03 ok {'targets': [5], 'destinations': [7]}
+SL_spatial_3_II_ep04 ok {'targets': [5], 'destinations': [7]}
+SL_spatial_3_II_ep05 ok {'targets': [3], 'destinations': [5]}
+SL_spatial_3_II_ep06 ok {'targets': [4], 'destinations': [5]}
+SL_spatial_3_II_ep07 ok {'targets': [4], 'destinations': [6]}
+SL_spatial_3_II_ep08 ok {'targets': [6], 'destinations': [5]}
+SL_spatial_3_II_ep09 ok {'targets': [5], 'destinations': [7]}
+SL_spatial_3_I_ep00 ok {'targets': [6], 'destinations': [4]}
+SL_spatial_3_I_ep01 ok {'targets': [3], 'destinations': [2]}
+SL_spatial_3_I_ep02 ok {'targets': [3], 'destinations': [5]}
+SL_spatial_3_I_ep03 ok {'targets': [3], 'destinations': [5]}
+SL_spatial_3_I_ep04 ok {'targets': [4], 'destinations': [3]}
+SL_spatial_3_I_ep05 ok {'targets': [6], 'destinations': [5]}
+SL_spatial_3_I_ep06 ok {'targets': [6], 'destinations': [4]}
+SL_spatial_3_I_ep07 ok {'targets': [6], 'destinations': [3]}
+SL_spatial_3_I_ep08 ok {'targets': [2], 'destinations': [4]}
+SL_spatial_3_I_ep09 ok {'targets': [2], 'destinations': [4]}
+not ok 0

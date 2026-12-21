@@ -1,0 +1,8 @@
+Warning: make sure gym is installed if you want to use the GymWrapper.
+{
+ "n_states": 320,
+ "n_run_views": 320,
+ "bad": [],
+ "ok": true,
+ "skipped_conds": {}
+}
