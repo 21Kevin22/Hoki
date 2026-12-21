@@ -1,0 +1,132 @@
+[
+{
+"type": "object_1_II",
+"seed": 813000,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813001,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813002,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813003,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0777,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813004,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813005,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813006,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.1815,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813007,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0777,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813008,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0777,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_II",
+"seed": 813009,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0777,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

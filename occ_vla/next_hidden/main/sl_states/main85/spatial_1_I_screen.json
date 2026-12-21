@@ -1,0 +1,112 @@
+[
+{
+"type": "spatial_1_I",
+"seed": 801000,
+"kept": "white_storage_box_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.9583,
+"obstacle": "white_storage_box_obstacle_1",
+"max_disp_m": 3e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801001,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.898,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 3e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801002,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0058,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 1e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801003,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.898,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801004,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.8978,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 5e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801005,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0395,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 3e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801006,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0395,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801007,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0058,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 4e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801008,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.9018,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 1e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_1_I",
+"seed": 801009,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.9018,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 3e-05,
+"ok": true,
+"why": ""
+}
+]

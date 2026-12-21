@@ -1,0 +1,145 @@
+[
+{
+"type": "spatial_0_I",
+"seed": 800000,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 1.0058,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800001,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 0.898,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800002,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 0.898,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800003,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 1.0058,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800004,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 0.9018,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0001,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800005,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 0.9018,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 1e-05,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800006,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 1.0395,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800007,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 1.0058,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800008,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 1.0058,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_I",
+"seed": 800009,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"ok": false,
+"why": "slid in wait",
+"slid_mm": {
+"plate_1_main": 30.7
+}
+},
+{
+"type": "spatial_0_I",
+"seed": 800010,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {
+"cookies_1_main": 60.6
+},
+"kept_z": 1.0395,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 3e-05,
+"ok": true,
+"why": ""
+}
+]

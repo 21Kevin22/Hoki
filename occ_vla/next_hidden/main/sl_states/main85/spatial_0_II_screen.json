@@ -1,0 +1,148 @@
+[
+{
+"type": "spatial_0_II",
+"seed": 804000,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1785,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804001,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"ok": false,
+"why": "slid in wait",
+"slid_mm": {
+"akita_black_bowl_1_main": 803.9,
+"plate_1_main": 94.8
+}
+},
+{
+"type": "spatial_0_II",
+"seed": 804002,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0369,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804003,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1448,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804004,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1785,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804005,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.041,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804006,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"ok": false,
+"why": "slid in wait",
+"slid_mm": {
+"akita_black_bowl_1_main": 105.9,
+"plate_1_main": 34.9
+}
+},
+{
+"type": "spatial_0_II",
+"seed": 804007,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0369,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804008,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.041,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804009,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.041,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804010,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"ok": false,
+"why": "slid in wait",
+"slid_mm": {
+"akita_black_bowl_1_main": 133.3,
+"plate_1_main": 42.7
+}
+},
+{
+"type": "spatial_0_II",
+"seed": 804011,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1448,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_0_II",
+"seed": 804012,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0369,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

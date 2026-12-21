@@ -1,0 +1,128 @@
+[
+{
+"type": "long_0_II",
+"seed": 828000,
+"kept": "wine_bottle_small_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5115,
+"obstacle": "wine_bottle_small_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828001,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828002,
+"kept": "milk_small_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5824,
+"obstacle": "milk_small_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828003,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5146,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.00012,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828004,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828005,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828006,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828007,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828008,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5105,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_0_II",
+"seed": 828009,
+"kept": "wine_bottle_small_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 0.7
+},
+"kept_z": 0.5115,
+"obstacle": "wine_bottle_small_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

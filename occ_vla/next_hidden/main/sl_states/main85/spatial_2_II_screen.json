@@ -1,0 +1,112 @@
+[
+{
+"type": "spatial_2_II",
+"seed": 806000,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1785,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806001,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1448,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806002,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.041,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806003,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0369,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806004,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1785,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806005,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0369,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806006,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.041,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806007,
+"kept": "moka_pot_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1448,
+"obstacle": "moka_pot_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806008,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.0369,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "spatial_2_II",
+"seed": 806009,
+"kept": "milk_obstacle_1",
+"moved_drift_mm": {},
+"kept_z": 1.1785,
+"obstacle": "milk_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

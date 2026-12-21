@@ -1,0 +1,212 @@
+[
+{
+"type": "goal_1_II",
+"seed": 821000,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821001,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821002,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821003,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.00232,
+"ok": false,
+"why": "unstable"
+},
+{
+"type": "goal_1_II",
+"seed": 821004,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.00754,
+"ok": false,
+"why": "unstable"
+},
+{
+"type": "goal_1_II",
+"seed": 821005,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821006,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 8.21055,
+"ok": false,
+"why": "unstable"
+},
+{
+"type": "goal_1_II",
+"seed": 821007,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.00111,
+"ok": false,
+"why": "unstable"
+},
+{
+"type": "goal_1_II",
+"seed": 821008,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821009,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.00041,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821010,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821011,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821012,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.00235,
+"ok": false,
+"why": "unstable"
+},
+{
+"type": "goal_1_II",
+"seed": 821013,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "goal_1_II",
+"seed": 821014,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"cream_cheese_1_main": 491.1,
+"wine_bottle_1_main": 971.1
+},
+"kept_z": 1.1298,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

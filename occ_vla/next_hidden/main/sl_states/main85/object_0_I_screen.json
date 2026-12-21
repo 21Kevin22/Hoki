@@ -1,0 +1,152 @@
+[
+{
+"type": "object_0_I",
+"seed": 808000,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808001,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808002,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808003,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808004,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808005,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808006,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808007,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808008,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_I",
+"seed": 808009,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"orange_juice_1_main": 34.7,
+"butter_1_main": 13.7,
+"bbq_sauce_1_main": 19.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

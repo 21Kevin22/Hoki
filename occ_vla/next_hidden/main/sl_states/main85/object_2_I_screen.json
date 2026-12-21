@@ -1,0 +1,142 @@
+[
+{
+"type": "object_2_I",
+"seed": 810000,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810001,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810002,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810003,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810004,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810005,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810006,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810007,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810008,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_2_I",
+"seed": 810009,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"milk_1_main": 34.7,
+"cream_cheese_1_main": 8.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

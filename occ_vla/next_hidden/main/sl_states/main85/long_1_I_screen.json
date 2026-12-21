@@ -1,0 +1,181 @@
+[
+{
+"type": "long_1_I",
+"seed": 825000,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825001,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825002,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825003,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825004,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825005,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825006,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825007,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825008,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "long_1_I",
+"seed": 825009,
+"kept": "red_coffee_mug_obstacle_1",
+"moved_drift_mm": {
+"alphabet_soup_1_main": 15.3,
+"cream_cheese_1_main": 436.1,
+"tomato_sauce_1_main": 4.8,
+"orange_juice_1_main": 410.3,
+"milk_1_main": 410.3,
+"butter_1_main": 5.5
+},
+"kept_z": 0.5145,
+"obstacle": "red_coffee_mug_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

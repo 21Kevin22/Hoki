@@ -1,0 +1,132 @@
+[
+{
+"type": "object_0_II",
+"seed": 812000,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812001,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812002,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812003,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812004,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812005,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812006,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812007,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812008,
+"kept": "yellow_book_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0737,
+"obstacle": "yellow_book_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_0_II",
+"seed": 812009,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"basket_1_main": 39.6
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]

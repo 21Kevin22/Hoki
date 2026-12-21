@@ -1,0 +1,132 @@
+[
+{
+"type": "object_1_I",
+"seed": 809000,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809001,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809002,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809003,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809004,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809005,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809006,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809007,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809008,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+},
+{
+"type": "object_1_I",
+"seed": 809009,
+"kept": "wine_bottle_obstacle_1",
+"moved_drift_mm": {
+"chocolate_pudding_1_main": 21.9
+},
+"kept_z": 0.0734,
+"obstacle": "wine_bottle_obstacle_1",
+"max_disp_m": 0.0,
+"ok": true,
+"why": ""
+}
+]
