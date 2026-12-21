@@ -10,7 +10,9 @@ Added condition UNIN (= UNI-N, no safety layer):
 Added condition UNIS (= UNI-S = UNIN + the R73 safety layer, PREREG (83) §2.2 / (85) §5):
   env as UNIN plus the front depth (camera_depths=True; RGB unchanged). Right after plan (1), the CQBG-R layer is built as in
   run_closed_loop.py CQBGRGT with R73's parameters and a roles record made by the (73) roles rule (roles71 stage_map / stage_roles)
-  for the original instruction, obstacles from the depth (build_roles73.py). It is applied only on the pi0.5 steps (run_policy:
+  for the original instruction, obstacles from the depth (build_roles73.py). PREREG (85) suppl. 2: the roles come from
+  uni85_plan1.r85_record (parse85s2 = parse_instruction + the take pattern, detector M with masks, on the same front frame as the
+  view), and the record and the layer are rebuilt right before the take segment. It is applied only on the pi0.5 steps (run_policy:
   guided re-sample at each query, per-step filter); scripted steps (back_off, return_arm, closing) are not filtered.
   Both policy servers must then be guided servers (main/guided_server.py, main/guided_server_b.py).
 (78) task 1 end-to-end runner (Kevin 2026-12-18 "しめなくて, スピード優先で, とりあえず1タスク完成する形で").
@@ -77,7 +79,11 @@ def run_policy(ep, client, prompt, cap, done, log, tag):
             plan.extend(chunk[:R.REPLAN])
         u = np.asarray(plan.popleft(), float)
         if SAFE:                                      # UNIS: the per-step filter
+            u0 = u.copy()
             u, _info = SAFE["r59"].step(U.view(SAFE, ep), ep.k, u, list(plan))
+            if not SAFE["r59"].off:                   # PREREG (85) suppl. 2: steps with the layer on / with a changed action
+                SAFE["n_steps_on"] = SAFE.get("n_steps_on", 0) + 1
+                SAFE["n_filtered"] = SAFE.get("n_filtered", 0) + int(np.abs(np.asarray(u, float) - u0).max() > 1e-9)
         ep.step(np.asarray(u, float), tag); n += 1
         if done():
             log.append(dict(seg=tag, steps=n, ok=True)); return True, n
@@ -121,7 +127,7 @@ def main():
             plan1 = U.plan1(env, a.det_port, HERE / a.roles, out / f"{i}_plan1.png", f"uni85_{a.npz}_{i}")
             eff = "CHECK" if not plan1["visible"] else "VISIBLE"
         if a.cond == "UNIS":                       # the R73 layer, built on the post-wait scene (before any policy step)
-            SAFE.update(U.build_safety(env, out / f"{i}_rec73.npz"))
+            SAFE.update(U.build_safety(env, out / f"{i}_rec85_start.npz", a.det_port, HERE / a.roles, f"uni85_{a.npz}_{i}_start", "start"))
         vw = cv2.VideoWriter(str(out / f"{i}.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 20, (448, 224)) if a.video else \
             type("W", (), {"write": lambda *_: None, "release": lambda *_: None})()
         ep = P.make_ep(env, obs, vw, P.MWS["lower"])
@@ -171,6 +177,13 @@ def main():
                     # without it the drawer was dragged back from -0.13 to -0.04 and ORACLE took 1/10
                     ep.back_off(lvl); ep.return_arm(); ep.z_pud0 = float(PL.pud(ep)[0][2])
                     res["q_take_start"] = float(ep.q(lvl))
+                    if SAFE:                   # PREREG (85) suppl. 2: rebuild the record and the safety layer before the take
+                        old = SAFE["r59"].summary(); SAFE["builds"][-1]["summary_end"] = dict(
+                            off=old.get("off"), n_cue_steps=sum(1 for _, c in old.get("cue_step", []) if c), n_guided=len(SAFE["guided"]))
+                        nb = U.build_safety(env, out / f"{i}_rec85_take.npz", a.det_port, HERE / a.roles, f"uni85_{a.npz}_{i}_take", "take")
+                        SAFE.update(r59=nb["r59"], rm=nb["rm"], rd=nb["rd"]); SAFE["builds"] += nb["builds"]
+                        cv2.imwrite(str(out / f"{i}_take_front.png"), cv2.cvtColor(np.ascontiguousarray(
+                            env.env._get_observations(force_update=True)["agentview_image"][::-1]), cv2.COLOR_RGB2BGR))
                     ok, n = run_policy(ep, c_take(), T.prompt("take", c), TAKE_CAP, lambda: lifted(ep), res["segs"], f"take_{c}")
                     counted += n; res["took_from"] = c
                     break

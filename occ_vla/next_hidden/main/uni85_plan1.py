@@ -1,6 +1,6 @@
 """PREREG (85) stage 1: plan (1) for uni85.py (sim venv; the detector runs in det85_server.py). Frame = the post-wait front
 256 raw[::-1] after G.reset, forced render (as g85_items.py 'neg'). Targets by targets85s1 (classes / labels of detector M)."""
-import io, json, sys
+import io, json, re, sys
 from multiprocessing.connection import Client
 
 import numpy as np
@@ -43,29 +43,68 @@ def make_env_depth(res=256):
                    camera_segmentations="element", camera_depths=True, horizon=10 ** 7)
 
 
-def r73_record(path, instr=INSTR):
-    """The (73) roles rule (roles71.stage_map + stage_roles, build_roles73.py): status 'ok' only if every target and destination
-    phrase of parse_instruction(instr) got a detection mask. With no target or no destination phrase the status is 'empty_roles'
-    whatever is detected, so no detection is needed then; any other case needs the detector and is refused here."""
-    from roles59_io import load_record, save_record
+TAKE_RE = re.compile(r"^take the (.+?) out(?: of the .+?)? and (?:put|place) it (?:on top of|on|in|into|inside) the (.+)$")
+
+
+def parse85s2(instr=INSTR):
+    """PREREG (85) suppl. 2: (73)'s parse_instruction; only if it returns no target and no destination, the take pattern."""
     Pi = R.parse_instruction(instr)
-    if Pi["targets"] and Pi["destinations"]:
-        raise NotImplementedError("roles with phrases need the (73) detector masks; not built for this scene")
-    save_record(str(path), "empty_roles", (256, 256), targets=[], dests=[], obstacles_from_depth=True,
-                built_from="uni85 r73_record: parse_instruction gave targets=%d destinations=%d" % (len(Pi["targets"]), len(Pi["destinations"])))
-    return load_record(str(path)), Pi
+    if Pi["targets"] or Pi["destinations"]:
+        return Pi
+    m = TAKE_RE.match(instr.lower().strip().rstrip("."))
+    return dict(targets=[R.head(m.group(1))], destinations=[R.head(m.group(2))]) if m else Pi
 
 
-def build_safety(env, rec_path):
+def detect(port, im, name, masks=False):
+    b = io.BytesIO(); Image.fromarray(im).save(b, format="PNG")
+    c = Client(("127.0.0.1", port), authkey=b"d85")
+    try:
+        c.send(dict(op="det", png=b.getvalue(), name=name, masks=masks)); D = c.recv()
+    finally:
+        c.close()
+    assert "error" not in D, D
+    return D
+
+
+def r85_record(path, im, port, roles_dir, name, instr=INSTR):
+    """PREREG (85) suppl. 2: roles as roles71.stage_roles, from detector M on the front frame im (raw[::-1], 256): parse85s2 ->
+    to_class (M's labels) -> pick among detections with conf >= roles71.CONF; 'ok' only if every phrase of both roles has a mask."""
+    from roles59_io import load_record, save_record
+    Pi = parse85s2(instr)
+    P = json.load(open(roles_dir / "phrase2class.json"))
+    R.LABELS.clear(); R.LABELS.update(json.load(open(roles_dir / "class_labels.json")))
+    D = detect(port, im, name, masks=True)
+    keep = [k for k in range(len(D["cls"])) if D["conf"][k] >= R.CONF]
+    Dk = dict(cls=[D["cls"][k] for k in keep], conf=np.array([D["conf"][k] for k in keep]), xyxy=np.array([D["xyxy"][k] for k in keep]))
+    Mk = [np.unpackbits(D["masks"][k])[:R.SIDE * R.SIDE].reshape(R.SIDE, R.SIDE).astype(bool) for k in keep]
+    out, chosen = {}, {}
+    for role in ("targets", "destinations"):
+        out[role], chosen[role] = [], []
+        for ph in Pi[role]:
+            ent = dict(phrase=ph, cls=R.to_class(ph, P["classes"]), side=None, rel=None)
+            j = R.pick(Dk, ent) if ent["cls"] else None
+            chosen[role].append(dict(phrase=ph, cls=ent["cls"], conf=None if j is None else round(float(Dk["conf"][j]), 4),
+                                     px=None if j is None else int(Mk[j].sum())))
+            if j is not None and Mk[j].any():
+                out[role].append(Mk[j])
+    status = "ok" if all(len(out[k]) == len(Pi[k]) and len(Pi[k]) for k in out) else "empty_roles"
+    save_record(str(path), status, (R.SIDE, R.SIDE), targets=out["targets"], dests=out["destinations"], obstacles_from_depth=True,
+                built_from=f"uni85 r85_record (PREREG (85) suppl. 2) {name}")
+    return load_record(str(path)), dict(parse=Pi, chosen=chosen, status=status, weights_md5=D["weights_md5"])
+
+
+def build_safety(env, rec_path, port, roles_dir, name, when):
+    """The R73 safety layer from the current front view; the record by r85_record on the same frame (view.rgb)."""
     import r59_runtime as R59
     import cqbgr as CR
-    rec, Pi = r73_record(rec_path)
     o = env.env._get_observations(force_update=True)
     rm, rd = R59.robot_only_model(env)
     v = R59.make_view(env, o, rm, rd)
+    rec, info = r85_record(rec_path, v.rgb, port, roles_dir, name)
     r59 = CR.CQBGR(v, rec, "RGT", R73_PARAMS, INSTR)
-    return dict(r59=r59, rm=rm, rd=rd, env=env, lam=R73_PARAMS["lam"], guided=[], parse=Pi,
-                view_md5=[R59.md5(v.rgb), R59.md5(v.depth_m)])
+    s = r59.summary()
+    info.update(when=when, off=s.get("off"), n_boxes=s.get("n_boxes"), view_md5=[R59.md5(v.rgb), R59.md5(v.depth_m)])
+    return dict(r59=r59, rm=rm, rd=rd, env=env, lam=R73_PARAMS["lam"], guided=[], builds=[info])
 
 
 def view(S, ep):
@@ -76,5 +115,6 @@ def view(S, ep):
 def safety_summary(S):
     s = S["r59"].summary()
     keep = ("off", "roles_status", "n_boxes", "no_box", "drop", "filter", "boxes")
-    return dict({k: s.get(k) for k in keep}, n_guided=len(S["guided"]), guided=S["guided"][:40], parse=S["parse"],
-                view_md5=S["view_md5"], n_cue_steps=sum(1 for _, c in s.get("cue_step", []) if c))
+    return dict({k: s.get(k) for k in keep}, n_guided=len(S["guided"]), guided=S["guided"][:40], builds=S["builds"],
+                n_cue_steps=sum(1 for _, c in s.get("cue_step", []) if c), n_filtered=S.get("n_filtered", 0),
+                n_steps_on=S.get("n_steps_on", 0))
