@@ -266,6 +266,6 @@
   title: "Retrain the detector for plan (1) only (mesh-md5 class merge + plain LIBERO scenes)"
   runs: {}
   primary: [stage 0 gates for detector M on fresh states: V1 std 160 pos >= 0.98, neg >= 0.95 with CP low >= 0.90, no task with >= 2 pos misses; V2 SafeLIBERO 96 pos >= 0.98, neg >= 0.95; V3 G78 40 neg and pos >= 38/40; V4 (84) items]
-  status: "stage 0 done 2026-12-21 (states/renders dlsta CPU, training dlsta GPU 1-2, detection GPU 1); M PASSED V2 V3 V4, FAILED V1 (CP low 0.897), stage 1 not run; result-verifier matched; RESULTS_main.md (85)"
+  status: "stage 0 done 2026-12-21: M PASSED V2 V3 V4, FAILED V1 (CP low 0.897, all goal_5 no-target); suppl. 1 (object rule for no-target instructions, c3042b2) V1 recheck on new 160 std states PASSED (160/160, 96/96); all gates met, stage 1 next; result-verifier matched both; RESULTS_main.md (85)"
   result: "M: std pos 160/160, neg 92/96 (all 4 misses goal_5 'push the plate', no parsed target -> visible by rule); SL 96/96, 72/72; G78 neg 40/40, pos 39/40 (fragile, 0.30 would give 34/40); old pos 344/344, neg 233/240, g78 40/40. Ablations A-merge, A-std, L-out fail more gates"
   host: dlsta
