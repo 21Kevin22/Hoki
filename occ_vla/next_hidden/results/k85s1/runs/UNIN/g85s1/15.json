@@ -1,0 +1,95 @@
+{
+ "i": 15,
+ "seed": 957215,
+ "hidden": "dr_top",
+ "cond": "UNIN",
+ "eff": "CHECK",
+ "plan1": {
+  "visible": false,
+  "score": 0.0,
+  "targets": [
+   {
+    "phrase": "chocolate pudding",
+    "alts": [
+     "chocolate_pudding"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wooden_cabinet",
+    "wine_rack",
+    "plate",
+    "wine_bottle",
+    "microwave"
+   ],
+   "conf": [
+    0.9831,
+    0.98,
+    0.9351,
+    0.9246,
+    0.7104
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "02511c1afbd84a3d5c8f0cfa4aeb676a"
+ },
+ "order": [
+  "dr_mid",
+  "dr_top"
+ ],
+ "tau": 0.40733340004593027,
+ "segs": [
+  {
+   "seg": "open_dr_mid",
+   "steps": 400,
+   "ok": false,
+   "q_end": 0.0
+  },
+  {
+   "seg": "take_dr_mid",
+   "steps": 95,
+   "ok": true
+  }
+ ],
+ "qwen": [
+  {
+   "p_yes": 0.5312093733737563,
+   "yn_mass": 0.9975758214928994,
+   "answer": "Yes.",
+   "sec": 0.362,
+   "c": "dr_mid",
+   "j": 0,
+   "opened": false,
+   "truth": 0,
+   "used": true
+  }
+ ],
+ "q_take_start": 0.0,
+ "took_from": "dr_mid",
+ "contact85": {
+  "bodies": [
+   "plate_1_main",
+   "wine_bottle_1_main"
+  ],
+  "max_l1_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "max_l1_policy_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "first": {},
+  "collide": false,
+  "collide_policy": false
+ },
+ "success": true,
+ "counted_steps": 495,
+ "lift_end": 0.05163134820426074,
+ "q_end": {
+  "dr_top": -0.15765223241551604,
+  "dr_mid": 0.0
+ },
+ "wall_s": 96.6
+}

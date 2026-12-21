@@ -1,0 +1,125 @@
+{
+ "i": 9,
+ "seed": 957209,
+ "hidden": "dr_top",
+ "cond": "UNIN",
+ "eff": "CHECK",
+ "plan1": {
+  "visible": false,
+  "score": 0.0,
+  "targets": [
+   {
+    "phrase": "chocolate pudding",
+    "alts": [
+     "chocolate_pudding"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wine_rack",
+    "wooden_cabinet",
+    "wine_bottle",
+    "plate",
+    "microwave"
+   ],
+   "conf": [
+    0.9835,
+    0.9832,
+    0.8985,
+    0.8479,
+    0.7107
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "fa7b14dd2eb3ea4f6520b7c71cd9e026"
+ },
+ "order": [
+  "dr_mid",
+  "dr_top"
+ ],
+ "tau": 0.40733340004593027,
+ "segs": [
+  {
+   "seg": "open_dr_mid",
+   "steps": 400,
+   "ok": false,
+   "q_end": 0.0
+  },
+  {
+   "seg": "close_dr_mid",
+   "script": true,
+   "steps": 347,
+   "q_end": 0.0,
+   "ok": true
+  },
+  {
+   "seg": "open_dr_top",
+   "steps": 159,
+   "ok": true,
+   "q_end": -0.13204406887137288
+  },
+  {
+   "seg": "take_dr_top",
+   "steps": 165,
+   "ok": true
+  }
+ ],
+ "qwen": [
+  {
+   "p_yes": 0.37662570749921226,
+   "yn_mass": 0.9976740461824585,
+   "answer": "No.",
+   "sec": 0.405,
+   "c": "dr_mid",
+   "j": 0,
+   "opened": false,
+   "truth": 0,
+   "used": true
+  },
+  {
+   "p_yes": 0.40393256608526723,
+   "yn_mass": 0.9975827565849753,
+   "answer": "No.",
+   "sec": 0.418,
+   "c": "dr_top",
+   "j": 1,
+   "opened": true,
+   "truth": 1,
+   "used": false
+  }
+ ],
+ "q_take_start": -0.15930250836577403,
+ "took_from": "dr_top",
+ "contact85": {
+  "bodies": [
+   "plate_1_main",
+   "wine_bottle_1_main"
+  ],
+  "max_l1_m": {
+   "wine_bottle_1_main": 0.043,
+   "plate_1_main": 0.00047
+  },
+  "max_l1_policy_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "first": {
+   "wine_bottle_1_main": {
+    "k": 841,
+    "phase": "return_arm",
+    "policy": false
+   }
+  },
+  "collide": true,
+  "collide_policy": false
+ },
+ "success": true,
+ "counted_steps": 724,
+ "lift_end": 0.06250224818279371,
+ "q_end": {
+  "dr_top": -0.15208338503016705,
+  "dr_mid": 0.0
+ },
+ "wall_s": 120.1
+}
