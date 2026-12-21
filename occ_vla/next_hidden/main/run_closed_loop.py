@@ -111,6 +111,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     rec = CollisionRecorder(parts, m, d)
     filt = cq = cqb = slow = lp = shadow = None
     r59 = c0log = v59 = None              # PREREG (59): CQBG-R (CQBGR / CQBGRA / CQBGRGT) and the D2 logger (C0LOG)
+    plan1rec = None                       # PREREG (85) suppl. 4 §3: plan (1) logged at the first frame (PLAN1_PORT only)
     noisy_state = lambda: env.sim.get_state().flatten().copy()   # add. 16 note 7: replaced in the CQBG setup when pos_noise_m > 0
     off_root = {}
     gworld58 = set()                      # PREREG (58) E: guide-point bodies whose points are already world coordinates
@@ -128,6 +129,9 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
             obs, _, done, _ = env.step(DUMMY); rec.step(t); t += 1
             if t == NUM_WAIT:
                 rec.rebase()                 # displacement from the settled pose (objects drop ~7 cm at reset)
+                if os.environ.get("PLAN1_PORT"):    # PREREG (85) suppl. 4 §3: render + score only, the sim is not changed
+                    import plan1_log85
+                    plan1rec = plan1_log85.log(env, lang, out_stem)
                 if cond == "CQ":                 # PREREG 2026-11-23 (5): consequence-gated safety (twin = true sim)
                     cq = ConsequenceFilter(twin, task, env)
                 elif cond == "CQBS":             # PREREG (18): slow zones around predicted-harm bystanders, no CBF
@@ -611,6 +615,7 @@ def run_episode(env, client, task, state, cond, out_stem, replan=int(os.environ.
     miss = int(sum(l1[k] and not corr[max(0, k - BRANCH_STEPS):k + 1].any() for k in range(len(l1)))) \
         if (filt or (r59 is not None and not r59.off)) else None
     res = dict(task=task, cond=cond, params=params or {}, success=bool(done), steps=t, max_steps=max_t, wall_s=round(wall, 1),
+               plan1=plan1rec,
                corrected_steps=int(corr.sum()), branch=dict(branches), miss_steps=miss,
                stalled=stalled(np.array(log["u"]), np.array(log["eef"])),
                filter=None if filt is None else {k: v for k, v in filt.summary().items()
