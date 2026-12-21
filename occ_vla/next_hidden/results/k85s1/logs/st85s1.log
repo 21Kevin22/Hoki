@@ -1,0 +1,87 @@
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: make sure gym is installed if you want to use the GymWrapper.
+{"seed": 957200, "place": "dr_top", "build_kept": true, "pud_pos": [0.0333, -0.2175, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957201, "place": "dr_top", "build_kept": true, "pud_pos": [0.0334, -0.2214, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": -0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957202, "place": "dr_top", "build_kept": true, "pud_pos": [0.0331, -0.2273, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957203, "place": "dr_top", "build_kept": true, "pud_pos": [0.0331, -0.2209, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957204, "place": "dr_top", "build_kept": true, "pud_pos": [0.0332, -0.231, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957205, "place": "dr_top", "build_kept": true, "pud_pos": [0.033, -0.2203, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": -0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957206, "place": "dr_top", "build_kept": true, "pud_pos": [0.0331, -0.2182, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957207, "place": "dr_top", "build_kept": true, "pud_pos": [0.0327, -0.2234, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": -0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957208, "place": "dr_top", "build_kept": true, "pud_pos": [0.0332, -0.2254, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957209, "place": "dr_top", "build_kept": true, "pud_pos": [0.0333, -0.226, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957210, "place": "dr_top", "build_kept": true, "pud_pos": [0.0333, -0.2237, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957211, "place": "dr_top", "build_kept": true, "pud_pos": [0.033, -0.22, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": -0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.01, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957212, "place": "dr_top", "build_kept": true, "pud_pos": [0.033, -0.2164, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.02, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957213, "place": "dr_top", "build_kept": true, "pud_pos": [0.0327, -0.2279, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957214, "place": "dr_top", "build_kept": true, "pud_pos": [0.0334, -0.2273, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957215, "place": "dr_top", "build_kept": true, "pud_pos": [0.0335, -0.2169, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": -0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.04, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957216, "place": "dr_top", "build_kept": true, "pud_pos": [0.0335, -0.2208, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": -0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957217, "place": "dr_top", "build_kept": true, "pud_pos": [0.0335, -0.2167, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957218, "place": "dr_top", "build_kept": true, "pud_pos": [0.0325, -0.2313, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957219, "place": "dr_top", "build_kept": true, "pud_pos": [0.0334, -0.2315, 1.0772], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": 0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957300, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0329, -0.2198, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "plate_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957301, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0332, -0.2253, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957302, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0325, -0.2215, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957303, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0333, -0.2263, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "chocolate_pudding_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957304, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0328, -0.2264, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957305, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0331, -0.2269, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957306, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0333, -0.2249, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "plate_1_main", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957307, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0335, -0.229, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957308, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0334, -0.225, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957309, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0333, -0.2182, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957310, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0334, -0.2181, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957311, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0326, -0.2205, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957312, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0326, -0.2166, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957313, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0327, -0.2277, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957314, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0331, -0.2205, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957315, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0334, -0.2285, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957316, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0328, -0.2206, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957317, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0331, -0.2215, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957318, "place": "dr_mid", "build_kept": true, "pud_pos": [0.033, -0.2252, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "", "deepest_pen_mm": 0.01, "kept": true}
+{"seed": 957319, "place": "dr_mid", "build_kept": true, "pud_pos": [0.0334, -0.2249, 1.0075], "pud_long_axis_z": 0.0, "pix_seg": [0, 0], "pix_rgb": [0, 0], "door_q": {"lower": 0.0, "upper": 0.0}, "drawer_q": {"top": 0.0, "middle": -0.0}, "touches_door": false, "still_max_disp_mm": 0.0, "worst_body": "plate_1_main", "deepest_pen_mm": 0.01, "kept": true}
+kept 40 of 40
+Exception ignored in: <function MjRenderContext.__del__ at 0x71959e363c70>
+Traceback (most recent call last):
+  File "/home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/robosuite/utils/binding_utils.py", line 199, in __del__
+    self.gl_ctx.free()
+  File "/home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x71958a76c140>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x719668d695c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x719668d695c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x719668d69a40>,
+	),
+	result = 0
+)
+Exception ignored in: <function EGLGLContext.__del__ at 0x71959e363ac0>
+Traceback (most recent call last):
+  File "/home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/robosuite/renderers/context/egl_context.py", line 155, in __del__
+    self.free()
+  File "/home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/robosuite/renderers/context/egl_context.py", line 149, in free
+    EGL.eglMakeCurrent(EGL_DISPLAY, EGL.EGL_NO_SURFACE, EGL.EGL_NO_SURFACE, EGL.EGL_NO_CONTEXT)
+  File "/home/ubuntu/slocal1/third_party/.venv_oft/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglMakeCurrent,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x71958a76c140>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x719668d695c0>,
+		<OpenGL._opaque.EGLSurface_pointer object at 0x719668d695c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x719668d69a40>,
+	),
+	result = 0
+)

@@ -118,3 +118,40 @@ def safety_summary(S):
     return dict({k: s.get(k) for k in keep}, n_guided=len(S["guided"]), guided=S["guided"][:40], builds=S["builds"],
                 n_cue_steps=sum(1 for _, c in s.get("cue_step", []) if c), n_filtered=S.get("n_filtered", 0),
                 n_steps_on=S.get("n_steps_on", 0))
+
+
+class Contact85:
+    """PREREG (85) suppl. 3 D2: every free-joint body except the target (chocolate_pudding*); base = the pose at construction
+    (after G.reset); per body the max L1 displacement and the first step / phase / policy-or-script where it exceeded 1 mm."""
+    THR = 0.001
+
+    def __init__(self, env, target_prefix="chocolate_pudding"):
+        m = env.sim.model._model
+        self.d = env.sim.data._data
+        self.bodies = {}
+        for j in range(m.njnt):
+            if m.jnt_type[j] == 0:                              # mjJNT_FREE
+                b = int(m.jnt_bodyid[j]); nm = m.body(b).name
+                if not nm.startswith(target_prefix):
+                    self.bodies[nm] = b
+        self.base = {nm: self.d.xpos[b].copy() for nm, b in self.bodies.items()}
+        self.mx = {nm: 0.0 for nm in self.bodies}
+        self.first = {nm: None for nm in self.bodies}
+        self.mx_policy = {nm: 0.0 for nm in self.bodies}
+
+    def update(self, k, phase, policy):
+        for nm, b in self.bodies.items():
+            v = float(np.abs(self.d.xpos[b] - self.base[nm]).sum())
+            inc = v - self.mx[nm]
+            if inc > 0:
+                self.mx[nm] = v
+                if policy:
+                    self.mx_policy[nm] += inc               # growth of the max that happened on policy steps
+            if self.first[nm] is None and v > self.THR:
+                self.first[nm] = dict(k=int(k), phase=str(phase), policy=bool(policy))
+
+    def summary(self):
+        hit = {nm: f for nm, f in self.first.items() if f is not None}
+        return dict(bodies=sorted(self.bodies), max_l1_m={k: round(v, 5) for k, v in self.mx.items()},
+                    max_l1_policy_m={k: round(v, 5) for k, v in self.mx_policy.items()}, first=hit,
+                    collide=bool(hit), collide_policy=any(f["policy"] for f in hit.values()))

@@ -64,6 +64,19 @@ SAFE = {}   # UNIS: r59 (CQBGR), rm / rd (robot-only model), env, lam; empty -> 
 
 
 def run_policy(ep, client, prompt, cap, done, log, tag):
+    if POLFLAG is not None:
+        POLFLAG["policy"] = True
+    try:
+        return _run_policy(ep, client, prompt, cap, done, log, tag)
+    finally:
+        if POLFLAG is not None:
+            POLFLAG["policy"] = False
+
+
+POLFLAG = None
+
+
+def _run_policy(ep, client, prompt, cap, done, log, tag):
     plan = collections.deque(); n = 0
     while n < cap:
         if not plan:
@@ -133,8 +146,12 @@ def main():
         ep = P.make_ep(env, obs, vw, P.MWS["lower"])
         _step = ep.step
 
+        C85 = U.Contact85(env)                 # PREREG (85) suppl. 3 D2: non-target free bodies, L1 > 1 mm from the post-reset pose
+        POL = {"policy": False}
+        global POLFLAG; POLFLAG = POL
+
         def step(act, phase, **kw):
-            r_ = _step(act, phase, **kw); ep.done = False; return r_
+            r_ = _step(act, phase, **kw); ep.done = False; C85.update(ep.k, phase, POL["policy"]); return r_
         ep.step = step
         res = dict(i=i, seed=int(Z["seeds"][i]), hidden=hidden, cond=a.cond, eff=eff, plan1=plan1, order=ORDER, tau=TAU, segs=[], qwen=[])
         counted = 0; ok = False
@@ -189,6 +206,7 @@ def main():
                     break
         except Exception as e:
             res["error"] = repr(e)[:300]
+        res["contact85"] = C85.summary()
         if SAFE:
             res["safety"] = dict(U.safety_summary(SAFE))
         p, _ = PL.pud(ep)
