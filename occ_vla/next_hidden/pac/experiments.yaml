@@ -262,3 +262,10 @@
   status: "stage 0 done 2026-12-20 (renders + detector dlsta GPU 2, G78 adam CPU); GATES D1 AND D2 FAILED (D3 passed), stage 1 not run, UNI-D not built; result-verifier matched; RESULTS_main.md (84)"
   result: "D1 visible 317/344 (whole std tasks: wine bottle read as wine_bottle_obstacle, tomato sauce, LIBERO book), hidden 232/240; D2 SafeLIBERO on 95/95, obstacle-hidden off 95/95, std off 147/248 (wine_bottle_obstacle 72); D3 40/40"
   host: dlsta (renders, detector), adam CPU (G78 renders)
+- id: 85
+  title: "Retrain the detector for plan (1) only (mesh-md5 class merge + plain LIBERO scenes)"
+  runs: {}
+  primary: [stage 0 gates for detector M on fresh states: V1 std 160 pos >= 0.98, neg >= 0.95 with CP low >= 0.90, no task with >= 2 pos misses; V2 SafeLIBERO 96 pos >= 0.98, neg >= 0.95; V3 G78 40 neg and pos >= 38/40; V4 (84) items]
+  status: "stage 0 done 2026-12-21 (states/renders dlsta CPU, training dlsta GPU 1-2, detection GPU 1); M PASSED V2 V3 V4, FAILED V1 (CP low 0.897), stage 1 not run; result-verifier matched; RESULTS_main.md (85)"
+  result: "M: std pos 160/160, neg 92/96 (all 4 misses goal_5 'push the plate', no parsed target -> visible by rule); SL 96/96, 72/72; G78 neg 40/40, pos 39/40 (fragile, 0.30 would give 34/40); old pos 344/344, neg 233/240, g78 40/40. Ablations A-merge, A-std, L-out fail more gates"
+  host: dlsta

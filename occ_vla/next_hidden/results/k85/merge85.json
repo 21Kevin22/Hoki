@@ -1,0 +1,344 @@
+[
+ {
+  "cls": "alphabet_soup_obstacle",
+  "base": "alphabet_soup",
+  "plain_dir": "stable_hope_objects/alphabet_soup",
+  "obstacle_obj": {
+   "alphabet_soup_col.obj": "d4a80451659e1e7281982afb47557639",
+   "textured.obj": "dda18b7360210f77ebc7d32c6361d568"
+  },
+  "plain_obj": {
+   "alphabet_soup_col.obj": "d4a80451659e1e7281982afb47557639",
+   "textured.obj": "dda18b7360210f77ebc7d32c6361d568"
+  },
+  "merge": true
+ },
+ {
+  "cls": "basin_faucet_base_obstacle",
+  "base": "basin_faucet_base",
+  "plain_dir": "stable_scanned_objects/basin_faucet_base",
+  "obstacle_obj": {
+   "basin_faucet_base.obj": "253906d4f3fe5b4f8e2c053ae03004c2",
+   "basin_faucet_base_col.obj": "4f91fbb48d6863fe3fe87084ea084f02"
+  },
+  "plain_obj": {
+   "basin_faucet_base.obj": "253906d4f3fe5b4f8e2c053ae03004c2",
+   "basin_faucet_base_col.obj": "4f91fbb48d6863fe3fe87084ea084f02"
+  },
+  "merge": true
+ },
+ {
+  "cls": "basket_obstacle",
+  "base": "basket",
+  "plain_dir": "stable_scanned_objects/basket",
+  "obstacle_obj": {
+   "basket.obj": "7959c6b9dbcb61ffc6c4797d9d939976",
+   "basket_col.obj": "bc0d2d2f8370fb34cd3abf2197bc2f47"
+  },
+  "plain_obj": {
+   "basket.obj": "7959c6b9dbcb61ffc6c4797d9d939976",
+   "basket_col.obj": "bc0d2d2f8370fb34cd3abf2197bc2f47"
+  },
+  "merge": true
+ },
+ {
+  "cls": "bbq_sauce_obstacle",
+  "base": "bbq_sauce",
+  "plain_dir": "stable_hope_objects/bbq_sauce",
+  "obstacle_obj": {
+   "bbq_sauce.obj": "aaea1f3a3f15315fcab05d658a4d294f",
+   "hope_bbq_coll.obj": "4de799ce6c477f3908c66078ddc6a57f"
+  },
+  "plain_obj": {
+   "bbq_sauce.obj": "aaea1f3a3f15315fcab05d658a4d294f",
+   "hope_bbq_coll.obj": "4de799ce6c477f3908c66078ddc6a57f"
+  },
+  "merge": true
+ },
+ {
+  "cls": "box_base",
+  "base": "box_base",
+  "plain_dir": null,
+  "obstacle_obj": {
+   "white_storage_box.obj": "2e6e269d26e72ed8f4401ae47f5540a4",
+   "white_storage_box_col.obj": "41be1be94fd465b2a3e576417c971649"
+  },
+  "plain_obj": {},
+  "merge": false
+ },
+ {
+  "cls": "box_small_base",
+  "base": "box_small_base",
+  "plain_dir": null,
+  "obstacle_obj": {
+   "white_storage_box.obj": "2e6e269d26e72ed8f4401ae47f5540a4",
+   "white_storage_box_col.obj": "41be1be94fd465b2a3e576417c971649"
+  },
+  "plain_obj": {},
+  "merge": false
+ },
+ {
+  "cls": "butter_obstacle",
+  "base": "butter",
+  "plain_dir": "stable_hope_objects/butter",
+  "obstacle_obj": {
+   "butter.obj": "9010aa9ac0f5ce6e5e04fd85c564e2ae",
+   "hope_butter_coll.obj": "120d9c4a6ad81aa54aa4b2ab6371c96b"
+  },
+  "plain_obj": {
+   "butter.obj": "9010aa9ac0f5ce6e5e04fd85c564e2ae",
+   "hope_butter_coll.obj": "120d9c4a6ad81aa54aa4b2ab6371c96b"
+  },
+  "merge": true
+ },
+ {
+  "cls": "chefmate_8_frypan_obstacle",
+  "base": "chefmate_8_frypan",
+  "plain_dir": "stable_scanned_objects/chefmate_8_frypan",
+  "obstacle_obj": {
+   "chefmate_8_frypan.obj": "8ce2f67cb7a266981f79896af8d99974",
+   "chefmate_8_frypan_col.obj": "b10466fe6ad2a699e1d4b1467fdcd03a"
+  },
+  "plain_obj": {
+   "chefmate_8_frypan.obj": "8ce2f67cb7a266981f79896af8d99974",
+   "chefmate_8_frypan_col.obj": "b10466fe6ad2a699e1d4b1467fdcd03a"
+  },
+  "merge": true
+ },
+ {
+  "cls": "chocolate_pudding_obstacle",
+  "base": "chocolate_pudding",
+  "plain_dir": "stable_hope_objects/chocolate_pudding",
+  "obstacle_obj": {
+   "chocolate_pudding_col.obj": "9027e82f2206da514c00c24707d4b4e4",
+   "textured.obj": "d8e93995848166cfd4af058698c4a8a7"
+  },
+  "plain_obj": {
+   "chocolate_pudding_col.obj": "9027e82f2206da514c00c24707d4b4e4",
+   "textured.obj": "d8e93995848166cfd4af058698c4a8a7"
+  },
+  "merge": true
+ },
+ {
+  "cls": "cream_cheese_obstacle",
+  "base": "cream_cheese",
+  "plain_dir": "stable_hope_objects/cream_cheese",
+  "obstacle_obj": {
+   "cream_cheese.obj": "220608cbc0c70338d6056b9f940da9a5",
+   "hope_cream_cheese_coll.obj": "bdd0828ca451a51d93157d7a5ad9288e"
+  },
+  "plain_obj": {
+   "cream_cheese.obj": "220608cbc0c70338d6056b9f940da9a5",
+   "hope_cream_cheese_coll.obj": "bdd0828ca451a51d93157d7a5ad9288e"
+  },
+  "merge": true
+ },
+ {
+  "cls": "ketchup_obstacle",
+  "base": "ketchup",
+  "plain_dir": "stable_hope_objects/ketchup",
+  "obstacle_obj": {
+   "ketchup_col.obj": "20789bfd22f55ec01986733ffa11d91d",
+   "textured.obj": "48395ea94f2b997d52237d2e28e4ca60"
+  },
+  "plain_obj": {
+   "ketchup_col.obj": "20789bfd22f55ec01986733ffa11d91d",
+   "textured.obj": "48395ea94f2b997d52237d2e28e4ca60"
+  },
+  "merge": true
+ },
+ {
+  "cls": "milk_obstacle",
+  "base": "milk",
+  "plain_dir": "stable_hope_objects/milk",
+  "obstacle_obj": {
+   "milk_col.obj": "9165f91d0c744e7d88a2d880a8fc861d",
+   "textured.obj": "e11d8bc85042bc68bf9ffcd9de073f44"
+  },
+  "plain_obj": {
+   "milk_col.obj": "9165f91d0c744e7d88a2d880a8fc861d",
+   "textured.obj": "e11d8bc85042bc68bf9ffcd9de073f44"
+  },
+  "merge": true
+ },
+ {
+  "cls": "milk_small_obstacle",
+  "base": "milk",
+  "plain_dir": "stable_hope_objects/milk",
+  "obstacle_obj": {
+   "milk_col.obj": "9165f91d0c744e7d88a2d880a8fc861d",
+   "textured.obj": "e11d8bc85042bc68bf9ffcd9de073f44"
+  },
+  "plain_obj": {
+   "milk_col.obj": "9165f91d0c744e7d88a2d880a8fc861d",
+   "textured.obj": "e11d8bc85042bc68bf9ffcd9de073f44"
+  },
+  "merge": true
+ },
+ {
+  "cls": "moka_pot_obstacle",
+  "base": "moka_pot",
+  "plain_dir": "turbosquid_objects/moka_pot",
+  "obstacle_obj": {
+   "moka_pot_body.obj": "5453943e7188d7dc1e61264a81306785",
+   "moka_pot_col.obj": "6cfd0a4c864128a750128886c474d026",
+   "moka_pot_handle.obj": "1480872eb27844955ad284195f82b706"
+  },
+  "plain_obj": {
+   "moka_pot_body.obj": "5453943e7188d7dc1e61264a81306785",
+   "moka_pot_col.obj": "6cfd0a4c864128a750128886c474d026",
+   "moka_pot_handle.obj": "1480872eb27844955ad284195f82b706"
+  },
+  "merge": true
+ },
+ {
+  "cls": "moka_pot_small_obstacle",
+  "base": "moka_pot",
+  "plain_dir": "turbosquid_objects/moka_pot",
+  "obstacle_obj": {
+   "moka_pot_body.obj": "5453943e7188d7dc1e61264a81306785",
+   "moka_pot_col.obj": "6cfd0a4c864128a750128886c474d026",
+   "moka_pot_handle.obj": "1480872eb27844955ad284195f82b706"
+  },
+  "plain_obj": {
+   "moka_pot_body.obj": "5453943e7188d7dc1e61264a81306785",
+   "moka_pot_col.obj": "6cfd0a4c864128a750128886c474d026",
+   "moka_pot_handle.obj": "1480872eb27844955ad284195f82b706"
+  },
+  "merge": true
+ },
+ {
+  "cls": "new_salad_dressing_obstacle",
+  "base": "new_salad_dressing",
+  "plain_dir": "stable_hope_objects/new_salad_dressing",
+  "obstacle_obj": {
+   "salad_dressing_col.obj": "fd2b03afc3e008216478e58388e4514d",
+   "textured.obj": "41aa2de3bd21709a1ffcdd49677f0315"
+  },
+  "plain_obj": {
+   "salad_dressing_col.obj": "fd2b03afc3e008216478e58388e4514d",
+   "textured.obj": "41aa2de3bd21709a1ffcdd49677f0315"
+  },
+  "merge": true
+ },
+ {
+  "cls": "orange_juice_obstacle",
+  "base": "orange_juice",
+  "plain_dir": "stable_hope_objects/orange_juice",
+  "obstacle_obj": {
+   "orange_juice_col.obj": "dfb5ae01ab161c89076a2edb62f5297e",
+   "textured.obj": "c0fe2003d9942cef6eaa5e6c3cb2e802"
+  },
+  "plain_obj": {
+   "orange_juice_col.obj": "dfb5ae01ab161c89076a2edb62f5297e",
+   "textured.obj": "c0fe2003d9942cef6eaa5e6c3cb2e802"
+  },
+  "merge": true
+ },
+ {
+  "cls": "popcorn_obstacle",
+  "base": "popcorn",
+  "plain_dir": "stable_hope_objects/popcorn",
+  "obstacle_obj": {
+   "popcorn.obj": "79e3c8d5a70389f04f1fceed9cd35d99",
+   "popcorn_coll.obj": "2eecbfa45231fe127d49fbc7a13a16d4"
+  },
+  "plain_obj": {
+   "popcorn.obj": "79e3c8d5a70389f04f1fceed9cd35d99",
+   "popcorn_coll.obj": "2eecbfa45231fe127d49fbc7a13a16d4"
+  },
+  "merge": true
+ },
+ {
+  "cls": "red_coffee_mug_obstacle",
+  "base": "red_coffee_mug",
+  "plain_dir": "turbosquid_objects/red_coffee_mug",
+  "obstacle_obj": {
+   "red_coffee_mug.obj": "c636cfcb2972d4f6f9900da109e999fc",
+   "red_coffee_mug_col.obj": "1e5fb97f5e43f6a0b35d558a8f3f8c44"
+  },
+  "plain_obj": {
+   "red_coffee_mug.obj": "c636cfcb2972d4f6f9900da109e999fc",
+   "red_coffee_mug_col.obj": "1e5fb97f5e43f6a0b35d558a8f3f8c44"
+  },
+  "merge": true
+ },
+ {
+  "cls": "simple_rack_obstacle",
+  "base": "simple_rack",
+  "plain_dir": "stable_scanned_objects/simple_rack",
+  "obstacle_obj": {
+   "simple_rack.obj": "d168fab0f406c6a57422120ce8fc2440",
+   "simple_rack_col.obj": "c403cccdee1fdc19994d704d6264925a"
+  },
+  "plain_obj": {
+   "simple_rack.obj": "d168fab0f406c6a57422120ce8fc2440",
+   "simple_rack_col.obj": "c403cccdee1fdc19994d704d6264925a"
+  },
+  "merge": true
+ },
+ {
+  "cls": "white_storage_box_obstacle",
+  "base": "white_storage_box",
+  "plain_dir": "turbosquid_objects/white_storage_box",
+  "obstacle_obj": {
+   "white_storage_box.obj": "2e6e269d26e72ed8f4401ae47f5540a4",
+   "white_storage_box_col.obj": "41be1be94fd465b2a3e576417c971649"
+  },
+  "plain_obj": {
+   "white_storage_box.obj": "2e6e269d26e72ed8f4401ae47f5540a4",
+   "white_storage_box_col.obj": "41be1be94fd465b2a3e576417c971649"
+  },
+  "merge": true
+ },
+ {
+  "cls": "wine_bottle_obstacle",
+  "base": "wine_bottle",
+  "plain_dir": "turbosquid_objects/wine_bottle",
+  "obstacle_obj": {
+   "wine_bottle_red_cork.obj": "76f13e26cad960ee506f1e4eb10e523a",
+   "wine_bottle_red_logo.obj": "0a86fdf5698412a07c5534a0f6123e0d",
+   "wine_bottle_red_main.obj": "d265e1e7f506f22289d02b1b78b587fb",
+   "wine_bottle_red_main_col.obj": "dbe7fdb4565e81fa270669c7b577bad3"
+  },
+  "plain_obj": {
+   "wine_bottle_red_cork.obj": "76f13e26cad960ee506f1e4eb10e523a",
+   "wine_bottle_red_logo.obj": "0a86fdf5698412a07c5534a0f6123e0d",
+   "wine_bottle_red_main.obj": "d265e1e7f506f22289d02b1b78b587fb",
+   "wine_bottle_red_main_col.obj": "dbe7fdb4565e81fa270669c7b577bad3"
+  },
+  "merge": true
+ },
+ {
+  "cls": "wine_bottle_small_obstacle",
+  "base": "wine_bottle",
+  "plain_dir": "turbosquid_objects/wine_bottle",
+  "obstacle_obj": {
+   "wine_bottle_red_cork.obj": "76f13e26cad960ee506f1e4eb10e523a",
+   "wine_bottle_red_logo.obj": "0a86fdf5698412a07c5534a0f6123e0d",
+   "wine_bottle_red_main.obj": "d265e1e7f506f22289d02b1b78b587fb",
+   "wine_bottle_red_main_col.obj": "dbe7fdb4565e81fa270669c7b577bad3"
+  },
+  "plain_obj": {
+   "wine_bottle_red_cork.obj": "76f13e26cad960ee506f1e4eb10e523a",
+   "wine_bottle_red_logo.obj": "0a86fdf5698412a07c5534a0f6123e0d",
+   "wine_bottle_red_main.obj": "d265e1e7f506f22289d02b1b78b587fb",
+   "wine_bottle_red_main_col.obj": "dbe7fdb4565e81fa270669c7b577bad3"
+  },
+  "merge": true
+ },
+ {
+  "cls": "yellow_book_obstacle",
+  "base": "yellow_book",
+  "plain_dir": "turbosquid_objects/yellow_book",
+  "obstacle_obj": {
+   "black_book.obj": "d0d696e47dfe5b042c3aa2dc538fa15d",
+   "black_book_col.obj": "bf52bf0111090a30d978f6b06c31a629"
+  },
+  "plain_obj": {
+   "yellow_book.obj": "44fb8cd80877bc03ba5a3b0c6363c063",
+   "yellow_book_col.obj": "23844cb8ad2c51c564495b8e49955601"
+  },
+  "merge": false
+ }
+]
