@@ -7,6 +7,12 @@ Added condition UNIN (= UNI-N, no safety layer):
   not visible -> the CHECK flow, unchanged (drawers in ORDER, Qwen vis after opening with TAU, the last drawer taken).
   visible     -> the frozen pi0.5 with the original instruction (G78.bddl :language) for 2*OPEN_CAP + TAKE_CAP steps.
   The frame, the detections and the decision are logged in the episode json ("plan1").
+Added condition UNIS (= UNI-S = UNIN + the R73 safety layer, PREREG (83) §2.2 / (85) §5):
+  env as UNIN plus the front depth (camera_depths=True; RGB unchanged). Right after plan (1), the CQBG-R layer is built as in
+  run_closed_loop.py CQBGRGT with R73's parameters and a roles record made by the (73) roles rule (roles71 stage_map / stage_roles)
+  for the original instruction, obstacles from the depth (build_roles73.py). It is applied only on the pi0.5 steps (run_policy:
+  guided re-sample at each query, per-step filter); scripted steps (back_off, return_arm, closing) are not filtered.
+  Both policy servers must then be guided servers (main/guided_server.py, main/guided_server_b.py).
 (78) task 1 end-to-end runner (Kevin 2026-12-18 "しめなくて, スピード優先で, とりあえず1タスク完成する形で").
 Scene G78 (two microwaves closed and empty of the pudding, 3-drawer cabinet); the pudding is hidden in the top or middle drawer.
 No closing. Success = pudding lifted >= 5 cm and within 8 cm of the hand (pi078 "take").
@@ -52,14 +58,27 @@ def lifted(ep):
     return float(p[2] - ep.z_pud0) >= T.LIFT and float(np.linalg.norm(p - ep.eef())) <= T.NEAR
 
 
+SAFE = {}   # UNIS: r59 (CQBGR), rm / rd (robot-only model), env, lam; empty -> run_policy is task78's
+
+
 def run_policy(ep, client, prompt, cap, done, log, tag):
     plan = collections.deque(); n = 0
     while n < cap:
         if not plan:
             img, wimg, st = ep.view()
-            plan.extend(client.infer({"observation/image": img, "observation/wrist_image": wimg,
-                                      "observation/state": st.astype(np.float64), "prompt": prompt})["actions"][:R.REPLAN])
-        ep.step(np.asarray(plan.popleft(), float), tag); n += 1
+            el = {"observation/image": img, "observation/wrist_image": wimg, "observation/state": st.astype(np.float64), "prompt": prompt}
+            chunk = client.infer(el)["actions"]
+            if SAFE:                                  # UNIS: CQBG-R query cue -> guided re-sample (run_closed_loop.py CQBGR*)
+                W, nb = SAFE["r59"].query(U.view(SAFE, ep), ep.k, chunk)
+                if W is not None:
+                    chunk = client.infer(dict(el, guide_points=W, guide_p0=np.asarray(ep.obs["robot0_eef_pos"], np.float32),
+                                              guide_lam=np.asarray(SAFE["lam"], np.float32)))["actions"]
+                    SAFE["guided"].append((ep.k, int(nb)))
+            plan.extend(chunk[:R.REPLAN])
+        u = np.asarray(plan.popleft(), float)
+        if SAFE:                                      # UNIS: the per-step filter
+            u, _info = SAFE["r59"].step(U.view(SAFE, ep), ep.k, u, list(plan))
+        ep.step(np.asarray(u, float), tag); n += 1
         if done():
             log.append(dict(seg=tag, steps=n, ok=True)); return True, n
     log.append(dict(seg=tag, steps=n, ok=False)); return False, n
@@ -67,7 +86,7 @@ def run_policy(ep, client, prompt, cap, done, log, tag):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cond", required=True, choices=["CHECK", "ORACLE", "NONE", "UNIN"]); ap.add_argument("--idx", default="0-9")
+    ap.add_argument("--cond", required=True, choices=["CHECK", "ORACLE", "NONE", "UNIN", "UNIS"]); ap.add_argument("--idx", default="0-9")
     ap.add_argument("--npz", default="b78_dev"); ap.add_argument("--out", default="main/runs/uni85_dev")
     ap.add_argument("--det-port", type=int, default=int(os.environ.get("DET_PORT", 6085)))
     ap.add_argument("--roles", default="main/roles85/M/fresh")   # phrase2class.json + class_labels.json of detector M
@@ -77,7 +96,7 @@ def main():
     ap.add_argument("--video", type=int, default=1)
     ap.add_argument("--save-views", type=int, default=0)   # stage 0 calibration: keep the post-open front/wrist views
     a = ap.parse_args()
-    if a.cond in ("CHECK", "UNIN"):
+    if a.cond in ("CHECK", "UNIN", "UNIS"):
         assert np.isfinite(TAU), "T78_TAU must be fixed before CHECK runs"
     from openpi_client import websocket_client_policy as _wcp
     c_open = _wcp.WebsocketClientPolicy("127.0.0.1", a.open_port)
@@ -88,7 +107,7 @@ def main():
             _ct.append(_wcp.WebsocketClientPolicy("127.0.0.1", a.take_port))
         return _ct[0]
     Z = np.load(HERE / "main" / "init_states_hidden" / f"{a.npz}.npz")
-    env = P.make_env(256); env.seed(7)
+    env = P.make_env(256) if a.cond != "UNIS" else U.make_env_depth(256); env.seed(7)
     out = HERE / a.out / a.cond / a.npz; out.mkdir(parents=True, exist_ok=True)
     lo, hi = map(int, a.idx.split("-"))
     for i in range(lo, hi + 1):
@@ -97,9 +116,12 @@ def main():
         t0 = time.time(); hidden = str(Z["place"][i]); assert hidden in G.LVL, hidden
         obs = G.reset(env, Z["states"][i])
         eff, plan1 = a.cond, None
-        if a.cond == "UNIN":                       # PREREG (85) stage 1: plan (1) by detector M on the post-wait front frame
+        SAFE.clear()
+        if a.cond in ("UNIN", "UNIS"):             # PREREG (85) stage 1: plan (1) by detector M on the post-wait front frame
             plan1 = U.plan1(env, a.det_port, HERE / a.roles, out / f"{i}_plan1.png", f"uni85_{a.npz}_{i}")
             eff = "CHECK" if not plan1["visible"] else "VISIBLE"
+        if a.cond == "UNIS":                       # the R73 layer, built on the post-wait scene (before any policy step)
+            SAFE.update(U.build_safety(env, out / f"{i}_rec73.npz"))
         vw = cv2.VideoWriter(str(out / f"{i}.mp4"), cv2.VideoWriter_fourcc(*"mp4v"), 20, (448, 224)) if a.video else \
             type("W", (), {"write": lambda *_: None, "release": lambda *_: None})()
         ep = P.make_ep(env, obs, vw, P.MWS["lower"])
@@ -154,6 +176,8 @@ def main():
                     break
         except Exception as e:
             res["error"] = repr(e)[:300]
+        if SAFE:
+            res["safety"] = dict(U.safety_summary(SAFE))
         p, _ = PL.pud(ep)
         res.update(success=ok, counted_steps=counted, lift_end=float(p[2] - ep.z_pud0),
                    q_end={c: float(ep.q(G.LVL[c])) for c in G.LVL}, wall_s=round(time.time() - t0, 1))
