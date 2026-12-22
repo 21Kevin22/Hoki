@@ -1,0 +1,220 @@
+{
+ "n": 2000,
+ "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+ "C0": {
+  "k": 1925,
+  "rate": 0.9625
+ },
+ "UNI_N": {
+  "k": 1925,
+  "rate": 0.9625
+ },
+ "H1": {
+  "b_c0_success_not_visible": 0,
+  "c": 0,
+  "diff_pt": 0.0,
+  "wald95_pt": [
+   0.0,
+   0.0
+  ],
+  "line_pt": -2.0,
+  "passed": true
+ },
+ "H4": {
+  "visible": 2000,
+  "n": 2000,
+  "rate": 1.0,
+  "exact95": [
+   0.998157,
+   1.0
+  ],
+  "not_visible": []
+ },
+ "per_suite": {
+  "spatial": {
+   "n": 500,
+   "c0": 490,
+   "visible": 500
+  },
+  "object": {
+   "n": 500,
+   "c0": 490,
+   "visible": 500
+  },
+  "goal": {
+   "n": 500,
+   "c0": 490,
+   "visible": 500
+  },
+  "10": {
+   "n": 500,
+   "c0": 455,
+   "visible": 500
+  }
+ },
+ "score_min": 0.7789,
+ "score_q01": 0.8955,
+ "score_median": 0.9556,
+ "per_task": {
+  "SL_STD_spatial_0": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_spatial_1": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_spatial_2": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_spatial_3": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_spatial_4": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_spatial_5": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_spatial_6": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_spatial_7": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_spatial_8": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_spatial_9": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_object_0": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_object_1": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_object_2": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_object_3": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_object_4": {
+   "c0": 47,
+   "visible": 50
+  },
+  "SL_STD_object_5": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_object_6": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_object_7": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_object_8": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_object_9": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_goal_0": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_goal_1": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_goal_2": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_goal_3": {
+   "c0": 46,
+   "visible": 50
+  },
+  "SL_STD_goal_4": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_goal_5": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_goal_6": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_goal_7": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_goal_8": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_goal_9": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_10_0": {
+   "c0": 48,
+   "visible": 50
+  },
+  "SL_STD_10_1": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_10_2": {
+   "c0": 46,
+   "visible": 50
+  },
+  "SL_STD_10_3": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_10_4": {
+   "c0": 49,
+   "visible": 50
+  },
+  "SL_STD_10_5": {
+   "c0": 45,
+   "visible": 50
+  },
+  "SL_STD_10_6": {
+   "c0": 41,
+   "visible": 50
+  },
+  "SL_STD_10_7": {
+   "c0": 50,
+   "visible": 50
+  },
+  "SL_STD_10_8": {
+   "c0": 30,
+   "visible": 50
+  },
+  "SL_STD_10_9": {
+   "c0": 46,
+   "visible": 50
+  }
+ }
+}

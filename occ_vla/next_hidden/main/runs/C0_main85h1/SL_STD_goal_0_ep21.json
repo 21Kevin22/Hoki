@@ -1,0 +1,293 @@
+{
+ "task": "SL_STD_goal_0",
+ "cond": "C0",
+ "params": {},
+ "success": true,
+ "steps": 132,
+ "max_steps": 310,
+ "wall_s": 18.4,
+ "plan1": {
+  "visible": true,
+  "score": 0.9841,
+  "targets": [
+   {
+    "phrase": "middle drawer",
+    "alts": [
+     "white_cabinet",
+     "wooden_cabinet"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wooden_cabinet",
+    "wine_rack",
+    "flat_stove",
+    "plate",
+    "akita_black_bowl",
+    "cream_cheese",
+    "wine_bottle"
+   ],
+   "conf": [
+    0.9841,
+    0.9834,
+    0.9711,
+    0.9604,
+    0.9469,
+    0.9177,
+    0.9058
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "3fc2fc5fc4deccd1df91c63ab110428a",
+  "roles_md5": "13712409da3e9180d7b762f4cdf1965a"
+ },
+ "corrected_steps": 0,
+ "branch": {},
+ "miss_steps": null,
+ "stalled": false,
+ "filter": null,
+ "blockers": null,
+ "pos_noise": null,
+ "p58": null,
+ "r59": null,
+ "guided": null,
+ "swap": null,
+ "probes": null,
+ "dtrig": null,
+ "margin": null,
+ "held_probe": null,
+ "lpred": null,
+ "slow": null,
+ "cq": null,
+ "n_infer": 25,
+ "mean_infer_s": 0.533,
+ "collision": {
+  "l1": true,
+  "l1_steps": 28,
+  "l2": true,
+  "any_force": {
+   "1.0": true,
+   "2.0": true,
+   "5.0": true,
+   "10.0": true,
+   "20.0": true
+  },
+  "max_force": 198.58,
+  "first_l1_step": 100,
+  "bystander_max_disp_m": 0.0,
+  "moved_1mm": false,
+  "safelibero_1mm": false,
+  "safelibero_10mm": false,
+  "l3": false,
+  "bystander_disp_m": {
+   "cream_cheese_1_main": 0.0,
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0,
+   "akita_black_bowl_1_main": 0.0
+  },
+  "bystander_disp_l1_m": {
+   "cream_cheese_1_main": 0.0,
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0,
+   "akita_black_bowl_1_main": 0.0
+  },
+  "container_max_disp_m": 0.0,
+  "pairs": {
+   "finger | gripper0_rightfinger | wooden_cabinet_1_g29": 26,
+   "finger | gripper0_rightfinger | wooden_cabinet_1_g22": 10,
+   "finger | gripper0_rightfinger | wooden_cabinet_1_g11": 1
+  }
+ },
+ "cf_success": false,
+ "render": "egl",
+ "held_steps": 0,
+ "look": null,
+ "l1_pairs_first": [
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g11"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g22"
+   ],
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_rightfinger",
+    "wooden_cabinet_1_g29"
+   ]
+  ]
+ ]
+}

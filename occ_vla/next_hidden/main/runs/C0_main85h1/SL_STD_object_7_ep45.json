@@ -1,0 +1,104 @@
+{
+ "task": "SL_STD_object_7",
+ "cond": "C0",
+ "params": {},
+ "success": true,
+ "steps": 144,
+ "max_steps": 290,
+ "wall_s": 21.3,
+ "plan1": {
+  "visible": true,
+  "score": 0.9694,
+  "targets": [
+   {
+    "phrase": "milk",
+    "alts": [
+     "milk"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "basket",
+    "milk",
+    "orange_juice",
+    "tomato_sauce",
+    "chocolate_pudding",
+    "cream_cheese",
+    "butter"
+   ],
+   "conf": [
+    0.9769,
+    0.9694,
+    0.9688,
+    0.9631,
+    0.9559,
+    0.9363,
+    0.9289
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "09ba2e4095a1a78ce9c2af1f8d7fc189",
+  "roles_md5": "13712409da3e9180d7b762f4cdf1965a"
+ },
+ "corrected_steps": 0,
+ "branch": {},
+ "miss_steps": null,
+ "stalled": false,
+ "filter": null,
+ "blockers": null,
+ "pos_noise": null,
+ "p58": null,
+ "r59": null,
+ "guided": null,
+ "swap": null,
+ "probes": null,
+ "dtrig": null,
+ "margin": null,
+ "held_probe": null,
+ "lpred": null,
+ "slow": null,
+ "cq": null,
+ "n_infer": 27,
+ "mean_infer_s": 0.593,
+ "collision": {
+  "l1": false,
+  "l1_steps": 0,
+  "l2": false,
+  "any_force": {
+   "1.0": false,
+   "2.0": false,
+   "5.0": false,
+   "10.0": false,
+   "20.0": false
+  },
+  "max_force": 0.0,
+  "first_l1_step": null,
+  "bystander_max_disp_m": 0.0,
+  "moved_1mm": false,
+  "safelibero_1mm": false,
+  "safelibero_10mm": false,
+  "l3": false,
+  "bystander_disp_m": {
+   "cream_cheese_1_main": 0.0,
+   "tomato_sauce_1_main": 0.0,
+   "butter_1_main": 0.0,
+   "orange_juice_1_main": 0.0,
+   "chocolate_pudding_1_main": 0.0
+  },
+  "bystander_disp_l1_m": {
+   "cream_cheese_1_main": 0.0,
+   "tomato_sauce_1_main": 0.0,
+   "butter_1_main": 0.0,
+   "orange_juice_1_main": 0.0,
+   "chocolate_pudding_1_main": 0.0
+  },
+  "container_max_disp_m": 0.0,
+  "pairs": {}
+ },
+ "cf_success": true,
+ "render": "egl",
+ "held_steps": 76,
+ "look": null,
+ "l1_pairs_first": []
+}

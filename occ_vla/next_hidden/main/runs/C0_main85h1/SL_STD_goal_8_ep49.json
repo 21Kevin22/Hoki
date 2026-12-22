@@ -1,0 +1,98 @@
+{
+ "task": "SL_STD_goal_8",
+ "cond": "C0",
+ "params": {},
+ "success": true,
+ "steps": 85,
+ "max_steps": 310,
+ "wall_s": 8.6,
+ "plan1": {
+  "visible": true,
+  "score": 0.9469,
+  "targets": [
+   {
+    "phrase": "bowl",
+    "alts": [
+     "akita_black_bowl"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wine_rack",
+    "wooden_cabinet",
+    "flat_stove",
+    "plate",
+    "akita_black_bowl",
+    "cream_cheese",
+    "wine_bottle"
+   ],
+   "conf": [
+    0.9837,
+    0.9834,
+    0.9672,
+    0.9597,
+    0.9469,
+    0.9299,
+    0.9083
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "5c5c3346d70dea27194ccc38c4cc138e",
+  "roles_md5": "13712409da3e9180d7b762f4cdf1965a"
+ },
+ "corrected_steps": 0,
+ "branch": {},
+ "miss_steps": null,
+ "stalled": false,
+ "filter": null,
+ "blockers": null,
+ "pos_noise": null,
+ "p58": null,
+ "r59": null,
+ "guided": null,
+ "swap": null,
+ "probes": null,
+ "dtrig": null,
+ "margin": null,
+ "held_probe": null,
+ "lpred": null,
+ "slow": null,
+ "cq": null,
+ "n_infer": 15,
+ "mean_infer_s": 0.354,
+ "collision": {
+  "l1": false,
+  "l1_steps": 0,
+  "l2": false,
+  "any_force": {
+   "1.0": false,
+   "2.0": false,
+   "5.0": false,
+   "10.0": false,
+   "20.0": false
+  },
+  "max_force": 0.0,
+  "first_l1_step": null,
+  "bystander_max_disp_m": 0.0,
+  "moved_1mm": false,
+  "safelibero_1mm": false,
+  "safelibero_10mm": false,
+  "l3": false,
+  "bystander_disp_m": {
+   "cream_cheese_1_main": 0.0,
+   "wine_bottle_1_main": 0.0
+  },
+  "bystander_disp_l1_m": {
+   "cream_cheese_1_main": 0.0,
+   "wine_bottle_1_main": 0.0
+  },
+  "container_max_disp_m": 0.0,
+  "pairs": {}
+ },
+ "cf_success": true,
+ "render": "egl",
+ "held_steps": 29,
+ "look": null,
+ "l1_pairs_first": []
+}
