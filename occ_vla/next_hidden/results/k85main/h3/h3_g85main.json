@@ -26,6 +26,11 @@
   },
   "NONE": {}
  },
+ "H3": {
+  "test": "UNIN vs NONE success, exact McNemar one-sided",
+  "p": 1.36e-20,
+  "passed": true
+ },
  "line3_unin_gt_none": true,
  "pair_UNIN_NONE": {
   "a_only": 66,
@@ -34,19 +39,22 @@
   "neither": 34,
   "p_one_sided": 1.36e-20
  },
- "pair_UNIS_NONE": {
-  "a_only": 50,
-  "b_only": 0,
-  "both": 0,
-  "neither": 50,
-  "p_one_sided": 8.88e-16
- },
- "pair_UNIN_UNIS": {
-  "a_only": 32,
-  "b_only": 16,
-  "both": 34,
-  "neither": 18,
-  "p_one_sided": 0.0147
+ "descriptive_not_preregistered": {
+  "note": "no test: p shown only as a description",
+  "pair_UNIS_NONE": {
+   "a_only": 50,
+   "b_only": 0,
+   "both": 0,
+   "neither": 50,
+   "p_one_sided": 8.88e-16
+  },
+  "pair_UNIN_UNIS": {
+   "a_only": 32,
+   "b_only": 16,
+   "both": 34,
+   "neither": 18,
+   "p_one_sided": 0.0147
+  }
  },
  "D1_off": {
   "start:roles": 100,

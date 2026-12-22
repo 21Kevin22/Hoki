@@ -71,6 +71,7 @@
    "TSR": 0.4562,
    "SSR": 0.3812,
    "ETS": 309.37,
+   "ETS_without_wait": 289.37,
    "mean_steps_success_only": 187.12,
    "timeouts": 174
   },
@@ -80,6 +81,7 @@
    "TSR": 0.5938,
    "SSR": 0.125,
    "ETS": 280.48,
+   "ETS_without_wait": 260.48,
    "mean_steps_success_only": 204.76,
    "timeouts": 130
   },
@@ -89,6 +91,7 @@
    "TSR": 0.4562,
    "SSR": 0.3812,
    "ETS": 309.37,
+   "ETS_without_wait": 289.37,
    "mean_steps_success_only": 187.12,
    "timeouts": 174
   }

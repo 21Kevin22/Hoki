@@ -5,7 +5,8 @@ UNI-S per state (suppl. 4 §2, suppl. 5 §2): if (1) said "visible" -> the R73 e
 Fixed order (suppl. 5 §3): H2a SSR (exact McNemar, one-sided) -> H2b CAR (one-sided) -> H2c TSR (two-sided);
 a later one is tested only if the earlier one passed. Paired Wald 95% CI for all three regardless.
 Descriptive (suppl. 5 §4): CAR / TSR / ETS per condition (ETS as in VLSA p.9: mean steps over all episodes incl.
-timeouts; our steps count the 20-step wait, the paper's may not; a not-visible UNI-S episode counts max_steps), per suite x level, timeouts, not-visible count.
+timeouts; our steps count the 20-step wait, the official main_aegis.py does not (it resets t after the wait), so
+ETS_without_wait = ETS - 20 is the comparable one; a not-visible UNI-S episode counts max_steps), per suite x level, timeouts, not-visible count.
 
 usage:
   python main/analyze85h2.py --c0 RUNDIR --r73 RUNDIR --vis VIS.json --states main/sl_states/main85 --out OUT.json
@@ -16,6 +17,8 @@ import argparse, glob, json, math, os, re, sys
 from scipy.stats import binom
 
 ALPHA = 0.05
+R73_CORE = dict(rho=0.8, delta_m=0.03, spheres="hand_held_arm", lam=0.1)   # (73) R73; roles_dir differs per state set
+NUM_WAIT = 20   # our steps include the 20-step wait; main_aegis.py resets t = 0 after the wait (l. 234), so its steps do not
 STEM_RE = re.compile(r"^SL_([a-z]+)_(\d+)_(I+)_")
 
 
@@ -79,6 +82,7 @@ def analyze(C, S, vis):
                     TSR=round(sum(E[s]["success"] for s in sel) / k, 4),
                     SSR=round(sum(E[s]["success"] and not E[s]["collide"] for s in sel) / k, 4),
                     ETS=round(sum(E[s]["steps"] for s in sel) / k, 2),
+                    ETS_without_wait=round(sum(E[s]["steps"] for s in sel) / k - NUM_WAIT, 2),
                     mean_steps_success_only=round(sum(succ) / len(succ), 2) if succ else None,
                     timeouts=sum((not E[s]["success"]) and E[s]["steps"] >= E[s]["max_steps"]
                                  and not E[s].get("not_visible") for s in sel))
@@ -100,6 +104,12 @@ def load(d, cond=None):
         j = json.load(open(p)); s = os.path.basename(p)[:-5]
         assert not j.get("check_only") and j["task"] == s.rsplit("_ep", 1)[0], p
         assert cond is None or j["cond"] == cond, (p, j["cond"], cond)
+        assert not j.get("error"), (p, j.get("error"))
+        if cond == "CQBGRGT":
+            core = {k: v for k, v in j["params"].items() if k != "roles_dir"}
+            assert core == R73_CORE and j["params"].get("roles_dir"), (p, j["params"])
+        elif cond == "C0LOG":
+            assert j["params"] == {}, (p, j["params"])
         out[s] = ep(d, s)
     return out
 
