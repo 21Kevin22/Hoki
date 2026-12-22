@@ -1,0 +1,199 @@
+{
+ "i": 58,
+ "seed": 958308,
+ "hidden": "dr_mid",
+ "cond": "UNIS",
+ "eff": "CHECK",
+ "plan1": {
+  "visible": false,
+  "score": 0.0,
+  "targets": [
+   {
+    "phrase": "chocolate pudding",
+    "alts": [
+     "chocolate_pudding"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wooden_cabinet",
+    "wine_rack",
+    "wine_bottle",
+    "plate",
+    "microwave"
+   ],
+   "conf": [
+    0.9834,
+    0.9824,
+    0.9059,
+    0.764,
+    0.727
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "f867fb956b1d8357746dfc310efe98e3"
+ },
+ "order": [
+  "dr_mid",
+  "dr_top"
+ ],
+ "tau": 0.40733340004593027,
+ "segs": [
+  {
+   "seg": "open_dr_mid",
+   "steps": 128,
+   "ok": true,
+   "q_end": -0.13370018277004767
+  },
+  {
+   "seg": "take_dr_mid",
+   "steps": 261,
+   "ok": true
+  }
+ ],
+ "qwen": [
+  {
+   "p_yes": 0.4960633137699525,
+   "yn_mass": 0.9977827248558484,
+   "answer": "No.",
+   "sec": 0.37,
+   "c": "dr_mid",
+   "j": 0,
+   "opened": true,
+   "truth": 1,
+   "used": true
+  }
+ ],
+ "q_take_start": -0.14471134760938248,
+ "took_from": "dr_mid",
+ "contact85": {
+  "bodies": [
+   "plate_1_main",
+   "wine_bottle_1_main"
+  ],
+  "max_l1_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "max_l1_policy_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "first": {},
+  "collide": false,
+  "collide_policy": false
+ },
+ "safety": {
+  "off": "roles",
+  "roles_status": "empty_roles",
+  "n_boxes": {
+   "tgt": 0,
+   "obs": 0
+  },
+  "no_box": 0,
+  "drop": null,
+  "filter": null,
+  "boxes": null,
+  "n_guided": 0,
+  "guided": [],
+  "builds": [
+   {
+    "parse": {
+     "targets": [
+      "chocolate pudding"
+     ],
+     "destinations": [
+      "plate"
+     ]
+    },
+    "chosen": {
+     "targets": [
+      {
+       "phrase": "chocolate pudding",
+       "cls": "chocolate_pudding",
+       "conf": null,
+       "px": null
+      }
+     ],
+     "destinations": [
+      {
+       "phrase": "plate",
+       "cls": "plate",
+       "conf": 0.764,
+       "px": 465
+      }
+     ]
+    },
+    "status": "empty_roles",
+    "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+    "when": "start",
+    "off": "roles",
+    "n_boxes": {
+     "tgt": 0,
+     "obs": 0
+    },
+    "view_md5": [
+     "f867fb956b1d8357746dfc310efe98e3",
+     "53c0215fed427555a243633f28c7bd5b"
+    ],
+    "summary_end": {
+     "off": "roles",
+     "n_cue_steps": 0,
+     "n_guided": 0
+    }
+   },
+   {
+    "parse": {
+     "targets": [
+      "chocolate pudding"
+     ],
+     "destinations": [
+      "plate"
+     ]
+    },
+    "chosen": {
+     "targets": [
+      {
+       "phrase": "chocolate pudding",
+       "cls": "chocolate_pudding",
+       "conf": null,
+       "px": null
+      }
+     ],
+     "destinations": [
+      {
+       "phrase": "plate",
+       "cls": "plate",
+       "conf": 0.5168,
+       "px": 487
+      }
+     ]
+    },
+    "status": "empty_roles",
+    "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+    "when": "take",
+    "off": "roles",
+    "n_boxes": {
+     "tgt": 0,
+     "obs": 0
+    },
+    "view_md5": [
+     "488ae46065587a69bd0c9737393873dc",
+     "60855311ecbd26b4c55869914786accf"
+    ]
+   }
+  ],
+  "n_cue_steps": 0,
+  "n_filtered": 0,
+  "n_steps_on": 0
+ },
+ "success": true,
+ "counted_steps": 389,
+ "lift_end": 0.05921108299867606,
+ "q_end": {
+  "dr_top": 0.0012960997369073698,
+  "dr_mid": -0.12115149680796555
+ },
+ "wall_s": 38.3
+}

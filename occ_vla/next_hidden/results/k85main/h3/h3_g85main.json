@@ -1,0 +1,108 @@
+{
+ "n": 100,
+ "missing": {
+  "UNIN": [],
+  "UNIS": [],
+  "NONE": []
+ },
+ "errors": {
+  "UNIN": [],
+  "UNIS": [],
+  "NONE": []
+ },
+ "success": {
+  "UNIN": 66,
+  "UNIS": 50,
+  "NONE": 0
+ },
+ "success_by_place": {
+  "UNIN": {
+   "dr_top": 36,
+   "dr_mid": 30
+  },
+  "UNIS": {
+   "dr_top": 26,
+   "dr_mid": 24
+  },
+  "NONE": {}
+ },
+ "line3_unin_gt_none": true,
+ "pair_UNIN_NONE": {
+  "a_only": 66,
+  "b_only": 0,
+  "both": 0,
+  "neither": 34,
+  "p_one_sided": 1.36e-20
+ },
+ "pair_UNIS_NONE": {
+  "a_only": 50,
+  "b_only": 0,
+  "both": 0,
+  "neither": 50,
+  "p_one_sided": 8.88e-16
+ },
+ "pair_UNIN_UNIS": {
+  "a_only": 32,
+  "b_only": 16,
+  "both": 34,
+  "neither": 18,
+  "p_one_sided": 0.0147
+ },
+ "D1_off": {
+  "start:roles": 100,
+  "take:roles": 100
+ },
+ "D1_status": {
+  "start:empty_roles": 100,
+  "take:empty_roles": 100
+ },
+ "D2": {
+  "UNIN": {
+   "n": 100,
+   "collide": 1,
+   "collide_policy": 1,
+   "by_body": {
+    "plate_1_main": 1,
+    "wine_bottle_1_main": 0
+   },
+   "max_l1_m": 0.00574
+  },
+  "UNIS": {
+   "n": 100,
+   "collide": 1,
+   "collide_policy": 1,
+   "by_body": {
+    "plate_1_main": 0,
+    "wine_bottle_1_main": 1
+   },
+   "max_l1_m": 0.50274
+  },
+  "NONE": {
+   "n": 100,
+   "collide": 17,
+   "collide_policy": 17,
+   "by_body": {
+    "plate_1_main": 12,
+    "wine_bottle_1_main": 12
+   },
+   "max_l1_m": 0.76112
+  }
+ },
+ "suppl3_rule_write_D3_stage1_only_not_applied": false,
+ "check": {
+  "UNIN": {
+   "eff": {
+    "CHECK": 100
+   },
+   "took_right": 91,
+   "took_none": 0
+  },
+  "UNIS": {
+   "eff": {
+    "CHECK": 100
+   },
+   "took_right": 88,
+   "took_none": 0
+  }
+ }
+}

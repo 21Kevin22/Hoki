@@ -1,0 +1,119 @@
+{
+ "i": 61,
+ "seed": 958311,
+ "hidden": "dr_mid",
+ "cond": "UNIN",
+ "eff": "CHECK",
+ "plan1": {
+  "visible": false,
+  "score": 0.0,
+  "targets": [
+   {
+    "phrase": "chocolate pudding",
+    "alts": [
+     "chocolate_pudding"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wine_rack",
+    "wooden_cabinet",
+    "wine_bottle",
+    "plate",
+    "microwave"
+   ],
+   "conf": [
+    0.9851,
+    0.9833,
+    0.9032,
+    0.8699,
+    0.7231
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "ebd45c001d4ce6995efe9d56e5d139bf"
+ },
+ "order": [
+  "dr_mid",
+  "dr_top"
+ ],
+ "tau": 0.40733340004593027,
+ "segs": [
+  {
+   "seg": "open_dr_mid",
+   "steps": 126,
+   "ok": true,
+   "q_end": -0.13813642072774074
+  },
+  {
+   "seg": "close_dr_mid",
+   "script": true,
+   "steps": 523,
+   "q_end": 0.0016505220943889675,
+   "ok": true
+  },
+  {
+   "seg": "open_dr_top",
+   "steps": 53,
+   "ok": true,
+   "q_end": -0.13641115222380795
+  },
+  {
+   "seg": "take_dr_top",
+   "steps": 400,
+   "ok": false
+  }
+ ],
+ "qwen": [
+  {
+   "p_yes": 0.3758769999927952,
+   "yn_mass": 0.9977404251388995,
+   "answer": "No.",
+   "sec": 0.422,
+   "c": "dr_mid",
+   "j": 0,
+   "opened": true,
+   "truth": 1,
+   "used": true
+  },
+  {
+   "p_yes": 0.2689414272294874,
+   "yn_mass": 0.9982324165327676,
+   "answer": "No.",
+   "sec": 0.378,
+   "c": "dr_top",
+   "j": 1,
+   "opened": true,
+   "truth": 0,
+   "used": false
+  }
+ ],
+ "q_take_start": -0.14593684292669198,
+ "took_from": "dr_top",
+ "contact85": {
+  "bodies": [
+   "plate_1_main",
+   "wine_bottle_1_main"
+  ],
+  "max_l1_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "max_l1_policy_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "first": {},
+  "collide": false,
+  "collide_policy": false
+ },
+ "success": false,
+ "counted_steps": 579,
+ "lift_end": 0.0,
+ "q_end": {
+  "dr_top": -0.1342050387714373,
+  "dr_mid": 0.0016505220943889675
+ },
+ "wall_s": 112.5
+}

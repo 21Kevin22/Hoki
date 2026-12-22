@@ -1,0 +1,119 @@
+{
+ "i": 40,
+ "seed": 958240,
+ "hidden": "dr_top",
+ "cond": "UNIN",
+ "eff": "CHECK",
+ "plan1": {
+  "visible": false,
+  "score": 0.0,
+  "targets": [
+   {
+    "phrase": "chocolate pudding",
+    "alts": [
+     "chocolate_pudding"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "wooden_cabinet",
+    "wine_rack",
+    "wine_bottle",
+    "microwave",
+    "plate"
+   ],
+   "conf": [
+    0.9834,
+    0.9794,
+    0.9091,
+    0.7026,
+    0.7017
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "82bc8803a83595bd3dac5b3a203119cf"
+ },
+ "order": [
+  "dr_mid",
+  "dr_top"
+ ],
+ "tau": 0.40733340004593027,
+ "segs": [
+  {
+   "seg": "open_dr_mid",
+   "steps": 118,
+   "ok": true,
+   "q_end": -0.13316892227430416
+  },
+  {
+   "seg": "close_dr_mid",
+   "script": true,
+   "steps": 488,
+   "q_end": 0.001659442085992669,
+   "ok": true
+  },
+  {
+   "seg": "open_dr_top",
+   "steps": 55,
+   "ok": true,
+   "q_end": -0.13504787094449136
+  },
+  {
+   "seg": "take_dr_top",
+   "steps": 101,
+   "ok": true
+  }
+ ],
+ "qwen": [
+  {
+   "p_yes": 0.2689414096510109,
+   "yn_mass": 0.9983095958404222,
+   "answer": "No.",
+   "sec": 5.607,
+   "c": "dr_mid",
+   "j": 0,
+   "opened": true,
+   "truth": 0,
+   "used": true
+  },
+  {
+   "p_yes": 0.2689414272294874,
+   "yn_mass": 0.9979981358309183,
+   "answer": "No.",
+   "sec": 0.423,
+   "c": "dr_top",
+   "j": 1,
+   "opened": true,
+   "truth": 1,
+   "used": false
+  }
+ ],
+ "q_take_start": -0.14145828447824788,
+ "took_from": "dr_top",
+ "contact85": {
+  "bodies": [
+   "plate_1_main",
+   "wine_bottle_1_main"
+  ],
+  "max_l1_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "max_l1_policy_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.0
+  },
+  "first": {},
+  "collide": false,
+  "collide_policy": false
+ },
+ "success": true,
+ "counted_steps": 274,
+ "lift_end": 0.05214865726698226,
+ "q_end": {
+  "dr_top": -0.14013582114430523,
+  "dr_mid": 0.001659442085992669
+ },
+ "wall_s": 110.0
+}

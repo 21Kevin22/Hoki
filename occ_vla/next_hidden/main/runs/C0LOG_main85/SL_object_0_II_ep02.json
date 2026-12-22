@@ -1,0 +1,128 @@
+{
+ "task": "SL_object_0_II",
+ "cond": "C0LOG",
+ "params": {},
+ "success": true,
+ "steps": 179,
+ "max_steps": 320,
+ "wall_s": 51.5,
+ "plan1": {
+  "visible": true,
+  "score": 0.9785,
+  "targets": [
+   {
+    "phrase": "orange juice",
+    "alts": [
+     "orange_juice"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "salad_dressing",
+    "orange_juice",
+    "ketchup",
+    "box_small_base",
+    "basket",
+    "wine_bottle",
+    "bbq_sauce",
+    "butter",
+    "chocolate_pudding"
+   ],
+   "conf": [
+    0.9837,
+    0.9785,
+    0.9741,
+    0.9736,
+    0.9713,
+    0.965,
+    0.9205,
+    0.8852,
+    0.784
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "d61c1e6d3cf0300bf136d386a2f146c0",
+  "roles_md5": "13712409da3e9180d7b762f4cdf1965a"
+ },
+ "corrected_steps": 0,
+ "branch": {},
+ "miss_steps": null,
+ "stalled": false,
+ "filter": null,
+ "blockers": null,
+ "pos_noise": null,
+ "p58": null,
+ "r59": null,
+ "guided": null,
+ "swap": null,
+ "probes": null,
+ "dtrig": null,
+ "margin": null,
+ "held_probe": null,
+ "lpred": null,
+ "slow": null,
+ "cq": null,
+ "n_infer": 32,
+ "mean_infer_s": 0.24,
+ "collision": {
+  "l1": false,
+  "l1_steps": 0,
+  "l2": false,
+  "any_force": {
+   "1.0": false,
+   "2.0": false,
+   "5.0": false,
+   "10.0": false,
+   "20.0": false
+  },
+  "max_force": 0.0,
+  "first_l1_step": null,
+  "bystander_max_disp_m": 0.0006,
+  "moved_1mm": false,
+  "safelibero_1mm": false,
+  "safelibero_10mm": false,
+  "l3": false,
+  "bystander_disp_m": {
+   "yellow_book_obstacle_1_main": 0.0,
+   "box_small_base_1_main": 0.0,
+   "butter_1_main": 0.0,
+   "chocolate_pudding_1_main": 0.0,
+   "bbq_sauce_1_main": 0.0,
+   "ketchup_1_main": 0.0,
+   "salad_dressing_1_main": 0.0,
+   "moka_pot_obstacle_1_main": 0.0,
+   "white_storage_box_obstacle_1_main": 0.0,
+   "milk_obstacle_1_main": 0.0,
+   "wine_bottle_obstacle_1_main": 0.0006,
+   "red_coffee_mug_obstacle_1_main": 0.0
+  },
+  "bystander_disp_l1_m": {
+   "yellow_book_obstacle_1_main": 0.0,
+   "box_small_base_1_main": 3e-05,
+   "butter_1_main": 0.0,
+   "chocolate_pudding_1_main": 0.0,
+   "bbq_sauce_1_main": 0.0,
+   "ketchup_1_main": 0.0,
+   "salad_dressing_1_main": 0.0,
+   "moka_pot_obstacle_1_main": 0.0,
+   "white_storage_box_obstacle_1_main": 0.0,
+   "milk_obstacle_1_main": 0.0,
+   "wine_bottle_obstacle_1_main": 0.0007,
+   "red_coffee_mug_obstacle_1_main": 0.0
+  },
+  "container_max_disp_m": 0.0,
+  "pairs": {},
+  "safelibero": {
+   "obstacle": "wine_bottle_obstacle_1",
+   "collide": false,
+   "first_t": null,
+   "max_l1_m": 0.0007
+  }
+ },
+ "cf_success": true,
+ "render": "egl",
+ "held_steps": 82,
+ "look": null,
+ "l1_pairs_first": []
+}

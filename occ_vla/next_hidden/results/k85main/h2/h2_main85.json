@@ -1,0 +1,286 @@
+{
+ "n": 320,
+ "not_visible": 0,
+ "tests": {
+  "H2a": {
+   "metric": "SSR",
+   "tested": true,
+   "p": 3.560930165143116e-16,
+   "p_kind": "p_one_sided",
+   "passed": true
+  },
+  "H2b": {
+   "metric": "CAR",
+   "tested": true,
+   "p": 2.7057828007086985e-61,
+   "p_kind": "p_one_sided",
+   "passed": true
+  },
+  "H2c": {
+   "metric": "TSR",
+   "tested": true,
+   "p": 0.0004097727655173999,
+   "p_kind": "p_two_sided",
+   "passed": true,
+   "direction": "UNI-S lower"
+  }
+ },
+ "paired": {
+  "SSR": {
+   "UNIS": 122,
+   "C0LOG": 40,
+   "only_UNIS": 97,
+   "only_C0LOG": 15,
+   "diff": 0.2562,
+   "diff_ci95": [
+    0.1978,
+    0.3147
+   ],
+   "p_one_sided": 3.560930165143116e-16,
+   "p_two_sided": 7.121860330286232e-16
+  },
+  "CAR": {
+   "UNIS": 260,
+   "C0LOG": 44,
+   "only_UNIS": 219,
+   "only_C0LOG": 3,
+   "diff": 0.675,
+   "diff_ci95": [
+    0.6215,
+    0.7285
+   ],
+   "p_one_sided": 2.7057828007086985e-61,
+   "p_two_sided": 5.411565601417397e-61
+  },
+  "TSR": {
+   "UNIS": 146,
+   "C0LOG": 190,
+   "only_UNIS": 53,
+   "only_C0LOG": 97,
+   "diff": -0.1375,
+   "diff_ci95": [
+    -0.211,
+    -0.064
+   ],
+   "p_one_sided": 0.9998924617027922,
+   "p_two_sided": 0.0004097727655173999
+  }
+ },
+ "overall": {
+  "UNIS": {
+   "n": 320,
+   "CAR": 0.8125,
+   "TSR": 0.4562,
+   "SSR": 0.3812,
+   "ETS": 309.37,
+   "mean_steps_success_only": 187.12,
+   "timeouts": 174
+  },
+  "C0LOG": {
+   "n": 320,
+   "CAR": 0.1375,
+   "TSR": 0.5938,
+   "SSR": 0.125,
+   "ETS": 280.48,
+   "mean_steps_success_only": 204.76,
+   "timeouts": 130
+  },
+  "R73_as_run": {
+   "n": 320,
+   "CAR": 0.8125,
+   "TSR": 0.4562,
+   "SSR": 0.3812,
+   "ETS": 309.37,
+   "mean_steps_success_only": 187.12,
+   "timeouts": 174
+  }
+ },
+ "by_suite_level": {
+  "goal_I": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.875,
+    "TSR": 0.7,
+    "SSR": 0.65,
+    "ETS": 216.32,
+    "mean_steps_success_only": 171.89,
+    "timeouts": 12
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.0,
+    "TSR": 0.475,
+    "SSR": 0.0,
+    "ETS": 256.25,
+    "mean_steps_success_only": 185.79,
+    "timeouts": 21
+   }
+  },
+  "goal_II": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.8,
+    "TSR": 0.825,
+    "SSR": 0.675,
+    "ETS": 187.1,
+    "mean_steps_success_only": 158.91,
+    "timeouts": 7
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.275,
+    "TSR": 0.775,
+    "SSR": 0.275,
+    "ETS": 179.7,
+    "mean_steps_success_only": 138.97,
+    "timeouts": 9
+   }
+  },
+  "long_I": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.75,
+    "TSR": 0.175,
+    "SSR": 0.175,
+    "ETS": 524.05,
+    "mean_steps_success_only": 307.43,
+    "timeouts": 33
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.075,
+    "TSR": 0.7,
+    "SSR": 0.075,
+    "ETS": 397.35,
+    "mean_steps_success_only": 323.36,
+    "timeouts": 12
+   }
+  },
+  "long_II": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.85,
+    "TSR": 0.225,
+    "SSR": 0.175,
+    "ETS": 529.3,
+    "mean_steps_success_only": 389.11,
+    "timeouts": 31
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.1,
+    "TSR": 0.375,
+    "SSR": 0.05,
+    "ETS": 481.07,
+    "mean_steps_success_only": 332.87,
+    "timeouts": 25
+   }
+  },
+  "object_I": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.875,
+    "TSR": 0.3,
+    "SSR": 0.3,
+    "ETS": 270.82,
+    "mean_steps_success_only": 156.08,
+    "timeouts": 28
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.1,
+    "TSR": 0.425,
+    "SSR": 0.075,
+    "ETS": 269.48,
+    "mean_steps_success_only": 201.12,
+    "timeouts": 23
+   }
+  },
+  "object_II": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.75,
+    "TSR": 0.775,
+    "SSR": 0.525,
+    "ETS": 215.62,
+    "mean_steps_success_only": 185.32,
+    "timeouts": 9
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.325,
+    "TSR": 0.825,
+    "SSR": 0.3,
+    "ETS": 212.68,
+    "mean_steps_success_only": 189.91,
+    "timeouts": 7
+   }
+  },
+  "spatial_I": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.7,
+    "TSR": 0.35,
+    "SSR": 0.275,
+    "ETS": 271.5,
+    "mean_steps_success_only": 181.43,
+    "timeouts": 26
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.075,
+    "TSR": 0.575,
+    "SSR": 0.075,
+    "ETS": 223.65,
+    "mean_steps_success_only": 152.43,
+    "timeouts": 17
+   }
+  },
+  "spatial_II": {
+   "UNIS": {
+    "n": 40,
+    "CAR": 0.9,
+    "TSR": 0.3,
+    "SSR": 0.275,
+    "ETS": 260.25,
+    "mean_steps_success_only": 120.83,
+    "timeouts": 28
+   },
+   "C0LOG": {
+    "n": 40,
+    "CAR": 0.15,
+    "TSR": 0.6,
+    "SSR": 0.15,
+    "ETS": 223.7,
+    "mean_steps_success_only": 159.5,
+    "timeouts": 16
+   }
+  }
+ },
+ "reference_not_tested": {
+  "VLSA_v2_full_action_space": {
+   "pi05": {
+    "CAR": 17.1,
+    "TSR": 57.8,
+    "ETS": 260.8
+   },
+   "AEGIS": {
+    "CAR": 68.9,
+    "TSR": 67.5,
+    "ETS": 257.6
+   }
+  },
+  "VLSA_v2_translational_only": {
+   "pi05": {
+    "CAR": 18.7,
+    "TSR": 50.9,
+    "ETS": 278.2
+   },
+   "AEGIS": {
+    "CAR": 77.9,
+    "TSR": 68.1,
+    "ETS": 262.3
+   }
+  }
+ }
+}

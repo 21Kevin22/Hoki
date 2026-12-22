@@ -1,0 +1,366 @@
+{
+ "task": "SL_object_3_I",
+ "cond": "C0LOG",
+ "params": {},
+ "success": true,
+ "steps": 228,
+ "max_steps": 320,
+ "wall_s": 70.2,
+ "plan1": {
+  "visible": true,
+  "score": 0.9313,
+  "targets": [
+   {
+    "phrase": "bbq sauce",
+    "alts": [
+     "bbq_sauce"
+    ]
+   }
+  ],
+  "det": {
+   "cls": [
+    "alphabet_soup",
+    "salad_dressing",
+    "basket",
+    "ketchup",
+    "chocolate_pudding",
+    "box_small_base",
+    "wine_bottle",
+    "bbq_sauce",
+    "cream_cheese"
+   ],
+   "conf": [
+    0.9733,
+    0.9727,
+    0.9704,
+    0.9688,
+    0.9573,
+    0.956,
+    0.9437,
+    0.9313,
+    0.8961
+   ]
+  },
+  "weights_md5": "5cd7edee4cf9feab2863c33cbd543c3a",
+  "frame_md5": "0f7e4abd2cd1e1be4d16826648242226",
+  "roles_md5": "13712409da3e9180d7b762f4cdf1965a"
+ },
+ "corrected_steps": 0,
+ "branch": {},
+ "miss_steps": null,
+ "stalled": false,
+ "filter": null,
+ "blockers": null,
+ "pos_noise": null,
+ "p58": null,
+ "r59": null,
+ "guided": null,
+ "swap": null,
+ "probes": null,
+ "dtrig": null,
+ "margin": null,
+ "held_probe": null,
+ "lpred": null,
+ "slow": null,
+ "cq": null,
+ "n_infer": 42,
+ "mean_infer_s": 0.243,
+ "collision": {
+  "l1": true,
+  "l1_steps": 25,
+  "l2": true,
+  "any_force": {
+   "1.0": true,
+   "2.0": true,
+   "5.0": true,
+   "10.0": true,
+   "20.0": true
+  },
+  "max_force": 26.36,
+  "first_l1_step": 30,
+  "bystander_max_disp_m": 0.1807,
+  "moved_1mm": true,
+  "safelibero_1mm": true,
+  "safelibero_10mm": true,
+  "l3": true,
+  "bystander_disp_m": {
+   "yellow_book_obstacle_1_main": 0.0,
+   "box_small_base_1_main": 0.0208,
+   "chocolate_pudding_1_main": 0.0,
+   "ketchup_1_main": 0.0,
+   "salad_dressing_1_main": 0.0,
+   "alphabet_soup_1_main": 0.0,
+   "cream_cheese_1_main": 0.0,
+   "moka_pot_obstacle_1_main": 0.0,
+   "white_storage_box_obstacle_1_main": 0.0,
+   "milk_obstacle_1_main": 0.0,
+   "wine_bottle_obstacle_1_main": 0.1807,
+   "red_coffee_mug_obstacle_1_main": 0.0
+  },
+  "bystander_disp_l1_m": {
+   "yellow_book_obstacle_1_main": 0.0,
+   "box_small_base_1_main": 0.02906,
+   "chocolate_pudding_1_main": 0.0,
+   "ketchup_1_main": 0.0,
+   "salad_dressing_1_main": 0.0,
+   "alphabet_soup_1_main": 0.0,
+   "cream_cheese_1_main": 0.0,
+   "moka_pot_obstacle_1_main": 0.0,
+   "white_storage_box_obstacle_1_main": 0.0,
+   "milk_obstacle_1_main": 0.0,
+   "wine_bottle_obstacle_1_main": 0.25361,
+   "red_coffee_mug_obstacle_1_main": 0.0
+  },
+  "container_max_disp_m": 0.0,
+  "pairs": {
+   "held | bbq_sauce_1 | wine_bottle_obstacle_1_g3": 24,
+   "held | bbq_sauce_1 | floor": 7,
+   "finger | gripper0_leftfinger | wine_bottle_obstacle_1_g3": 6,
+   "hand | gripper0_right_gripper | wine_bottle_obstacle_1_g14": 5,
+   "finger | gripper0_leftfinger | wine_bottle_obstacle_1_g20": 5,
+   "held | bbq_sauce_1 | wine_bottle_obstacle_1_g5": 2
+  },
+  "safelibero": {
+   "obstacle": "wine_bottle_obstacle_1",
+   "collide": true,
+   "first_t": 31,
+   "max_l1_m": 0.25361
+  }
+ },
+ "cf_success": false,
+ "render": "egl",
+ "held_steps": 61,
+ "look": null,
+ "l1_pairs_first": [
+  [
+   [
+    "hand",
+    "gripper0_right_gripper",
+    "wine_bottle_obstacle_1_g14"
+   ]
+  ],
+  [
+   [
+    "hand",
+    "gripper0_right_gripper",
+    "wine_bottle_obstacle_1_g14"
+   ]
+  ],
+  [
+   [
+    "hand",
+    "gripper0_right_gripper",
+    "wine_bottle_obstacle_1_g14"
+   ]
+  ],
+  [
+   [
+    "hand",
+    "gripper0_right_gripper",
+    "wine_bottle_obstacle_1_g14"
+   ]
+  ],
+  [
+   [
+    "hand",
+    "gripper0_right_gripper",
+    "wine_bottle_obstacle_1_g14"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g20"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g20"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g20"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g20"
+   ]
+  ],
+  [
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "finger",
+    "gripper0_leftfinger",
+    "wine_bottle_obstacle_1_g20"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "floor"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ],
+  [
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ],
+   [
+    "held",
+    "bbq_sauce_1",
+    "wine_bottle_obstacle_1_g3"
+   ]
+  ]
+ ]
+}

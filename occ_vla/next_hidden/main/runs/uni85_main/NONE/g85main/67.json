@@ -1,0 +1,52 @@
+{
+ "i": 67,
+ "seed": 958317,
+ "hidden": "dr_mid",
+ "cond": "NONE",
+ "eff": "NONE",
+ "plan1": null,
+ "order": [
+  "dr_mid",
+  "dr_top"
+ ],
+ "tau": 0.40733340004593027,
+ "segs": [
+  {
+   "seg": "none",
+   "steps": 1200,
+   "ok": false
+  }
+ ],
+ "qwen": [],
+ "contact85": {
+  "bodies": [
+   "plate_1_main",
+   "wine_bottle_1_main"
+  ],
+  "max_l1_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.61217
+  },
+  "max_l1_policy_m": {
+   "wine_bottle_1_main": 0.0,
+   "plate_1_main": 0.61217
+  },
+  "first": {
+   "plate_1_main": {
+    "k": 127,
+    "phase": "none",
+    "policy": true
+   }
+  },
+  "collide": true,
+  "collide_policy": true
+ },
+ "success": false,
+ "counted_steps": 1200,
+ "lift_end": 0.0,
+ "q_end": {
+  "dr_top": -0.09813853495117807,
+  "dr_mid": -1.3518607069626307e-12
+ },
+ "wall_s": 198.4
+}
